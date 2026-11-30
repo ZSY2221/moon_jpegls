@@ -99,6 +99,7 @@ jobs:
         run: |
           node scripts/verify_mapping_tables.mjs --native-exe "$NATIVE_BINARY" --with-oracle | tee .evidence/ci/embedded-mapping.json
           node scripts/verify_opaque_mapping.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/opaque-mapping.json
+          node scripts/verify_table_streams.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/table-streams.json
       - name: Verify the separate point transform vectors
         run: |
           node scripts/verify_point_transform.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/point-transform.json

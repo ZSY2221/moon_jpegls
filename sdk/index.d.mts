@@ -207,6 +207,34 @@ export interface Session<Input, Output, Meta = RowMeta<RowFormat<Output>>> {
   cancel(): void;
 }
 
+export interface TableInfo {
+  readonly id: number;
+  readonly entryBytes: number;
+  readonly entryCount: number;
+}
+
+export interface TableContext {
+  readonly tables: readonly TableInfo[];
+  readonly rawPreset: Preset | null;
+  readonly retainedTableBytes: number;
+  /** Returns an owned copy of the table bytes. */
+  getTable(id: number): (TableInfo & { entries: Uint8Array }) | undefined;
+}
+
+export interface TableLoadOptions extends Pick<SessionOptions, 'inputChunkSize' | 'limits'> {
+  /** A completed snapshot from the same loaded codec. */
+  base?: TableContext;
+}
+
+export interface TableLoadSession {
+  readonly context: TableContext | null;
+  /** Pass null to confirm EOF and publish the completed snapshot. */
+  step(chunk: Uint8Array | null): { status: 'NeedInput' | 'Done'; consumed: number };
+  cancel(): void;
+}
+
+export function loadTableStream(core: TableCapableCore, bytes: Uint8Array, options?: TableLoadOptions): TableContext;
+
 export interface Core {
   readonly backend: Backend;
   readonly loadMs: number;
@@ -217,6 +245,10 @@ export interface Core {
     Session<Uint8Array, Uint16Array | Uint8Array, RowMeta | OpaqueRowMeta>;
   createDecoder(options: DecoderSessionOptions<'u32'>): Session<Uint8Array, Uint32Array>;
   createDecoder(options?: DecoderSessionOptions): Session<Uint8Array, Uint16Array>;
+}
+
+export interface TableCapableCore extends Core {
+  createTableLoader(options?: TableLoadOptions): TableLoadSession;
 }
 
 export interface Stats {
@@ -275,7 +307,7 @@ export function loadCore(options?: {
   url?: string | URL;
   module?: WebAssembly.Module;
   bytes?: BufferSource;
-}): Promise<Core>;
+}): Promise<TableCapableCore>;
 export interface StreamResult {
   frame: Frame;
   frameInfo?: FrameInfo;

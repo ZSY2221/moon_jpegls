@@ -35,6 +35,14 @@ For widths 1–255, pass `mapping_tables~ : Array[ScanMappingTables]` instead of
 
 The Native raw CLI uses `--mapping-selectors` and repeatable `--scan-table`. For a one-scan P2 file containing the four indices as bytes, use `moonjls encode-planar 4 1 2 1 0 indices.raw mapped.jls --mapping-selectors 7 --scan-table 0,7,table.bin`. The table file contains four bytes in index order. Use `--scan-wide-table SCAN,TID,WT,FILE` for multi-byte entries. To decode, `mapped-bytes` writes rows in decoder delivery order, with Wt bytes per mapped sample for Wt>1 and uint32 little-endian for scalar rows. `inspect --json` exposes sample geometry and per-SOS `mappingEntryBytes`.
 
+### Standalone C.4 table streams
+
+`encode_tables(definitions, ...)` takes mapping definitions and accepts optional raw `preset=` and `limits=` arguments. `load_tables(bytes, base=..., limits=...)` returns an immutable `TableContext`. A newer LSE2 replaces that ID with its own aligned LSE3 chain. Unrelated tables are shared. `table_info(id)` returns width and count, `table_byte(id, offset)` reads one byte in table order, and `table(id)` returns an owned table. `TableContext::empty()` starts a fresh bank. Raw LSE1 fields describe only the current table stream.
+
+`TableLoader::step` supports incremental input. It publishes a snapshot after EOI and EOF. Errors and cancellation release staged data and leave the base snapshot usable. The metadata limit bounds current segment bytes and the resulting installed table payload separately. Earlier snapshots can remain live while users retain references.
+
+Native offers `inspect-tables`, `extract-table` and `encode-tables`. The SDK exposes `loadTableStream` and `core.createTableLoader`. SDK `getTable()` returns a fresh `Uint8Array`. Load steps accept a byte chunk or `null` to confirm EOF. A base snapshot comes from the same loaded codec. [Conformance and examples](TABLE_STREAM_RESULTS.md)
+
 ### Native CLI (`cmd/moonjls`)
 
 - Single-component: `encode WIDTH HEIGHT BITS NEAR INPUT OUTPUT ...`, `encode-pgm NEAR INPUT OUTPUT [CHUNK] [preset flags]`

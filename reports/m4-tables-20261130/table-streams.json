@@ -1,0 +1,234 @@
+{
+  "status": "passed",
+  "backends": [
+    "js",
+    "wasm-gc",
+    "native"
+  ],
+  "chunks": [
+    1,
+    7,
+    4096
+  ],
+  "reference": {
+    "charls": "36255a43fb95179d6466f61df2f604ae0b6a3d4d",
+    "liveCandidates": 5,
+    "hp": "reference_unsupported"
+  },
+  "positive": [
+    {
+      "name": "single table",
+      "wireBytes": 15,
+      "wireSha256": "5dcfab9401aa8af07fe48a552751e276fe8a37219ce34bb0a8bd8ac47a6c16c5",
+      "rawPreset": null,
+      "tables": [
+        {
+          "id": 7,
+          "entryBytes": 1,
+          "sha256": "3a6fb44eb00988e27498bfbc278ed34124af50fca3bbb22b82f9df4318bd9e96"
+        }
+      ]
+    },
+    {
+      "name": "Annex H entries with raw LSE1",
+      "wireBytes": 38,
+      "wireSha256": "dbe299d680c7097ee100783c9f57b69aa5191641a232d491e9f90abffa9edfbb",
+      "rawPreset": {
+        "maxval": 3,
+        "t1": 2,
+        "t2": 3,
+        "t3": 3,
+        "reset": 64
+      },
+      "tables": [
+        {
+          "id": 5,
+          "entryBytes": 3,
+          "sha256": "668caf0a5325f901d16c2e032fbc8b1ab14a0458aebf9b7b85942027badf0d28"
+        }
+      ]
+    },
+    {
+      "name": "Wt1 continuation",
+      "wireBytes": 65565,
+      "wireSha256": "b4e9fbcdb8f621e917aa3a0cfc4a3b6e72d95c84242faac07985a5657011138d",
+      "rawPreset": {
+        "maxval": 65531,
+        "t1": 18,
+        "t2": 67,
+        "t3": 276,
+        "reset": 64
+      },
+      "tables": [
+        {
+          "id": 7,
+          "entryBytes": 1,
+          "sha256": "2afb7f712af4d0b09f8bc78c655cce79808bba91345e856223a220e99a3445ca"
+        }
+      ]
+    },
+    {
+      "name": "Wt3 aligned continuation",
+      "wireBytes": 65556,
+      "wireSha256": "814b26dbc38b61f57bb862ef760e454fe1a575ccfb715e5c3c9708163ede51ef",
+      "rawPreset": null,
+      "tables": [
+        {
+          "id": 5,
+          "entryBytes": 3,
+          "sha256": "00f7780dde730090d7b196eb590cf0958515cc7d574a1c251ffcb34df371056f"
+        }
+      ]
+    },
+    {
+      "name": "unresolved zero preset",
+      "wireBytes": 30,
+      "wireSha256": "9b7a88e7003766955ed6a6abe6d0124def87c4434843f8f31ae276ce0850adf1",
+      "rawPreset": {
+        "maxval": 0,
+        "t1": 0,
+        "t2": 0,
+        "t3": 0,
+        "reset": 0
+      },
+      "tables": [
+        {
+          "id": 7,
+          "entryBytes": 1,
+          "sha256": "3a6fb44eb00988e27498bfbc278ed34124af50fca3bbb22b82f9df4318bd9e96"
+        }
+      ]
+    },
+    {
+      "name": "replacement in one stream",
+      "wireBytes": 45,
+      "wireSha256": "c4ed205bebcb2131c855c1daa34b8f3788d5822dd568330bf56c8f87f21bb9cc",
+      "rawPreset": null,
+      "tables": [
+        {
+          "id": 5,
+          "entryBytes": 3,
+          "sha256": "668caf0a5325f901d16c2e032fbc8b1ab14a0458aebf9b7b85942027badf0d28"
+        },
+        {
+          "id": 7,
+          "entryBytes": 2,
+          "sha256": "7181805ab97fc77c11beb8165214fea8949fd8d8f0f105fa5f54d73ac33a9f7e"
+        }
+      ]
+    },
+    {
+      "name": "APP and COM payload",
+      "wireBytes": 35,
+      "wireSha256": "dd72d47561840bbfd7738e530ee695952cbd242571d7858bbc3a47b0d5424abc",
+      "rawPreset": null,
+      "tables": [
+        {
+          "id": 5,
+          "entryBytes": 3,
+          "sha256": "668caf0a5325f901d16c2e032fbc8b1ab14a0458aebf9b7b85942027badf0d28"
+        }
+      ]
+    },
+    {
+      "name": "empty table stream",
+      "wireBytes": 4,
+      "wireSha256": "32461d5bd1773012acef0ba15636752949bd7c2ce50f9172159d9f56cf0dd9af",
+      "rawPreset": null,
+      "tables": []
+    },
+    {
+      "name": "preset-only envelope",
+      "wireBytes": 19,
+      "wireSha256": "b53f10b9b2341285bc19c4cddffe492db8643a4c025f6d741303de470e76b9c9",
+      "rawPreset": {
+        "maxval": 3,
+        "t1": 2,
+        "t2": 3,
+        "t3": 3,
+        "reset": 64
+      },
+      "tables": []
+    },
+    {
+      "name": "a full first segment can finish the table",
+      "wireBytes": 65541,
+      "wireSha256": "561394b4dd2921508717d5ab80f53aaee0aec27ad03b22cd8698c917ef2a9935",
+      "rawPreset": null,
+      "tables": [
+        {
+          "id": 7,
+          "entryBytes": 1,
+          "sha256": "587da9f97abd6003ebf884cdec9f95fe1e24eab51f155d3ad76b7a679d07834c"
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "TID zero",
+      "wireSha256": "be30c8d8ff375cf2519c52ff9ae3bc0d2e53248eb2707181936fa9dcd43b5975",
+      "code": "InvalidData"
+    },
+    {
+      "name": "Wt zero",
+      "wireSha256": "9533e4e67fbc6138ddf3e7cd0f1cc4cf289e4226029f2aa606e7438842e467c2",
+      "code": "InvalidData"
+    },
+    {
+      "name": "partial entry",
+      "wireSha256": "0e8980be73ce0f2c864b98889a3020058409547b8c9b16f97fbc73687474fde3",
+      "code": "InvalidData"
+    },
+    {
+      "name": "orphan continuation",
+      "wireSha256": "b72339f00acf0b8c2f4abbf109e94c22efd0a0053146faaea55b3d4fe4537e54",
+      "code": "InvalidData"
+    },
+    {
+      "name": "short nonfinal segment",
+      "wireSha256": "7529fd2c82f74aabde32adadfdfba9c096f88f2c80d88d88ebbd818d3f210e68",
+      "code": "InvalidData"
+    },
+    {
+      "name": "COM breaks adjacency",
+      "wireSha256": "8738446157fbe738a9e36384e6086b429eedca931ed5e21167aaae50d4b02e1a",
+      "code": "InvalidData"
+    },
+    {
+      "name": "different TID",
+      "wireSha256": "1cb4ad842737c90ee80ce4111ff643e7be504900aced7b99579afb90f8c7ddb6",
+      "code": "InvalidData"
+    },
+    {
+      "name": "frame marker",
+      "wireSha256": "84669409d4e51e5c68353f01e5a7bb1b757190ce8dd2fbc98950b2d1fe3560ab",
+      "code": "InvalidData"
+    },
+    {
+      "name": "scan marker",
+      "wireSha256": "24cf7aa9717ad25d1828753af01f57c5b7124917be44ade8c470c7c39f08fdac",
+      "code": "InvalidData"
+    },
+    {
+      "name": "restart interval marker",
+      "wireSha256": "bdc3d1bbf8f97d589535c02843ecac6a5a91faa05e1014c05ed795bc15c5ba41",
+      "code": "InvalidData"
+    },
+    {
+      "name": "oversize image dimensions LSE",
+      "wireSha256": "46dd86d9576de2ad49033fd78412f78b391cb9a91a410b25e14c4c9d9f83cfc6",
+      "code": "UnsupportedFeature"
+    },
+    {
+      "name": "EOI truncation",
+      "wireSha256": "2031536b81986f53fdf14d6a5eba88c636f25fc9383ac9ba9f668fb0f6336653",
+      "code": "Truncated"
+    },
+    {
+      "name": "trailing byte",
+      "wireSha256": "a454b4d6dca0ecb07c301f3fdb4706a54ca338cfa18ff65aa854510a1a78e1cd",
+      "code": "InvalidData"
+    }
+  ]
+}

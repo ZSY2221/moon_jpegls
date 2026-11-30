@@ -9,6 +9,9 @@ let help : String =
   #|moonjls decode-pgms [--chunk N] INPUT OUT1 [OUT2 ...]
   #|moonjls inspect INPUT [CHUNK] [--json]
   #|moonjls verify INPUT [CHUNK] [--json]
+  #|moonjls inspect-tables INPUT [CHUNK]
+  #|moonjls extract-table INPUT TID OUTPUT [CHUNK]
+  #|moonjls encode-tables OUTPUT [--table TID,WT,FILE]... [--preset MAXVAL,T1,T2,T3,RESET]
   #|
   #|Use - for stdin or stdout. Files are created without overwriting.
   #|Raw samples use one byte for P<=8, two bytes for P>8 (default raw-le).
@@ -175,6 +178,64 @@ fn parse_sampling(arg : String) -> Array[(Int32, Int32)] raise {
     factors.push((h, v))
   }
   factors
+}
+
+///|
+async fn read_table_stream(source : Source) -> @jls.TableContext {
+  let loader = @jls.TableLoader::new()
+  while true {
+    let has_input = source.fill()
+    let bytes = if has_input { Bytes::from_array(source.buffer[:source.length]) } else { b"" }
+    source.position = source.length
+    match loader.step(bytes, 0, bytes.length(), !has_input).status {
+      NeedInput => ()
+      Done => return loader.context().unwrap()
+      Failed(error) => raise error
+      _ => raise Input("unexpected table stream status")
+    }
+  }
+  raise Input("unreachable table stream state")
+}
+
+///|
+fn table_context_json(context : @jls.TableContext) -> String {
+  let tables = StringBuilder()
+  tables.write_char('[')
+  let ids = context.table_ids()
+  for i in 0..<ids.length() {
+    if i > 0 {
+      tables.write_char(',')
+    }
+    let table = context.table_info(ids[i]).unwrap()
+    tables.write_string("{\"id\":\{table.id},\"entryBytes\":\{table.entry_bytes},\"entryCount\":\{table.entry_count}}")
+  }
+  tables.write_char(']')
+  let preset = context.raw_preset().map(preset_json).unwrap_or("null")
+  "{\"format\":\"jpeg-ls-table-specification\",\"retainedTableBytes\":\{context.retained_table_bytes()},\"rawPreset\":\{preset},\"tables\":\{tables.to_string()}}\n"
+}
+
+///|
+async fn encode_table_file(args : ArrayView[String], output : String) -> Unit {
+  let tables : Array[(Int32, Int32, Int32, String)] = []
+  let mut preset : @jls.Preset? = None
+  for index = 2; index < args.length(); index = index + 2 {
+    guard index + 1 < args.length() else { raise Usage("missing table flag value") }
+    let value = args[index + 1]
+    match args[index] {
+      "--table" => tables.push(parse_scan_table("0,\{value}", true))
+      "--preset" => {
+        guard preset is None else { raise Usage("duplicate table preset") }
+        let fields = parse_int_list(value)
+        guard fields.length() == 5 else { raise Usage("preset needs MAXVAL,T1,T2,T3,RESET") }
+        preset = Some({ maxval: fields[0], t1: fields[1], t2: fields[2], t3: fields[3], reset: fields[4] })
+      }
+      _ => raise Usage("expected --table or --preset for encode-tables")
+    }
+  }
+  let scopes = load_scan_mappings(1, 0, None, tables)
+  let definitions = if scopes.is_empty() { [] } else { scopes[0].definitions }
+  let encoded = @jls.encode_tables(definitions, preset~)
+  with_writer(output, sink => sink.write(encoded[:]))
 }
 
 ///|
@@ -1720,6 +1781,23 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         )
       })
     }
+    ["inspect-tables", input, ..] if args.length() <= 3 => {
+      let chunk = if args.length() == 3 { parse_chunk(args, 2) } else { 65536 }
+      with_reader(input, reader => {
+        let context = read_table_stream(Source::new(reader, chunk))
+        @stdio.stdout.text.write(table_context_json(context)[:])
+      })
+    }
+    ["extract-table", input, tid, output, ..] if args.length() <= 5 => {
+      let id = @string.parse_int(tid[:])
+      let chunk = if args.length() == 5 { parse_chunk(args, 4) } else { 65536 }
+      with_reader(input, reader => {
+        let context = read_table_stream(Source::new(reader, chunk))
+        guard context.table(id) is Some(table) else { raise Input("mapping table ID was not installed") }
+        with_writer(output, sink => sink.write(table.entries[:]))
+      })
+    }
+    ["encode-tables", output, ..] => encode_table_file(args, output)
     ["inspect" | "verify" as operation, input, ..] if args.length() <= 4 => {
       let json = args.length() > 2 && args[args.length() - 1] == "--json"
       guard args.length() <= 3 || json else { raise Usage(help) }

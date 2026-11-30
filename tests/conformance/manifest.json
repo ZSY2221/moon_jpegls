@@ -251,12 +251,26 @@
       "target_milestone": "M4",
       "source_revision": null,
       "evidence_ref": "docs/EMBEDDED_MAPPING_RESULTS.md",
-      "notes": "Interchange encoding from explicit indices and decoding with embedded Wt=1–255 tables, aligned LSE3 and replacement. The opt-in API delivers opaque entries in table byte order. C.3 and C.4 external tables remain pending."
+      "notes": "Interchange encoding from explicit indices and decoding with embedded Wt=1–255 tables, aligned LSE3 and replacement. The opt-in API delivers opaque entries in table byte order. C.4 loads separate table snapshots. C.3 image binding is pending."
+    },
+    {
+      "feature_id": "table_specification",
+      "display_name": "C.4 frameless table-specification data",
+      "standard_clause": "§7(b); C.4; T.81 B.5",
+      "encode_status": "passed",
+      "decode_status": "passed",
+      "format_status": "passed",
+      "reference_support": "Pinned CharLS for nonempty distinct mapping tables and raw preset extraction; independent Annex C vectors for the empty envelope, replacement and malformed streams; HP reference_unsupported",
+      "test_ids": ["scripts/verify_table_streams.mjs", "core/table_stream_wbtest.mbt", "web/smoke.mjs"],
+      "evidence_path": "docs/TABLE_STREAM_RESULTS.md",
+      "target_milestone": "M4",
+      "source_revision": null,
+      "notes": "SOI/EOI framing, LSE1 raw values, LSE2/3, and bounded APPn/COM skipping. EOI and EOF commit an immutable snapshot. C.3 image binding is tracked separately."
     },
     {
       "feature_id": "abbreviated",
-      "display_name": "Abbreviated image and table-specification formats",
-      "standard_clause": "§7(b)(c); C.3; C.4",
+      "display_name": "C.3 abbreviated image data",
+      "standard_clause": "§7(c); C.3",
       "encode_status": "unsupported",
       "decode_status": "unsupported",
       "format_status": "planned",
