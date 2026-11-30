@@ -36,7 +36,7 @@ function scanErrorParameters(frame, scanFields) {
       near,
       pointTransform,
       reconstructionErrorBound: mapped ? null : reconstructionErrorBound(near, pointTransform),
-      ...(mapped ? { mappingSelectors } : {}),
+      ...(mapped ? { mappingSelectors, ...(scan.mappingEntryBytes ? { mappingEntryBytes: scan.mappingEntryBytes } : {}) } : {}),
     };
   });
 }

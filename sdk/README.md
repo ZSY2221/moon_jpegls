@@ -62,3 +62,6 @@ const { samples } = await decodeImage(core, bytes);
 ```
 
 Selectors follow SOS component order. Zero selects identity. Omit a previously defined table to reuse it in a later scan. Supply a new definition with its ID to replace it. The selected table must have exactly `MAXVAL + 1` entries and needs `Pt = 0`.
+
+
+For opaque entries set `entryBytes` on each definition. `entries` holds all table bytes in index order. Use `decodeStream` or `core.createDecoder` with `allowOpaqueMapping: true`. An opaque row is an owned `Uint8Array` with `layout: 'opaque-planar'`, `width` in samples, `entryBytes`, and `byteStride = width × entryBytes`. Mixed scans can deliver scalar rows through the existing arrays. The Worker sends opaque rows as `opaqueRow` events with a transferred buffer and uses the same ACK lifecycle. `outputProduced` counts samples, while queue and peak metrics use bytes. `inspectStream` accepts the opt-in and returns selected widths in `scan.mappingEntryBytes`.

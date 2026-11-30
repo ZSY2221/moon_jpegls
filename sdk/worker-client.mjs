@@ -82,6 +82,7 @@ export function startWorker(options) {
         case 'scanComplete':
         case 'bytes':
         case 'row':
+        case 'opaqueRow':
         case 'rows': {
           const receivedAt = onAck ? performance.now() : 0;
           if (onEvent) await onEvent(data);

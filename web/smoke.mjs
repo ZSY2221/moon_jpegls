@@ -803,6 +803,49 @@ async function verifyEmbeddedMappingWorkbench() {
   console.log(JSON.stringify({ test: 'Embedded map reaches both browser Workers, PGM and reports', reconstructed: [201, 234, 212, 223] }));
 }
 
+async function verifyOpaqueMappingWorker() {
+  const bytes = [...Buffer.from(
+    'ffd8fff7000b020004000301011100fff80011020503ffffffff000000ff000000ffffda0008010105000000db95f0ffd9', 'hex',
+  )];
+  const results = await page.evaluate(async (input) => {
+    const { startWorker } = await import(new URL('../sdk/worker-client.mjs', location.href).href);
+    const out = [];
+    for (const backend of ['js', 'wasm-gc']) {
+      const rows = [];
+      let offset = 0;
+      const job = startWorker({
+        mode: 'decode', backend, allowOpaqueMapping: true, inputChunkSize: 1, maxBatchBytes: 128,
+        read(size) {
+          const chunk = input.slice(offset, offset + size);
+          offset += chunk.length;
+          return chunk.length ? Uint8Array.from(chunk) : null;
+        },
+        onEvent(event) {
+          if (event.type === 'opaqueRow') {
+            rows.push({ bytes: [...event.row], sampleBytes: event.sampleBytes, byteStride: event.byteStride,
+              queue: event.stats.outputQueueBytes, width: event.width, mappingSelector: event.mappingSelector,
+              endianness: event.endianness });
+          }
+        },
+      });
+      const completed = await job.result;
+      out.push({ backend, rows, widths: completed.structure.scans[0].mappingEntryBytes, queue: completed.stats.outputQueueBytes });
+    }
+    return out;
+  }, bytes);
+  const expected = [
+    'ffffffffffffff0000', 'ff0000ff000000ff00', '00ff0000ff000000ff', '0000ff0000ff0000ff',
+  ].map(s => [...Buffer.from(s, 'hex')]);
+  for (const result of results) {
+    assert.deepEqual(result.widths, [3]);
+    assert.equal(result.queue, 0);
+    assert.deepEqual(result.rows, expected.map(bytes => ({
+      bytes, sampleBytes: 3, byteStride: 9, queue: 9, width: 3, mappingSelector: 5, endianness: 'table-order',
+    })));
+  }
+  console.log(JSON.stringify({ test: 'Browser workers preserve opaque Annex H rows', backends: results.map(r => r.backend), rows: 4, bytes: 36 }));
+}
+
 async function verifyMulticomponentWorkbench() {
   const downloadBytes = async (id, expectedName) => {
     const pending = page.waitForEvent('download');
@@ -1153,6 +1196,7 @@ try {
   await verifyPointTransformWorkbench();
   await verifyWidePointTransformWorkbench();
   await verifyEmbeddedMappingWorkbench();
+  await verifyOpaqueMappingWorker();
   await verifyMulticomponentWorkbench();
   if (process.env.MOONJLS_ANNEX_FIXTURES) await verifySampledAnnexWorkbench(process.env.MOONJLS_ANNEX_FIXTURES);
   else console.log(JSON.stringify({ test: 'sampled Annex E browser decode', status: 'not_run', reason: 'MOONJLS_ANNEX_FIXTURES is unset' }));

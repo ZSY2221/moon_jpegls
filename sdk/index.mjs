@@ -134,16 +134,19 @@ function normalizeMultiEncode(frame, metadataLimit) {
       mappings = {
         selectors: Object.freeze(Array.from(selectors, (tid) => integer(tid, 'table selector', 0, 255))),
         definitions: Array.from(definitions, (definition) => {
-          const { id, entries } = definition ?? {};
+          const { id, entryBytes = 1, entries } = definition ?? {};
           if (!(entries instanceof Uint8Array) && !Array.isArray(entries)) {
             throw new CodecError('InvalidArgument', 'Mapping entries must be an array of unsigned bytes');
           }
           const tid = integer(id, 'table ID', 1, 255);
-          const count = integer(entries.length, 'table entry count', 1, 65536);
-          mappingBudget -= count + (count > 65530 ? 14 : 7);
+          const width = integer(entryBytes, 'table entry byte width', 1, 255);
+          const count = integer(entries.length, 'table byte count', width, 65536 * width);
+          if (count % width !== 0) throw new CodecError('InvalidArgument', 'Mapping table must contain whole entries');
+          mappingBudget -= count + 7 * Math.ceil(count / (Math.floor(65530 / width) * width));
           if (mappingBudget < 0) throw new CodecError('ResourceLimit', 'metadata segment budget');
           return {
             id: tid,
+            entryBytes: width,
             entries: entries instanceof Uint8Array ? entries
               : Uint8Array.from(entries, (byte) => integer(byte, 'table entry', 0, 255)),
           };
@@ -177,6 +180,9 @@ function readScanRecord(bindings, port, scanIndex) {
     : Object.freeze([g(2)]);
   const mappingSelectors = bindings.decoder_scan_mapping_selector
     && Array.from({ length: compCount }, (_, slot) => bindings.decoder_scan_mapping_selector(port, scanIndex, slot));
+  const mappingEntryBytes = mappingSelectors?.some(Boolean) && bindings.decoder_scan_mapping_entry_bytes
+    ? Object.freeze(Array.from({ length: compCount }, (_, slot) => bindings.decoder_scan_mapping_entry_bytes(port, scanIndex, slot)))
+    : undefined;
   return Object.freeze({
     scanIndex: g(0),
     componentIndex: g(1),
@@ -184,6 +190,7 @@ function readScanRecord(bindings, port, scanIndex) {
     componentIndices,
     componentIds,
     ...(mappingSelectors?.some((tid) => tid > 0) ? { mappingSelectors: Object.freeze(mappingSelectors) } : {}),
+    ...(mappingEntryBytes ? { mappingEntryBytes } : {}),
     near: g(3),
     interleave: g(4),
     pointTransform: g(5),
@@ -344,8 +351,14 @@ class Session {
               throw new CodecError('UnsupportedFeature', 'Codec artifact does not support embedded mapping encoding');
             }
             for (const tid of s.mappings.selectors) bindings.encoder_builder_mapping_selector(builder, tid);
-            for (const { id, entries } of s.mappings.definitions) {
-              if (!bindings.encoder_builder_mapping_begin(builder, id, entries.length)) {
+            for (const { id, entryBytes, entries } of s.mappings.definitions) {
+              if (entryBytes !== 1 && !bindings.encoder_builder_mapping_begin_width) {
+                throw new CodecError('UnsupportedFeature', 'Codec artifact does not support multi-byte mapping encoding');
+              }
+              const allocated = entryBytes === 1
+                ? bindings.encoder_builder_mapping_begin(builder, id, entries.length)
+                : bindings.encoder_builder_mapping_begin_width(builder, id, entryBytes, entries.length);
+              if (!allocated) {
                 throw new CodecError('ResourceLimit', 'metadata segment budget');
               }
               for (let i = 0; i < entries.length; i++) {
@@ -360,7 +373,10 @@ class Session {
         this.#components = multi.components;
         this.#frameInfo = Object.freeze({ width: frameValues[0], height: frameValues[1], bits: frameValues[2], components: multi.components });
         const reportScanPresets = bindings.encoder_scan_preset && multi.scans.some((scan) => scan.pointTransform || scan.mappings);
+        const activeTableWidths = new Map();
         this.#scans = Object.freeze(multi.scans.map((s, scanIndex) => {
+          for (const table of s.mappings?.definitions ?? []) activeTableWidths.set(table.id, table.entryBytes);
+          const mappingSelectors = s.mappings?.selectors.some(Boolean) ? s.mappings.selectors : undefined;
           const componentIndices = Object.freeze(s.componentIds.map((cid) => multi.components.findIndex((c) => c.id === cid)));
           const componentIds = Object.freeze([...s.componentIds]);
           const preset = reportScanPresets && resolvedFrame({ bits: frameValues[2], near: s.near },
@@ -374,7 +390,10 @@ class Session {
             near: s.near,
             interleave: s.interleave,
             pointTransform: s.pointTransform,
-            ...(s.mappings?.selectors.some(Boolean) ? { mappingSelectors: s.mappings.selectors } : {}),
+            ...(mappingSelectors ? {
+              mappingSelectors,
+              mappingEntryBytes: Object.freeze(mappingSelectors.map(tid => activeTableWidths.get(tid) ?? 0)),
+            } : {}),
             ...(preset ? { preset } : {}),
           });
         }));
@@ -412,7 +431,14 @@ class Session {
       }
     } else {
       this.#DecodedSamples = decodedSampleArray(options.sampleFormat);
-      this.#port = bindings.decoder_new(inputChunkSize, ...budget);
+      if (options.allowOpaqueMapping) {
+        if (!bindings.decoder_new_with_mapping || !bindings.decoder_opaque_byte || !bindings.decoder_row_mapping_entry_bytes) {
+          throw new CodecError('UnsupportedFeature', 'Codec artifact does not support opaque mapping output');
+        }
+        this.#port = bindings.decoder_new_with_mapping(inputChunkSize, ...budget, 1);
+      } else {
+        this.#port = bindings.decoder_new(inputChunkSize, ...budget);
+      }
     }
   }
 
@@ -490,6 +516,7 @@ class Session {
             const mappingSelector = this.#currentScan?.mappingSelectors?.[slot];
             const stride = bindings.decoder_current_row_width ? bindings.decoder_current_row_width(port) : width;
             const compHeight = bindings.decoder_component_field ? bindings.decoder_component_field(port, componentIndex, 4) : height;
+            const entryBytes = bindings.decoder_row_mapping_entry_bytes?.(port) ?? 0;
             this.#rowMeta = Object.freeze({
               scanIndex,
               componentIndex,
@@ -501,11 +528,11 @@ class Session {
               pointTransform: activePt,
               ...(mappingSelector ? { mappingSelector } : {}),
               preset: this.#preset,
-              layout: 'planar',
               width: stride,
               stride,
-              sampleBytes,
-              endianness,
+              ...(entryBytes > 1
+                ? { layout: 'opaque-planar', entryBytes, byteStride: stride * entryBytes, sampleBytes: entryBytes, endianness: 'table-order' }
+                : { layout: 'planar', sampleBytes, endianness }),
             });
           }
         }
@@ -637,6 +664,9 @@ class Session {
       }
       const getByte = bindings.encoder_byte;
       for (; i < produced; i++) chunk[i] = getByte(port, i);
+    } else if (this.#rowMeta?.layout === 'opaque-planar') {
+      chunk = new Uint8Array(this.#rowMeta.byteStride);
+      for (let i = 0; i < chunk.length; i++) chunk[i] = bindings.decoder_opaque_byte(port, i);
     } else if (!this.#encoding && this.#status === 'RowReady') {
       const width = this.#rowMeta?.stride ?? (bindings.decoder_current_row_width ? bindings.decoder_current_row_width(port) : this.#frame.width);
       chunk = new this.#DecodedSamples(width);
@@ -674,7 +704,8 @@ class Session {
         for (; i < width; i++) chunk[i] = getSample(port, i);
       }
     }
-    return { status: this.#status, consumed, produced: chunk?.length ?? 0, chunk, rowMeta: this.#rowMeta ?? undefined };
+    const elements = this.#rowMeta?.layout === 'opaque-planar' ? this.#rowMeta.width : (chunk?.length ?? 0);
+    return { status: this.#status, consumed, produced: elements, chunk, rowMeta: this.#rowMeta ?? undefined };
   }
 
   cancel() {
@@ -893,6 +924,9 @@ export async function encodePlanarImage(core, frame, input, options = {}) {
 }
 
 export async function decodeImage(core, bytes, options = {}) {
+  if (options.allowOpaqueMapping) {
+    throw new CodecError('InvalidArgument', 'Use decodeStream for opaque mapping rows');
+  }
   if (!(bytes instanceof Uint8Array)) throw new CodecError('InvalidArgument', 'Expected Uint8Array input');
   const DecodedSamples = decodedSampleArray(options.sampleFormat);
   let samples;

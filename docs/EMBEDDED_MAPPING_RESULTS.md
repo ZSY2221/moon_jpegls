@@ -2,6 +2,16 @@
 
 以已发布的 Pt 版本 `caf99016798e1e4aa23f12426df2266278401825` 为基础，验证 JPEG-LS 交换格式中内嵌的单字节映射表。能力清单将整个映射功能列为 `partially_supported`。
 
+## Wt=2–255 不透明表项
+
+交付以 T.87 §7、C.2.3、C.2.4.1.2–3 为准。一个样本占 Wt 个表内原顺序的字节，由应用解释。不同分量可混用任意合法表项宽度和数值行。编码域索引留在预测状态，NEAR 保持编码域含义。[ITU-T T.87](https://www.itu.int/rec/T-REC-T.87-199806-I/en)
+
+LSE2 及紧随的 LSE3 最多承载 `floor(65530 / Wt)` 个完整表项。以 Wt=3、P16 为例，四段长度字段依次为 65,534、65,534、65,534、26。Wt=255 的每段最多 256 项。在 Wt=255、P16 的 65,536 项组合中，仅表体就需要约 16 MiB；使用该组合时应明确提高 `max_metadata_bytes`。Native 命令使用默认预算。SDK/Core 可单独设置预算。资源计数包括已保留表字节和实际分配的行缓冲载荷。
+
+精确复现 Annex H.4.5 图 H.12/H.13 的 49 B 示例。CharLS Wasm 0.10.0 用于候选的实际索引解码。固定 CharLS 3.0.0-dev 可提取表字节，选用它的索引解码与传输字节能力。该版本实测在 Wt=3 和 Wt=255 编码时可能跨段切开表项，因此字节对齐由独立 Annex C 向量和标准长度核验。同 TID 重定义继续用独立索引流和规范标记组合验收。[固定 CharLS 源码](https://github.com/team-charls/charls/tree/36255a43fb95179d6466f61df2f604ae0b6a3d4d)
+
+`node scripts/verify_opaque_mapping.mjs --native-exe PATH` 复跑三后端。结果收录代表 Wt 2/3/255、LSE3 边界、重复值、同 TID 改变表宽和 ILV2 混合输出。逐段核对全流、原始字节及样本数。[多字节结果](../reports/m4-opaque-20261130/opaque-mapping.json) · [API](API.md)
+
 ## Wt=1 双向增量（2026-11-30）
 
 编码明确接收索引、映射表字节和每扫描的 SOS 选择器。重复映射值保持原样。编码器写出规范的 LSE2/LSE3 段，暂停时保留段与表的游标，后续扫描可以复用或替换表。Normative checks use [T.87 §7, C.2.3, C.2.4.1.2–3 and Annex H](https://www.itu.int/rec/T-REC-T.87-199806-I/en).
@@ -15,7 +25,7 @@ Native、JS、Wasm GC 各通过 8 条编码向量、8 条既有解码向量和 1
 - T.87 §7 在预测解码完成后使用重建索引 `Rx` 查表。分量预测行与熵状态保留索引，流式输出只转换有效行。
 - C.2.3 用 SOS 的 `Tmi` 为各分量选择表。0 表示恒等，非零 `Pt` 要求所有选择器为 0。选择时表的条目数必须等于当前 LSE1 及帧默认值解析出的 `MAXVAL+1`。
 - C.2.4.1.2–3 给出定义、重定义和续表结构。ID 2 可重定义同一 TID，ID 3 必须紧接上一表段，TID 和 Wt 匹配，非末段填满可容纳的条目。对 Wt=1 的默认 P16 表，两个段容纳 65,530 和 6 个条目。
-- Native、SDK 和 Worker 提供映射值与选择器。PGM 使用 MAXVAL 255。浏览器和报告保留编码域 NEAR，任意映射后的误差上界记作无定义。未内嵌的引用需要外部表的简略格式支持，当前返回 `UnsupportedFeature`。引用的多字节表同样返回该状态，C.2.4.1.2 未规定这些字节的应用解释。
+- Native、SDK 和 Worker 提供映射值与选择器。PGM 使用 MAXVAL 255。浏览器和报告保留编码域 NEAR，任意映射后的误差上界记作无定义。未内嵌的引用需要外部表的简略格式支持，当前返回 `UnsupportedFeature`。该历史候选仅支持 Wt=1。C.2.4.1.2 将多字节表项的应用解释留给使用者。
 
 [ITU-T T.87 标准和附件](https://www.itu.int/rec/T-REC-T.87-199806-I/en)
 

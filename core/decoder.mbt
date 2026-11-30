@@ -20,6 +20,7 @@ pub struct Decoder {
   priv mut frame_info : FrameInfo?
   priv mut scan : Scan?
   priv mut restored_rows : Array[FixedArray[Int32]]
+  priv mut opaque_rows : Array[FixedArray[Byte]]
   priv scans : Array[ScanInfo]
   priv mut current_scan : Int32
   priv mut bytes_read : Int64
@@ -37,7 +38,8 @@ pub struct Decoder {
 }
 
 ///|
-pub fn Decoder::new(limits : Limits) -> Decoder {
+/// Enables opaque output explicitly. The scalar row is empty on a multi-byte mapped RowReady.
+pub fn Decoder::new(limits : Limits, opaque_mapping~ : Bool = false) -> Decoder {
   let terminal = try {
     validate_limits(limits)
     None
@@ -45,13 +47,14 @@ pub fn Decoder::new(limits : Limits) -> Decoder {
     error => Some(Failed(error))
   }
   {
-    header: HeaderParser::new(limits),
+    header: HeaderParser::new(limits, opaque_mapping),
     bits: BitReader::new(),
     golomb: GolombReader::new(),
     frame: None,
     frame_info: None,
     scan: None,
     restored_rows: [],
+    opaque_rows: [],
     scans: [],
     current_scan: -1,
     bytes_read: 0L,
@@ -138,7 +141,7 @@ pub fn Decoder::current_row(self : Decoder) -> Int32 {
 
 ///|
 pub fn Decoder::current_row_width(self : Decoder) -> Int32 {
-  self.row().length()
+  self.index_row().length()
 }
 
 ///|
@@ -207,12 +210,54 @@ pub fn Decoder::current_row_mapping_selector(self : Decoder) -> Int32 {
 }
 
 ///|
-/// Borrows the last reconstructed row after sample mapping or inverse point transform.
+/// Returns the entry width selected at this SOS. Zero denotes identity, -1 an invalid slot.
+pub fn Decoder::scan_mapping_entry_bytes(self : Decoder, scan_index : Int32, slot : Int32) -> Int32 {
+  let widths = self.header.scan_mapping_widths
+  guard scan_index >= 0 && scan_index < widths.length() else { return -1 }
+  let scan = widths[scan_index]
+  guard slot >= 0 && slot < scan.length() else { return -1 }
+  scan[slot]
+}
+
+///|
+/// Entry byte width of the delivered row. Zero denotes identity or no row.
+pub fn Decoder::current_row_mapping_entry_bytes(self : Decoder) -> Int32 {
+  match self.scan {
+    Some(scan) if scan.last_row_idx >= 0 =>
+      self.scan_mapping_entry_bytes(self.current_scan, scan.last_row_comp).max(0)
+    _ => 0
+  }
+}
+
+///|
+/// Borrows the reconstructed coding-domain samples or indices. Copy before another step.
+pub fn Decoder::index_row(self : Decoder) -> FixedArray[Int32] {
+  match self.scan {
+    Some(scan) if scan.last_row_idx >= 0 => scan.decoded_row()
+    _ => []
+  }
+}
+
+///|
+/// Borrows width × Wt bytes in transmission order on an opaque RowReady. Copy before another step.
+pub fn Decoder::opaque_row(self : Decoder) -> FixedArray[Byte] {
+  match self.scan {
+    Some(scan) if scan.last_row_idx >= 0 && self.opaque_rows.length() > 0 =>
+      self.opaque_rows[scan.last_row_comp]
+    _ => []
+  }
+}
+
+///|
+/// Borrows the last scalar row after sample mapping or inverse point transform.
+/// An opaque RowReady has no scalar row. Use opaque_row and index_row.
 /// Copy it before another `step`.
 pub fn Decoder::row(self : Decoder) -> FixedArray[Int32] {
   match self.scan {
     Some(scan) if scan.last_row_idx >= 0 =>
-      if self.restored_rows.length() > 0 &&
+      if self.current_row_mapping_entry_bytes() > 1 {
+        []
+      } else if self.restored_rows.length() > 0 &&
         self.restored_rows[scan.last_row_comp].length() > 0 {
         self.restored_rows[scan.last_row_comp]
       } else {
@@ -242,33 +287,43 @@ fn Decoder::start_scan(
   self.current_scan = self.scans.length() - 1
   let scan = Scan::new_interleaved(info, scan_info, params)
   let restored : Array[FixedArray[Int32]] = []
-  let selectors = self.header.scan_selectors[self.current_scan]
-  if scan.point_transform != 0 || selectors.any(tid => tid != 0) {
+  let byte_rows : Array[FixedArray[Byte]] = []
+  let entry_widths = self.header.scan_mapping_widths[self.current_scan]
+  if scan.point_transform != 0 || entry_widths.any(width => width != 0) {
     for slot in 0..<scan.comp_widths.length() {
-      let width = if scan.point_transform != 0 || selectors[slot] != 0 {
+      let width = if scan.point_transform != 0 || entry_widths[slot] == 1 {
         scan.comp_widths[slot]
       } else {
         0
       }
       restored.push(FixedArray::make(width, 0))
+      byte_rows.push(if entry_widths[slot] > 1 {
+        FixedArray::make(scan.comp_widths[slot] * entry_widths[slot], b'\x00')
+      } else {
+        []
+      })
     }
   }
   self.restored_rows = restored
+  self.opaque_rows = byte_rows
   self.scan = Some(scan)
 }
 
 ///|
 /// Logical codec array and counter payload, excluding structure marker records.
 pub fn Decoder::workspace_bytes(self : Decoder) -> Int32 {
-  let mut overhead = self.header.segment.length() +
-    4 * self.header.preset.length() + self.header.mapping_bytes
+  let mut overhead = self.header.mapping_bytes.to_int64() +
+    (self.header.segment.length() + 4 * self.header.preset.length()).to_int64()
   for row in self.restored_rows {
-    overhead += 4 * row.length()
+    overhead += 4L * row.length().to_int64()
   }
-  match self.scan {
-    None => overhead
-    Some(scan) => overhead + scan.workspace_bytes()
+  for row in self.opaque_rows {
+    overhead += row.length().to_int64()
   }
+  if self.scan is Some(scan) {
+    overhead += scan.workspace_bytes().to_int64()
+  }
+  overhead.min(2_147_483_647L).to_int()
 }
 
 ///|
@@ -604,12 +659,24 @@ pub fn Decoder::step(
                 }
               } else if tid != 0 && self.header.mappings.get(tid) is Some(table) {
                 let coded = scan.decoded_row()
-                let restored = self.restored_rows[scan.last_row_comp]
-                // Every non-final segment of the supported one-byte table has 65,530 entries.
-                for x in 0..<coded.length() {
-                  let index = coded[x]
-                  let chunk = table.chunks[index / mapping_payload_limit]
-                  restored[x] = chunk[index % mapping_payload_limit].to_int()
+                let width = table.width
+                let capacity = mapping_payload_limit / width
+                if width == 1 {
+                  let restored = self.restored_rows[scan.last_row_comp]
+                  for x in 0..<coded.length() {
+                    let index = coded[x]
+                    restored[x] = table.chunks[index / capacity][index % capacity].to_int()
+                  }
+                } else {
+                  let row = self.opaque_rows[scan.last_row_comp]
+                  for x in 0..<coded.length() {
+                    let index = coded[x]
+                    let chunk = table.chunks[index / capacity]
+                    let start = (index % capacity) * width
+                    for b in 0..<width {
+                      row[x * width + b] = chunk[start + b]
+                    }
+                  }
                 }
               }
               break RowReady

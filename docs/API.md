@@ -31,7 +31,9 @@ let (_, pixels) = @jls.decode(coded)
 assert_eq(pixels, [201, 234, 212, 223])
 ```
 
-The Native raw CLI uses `--mapping-selectors` and repeatable `--scan-table`. For a one-scan P2 file containing the four indices as bytes, use `moonjls encode-planar 4 1 2 1 0 indices.raw mapped.jls --mapping-selectors 7 --scan-table 0,7,table.bin`. The table file contains four bytes in index order.
+For widths 1–255, pass `mapping_tables~ : Array[ScanMappingTables]` instead of the Wt=1 convenience configuration. A `MappingTableSpec` supplies `id`, `entry_bytes`, and immutable `entries` in index order. Each nonzero SOS selector requires exactly `MAXVAL + 1` entries and Pt=0. For the opt-in decoder use `Decoder::new(limits, opaque_mapping=true)`. On `RowReady`, a width above one from `current_row_mapping_entry_bytes()` selects `opaque_row()`. The row is a borrowed array of `current_row_width() × Wt` bytes in table order. `index_row()` borrows reconstructed coding-domain indices and `row()` remains the scalar access path. Copy borrowed rows before the next step. `scan_mapping_entry_bytes(scan, slot)` records the selected width at SOS, including across table replacement.
+
+The Native raw CLI uses `--mapping-selectors` and repeatable `--scan-table`. For a one-scan P2 file containing the four indices as bytes, use `moonjls encode-planar 4 1 2 1 0 indices.raw mapped.jls --mapping-selectors 7 --scan-table 0,7,table.bin`. The table file contains four bytes in index order. Use `--scan-wide-table SCAN,TID,WT,FILE` for multi-byte entries. To decode, `mapped-bytes` writes rows in decoder delivery order, with Wt bytes per mapped sample for Wt>1 and uint32 little-endian for scalar rows. `inspect --json` exposes sample geometry and per-SOS `mappingEntryBytes`.
 
 ### Native CLI (`cmd/moonjls`)
 

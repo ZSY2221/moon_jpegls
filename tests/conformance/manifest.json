@@ -240,9 +240,10 @@
       "encode_status": "partially_supported",
       "decode_status": "partially_supported",
       "format_status": "partially_supported",
-      "reference_support": "CharLS reference indices and table bytes, HP fixed custom MAXVAL entropy, Annex H and independent Annex C marker vectors",
+      "reference_support": "CharLS index and opaque table extraction, HP custom MAXVAL entropy, exact Annex H.4.5 fixture and whole-entry Annex C marker vectors",
       "test_ids": [
         "scripts/verify_mapping_tables.mjs",
+        "scripts/verify_opaque_mapping.mjs",
         "core/mapping_wbtest.mbt",
         "web/smoke.mjs"
       ],
@@ -250,7 +251,7 @@
       "target_milestone": "M4",
       "source_revision": null,
       "evidence_ref": "docs/EMBEDDED_MAPPING_RESULTS.md",
-      "notes": "Interchange encoding from explicit indices and decoding with embedded Wt=1 tables, including LSE3 and replacement across scans. Opaque wider entries and external tables remain separate."
+      "notes": "Interchange encoding from explicit indices and decoding with embedded Wt=1–255 tables, aligned LSE3 and replacement. The opt-in API delivers opaque entries in table byte order. C.3 and C.4 external tables remain pending."
     },
     {
       "feature_id": "abbreviated",

@@ -157,7 +157,7 @@ pub struct EncodeBuilder {
   components : Array[@jls.ComponentSpec]
   scans : Array[@jls.MultiScanSpec]
   selectors : Array[Array[Int32]]
-  definitions : Array[Array[(Int32, FixedArray[Byte])]]
+  definitions : Array[Array[(Int32, Int32, FixedArray[Byte])]]
   mut mapping_budget : Int32
 }
 
@@ -273,14 +273,24 @@ pub fn encoder_builder_mapping_begin(
   tid : Int32,
   count : Int32,
 ) -> Bool {
+  encoder_builder_mapping_begin_width(builder, tid, 1, count)
+}
+
+///|
+#export_name("encoder_builder_mapping_begin_width")
+pub fn encoder_builder_mapping_begin_width(
+  builder : EncodeBuilder, tid : Int32, width : Int32, count : Int32,
+) -> Bool {
   let scan = builder.scans.length() - 1
-  guard scan >= 0 && count >= 1 && count <= 65536 && tid >= 1 && tid <= 255 else {
+  guard scan >= 0 && width >= 1 && width <= 255 && count >= width &&
+    count % width == 0 && count / width <= 65536 && tid >= 1 && tid <= 255 else {
     return false
   }
-  let cost = count + (if count > 65530 { 14 } else { 7 })
+  let capacity = 65530 / width * width
+  let cost = count + 7 * ((count + capacity - 1) / capacity)
   guard cost <= builder.mapping_budget else { return false }
   builder.mapping_budget -= cost
-  builder.definitions[scan].push((tid, FixedArray::make(count, b'\x00')))
+  builder.definitions[scan].push((tid, width, FixedArray::make(count, b'\x00')))
   true
 }
 
@@ -292,7 +302,7 @@ pub fn encoder_builder_mapping_entry(
   entry : Int32,
 ) -> Unit {
   let definitions = builder.definitions[builder.scans.length() - 1]
-  definitions[definitions.length() - 1].1[index] = entry.to_byte()
+  definitions[definitions.length() - 1].2[index] = entry.to_byte()
 }
 
 ///|
@@ -305,23 +315,23 @@ pub fn encoder_builder_build(builder : EncodeBuilder) -> EncodePort {
     components: builder.components,
   }
   try {
-    let mappings : Array[@jls.ScanMappings] = []
+    let mapping_tables : Array[@jls.ScanMappingTables] = []
     if builder.definitions.any(tables => !tables.is_empty()) ||
       builder.selectors.any(selectors => !selectors.is_empty()) {
       for i in 0..<builder.scans.length() {
-        let definitions : Array[@jls.MappingDefinition] = []
+        let definitions : Array[@jls.MappingTableSpec] = []
         for definition in builder.definitions[i] {
-          let (id, entries) = definition
-          definitions.push({ id, entries: Bytes::makei(entries.length(), j => entries[j]) })
+          let (id, entry_bytes, entries) = definition
+          definitions.push({ id, entry_bytes, entries: Bytes::makei(entries.length(), j => entries[j]) })
         }
-        mappings.push({ definitions, selectors: builder.selectors[i] })
+        mapping_tables.push({ definitions, selectors: builder.selectors[i] })
       }
     }
     let codec = @jls.Encoder::new_scans(
       frame,
       builder.scans,
       builder.budget,
-      mappings~,
+      mapping_tables~,
     )
     {
       codec: Some(codec),
@@ -569,9 +579,19 @@ pub fn decoder_new(
   max_pixels : Int32,
   max_metadata : Int32,
 ) -> DecodePort {
+  decoder_new_with_mapping(input_capacity, max_width, max_height, max_pixels, max_metadata, 0)
+}
+
+///|
+#export_name("decoder_new_with_mapping")
+pub fn decoder_new_with_mapping(
+  input_capacity : Int32, max_width : Int32, max_height : Int32,
+  max_pixels : Int32, max_metadata : Int32, allow_mapping : Int32,
+) -> DecodePort {
   {
     codec: @jls.Decoder::new(
       limits(max_width, max_height, max_pixels, max_metadata),
+      opaque_mapping=allow_mapping != 0,
     ),
     staging: FixedArray::make(input_capacity, 0),
     input: b"",
@@ -704,6 +724,24 @@ pub fn decoder_preset(port : DecodePort, near : Int32, field : Int32) -> Int32 {
 }
 
 ///|
+#export_name("decoder_opaque_byte")
+pub fn decoder_opaque_byte(port : DecodePort, index : Int32) -> Int32 {
+  port.codec.opaque_row()[index].to_int()
+}
+
+///|
+#export_name("decoder_row_mapping_entry_bytes")
+pub fn decoder_row_mapping_entry_bytes(port : DecodePort) -> Int32 {
+  port.codec.current_row_mapping_entry_bytes()
+}
+
+///|
+#export_name("decoder_scan_mapping_entry_bytes")
+pub fn decoder_scan_mapping_entry_bytes(port : DecodePort, scan : Int32, slot : Int32) -> Int32 {
+  port.codec.scan_mapping_entry_bytes(scan, slot)
+}
+
+///|
 #export_name("decoder_sample")
 pub fn decoder_sample(port : DecodePort, index : Int32) -> Int32 {
   port.row[index]
@@ -777,7 +815,7 @@ pub fn decoder_scan_count(port : DecodePort) -> Int32 {
 ///|
 #export_name("decoder_current_row_width")
 pub fn decoder_current_row_width(port : DecodePort) -> Int32 {
-  port.row.length()
+  if port.status is RowReady { port.codec.current_row_width() } else { 0 }
 }
 
 ///|
