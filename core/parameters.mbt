@@ -152,7 +152,7 @@ pub(all) struct Limits {
   max_width : Int32
   max_height : Int32
   max_pixels : Int32
-  /// Cumulative wire bytes of APPn, COM, LSE1, mapping segments and supported DRI.
+  /// Cumulative wire bytes of APPn, COM, LSE1, mapping segments, LSE4 and supported DRI.
   max_metadata_bytes : Int32
 }
 
@@ -229,7 +229,7 @@ pub fn FrameInfo::find_component(self : FrameInfo, id : Int32) -> Int32? {
 
 ///|
 fn ceil_div(num : Int32, den : Int32) -> Int32 {
-  (num + den - 1) / den
+  if num == 0 { 0 } else { (num - 1) / den + 1 }
 }
 
 ///|
@@ -261,7 +261,8 @@ pub fn FrameInfo::component_width(self : FrameInfo, index : Int32) -> Int32 {
   if h == max_h {
     self.width
   } else {
-    ceil_div(self.width * h, max_h)
+    let scaled = self.width.to_int64() * h.to_int64()
+    ((scaled + max_h.to_int64() - 1L) / max_h.to_int64()).to_int()
   }
 }
 
@@ -272,7 +273,8 @@ pub fn FrameInfo::component_height(self : FrameInfo, index : Int32) -> Int32 {
   if v == max_v {
     self.height
   } else {
-    ceil_div(self.height * v, max_v)
+    let scaled = self.height.to_int64() * v.to_int64()
+    ((scaled + max_v.to_int64() - 1L) / max_v.to_int64()).to_int()
   }
 }
 
@@ -280,8 +282,11 @@ pub fn FrameInfo::component_height(self : FrameInfo, index : Int32) -> Int32 {
 pub fn FrameInfo::total_samples(self : FrameInfo) -> Int64 {
   let mut sum = 0L
   for i in 0..<self.components.length() {
-    sum += self.component_width(i).to_int64() *
-      self.component_height(i).to_int64()
+    let count = self.component_width(i).to_int64() * self.component_height(i).to_int64()
+    if count > 9_223_372_036_854_775_807L - sum {
+      return 9_223_372_036_854_775_807L
+    }
+    sum += count
   }
   sum
 }
@@ -323,17 +328,35 @@ fn validate_frame_dimensions(
 ) -> Unit raise CodecError {
   let { width, height, .. } = frame
   let count = frame.components.length()
-  guard width > 0 && height > 0 && width <= 65535 && height <= 65535 else {
-    raise InvalidArgument("dimensions must be in 1..65535")
+  guard width > 0 && height > 0 else {
+    raise InvalidArgument("dimensions must be positive")
   }
   guard count > 0 && count <= 255 else {
     raise InvalidArgument("component count must be in 1..255")
   }
-  let total_samples = frame.total_samples()
   guard width <= limits.max_width &&
     height <= limits.max_height &&
-    total_samples <= limits.max_pixels.to_int64() else {
+    frame.total_samples() <= limits.max_pixels.to_int64() else {
     raise ResourceLimit("frame dimensions exceed limits")
+  }
+}
+
+///|
+/// The active scan buffers and their public byte counts use signed 32-bit indices.
+fn validate_scan_row_storage(
+  frame : FrameInfo,
+  components : Array[Int32],
+  mapping_widths~ : Array[Int32] = [],
+  point_transform~ : Int32 = 0,
+) -> Unit raise CodecError {
+  let mut bytes = 0L
+  for slot in 0..<components.length() {
+    let entry = if mapping_widths.is_empty() { 0 } else { mapping_widths[slot] }
+    let restored = if entry == 1 || point_transform > 0 { 4 } else { entry }
+    bytes += frame.component_width(components[slot]).to_int64() * (8 + restored).to_int64()
+  }
+  guard bytes <= 2_147_483_647L else {
+    raise ResourceLimit("scan row storage exceeds signed 32-bit range")
   }
 }
 

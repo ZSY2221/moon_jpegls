@@ -214,7 +214,7 @@ async function invalidTests(core, initial, directory, label, counts) {
     ['non-jpegls-frame', nonJls, 'UnsupportedFeature'],
     ['missing-eoi', source.subarray(0, source.length - 1), 'Truncated'],
     ['wrong-eoi', badEnd, 'InvalidData'],
-    ['unsupported-dnl', zeroHeight, 'UnsupportedFeature'],
+    ['missing-dnl-or-late-lse4', zeroHeight, 'InvalidData'],
     ['invalid-precision-seventeen', illegalPrecision, 'InvalidData'],
     ['invalid-near-128', illegalNear, 'InvalidData'],
     ['invalid-preset-thresholds', withPreset(source, [255, 8, 3, 21, 64]), 'InvalidData'],

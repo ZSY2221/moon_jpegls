@@ -3,7 +3,10 @@ export type DecodeSampleFormat = 'u16' | 'u32';
 export type DecodedSamples<Format extends DecodeSampleFormat = 'u16'> =
   Format extends 'u32' ? Uint32Array : Uint16Array;
 export type DecodeSampleOptions<Format extends DecodeSampleFormat = 'u16'> =
-  Format extends 'u32' ? { sampleFormat: 'u32' } : { sampleFormat?: 'u16' };
+  (Format extends 'u32' ? { sampleFormat: 'u32' } : { sampleFormat?: 'u16' }) & {
+    /** Stage the first scan of a positive-height frame to permit DNL redefinition. */
+    allowHeightRedefinition?: boolean;
+  };
 type RowFormat<Output> = Output extends Uint32Array ? 'u32' : 'u16';
 export type Status = 'NeedInput' | 'NeedOutput' | 'RowReady' | 'Done';
 export type ErrorCode = 'InvalidData' | 'UnsupportedFeature' | 'ResourceLimit' | 'Truncated'
@@ -178,6 +181,11 @@ export interface SessionOptions {
 export type DecoderSessionOptions<Format extends DecodeSampleFormat = 'u16'> =
   SessionOptions & DecodeSampleOptions<Format>;
 
+export interface EncoderSessionOptions extends SessionOptions {
+  /** Writes the frame height after the first scan in a DNL marker. */
+  deferHeight?: boolean;
+}
+
 export interface Step<Output, Meta = RowMeta<RowFormat<Output>>> {
   status: Status;
   consumed: number;
@@ -246,7 +254,7 @@ export function loadTableStream(core: TableCapableCore, bytes: Uint8Array, optio
 export interface Core {
   readonly backend: Backend;
   readonly loadMs: number;
-  createEncoder(frame: Frame, options?: SessionOptions): Session<Uint16Array, Uint8Array>;
+  createEncoder(frame: Frame, options?: EncoderSessionOptions): Session<Uint16Array, Uint8Array>;
   createDecoder(options: DecoderSessionOptions<'u32'> & { allowOpaqueMapping: true }):
     Session<Uint8Array, Uint32Array | Uint8Array, RowMeta<'u32'> | OpaqueRowMeta>;
   createDecoder(options: DecoderSessionOptions & { allowOpaqueMapping: true }):
@@ -294,6 +302,8 @@ export interface StreamOptions<Input> extends SessionOptions {
 
 export interface EncodeOptions extends StreamOptions<Uint16Array> {
   frame: Frame;
+  /** Writes the frame height after the first scan in a DNL marker. */
+  deferHeight?: boolean;
   onBytes(bytes: Uint8Array, stats: Stats, preset: Preset | null): Awaitable<void>;
 }
 

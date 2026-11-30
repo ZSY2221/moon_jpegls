@@ -38,6 +38,7 @@ For sampled images, encode from separate component PGMs with explicit H/V factor
 | M4 table streams | C.4 frameless table encode and load with immutable snapshots | [C.4 conformance](docs/TABLE_STREAM_RESULTS.md) |
 | M4 abbreviated images | C.3 encode and decode against explicit external mapping snapshots | [C.3 conformance](docs/ABBREVIATED_IMAGE_RESULTS.md) |
 | M4 restart intervals | DRI and RST state resets across all interleave modes | [Restart verification](docs/RESTART_INTERVAL_RESULTS.md) |
+| M4 deferred and extended geometry | DNL, LSE4 and legal marker positions | [Frame geometry and marker verification](docs/FRAME_GEOMETRY_RESULTS.md) |
 
 HP 1.00 independently verifies all 12 official cases in both directions. CharLS Wasm 0.10.0 independently verifies ten and reports unsupported sampling for E.2-7/8. The pinned conformance report records inputs, decoded samples, candidate streams, artifact hashes, and the tested source revision. The NASA LOLA example verifies 1,036,800 reconstructed samples from a public elevation raster. [Evidence and reproduction](docs/CODEX_M3B_HANDOFF.md) · [LOLA fixture](tests/fixtures/LUNAR_DATA.md)
 
@@ -51,4 +52,4 @@ CC=clang moon test core --target native --deny-warn
 
 ## T.87 Part 1 roadmap
 
-The final target is the full ITU-T T.87 / ISO/IEC 14495-1 Part 1 encoding, decoding and data-format scope. The 12 official Annex E cases all use Pt=0. Remaining work includes DNL, extended dimensions, marker syntax and full §8 acceptance. Each milestone has an exit criterion and independent reference requirements. [Roadmap](docs/ROADMAP.md) · [Support scope](docs/SCOPE.md) · [Mooncakes and release evidence](docs/MOONCAKES_RELEASE.md)
+MoonJLS implements the ITU-T T.87 / ISO/IEC 14495-1 Part 1 encoding, decoding and wire formats within its documented resource limits. All 12 official Annex E cases use Pt=0. The supplementary checks exercise Pt, mapping and abbreviated formats, restarts, extended geometry and marker syntax. [Conformance matrix](docs/T87_CONFORMANCE_PLAN.md) · [Support scope](docs/SCOPE.md) · [Release evidence](docs/MOONCAKES_RELEASE.md)

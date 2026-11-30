@@ -1,0 +1,188 @@
+{
+  "source": "Independently derived fixed words from T.87 A.7.2, B.4, C.2.2, C.2.4.1.4, C.2.5–6 and D; T.81 B.1.1.2 and B.2.5. One literal run bit of 1 reconstructs a zero-valued sample on a one-column line. Restart intervals reset the coding state between complete MCUs. Exact last declared MCU has no following RST. The final scan of the sampled vector emits four run bits before zero padding. Table output is the first 3-byte entry repeated twice. The reference is a direct capability probe, never a reference claim for rejected combinations.",
+  "fixtures": [
+    {
+      "id": "restart_fill_known_height_control",
+      "wire": "ffd8fff7000b080002000101011100ffdd00040001ffda000801010000000080ffffd080ffffffd9",
+      "expectation": {
+        "width": 1,
+        "height": 2,
+        "planes": [
+          [
+            0,
+            0
+          ]
+        ],
+        "intervals": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "sha256": "3b18b32fcd582d2b20bf55669b34b2403b84dece1621085441132e82bfb1fb38",
+      "charlsWasm0100": {
+        "outcome": "decoded",
+        "frame": {
+          "width": 1,
+          "height": 2,
+          "bits": 8,
+          "near": 0
+        },
+        "pixels": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "restart_fill_h16_dnl",
+      "wire": "ffd8fff7000b080000000101011100ffdd00040001ffda000801010000000080ffffd080ffffdc00040002ffffffd9",
+      "expectation": {
+        "width": 1,
+        "height": 2,
+        "planes": [
+          [
+            0,
+            0
+          ]
+        ],
+        "intervals": [
+          [
+            1,
+            1
+          ]
+        ],
+        "heightSource": "DNL"
+      },
+      "sha256": "80e81caf437fffd8cc0aad6ee0abee6321188627db876d4fb28f1d53b1d21755",
+      "charlsWasm0100": {
+        "outcome": "probe_rejected",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker"
+      }
+    },
+    {
+      "id": "restart_fill_late_lse4",
+      "wire": "ffd8fff7000b080000000101011100ffdd00040001ffda000801010000000080ffffd080fffff80008040200020001ffffffd9",
+      "expectation": {
+        "width": 1,
+        "height": 2,
+        "planes": [
+          [
+            0,
+            0
+          ]
+        ],
+        "intervals": [
+          [
+            1,
+            1
+          ]
+        ],
+        "heightSource": "LSE4"
+      },
+      "sha256": "e117372b233ae2362d23bee40b27fc233e0c83c480c484fde29e4ed2b4fd6946",
+      "charlsWasm0100": {
+        "outcome": "probe_rejected",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker"
+      }
+    },
+    {
+      "id": "restart_dnl_opt_in_height_change",
+      "wire": "ffd8fff7000b080003000101011100ffdd00040001ffda000801010000000080ffffd080ffffdc00040002ffffffd9",
+      "expectation": {
+        "strictError": "invalid_data",
+        "withRedefinition": {
+          "width": 1,
+          "height": 2,
+          "planes": [
+            [
+              0,
+              0
+            ]
+          ],
+          "intervals": [
+            [
+              1,
+              1
+            ]
+          ],
+          "heightSource": "DNL"
+        }
+      },
+      "sha256": "7163ff0850622d0612c95911dece42a7c6f77c9de1d55691a2b2d5ba1c73930c",
+      "charlsWasm0100": {
+        "outcome": "probe_rejected",
+        "diagnostic": "JpegLSError: errorCode: 23, message: Invalid JPEG-LS stream: missing expected restart (RTSm) marker"
+      }
+    },
+    {
+      "id": "first_subsampled_component_restart_h24_dnl",
+      "wire": "ffd8fff7000e080000000102011100021200ffdd00040001ffda000801010000000080ffffd080ffffdc0005000004ffdd00040000ffda0008010200000000f0ffffffd9",
+      "expectation": {
+        "width": 1,
+        "height": 4,
+        "planes": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "intervals": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "heightSource": "DNL"
+      },
+      "sha256": "79f0cef43a5d41e12f13158caa5f544a81355977e6af7bbbd5ab55212f68569b",
+      "charlsWasm0100": {
+        "outcome": "probe_rejected",
+        "diagnostic": "JpegLSError: errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder"
+      }
+    },
+    {
+      "id": "external_opaque_ri1_h32_dnl",
+      "wire": "ffd8fff7000b020000000101011100ffdd00040001ffda000801010500000080ffffd080ffffdc000600000002ffffffd9",
+      "tableContext": "ffd8fff80011020503112233445566778899aabbccffd9",
+      "expectation": {
+        "width": 1,
+        "height": 2,
+        "opaqueHex": "112233112233",
+        "intervals": [
+          [
+            1,
+            1
+          ]
+        ],
+        "entryBytes": 3,
+        "heightSource": "DNL"
+      },
+      "sha256": "d63ebde3f9d6d4576ca8fd697a518d40bece3cfcf2520384215d1ca739259eaa",
+      "tableContextSha256": "a68f8292d333296324a8cb6ff6ec41a61848addb79f49fc9a4ab6ca8cb356e1d",
+      "charlsWasm0100": {
+        "outcome": "probe_rejected",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker"
+      }
+    },
+    {
+      "id": "restart_fill_then_truncated_height",
+      "wire": "ffd8fff7000b080000000101011100ffdd00040001ffda000801010000000080ffffd080ffff",
+      "expectation": {
+        "error": "truncated"
+      },
+      "sha256": "976368902eaf2dc3b7afa6508dc07bc6549b46115bed1c458a89ac97cec5d369"
+    }
+  ]
+}

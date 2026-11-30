@@ -545,6 +545,38 @@ if (!isMainThread) {
       assert.equal(decoded.stats.outputQueueBytes, 0);
     });
 
+    test(`real ${backend} Worker carries deferred geometry through encode and decode`, { timeout: 10000 }, async () => {
+      const wire = Buffer.from('ffd8fff7000b020000000401011100ffda0008010100000000a780ffdc00040001ffd9', 'hex');
+      const values = Uint16Array.of(0, 3, 1, 2);
+      const chunks = [];
+      let first = 0;
+      await startWorker({
+        mode: 'encode', backend, deferHeight: true, inputChunkSize: 1, outputChunkSize: 1,
+        frame: { width: 4, height: 1, bits: 2, near: 0 },
+        read() { return first === values.length ? null : values.slice(first, ++first); },
+        onEvent(event) { if (event.type === 'bytes') chunks.push(event.chunk); },
+      }).result;
+      assert.deepEqual(Buffer.concat(chunks), wire);
+      for (const allowHeightRedefinition of [false, true]) {
+        const input = new Uint8Array(wire);
+        if (allowHeightRedefinition) input[8] = 2;
+        const rows = [];
+        const result = await startWorker({
+          mode: 'decode', backend, inputChunkSize: 1, allowHeightRedefinition,
+          read: readBytes(input),
+          onEvent(event) {
+            if (event.type === 'row') {
+              assert.equal(event.height, 1);
+              rows.push(...event.row);
+            }
+          },
+        }).result;
+        assert.deepEqual(rows, [...values]);
+        assert.equal(result.frameInfo.height, 1);
+        assert.equal(result.stats.outputQueueBytes, 0);
+      }
+    });
+
     test(`real ${backend} ILV=2 Worker preserves SOS row order through ACK, cancellation, and restart`, { timeout: 15000 }, async () => {
       const ilvFrame = {
         width: 9, height: 4, bits: 16, near: 0,

@@ -1,0 +1,116 @@
+{
+  "module": "ZSY2221/moon_jpegls",
+  "version": "0.7.0",
+  "tested_source_sha": "6f12a5704a92a202bcf8236e80066c3439cf72c7",
+  "package_source_sha": "6f12a5704a92a202bcf8236e80066c3439cf72c7",
+  "package": {
+    "bytes": 709709,
+    "sha256": "62057a73439e94fcb740613a724562109acdd5bdcedda7de238c70d1a643f0ea",
+    "entries": 242,
+    "manifest": "name = \"ZSY2221/moon_jpegls\"\nversion = \"0.7.0\"\nlicense = \"BSD-3-Clause\"\nreadme = \"README.md\"\nrepository = \"https://github.com/ZSY2221/moon_jpegls\"\npreferred_target = \"wasm-gc\"\nsupported_targets = \"+native+wasm-gc+js\"\nkeywords = [\"jpeg-ls\", \"streaming\", \"image\", \"lossless\", \"multicomponent\"]\ndescription = \"Pure MoonBit JPEG-LS Part 1 streaming codec with abbreviated formats, restart intervals and extended geometry\"\n",
+    "fileSha256": {
+      "LICENSE": "f2795ebf2c29aa0fdf90c747b9a32f7542c0af75f857c193afe826bf607d079f",
+      "THIRD_PARTY_NOTICES": "91efd4885204f54620c7e9d6d32aa232a24886ba3681ef573f5e29e65aa6300b",
+      "core/abbreviated_image_wbtest.mbt": "b022d35a5ed08970733eaeaf538d5225f53dfc7342243b3ad63dfaba6b3c5278",
+      "core/bits.mbt": "05010e5097cb50128544a002ba89f32d18898775fd475b74d1e52a3927d67775",
+      "core/decoder.mbt": "6f5a34e477128c7d64cd6f632c9579f941ebba0e2a0b9eb75b3c047d7f1177ef",
+      "core/deferred_height.mbt": "c559a8437530452fdc3877256844f2a27d629d5930d388e9f5cd9414bedf703a",
+      "core/dnl_wbtest.mbt": "f94c113095f2dbd2780b7cac8a14f44f6e2d27daf3f53940a6d41d317f7b71e6",
+      "core/encoder.mbt": "89f40cc8ade8e237968258e9d1137fe99f4b9ba7bab00f59cf75a63d6b5a5bf4",
+      "core/extended_dimensions_wbtest.mbt": "6acfd285ff6b7627c81aa4ff8dafacff6c2af7604662f4352e05166bdc0fbbf8",
+      "core/image.mbt": "843e0576a67608dcd83435f313beb5ed1879f0933f7b6ceaf24672568db6da5d",
+      "core/interleave_wbtest.mbt": "9f2b9f603074bf48405d48d39e13220c934dc5e0239d483d243f98e54c1ab9f0",
+      "core/mapping_wbtest.mbt": "92e3233eec10074096bf852e63eb97174262fa361584eb68da273b60ed580862",
+      "core/marker_syntax_wbtest.mbt": "fdc518131641a30fbccebd59ea90b1b6eaf29f6ece1aeb461529aac24fd4d9d7",
+      "core/markers.mbt": "1ae1fb9efb7e294c6c1a6fee02378896569629f97d484bda09f6d009950d2f38",
+      "core/model.mbt": "b19757e0bb15cbfc8cf706ecf0b074af85fa5efa5d59b14812caa118863e851d",
+      "core/moon.pkg": "238a4021de06b0055fd9908aa81b24770b692b0a685c07e4b82fee4afed66634",
+      "core/multiscan_wbtest.mbt": "f2dbd7c3722cdc88720a79e242a41a43aa71f492a2f468f216ab4a5b165a804d",
+      "core/parameters.mbt": "92c9208bfed24d8c6356da775c40319b7b25f777fd606d6bec99b0805840c594",
+      "core/point_transform_wbtest.mbt": "2598f77f68e6889ceda4499653112a7a4152bfe4fec09e82f4aa41b6c957f152",
+      "core/preset_wbtest.mbt": "eb125b56480a4104acc83fe58a3db8b9fd8f7858e0e0c7a9c1038ca3c5cd5826",
+      "core/restart_wbtest.mbt": "c8a45f999895405c623b6f908f1304202ae3b1be166adf581920b91d6a96257a",
+      "core/stream_wbtest.mbt": "83191649b5af36c75b9c6c211a593d6f8db281c27afb8c6d783be2a59fae2f81",
+      "core/table_stream.mbt": "4f6d39f342757b38c99e9827e7a6764c2b8d875f167be210bd3661e74823a55f",
+      "core/table_stream_wbtest.mbt": "530d1821e27063d41e62a27db2892ad5558bf915a1225ef0a7f6bdbeab9cc612",
+      "core/workspace_wbtest.mbt": "ecba57bbed9b9494027fa7b9243eae543dee8eeff411fad97f69d2cdbceab844",
+      "moon.mod": "3f3086acf5f482ad7d8fff01702797b05c6aa255f9f66ff796da6c852dd15b1d"
+    }
+  },
+  "publication": {
+    "command": "moon publish --frozen",
+    "dryRunHttpStatus": 202,
+    "httpStatus": 200,
+    "exitCode": 0
+  },
+  "registry": {
+    "metadataUrl": "https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.7.0",
+    "metadataStatus": 200,
+    "metadata": {
+      "module": "ZSY2221/moon_jpegls",
+      "visibility": "PUBLIC",
+      "version": "0.7.0",
+      "deps": {},
+      "checksum": "62057a73439e94fcb740613a724562109acdd5bdcedda7de238c70d1a643f0ea",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    "downloadUrl": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.7.0.zip",
+    "downloadStatus": 200,
+    "archiveSha256": "62057a73439e94fcb740613a724562109acdd5bdcedda7de238c70d1a643f0ea"
+  },
+  "consumerSourceSha256": "0a25f593da8b680d9a8ca9bd914121e8e228451d1a48760167af0fc64d09a6f0",
+  "offline": {
+    "verdict": "passed",
+    "backends": {
+      "js": "extended_width=65536 deferred_height=1 samples=65536 coded_bytes=50\n",
+      "wasm-gc": "extended_width=65536 deferred_height=1 samples=65536 coded_bytes=50\n",
+      "native": "extended_width=65536 deferred_height=1 samples=65536 coded_bytes=50\n"
+    }
+  },
+  "online": {
+    "verdict": "passed",
+    "backends": {
+      "js": "extended_width=65536 deferred_height=1 samples=65536 coded_bytes=50\n",
+      "wasm-gc": "extended_width=65536 deferred_height=1 samples=65536 coded_bytes=50\n",
+      "native": "extended_width=65536 deferred_height=1 samples=65536 coded_bytes=50\n"
+    },
+    "isolation": {
+      "freshDirectory": true,
+      "cacheDisabled": true,
+      "onlyPublishedCoordinate": true,
+      "sameFreshInstallForAllThreeTargets": true,
+      "workspaceOverrides": false
+    },
+    "commands": [
+      {
+        "step": "public-moon-add",
+        "exitCode": 0
+      },
+      {
+        "step": "graph",
+        "exitCode": 0
+      },
+      {
+        "step": "js",
+        "exitCode": 0
+      },
+      {
+        "step": "wasm-gc",
+        "exitCode": 0
+      },
+      {
+        "step": "wsl-path-app",
+        "exitCode": 0
+      },
+      {
+        "step": "wsl-path-home",
+        "exitCode": 0
+      },
+      {
+        "step": "native",
+        "exitCode": 0
+      }
+    ]
+  }
+}

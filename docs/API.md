@@ -52,6 +52,15 @@ Native supports `--table-stream FILE` on `encode-planar`, `decode`, `decode-pgms
 ### Restart intervals
 
 For a grayscale encoder pass `restart_interval=2L`. For an explicit scan sequence pass `restart_intervals=[2L, 0L]` to `Encoder::new_scans` or `encode_scans`, with one interval per scan. Each value counts MCUs. Use zero to disable restarts. A decoder exposes the active value with `scan_restart_interval(index)` and the validated marker count with `scan_restart_count(index)`. Native and Node encode CLIs accept `--restart N` for the common value. SDK and Worker encoders accept `frame.restartInterval` and `scan.restartInterval`. [Restart examples and verification](RESTART_INTERVAL_RESULTS.md)
+### Deferred frame height
+
+Native `encode-planar --dnl` and SDK encoder option `deferHeight: true` write SOF55 with Y=0 and place DNL immediately after the first scan. Supply the actual input height when constructing the encoder. The decoder accepts 16-, 24- and 32-bit DNL values within its configured dimension limits. It also accepts a matching DNL after the first scan when SOF55 already supplies a positive Y.
+
+With Y=0 or explicit redefinition enabled, the decoder stages the first coded scan until it can resolve the height, then replays that scan with the resolved component geometry. The first row is delivered after resolution. The prefix limit is 32 MiB plus one 4 KiB staging block. Exceeding the prefix or dimension limit returns `ResourceLimit`. Native `inspect --json` reports the retained-byte peak as `deferredScanPeakBytes`. The default known-height decode remains row-bounded.
+
+Native image commands accept `--max-width N` and `--max-height N` for extended geometry. The SDK uses `limits: { maxWidth, maxHeight }`. The default axis limit remains 65,535. [Geometry examples and evidence](FRAME_GEOMETRY_RESULTS.md)
+
+To allow DNL to revise a positive SOF55 height, use `allowHeightRedefinition: true` in SDK decoding or `--allow-height-redefinition` in Native decode and inspection. This option stages the first scan under the same 32 MiB bound. The decoder uses the provisional SOF55 value if the first scan ends without DNL.
 
 ### Native CLI (`cmd/moonjls`)
 

@@ -15,6 +15,7 @@ pub struct Encoder {
   priv mut scan_index : Int32
   priv mut scan : Scan
   priv bits : BitWriter
+  priv defer_height : Bool
   priv mut scan_header : Bool
   priv mut scan_dri_written : Bool
   priv mut scan_preset_written : Bool
@@ -36,6 +37,7 @@ pub struct Encoder {
 /// Mapped component inputs are coding-domain indices. NEAR applies to these indices.
 /// Selectors may refer to external tables. Those definitions are omitted from the image.
 /// A nonempty restart interval array selects each SOS's interval in MCUs.
+/// A deferred-height frame declares its known input height after the first scan.
 pub fn Encoder::new_scans(
   frame_info : FrameInfo,
   scans : Array[MultiScanSpec],
@@ -44,6 +46,7 @@ pub fn Encoder::new_scans(
   mapping_tables~ : Array[ScanMappingTables] = [],
   external_tables~ : TableContext? = None,
   restart_intervals~ : Array[Int64] = [],
+  defer_height~ : Bool = false,
 ) -> Encoder raise CodecError {
   validate_limits(limits)
   let count = frame_info.components.length()
@@ -107,7 +110,11 @@ pub fn Encoder::new_scans(
       }
     }
   }
-  let mut metadata_budget = limits.max_metadata_bytes
+  let dimensions_size = extended_dimension_size(frame_info, defer_height~)
+  let dimensions_cost = if dimensions_size == 0 { 0 } else { 6 + 2 * dimensions_size }
+  let dnl_cost = if defer_height { 4 + restart_interval_byte_width(frame_info.height.to_int64()) } else { 0 }
+  let mut metadata_budget = limits.max_metadata_bytes - dimensions_cost - dnl_cost
+  guard metadata_budget >= 0 else { raise ResourceLimit("metadata segment budget") }
   let seen = Array::make(count, false)
   let mut scanned_count = 0
   let mut max_vector_size = 0
@@ -235,6 +242,7 @@ pub fn Encoder::new_scans(
       }
       { definitions: supplied.definitions.copy(), selectors: supplied.selectors.copy() }
     }
+    validate_scan_row_storage(frame_info, comp_indices)
     let scan_info : ScanInfo = {
       scan_index: i,
       component_index: comp_indices[0],
@@ -266,9 +274,12 @@ pub fn Encoder::new_scans(
   // A vector can emit four 64-bit Golomb symbols plus the run prefix.
   // Include the partially filled byte and allow as few as seven bits per byte.
   let vector_bytes = ceil_div(64 * max_vector_size + 16 + 7, 7)
-  let cap = max(32, max(16 + 3 * count, vector_bytes))
+  let cap = max(32, max(16 + 3 * count + dimensions_cost, vector_bytes))
   let bits = BitWriter::with_capacity(cap)
-  bits.frame_header(frame_info)
+  bits.frame_header(frame_info, defer_height~)
+  if dimensions_size > 0 {
+    bits.lse4(frame_info, dimensions_size, defer_height~)
+  }
   let first = resolved[0]
   {
     frame_info,
@@ -276,6 +287,7 @@ pub fn Encoder::new_scans(
     scan_index: 0,
     scan: Scan::new_interleaved(frame_info, first.scan_info, first.params),
     bits,
+    defer_height,
     scan_header: false,
     scan_dri_written: false,
     scan_preset_written: false,
@@ -300,6 +312,7 @@ pub fn Encoder::new_multicomponent(
   scans : Array[ScanSpec],
   limits : Limits,
   restart_intervals~ : Array[Int64] = [],
+  defer_height~ : Bool = false,
 ) -> Encoder raise CodecError {
   let multi : Array[MultiScanSpec] = []
   for spec in scans {
@@ -311,7 +324,7 @@ pub fn Encoder::new_multicomponent(
       preset: spec.preset,
     })
   }
-  Encoder::new_scans(frame_info, multi, limits, restart_intervals~)
+  Encoder::new_scans(frame_info, multi, limits, restart_intervals~, defer_height~)
 }
 
 ///|
@@ -321,6 +334,7 @@ pub fn Encoder::new(
   preset~ : Preset = Preset::defaults(),
   point_transform~ : Int32 = 0,
   restart_interval~ : Int64 = 0L,
+  defer_height~ : Bool = false,
 ) -> Encoder raise CodecError {
   Encoder::new_scans(
     {
@@ -340,6 +354,7 @@ pub fn Encoder::new(
     ],
     limits,
     restart_intervals=if restart_interval == 0L { [] } else { [restart_interval] },
+    defer_height~,
   )
 }
 
@@ -419,9 +434,8 @@ pub fn Encoder::preset_at(self : Encoder, scan_index : Int32) -> Preset? {
 
 ///|
 pub fn Encoder::workspace_bytes(self : Encoder) -> Int32 {
-  self.scan.workspace_bytes() +
-  self.bits.pending.length() +
-  4 * self.vector.length()
+  (self.scan.workspace_bytes() + self.bits.pending.length().to_int64() +
+   4L * self.vector.length().to_int64()).min(2_147_483_647L).to_int()
 }
 
 ///|
@@ -704,6 +718,9 @@ pub fn Encoder::step(
       if self.scan.is_finished() {
         if self.scan_index + 1 < self.scans.length() {
           self.bits.finish_scan()
+          if self.defer_height && self.scan_index == 0 {
+            self.bits.dnl(self.frame_info.height)
+          }
           self.scan_index += 1
           let next_cfg = self.scans[self.scan_index]
           self.scan = Scan::new_interleaved(
@@ -726,7 +743,13 @@ pub fn Encoder::step(
         if !eof {
           break NeedInput
         }
-        self.bits.finish()
+        if self.defer_height && self.scan_index == 0 {
+          self.bits.finish_scan()
+          self.bits.dnl(self.frame_info.height)
+          self.bits.finish_frame()
+        } else {
+          self.bits.finish()
+        }
         self.trailer = true
         continue
       }

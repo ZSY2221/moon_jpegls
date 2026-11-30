@@ -1,0 +1,1034 @@
+{
+  "tested_source_sha": "6f12a5704a92a202bcf8236e80066c3439cf72c7",
+  "artifacts": {
+    "js": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+    "wasm-gc": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1",
+    "native": "8be4fbfd8f2f5989cb80487932892804ce654eee9ae211b001021b237b8def15"
+  },
+  "deferredHeight": {
+    "status": "passed",
+    "backends": [
+      "js",
+      "wasm-gc",
+      "native"
+    ],
+    "chunks": [
+      1,
+      7,
+      4096
+    ],
+    "independentReference": "CharLS Wasm 0.10.0 on normalized Wt=0 scans. Sampled entropy from the official-E.2-7/8-calibrated Python reference.",
+    "deferredBufferCapBytes": 33554432,
+    "redefined": [
+      {
+        "provisionalHeight": 2,
+        "height": 1,
+        "sha256": "67140f19c6e09162497cdec874edd2851c7ab53e54761041473689f84e731345"
+      },
+      {
+        "provisionalHeight": 1,
+        "height": 2,
+        "sha256": "e06523bb9e1a7e53badd7d2820e5b7d1ae21309fec909a80369cc58764531cfc"
+      }
+    ],
+    "cases": [
+      {
+        "name": "single DNL16",
+        "height": 1,
+        "samples": 4,
+        "markerOffset": 27,
+        "markerLength": 6,
+        "sha256": "b29f939be6015f10143cebd82176d3fd795d0b7fa168c82ea9aaf28c8da55363",
+        "encoded": true
+      },
+      {
+        "name": "two-scan DNL16",
+        "height": 2,
+        "samples": 16,
+        "markerOffset": 31,
+        "markerLength": 6,
+        "sha256": "ad8519c33cf05f7f0a462b566e92681bc6ae8cde087979659cd3ca0179924e36",
+        "encoded": true
+      },
+      {
+        "name": "two-scan DNL24",
+        "height": 2,
+        "samples": 16,
+        "markerOffset": 31,
+        "markerLength": 7,
+        "sha256": "abe883f9113ff4d0f9efe08da66d39384470e99e5a346fdeae191e6b2d886f37",
+        "encoded": false
+      },
+      {
+        "name": "two-scan DNL32",
+        "height": 2,
+        "samples": 16,
+        "markerOffset": 31,
+        "markerLength": 8,
+        "sha256": "ce549d46ac4f5e1dc6dc5ab33774e07fbf080a8312956358b32aa2d8cc8cbd5d",
+        "encoded": false
+      },
+      {
+        "name": "stuffed zero then DNL24",
+        "height": 8,
+        "samples": 8,
+        "markerOffset": 27,
+        "markerLength": 7,
+        "sha256": "ff9825026a58586906ebd41daf2062bf1a139346e4b0194943d7806fbf0c56a5",
+        "encoded": false
+      },
+      {
+        "name": "marker fill then DNL32",
+        "height": 8,
+        "samples": 8,
+        "markerOffset": 28,
+        "markerLength": 8,
+        "sha256": "61dda50b7594228906430b46652f43ed2e451eccd765d7fc9930369335da3baf",
+        "encoded": false
+      },
+      {
+        "name": "late LSE4 with known X",
+        "height": 8,
+        "samples": 8,
+        "markerOffset": 27,
+        "markerLength": 10,
+        "sha256": "315da9b0bbd8d86fc39046a0a5ddeea40faeec056dd04ad64ab40b3eee54f0ff",
+        "encoded": false
+      },
+      {
+        "name": "sampled ILV1 edge MCU",
+        "height": 5,
+        "samples": 43,
+        "markerOffset": 63,
+        "markerLength": 6,
+        "sha256": "320a36356651895b5570f0609e120a3963dd3c5747be0da2e6b9302179bf56ae",
+        "encoded": false
+      },
+      {
+        "name": "first scan uses a smaller component",
+        "height": 5,
+        "samples": 43,
+        "markerOffset": 39,
+        "markerLength": 6,
+        "sha256": "caa459c4cc6a002b9123896f8ac998ff29297e4c6a367943b46b82dc977067ab",
+        "encoded": false
+      }
+    ]
+  },
+  "extendedDimensions": {
+    "reference": "@team-charls/charls-wasm 0.10.0",
+    "nativeArtifactSha256": "8be4fbfd8f2f5989cb80487932892804ce654eee9ae211b001021b237b8def15",
+    "nativeStatus": "passed",
+    "chunks": [
+      1,
+      7,
+      4096
+    ],
+    "nativeLargeChunk": 4096,
+    "cases": [
+      {
+        "backend": "js",
+        "width": 65535,
+        "height": 1,
+        "bits": 2,
+        "reconstructedSamples": 65535,
+        "samplesSha256": "d4e6097f76ae44cc33d904f7c5abe92300682e33915d81dbcf4b7b2f7daba859",
+        "referenceSha256": "a7ff7b92021043a9bcc721aaddae7628411e0978d791d0d8ab18636e9a6e7716",
+        "candidateSha256": "a7ff7b92021043a9bcc721aaddae7628411e0978d791d0d8ab18636e9a6e7716",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": []
+      },
+      {
+        "backend": "wasm-gc",
+        "width": 65535,
+        "height": 1,
+        "bits": 2,
+        "reconstructedSamples": 65535,
+        "samplesSha256": "d4e6097f76ae44cc33d904f7c5abe92300682e33915d81dbcf4b7b2f7daba859",
+        "referenceSha256": "a7ff7b92021043a9bcc721aaddae7628411e0978d791d0d8ab18636e9a6e7716",
+        "candidateSha256": "a7ff7b92021043a9bcc721aaddae7628411e0978d791d0d8ab18636e9a6e7716",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": []
+      },
+      {
+        "backend": "native",
+        "width": 65535,
+        "height": 1,
+        "bits": 2,
+        "reconstructedSamples": 65535,
+        "samplesSha256": "d4e6097f76ae44cc33d904f7c5abe92300682e33915d81dbcf4b7b2f7daba859",
+        "referenceSha256": "a7ff7b92021043a9bcc721aaddae7628411e0978d791d0d8ab18636e9a6e7716",
+        "candidateSha256": "a7ff7b92021043a9bcc721aaddae7628411e0978d791d0d8ab18636e9a6e7716",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": [
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "encode",
+              "65535",
+              "1",
+              "2",
+              "0",
+              "/tmp/moonjls-lse4-hb9gms/65535x1.raw",
+              "/tmp/moonjls-lse4-hb9gms/65535x1-candidate.jls",
+              "raw-le",
+              "4096",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "decode",
+              "/tmp/moonjls-lse4-hb9gms/65535x1-reference.jls",
+              "/tmp/moonjls-lse4-hb9gms/65535x1-native.raw",
+              "raw-le",
+              "4096",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "inspect",
+              "/tmp/moonjls-lse4-hb9gms/65535x1-reference.jls",
+              "4096",
+              "--json",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "verify",
+              "/tmp/moonjls-lse4-hb9gms/65535x1-reference.jls",
+              "4096",
+              "--json",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          }
+        ]
+      },
+      {
+        "backend": "js",
+        "width": 65536,
+        "height": 1,
+        "bits": 2,
+        "reconstructedSamples": 65536,
+        "samplesSha256": "6c5f91f4cda23ab51dc669e24c0d93fcaae39a46b875df83a43ebad2a6da6511",
+        "referenceSha256": "6e0485d0b9cb83db062ad259e6a7385268a3f393c1632e744a5013c7345d76f3",
+        "candidateSha256": "ad94cdfa88693e7b9e45072716cb88f37f5abc3e5de44841d6fe1453d12ee2bc",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": []
+      },
+      {
+        "backend": "wasm-gc",
+        "width": 65536,
+        "height": 1,
+        "bits": 2,
+        "reconstructedSamples": 65536,
+        "samplesSha256": "6c5f91f4cda23ab51dc669e24c0d93fcaae39a46b875df83a43ebad2a6da6511",
+        "referenceSha256": "6e0485d0b9cb83db062ad259e6a7385268a3f393c1632e744a5013c7345d76f3",
+        "candidateSha256": "ad94cdfa88693e7b9e45072716cb88f37f5abc3e5de44841d6fe1453d12ee2bc",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": []
+      },
+      {
+        "backend": "native",
+        "width": 65536,
+        "height": 1,
+        "bits": 2,
+        "reconstructedSamples": 65536,
+        "samplesSha256": "6c5f91f4cda23ab51dc669e24c0d93fcaae39a46b875df83a43ebad2a6da6511",
+        "referenceSha256": "6e0485d0b9cb83db062ad259e6a7385268a3f393c1632e744a5013c7345d76f3",
+        "candidateSha256": "ad94cdfa88693e7b9e45072716cb88f37f5abc3e5de44841d6fe1453d12ee2bc",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": [
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "encode",
+              "65536",
+              "1",
+              "2",
+              "0",
+              "/tmp/moonjls-lse4-hb9gms/65536x1.raw",
+              "/tmp/moonjls-lse4-hb9gms/65536x1-candidate.jls",
+              "raw-le",
+              "4096",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "decode",
+              "/tmp/moonjls-lse4-hb9gms/65536x1-reference.jls",
+              "/tmp/moonjls-lse4-hb9gms/65536x1-native.raw",
+              "raw-le",
+              "4096",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "inspect",
+              "/tmp/moonjls-lse4-hb9gms/65536x1-reference.jls",
+              "4096",
+              "--json",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "verify",
+              "/tmp/moonjls-lse4-hb9gms/65536x1-reference.jls",
+              "4096",
+              "--json",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "verify",
+              "/tmp/moonjls-lse4-hb9gms/65536x1-reference.jls"
+            ],
+            "exitCode": 1
+          }
+        ]
+      },
+      {
+        "backend": "js",
+        "width": 1,
+        "height": 65536,
+        "bits": 2,
+        "reconstructedSamples": 65536,
+        "samplesSha256": "6c5f91f4cda23ab51dc669e24c0d93fcaae39a46b875df83a43ebad2a6da6511",
+        "referenceSha256": "d6ed75e32ec1f887083caaa0dceef27fe5628b694bb293b252d4c5acf4ffce3b",
+        "candidateSha256": "d03088942ced28a9943cf5889a48cd329b201486aa32880ae45b29b22db125c2",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": []
+      },
+      {
+        "backend": "wasm-gc",
+        "width": 1,
+        "height": 65536,
+        "bits": 2,
+        "reconstructedSamples": 65536,
+        "samplesSha256": "6c5f91f4cda23ab51dc669e24c0d93fcaae39a46b875df83a43ebad2a6da6511",
+        "referenceSha256": "d6ed75e32ec1f887083caaa0dceef27fe5628b694bb293b252d4c5acf4ffce3b",
+        "candidateSha256": "d03088942ced28a9943cf5889a48cd329b201486aa32880ae45b29b22db125c2",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": []
+      },
+      {
+        "backend": "native",
+        "width": 1,
+        "height": 65536,
+        "bits": 2,
+        "reconstructedSamples": 65536,
+        "samplesSha256": "6c5f91f4cda23ab51dc669e24c0d93fcaae39a46b875df83a43ebad2a6da6511",
+        "referenceSha256": "d6ed75e32ec1f887083caaa0dceef27fe5628b694bb293b252d4c5acf4ffce3b",
+        "candidateSha256": "d03088942ced28a9943cf5889a48cd329b201486aa32880ae45b29b22db125c2",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": [
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "encode",
+              "1",
+              "65536",
+              "2",
+              "0",
+              "/tmp/moonjls-lse4-hb9gms/1x65536.raw",
+              "/tmp/moonjls-lse4-hb9gms/1x65536-candidate.jls",
+              "raw-le",
+              "4096",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "decode",
+              "/tmp/moonjls-lse4-hb9gms/1x65536-reference.jls",
+              "/tmp/moonjls-lse4-hb9gms/1x65536-native.raw",
+              "raw-le",
+              "4096",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "inspect",
+              "/tmp/moonjls-lse4-hb9gms/1x65536-reference.jls",
+              "4096",
+              "--json",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "verify",
+              "/tmp/moonjls-lse4-hb9gms/1x65536-reference.jls",
+              "4096",
+              "--json",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "verify",
+              "/tmp/moonjls-lse4-hb9gms/1x65536-reference.jls"
+            ],
+            "exitCode": 1
+          }
+        ]
+      },
+      {
+        "backend": "js",
+        "width": 1,
+        "height": 100000,
+        "bits": 2,
+        "reconstructedSamples": 100000,
+        "samplesSha256": "0e587962bb40eabb134cb2740137bb17f7eb0e09e6d4f4bba89795f7a9af217a",
+        "referenceSha256": "f3878ae7e4ef150ab8e93c9535cf7ef974c4dc696e98c7ebcf47fc959ee92b21",
+        "candidateSha256": "21e592128bc2f5e39a50d53a2359c4b5d6621262146df1b9fef1570580f401c3",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": []
+      },
+      {
+        "backend": "wasm-gc",
+        "width": 1,
+        "height": 100000,
+        "bits": 2,
+        "reconstructedSamples": 100000,
+        "samplesSha256": "0e587962bb40eabb134cb2740137bb17f7eb0e09e6d4f4bba89795f7a9af217a",
+        "referenceSha256": "f3878ae7e4ef150ab8e93c9535cf7ef974c4dc696e98c7ebcf47fc959ee92b21",
+        "candidateSha256": "21e592128bc2f5e39a50d53a2359c4b5d6621262146df1b9fef1570580f401c3",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": []
+      },
+      {
+        "backend": "native",
+        "width": 1,
+        "height": 100000,
+        "bits": 2,
+        "reconstructedSamples": 100000,
+        "samplesSha256": "0e587962bb40eabb134cb2740137bb17f7eb0e09e6d4f4bba89795f7a9af217a",
+        "referenceSha256": "f3878ae7e4ef150ab8e93c9535cf7ef974c4dc696e98c7ebcf47fc959ee92b21",
+        "candidateSha256": "21e592128bc2f5e39a50d53a2359c4b5d6621262146df1b9fef1570580f401c3",
+        "encode": "passed",
+        "decode": "passed",
+        "commands": [
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "encode",
+              "1",
+              "100000",
+              "2",
+              "0",
+              "/tmp/moonjls-lse4-hb9gms/1x100000.raw",
+              "/tmp/moonjls-lse4-hb9gms/1x100000-candidate.jls",
+              "raw-le",
+              "4096",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "decode",
+              "/tmp/moonjls-lse4-hb9gms/1x100000-reference.jls",
+              "/tmp/moonjls-lse4-hb9gms/1x100000-native.raw",
+              "raw-le",
+              "4096",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "inspect",
+              "/tmp/moonjls-lse4-hb9gms/1x100000-reference.jls",
+              "4096",
+              "--json",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "verify",
+              "/tmp/moonjls-lse4-hb9gms/1x100000-reference.jls",
+              "4096",
+              "--json",
+              "--max-width",
+              "100000",
+              "--max-height",
+              "100000"
+            ],
+            "exitCode": 0
+          },
+          {
+            "command": [
+              "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+              "verify",
+              "/tmp/moonjls-lse4-hb9gms/1x100000-reference.jls"
+            ],
+            "exitCode": 1
+          }
+        ]
+      }
+    ],
+    "nativeHost": {
+      "plaintextSamples": 196608,
+      "referenceSha256": "fae1512f4462cf4ca943ff6622bdee70d7c30e990c70ce3dc6778871edfc4cb9",
+      "planarCandidateSha256": "c27a8c5f31fabe504df475732bfd60c457e68b1fd95c3e4cb5a8f726d111dd58",
+      "commands": [
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "encode-planar",
+            "65536",
+            "1",
+            "2",
+            "3",
+            "0",
+            "-",
+            "-",
+            "raw-le",
+            "7",
+            "--max-width",
+            "100000",
+            "--max-height",
+            "100000"
+          ],
+          "exitCode": 0
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "encode-pgms",
+            "0",
+            "-",
+            "--chunk",
+            "7",
+            "--max-width",
+            "100000",
+            "--max-height",
+            "100000",
+            "/tmp/moonjls-lse4-hb9gms/source-0.pgm",
+            "/tmp/moonjls-lse4-hb9gms/source-1.pgm",
+            "/tmp/moonjls-lse4-hb9gms/source-2.pgm"
+          ],
+          "exitCode": 0
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "7",
+            "--max-width",
+            "100000",
+            "--max-height",
+            "100000"
+          ],
+          "exitCode": 0
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode-pgms",
+            "--chunk",
+            "7",
+            "--max-width",
+            "100000",
+            "--max-height",
+            "100000",
+            "-",
+            "/tmp/moonjls-lse4-hb9gms/decoded-0.pgm",
+            "/tmp/moonjls-lse4-hb9gms/decoded-1.pgm",
+            "/tmp/moonjls-lse4-hb9gms/decoded-2.pgm"
+          ],
+          "exitCode": 0
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "encode-pgm",
+            "0",
+            "-",
+            "-",
+            "7",
+            "--max-width",
+            "100000",
+            "--max-height",
+            "100000"
+          ],
+          "exitCode": 0
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "pgm",
+            "7",
+            "--max-width",
+            "100000",
+            "--max-height",
+            "100000"
+          ],
+          "exitCode": 0
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "encode-ppm",
+            "0",
+            "-",
+            "-",
+            "7",
+            "--ilv",
+            "2",
+            "--max-width",
+            "100000",
+            "--max-height",
+            "100000"
+          ],
+          "exitCode": 0
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "ppm",
+            "7",
+            "--max-width",
+            "100000",
+            "--max-height",
+            "100000"
+          ],
+          "exitCode": 0
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "verify",
+            "-",
+            "--max-width",
+            "0"
+          ],
+          "exitCode": 1
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "verify",
+            "-",
+            "--max-height",
+            "2147483648"
+          ],
+          "exitCode": 1
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "verify",
+            "-",
+            "--max-width",
+            "4294967297"
+          ],
+          "exitCode": 1
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "verify",
+            "-",
+            "--max-width",
+            "7",
+            "--max-width",
+            "9"
+          ],
+          "exitCode": 1
+        }
+      ],
+      "smallVectorCommands": [
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "1"
+          ],
+          "exitCode": 0,
+          "inputSha256": "ffbdfe3f9f029163bf5f0d1a001125700466920affcd9cfec299f7e7c0ca352b"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "7"
+          ],
+          "exitCode": 0,
+          "inputSha256": "ffbdfe3f9f029163bf5f0d1a001125700466920affcd9cfec299f7e7c0ca352b"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "4096"
+          ],
+          "exitCode": 0,
+          "inputSha256": "ffbdfe3f9f029163bf5f0d1a001125700466920affcd9cfec299f7e7c0ca352b"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "1"
+          ],
+          "exitCode": 0,
+          "inputSha256": "991de33e3f4731d2074f97432cb4066fedb86fd3bcf3b85d3804124aa79b0da3"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "7"
+          ],
+          "exitCode": 0,
+          "inputSha256": "991de33e3f4731d2074f97432cb4066fedb86fd3bcf3b85d3804124aa79b0da3"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "4096"
+          ],
+          "exitCode": 0,
+          "inputSha256": "991de33e3f4731d2074f97432cb4066fedb86fd3bcf3b85d3804124aa79b0da3"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "1"
+          ],
+          "exitCode": 0,
+          "inputSha256": "4430d97eeaff9736e53aa20c1f97842f5a9e7475962bf4e45ddee43e10b64853"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "7"
+          ],
+          "exitCode": 0,
+          "inputSha256": "4430d97eeaff9736e53aa20c1f97842f5a9e7475962bf4e45ddee43e10b64853"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "4096"
+          ],
+          "exitCode": 0,
+          "inputSha256": "4430d97eeaff9736e53aa20c1f97842f5a9e7475962bf4e45ddee43e10b64853"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "1"
+          ],
+          "exitCode": 0,
+          "inputSha256": "f8c0cf8521c1393f01f884b37232481b13b2c15f9476030a579be275466bbad7"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "7"
+          ],
+          "exitCode": 0,
+          "inputSha256": "f8c0cf8521c1393f01f884b37232481b13b2c15f9476030a579be275466bbad7"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "4096"
+          ],
+          "exitCode": 0,
+          "inputSha256": "f8c0cf8521c1393f01f884b37232481b13b2c15f9476030a579be275466bbad7"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "1"
+          ],
+          "exitCode": 0,
+          "inputSha256": "876da2f02e8d55eb9a693c2badea495bbf1c9d01a7a0e13217c5bfd7ecd17e47"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "7"
+          ],
+          "exitCode": 0,
+          "inputSha256": "876da2f02e8d55eb9a693c2badea495bbf1c9d01a7a0e13217c5bfd7ecd17e47"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "4096"
+          ],
+          "exitCode": 0,
+          "inputSha256": "876da2f02e8d55eb9a693c2badea495bbf1c9d01a7a0e13217c5bfd7ecd17e47"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "1"
+          ],
+          "exitCode": 0,
+          "inputSha256": "ac2a9b2e20e49a2307d5d1242b059fdcfc41bf60122173f92580b0ddc95373de"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "7"
+          ],
+          "exitCode": 0,
+          "inputSha256": "ac2a9b2e20e49a2307d5d1242b059fdcfc41bf60122173f92580b0ddc95373de"
+        },
+        {
+          "command": [
+            "/mnt/d/Program Files/GPT_project/moon_jpegls-wt1/_build/native/release/build/cmd/moonjls/moonjls.exe",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            "4096"
+          ],
+          "exitCode": 0,
+          "inputSha256": "ac2a9b2e20e49a2307d5d1242b059fdcfc41bf60122173f92580b0ddc95373de"
+        }
+      ]
+    }
+  },
+  "interactions": {
+    "status": "passed",
+    "inputChunkSizes": [
+      1,
+      7,
+      4096
+    ],
+    "fixtures": {
+      "name": "m5-cross-feature-references.json",
+      "sha256": "50c598c7a9d7418eae33cd985da4655e0fd0810c6f3083fb1a248042c2bbfb26",
+      "cases": [
+        {
+          "id": "restart_fill_known_height_control",
+          "sha256": "3b18b32fcd582d2b20bf55669b34b2403b84dece1621085441132e82bfb1fb38"
+        },
+        {
+          "id": "restart_fill_h16_dnl",
+          "sha256": "80e81caf437fffd8cc0aad6ee0abee6321188627db876d4fb28f1d53b1d21755"
+        },
+        {
+          "id": "restart_fill_late_lse4",
+          "sha256": "e117372b233ae2362d23bee40b27fc233e0c83c480c484fde29e4ed2b4fd6946"
+        },
+        {
+          "id": "restart_dnl_opt_in_height_change",
+          "sha256": "7163ff0850622d0612c95911dece42a7c6f77c9de1d55691a2b2d5ba1c73930c"
+        },
+        {
+          "id": "first_subsampled_component_restart_h24_dnl",
+          "sha256": "79f0cef43a5d41e12f13158caa5f544a81355977e6af7bbbd5ab55212f68569b"
+        },
+        {
+          "id": "external_opaque_ri1_h32_dnl",
+          "sha256": "d63ebde3f9d6d4576ca8fd697a518d40bece3cfcf2520384215d1ca739259eaa",
+          "tableContextSha256": "a68f8292d333296324a8cb6ff6ec41a61848addb79f49fc9a4ab6ca8cb356e1d"
+        },
+        {
+          "id": "restart_fill_then_truncated_height",
+          "sha256": "976368902eaf2dc3b7afa6508dc07bc6549b46115bed1c458a89ac97cec5d369"
+        }
+      ]
+    },
+    "backends": {
+      "js": {
+        "status": "passed",
+        "checks": 21
+      },
+      "wasm-gc": {
+        "status": "passed",
+        "checks": 21
+      },
+      "native": {
+        "status": "passed",
+        "checks": 21
+      }
+    }
+  },
+  "charlsDevelopmentDnl": {
+    "revision": "36255a43fb95179d6466f61df2f604ae0b6a3d4d",
+    "directTwoScanWidths": [
+      2,
+      3,
+      4
+    ],
+    "samplesPerFixture": 16,
+    "reference_unsupported": [
+      "single-scan DNL before EOI",
+      "deferred height combined with RST",
+      "positive SOF redefinition",
+      "sampled DNL"
+    ]
+  }
+}

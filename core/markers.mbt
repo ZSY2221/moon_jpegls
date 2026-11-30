@@ -21,6 +21,7 @@ priv struct HeaderParser {
   limits : Limits
   opaque_mapping : Bool
   table_only : Bool
+  allow_height_redefinition : Bool
   segment : FixedArray[Byte]
   mut phase : HeaderPhase
   mut marker : Int32
@@ -29,6 +30,8 @@ priv struct HeaderParser {
   mut metadata_bytes : Int32
   mut width : Int32
   mut height : Int32
+  mut extended_width : Int64
+  mut extended_height : Int64
   mut bits : Int32
   components : Array[ComponentSpec]
   seen_components : Array[Bool]
@@ -55,11 +58,13 @@ priv struct HeaderParser {
 ///|
 fn HeaderParser::new(
   limits : Limits, opaque_mapping : Bool, table_only~ : Bool = false,
+  allow_height_redefinition~ : Bool = false,
 ) -> HeaderParser {
   {
     limits,
     opaque_mapping,
     table_only,
+    allow_height_redefinition,
     segment: FixedArray::make(771, b'\x00'),
     phase: StartPrefix,
     marker: 0,
@@ -68,6 +73,8 @@ fn HeaderParser::new(
     metadata_bytes: 0,
     width: 0,
     height: 0,
+    extended_width: 0L,
+    extended_height: 0L,
     bits: 0,
     components: [],
     seen_components: [],
@@ -154,13 +161,30 @@ fn HeaderParser::word(self : HeaderParser, index : Int32) -> Int32 {
 }
 
 ///|
+fn HeaderParser::sized_dimension(
+  self : HeaderParser,
+  index : Int32,
+  size : Int32,
+) -> Int64 {
+  let mut value = 0L
+  for i in index..<(index + size) {
+    value = (value << 8) | self.at(i).to_int64()
+  }
+  value
+}
+
+///|
 fn is_metadata(code : Int32) -> Bool {
   code == 0xFE || (code >= 0xE0 && code <= 0xEF)
 }
 
 ///|
 fn HeaderParser::charge_metadata(self : HeaderParser) -> Unit raise CodecError {
-  let cost = self.length + 4
+  self.charge_metadata_bytes(self.length + 4)
+}
+
+///|
+fn HeaderParser::charge_metadata_bytes(self : HeaderParser, cost : Int32) -> Unit raise CodecError {
   guard cost <= self.limits.max_metadata_bytes - self.metadata_bytes else {
     raise ResourceLimit("metadata segment budget")
   }
@@ -194,13 +218,14 @@ fn HeaderParser::frame_segment(self : HeaderParser) -> Unit raise CodecError {
   }
   let height = self.word(1)
   let width = self.word(3)
-  guard width != 0 && height != 0 else {
-    raise UnsupportedFeature("deferred or extended dimensions")
+  guard (width == 0 || self.extended_width == 0L || width.to_int64() == self.extended_width) &&
+    (height == 0 || self.extended_height == 0L || height.to_int64() == self.extended_height) else {
+    raise InvalidData("LSE4 conflicts with SOF55 dimensions")
   }
-  validate_frame_dimensions(
-    { width, height, bits, components: parsed, },
-    self.limits,
-  )
+  if width > 0 {
+    let minimum_height = if self.allow_height_redefinition { 1 } else { height.max(1) }
+    validate_frame_dimensions({ width, height: minimum_height, bits, components: parsed }, self.limits)
+  }
   self.width = width
   self.height = height
   self.bits = bits
@@ -211,6 +236,52 @@ fn HeaderParser::frame_segment(self : HeaderParser) -> Unit raise CodecError {
   self.sof_offset = self.marker_offset
   self.sof_length = self.length + 4
   self.record_marker(0xF7, self.marker_offset, self.length + 4, -1, count)
+}
+
+///|
+fn HeaderParser::extended_dimensions_segment(self : HeaderParser) -> Unit raise CodecError {
+  guard self.length >= 2 else { raise InvalidData("extended dimensions length") }
+  let size = self.at(1)
+  guard size >= 2 && size <= 4 && self.length == 2 + 2 * size else {
+    raise InvalidData("extended dimensions length")
+  }
+  let height = self.sized_dimension(2, size)
+  let width = self.sized_dimension(2 + size, size)
+  guard width != 0L else { raise InvalidData("extended width is zero") }
+  guard !self.table_only else { raise UnsupportedFeature("dimensions in table specification stream") }
+  guard (self.width == 0 || self.width.to_int64() == width) &&
+    (self.height == 0 || height == 0L || self.height.to_int64() == height) else {
+    raise InvalidData("LSE4 conflicts with established frame dimensions")
+  }
+  self.charge_metadata()
+  if self.scan_count == 0 {
+    self.extended_width = width
+    self.extended_height = height
+  } else {
+    guard height == self.height.to_int64() else {
+      raise InvalidData("LSE4 cannot change dimensions after the first scan")
+    }
+  }
+  let scan_hint = if self.bits == 0 { -1 } else { self.scan_count }
+  self.record_marker(0xF8, self.marker_offset, self.length + 4, scan_hint, 4)
+}
+
+///|
+fn HeaderParser::resolve_dimensions(self : HeaderParser) -> Unit raise CodecError {
+  let width = if self.width == 0 { self.extended_width } else { self.width.to_int64() }
+  let height = if self.height == 0 { self.extended_height } else { self.height.to_int64() }
+  guard width > 0L else { raise InvalidData("frame width must be defined before first SOS") }
+  let minimum_height = if self.allow_height_redefinition { 1L } else { height.max(1L) }
+  guard width <= self.limits.max_width.to_int64() &&
+    minimum_height <= self.limits.max_height.to_int64() && height <= 2_147_483_647L else {
+    raise ResourceLimit("frame dimensions exceed limits")
+  }
+  validate_frame_dimensions(
+    { width: width.to_int(), height: minimum_height.to_int(), bits: self.bits, components: self.components },
+    self.limits,
+  )
+  self.width = width.to_int()
+  self.height = height.to_int()
 }
 
 ///|
@@ -236,18 +307,7 @@ fn HeaderParser::preset_segment(self : HeaderParser) -> Unit raise CodecError {
       )
       self.mapping_chunk = []
     }
-    4 => {
-      let bytes = self.at(1)
-      guard bytes >= 2 && bytes <= 4 && self.length == 2 + 2 * bytes else {
-        raise InvalidData("extended dimensions length")
-      }
-      let mut has_width = false
-      for index in (2 + bytes)..<self.length {
-        has_width = has_width || self.at(index) != 0
-      }
-      guard has_width else { raise InvalidData("extended width is zero") }
-      raise UnsupportedFeature("extended dimensions")
-    }
+    4 => self.extended_dimensions_segment()
     _ => raise UnsupportedFeature("LSE identifier")
   }
 }
@@ -308,6 +368,9 @@ fn HeaderParser::scan_segment(
   entropy_offset : Int64,
 ) -> (Frame, Parameters, ScanInfo) raise CodecError {
   guard self.bits > 0 else { raise InvalidData("SOS precedes SOF55") }
+  if self.scan_count == 0 {
+    self.resolve_dimensions()
+  }
   let count = self.at(0)
   guard count > 0 && count <= 4 && self.length == 4 + 2 * count else {
     raise InvalidData("SOS length or component count")
@@ -362,7 +425,8 @@ fn HeaderParser::scan_segment(
         )
       }
       guard frame.component_width(ci) == width &&
-        frame.component_height(ci) == height else {
+        ((self.allow_height_redefinition && self.scan_count == 0) ||
+          frame.component_height(ci) == height) else {
         raise InvalidData(
           "sample-interleaved components must have identical dimensions",
         )
@@ -412,6 +476,7 @@ fn HeaderParser::scan_segment(
       mapping_widths[i] = table.width
     }
   }
+  validate_scan_row_storage(self.frame_info(), selected, mapping_widths~, point_transform=transform)
   let scan_index = self.scan_count
   for ci in selected {
     self.seen_components[ci] = true
@@ -526,7 +591,8 @@ fn HeaderParser::accept(
             } else {
               raise InvalidData("unexpected EOI before frame")
             }
-          0xDC | 0xF9 =>
+          0xDC => raise InvalidData("DNL must immediately follow the first scan")
+          0xF9 =>
             raise UnsupportedFeature("marker outside JPEG-LS baseline subset")
           0xC0..<=0xCF if self.bits == 0 =>
             raise UnsupportedFeature("JPEG stream uses a different frame type")

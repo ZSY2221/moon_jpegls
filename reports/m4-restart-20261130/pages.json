@@ -1,0 +1,98 @@
+{
+  "page": "https://zsy2221.github.io/moon_jpegls/web/",
+  "build": {
+    "source": {
+      "revision": "185e621e9ccc49f374ffd6085bb2e9fb32816e6a",
+      "dirty": false
+    },
+    "artifacts": {
+      "js": {
+        "name": "core.mjs",
+        "sha256": "15739a8bbf7f586a4a3d4f7dfe14c0fdfc975c91d94a3cb4621e18a6db379abe"
+      },
+      "wasm-gc": {
+        "name": "core.wasm",
+        "sha256": "4ce8333dfc3449576351c9f229bd1b894b1b50f754454827cec2d75a3b036757"
+      }
+    }
+  },
+  "chrome": "158.0.8127.38",
+  "backends": [
+    {
+      "backend": "js",
+      "rows": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "restartInterval": 1,
+      "restartCount": 1,
+      "queue": 0
+    },
+    {
+      "backend": "wasm-gc",
+      "rows": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "restartInterval": 1,
+      "restartCount": 1,
+      "queue": 0
+    }
+  ]
+}
