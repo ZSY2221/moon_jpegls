@@ -158,15 +158,8 @@ pub fn Encoder::new_scans(
     } else {
       let supplied = tables[i]
       for table in supplied.definitions {
-        let bytes = table.entries.length()
-        let width = table.entry_bytes
-        guard table.id >= 1 && table.id <= 255 && width >= 1 &&
-          width <= 255 && bytes >= width && bytes % width == 0 &&
-          bytes / width <= 65536 else {
-          raise InvalidArgument("mapping table id, entry width or byte count")
-        }
-        let entries = bytes / width
-        let cost = bytes + 7 * ceil_div(entries, mapping_payload_limit / width)
+        let entries = table.checked_entry_count()
+        let cost = table.wire_bytes()
         guard cost <= metadata_budget else {
           raise ResourceLimit("metadata segment budget")
         }

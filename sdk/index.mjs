@@ -276,7 +276,96 @@ export async function loadCore({ backend = 'wasm-gc', url, module: compiledModul
     loadMs: performance.now() - start,
     createEncoder(frame, options = {}) { return new Session(bindings, frame, options, backend); },
     createDecoder(options = {}) { return new Session(bindings, null, options, backend); },
+    createTableLoader(options = {}) { return new TableLoadSession(bindings, options); },
   };
+}
+
+// The core retains immutable table snapshots. JS owns each copied table returned by getTable.
+const tableHandles = new WeakMap();
+
+function wrapTableContext(bindings, handle) {
+  const tables = [];
+  for (let id = 1; id <= 255; id++) {
+    const entryBytes = bindings.table_context_info(handle, id, 0);
+    if (entryBytes) tables.push(Object.freeze({
+      id, entryBytes, entryCount: bindings.table_context_info(handle, id, 1),
+    }));
+  }
+  const keys = ['maxval', 't1', 't2', 't3', 'reset'];
+  const fields = keys.map((_, i) => bindings.table_context_preset(handle, i));
+  const context = Object.freeze({
+    tables: Object.freeze(tables),
+    rawPreset: fields[0] < 0 ? null : Object.freeze(Object.fromEntries(keys.map((key, i) => [key, fields[i]]))),
+    retainedTableBytes: bindings.table_context_retained_bytes(handle),
+    getTable(id) {
+      const meta = tables.find(table => table.id === id);
+      if (!meta) return undefined;
+      const entries = Uint8Array.from({ length: meta.entryBytes * meta.entryCount },
+        (_, i) => bindings.table_context_byte(handle, id, i));
+      return { ...meta, entries };
+    },
+  });
+  tableHandles.set(context, { bindings, handle });
+  return context;
+}
+
+class TableLoadSession {
+  #bindings;
+  #port;
+  #capacity;
+  #context = null;
+
+  constructor(bindings, options) {
+    if (!bindings.table_loader_new) {
+      throw new CodecError('UnsupportedFeature', 'Codec artifact does not support table specification streams');
+    }
+    this.#bindings = bindings;
+    const { inputChunkSize } = capacities(options);
+    this.#capacity = inputChunkSize;
+    const args = [inputChunkSize, ...limits(options)];
+    if (options.base === undefined) {
+      this.#port = bindings.table_loader_new(...args);
+    } else {
+      const base = tableHandles.get(options.base);
+      if (!base || base.bindings !== bindings) {
+        throw new CodecError('InvalidArgument', 'Table context belongs to a different loaded codec');
+      }
+      this.#port = bindings.table_loader_new_with_base(base.handle, ...args);
+    }
+  }
+
+  get context() { return this.#context; }
+
+  step(chunk) {
+    if (chunk !== null && (!(chunk instanceof Uint8Array) || chunk.length > this.#capacity)) {
+      throw new CodecError('InvalidArgument', `Expected at most ${this.#capacity} table stream bytes`);
+    }
+    const b = this.#bindings;
+    const port = this.#port;
+    const length = chunk?.length ?? 0;
+    for (let i = 0; i < length; i++) b.table_loader_set(port, i, chunk[i]);
+    const status = b.table_loader_step(port, length, chunk === null ? 1 : 0);
+    const consumed = b.table_loader_consumed(port);
+    if (status < 0) {
+      throw new CodecError(errors[-status], b.table_loader_message(port), { consumed, produced: 0 });
+    }
+    if (status === 3) this.#context ??= wrapTableContext(b, b.table_loader_context(port));
+    return { status: states[status], consumed };
+  }
+
+  cancel() { this.#bindings.table_loader_cancel(this.#port); }
+}
+
+export function loadTableStream(core, bytes, options = {}) {
+  if (!(bytes instanceof Uint8Array)) throw new CodecError('InvalidArgument', 'Expected Uint8Array input');
+  if (!core.createTableLoader) throw new CodecError('UnsupportedFeature', 'Codec does not support table specification streams');
+  const loader = core.createTableLoader(options);
+  const { inputChunkSize } = capacities(options);
+  for (let offset = 0; offset < bytes.length; offset += inputChunkSize) {
+    loader.step(bytes.subarray(offset, offset + inputChunkSize));
+  }
+  loader.step(null);
+  return loader.context;
 }
 
 function decodedSampleArray(format = 'u16') {

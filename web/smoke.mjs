@@ -803,6 +803,33 @@ async function verifyEmbeddedMappingWorkbench() {
   console.log(JSON.stringify({ test: 'Embedded map reaches both browser Workers, PGM and reports', reconstructed: [201, 234, 212, 223] }));
 }
 
+async function verifyTableSpecificationBrowser() {
+  const wire = [...Buffer.from('ffd8fff80009020701c9d4dfeaffd9', 'hex')];
+  const results = await page.evaluate(async (input) => {
+    const { loadCore, loadTableStream } = await import(new URL('../sdk/index.mjs', location.href).href);
+    const results = [];
+    for (const backend of ['js', 'wasm-gc']) {
+      const core = await loadCore({ backend });
+      const loader = core.createTableLoader({ inputChunkSize: 1 });
+      for (const byte of input) loader.step(Uint8Array.of(byte));
+      const provisional = loader.context === null;
+      loader.step(null);
+      const base = loader.context;
+      const inherited = loadTableStream(core, Uint8Array.of(255, 216, 255, 217), { base });
+      results.push({ backend, provisional, entries: [...base.getTable(7).entries],
+        inherited: [...inherited.getTable(7).entries], tableWidth: inherited.tables[0].entryBytes });
+    }
+    return results;
+  }, wire);
+  for (const { provisional, entries, inherited, tableWidth } of results) {
+    assert.ok(provisional);
+    assert.deepEqual(entries, [201, 212, 223, 234]);
+    assert.deepEqual(inherited, entries);
+    assert.equal(tableWidth, 1);
+  }
+  console.log(JSON.stringify({ test: 'Browser SDK loads and carries a frameless C.4 table', results }));
+}
+
 async function verifyOpaqueMappingWorker() {
   const bytes = [...Buffer.from(
     'ffd8fff7000b020004000301011100fff80011020503ffffffff000000ff000000ffffda0008010105000000db95f0ffd9', 'hex',
@@ -1197,6 +1224,7 @@ try {
   await verifyWidePointTransformWorkbench();
   await verifyEmbeddedMappingWorkbench();
   await verifyOpaqueMappingWorker();
+  await verifyTableSpecificationBrowser();
   await verifyMulticomponentWorkbench();
   if (process.env.MOONJLS_ANNEX_FIXTURES) await verifySampledAnnexWorkbench(process.env.MOONJLS_ANNEX_FIXTURES);
   else console.log(JSON.stringify({ test: 'sampled Annex E browser decode', status: 'not_run', reason: 'MOONJLS_ANNEX_FIXTURES is unset' }));

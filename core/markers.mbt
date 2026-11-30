@@ -20,6 +20,7 @@ priv struct MappingTable {
 priv struct HeaderParser {
   limits : Limits
   opaque_mapping : Bool
+  table_only : Bool
   segment : FixedArray[Byte]
   mut phase : HeaderPhase
   mut marker : Int32
@@ -41,6 +42,7 @@ priv struct HeaderParser {
   markers : Array[MarkerRecord]
   mut last_component_id : Int32
   preset : FixedArray[Int32]
+  mut preset_defined : Bool
   mappings : Map[Int32, MappingTable]
   scan_selectors : Array[Array[Int32]]
   scan_mapping_widths : Array[Array[Int32]]
@@ -50,10 +52,13 @@ priv struct HeaderParser {
 }
 
 ///|
-fn HeaderParser::new(limits : Limits, opaque_mapping : Bool) -> HeaderParser {
+fn HeaderParser::new(
+  limits : Limits, opaque_mapping : Bool, table_only~ : Bool = false,
+) -> HeaderParser {
   {
     limits,
     opaque_mapping,
+    table_only,
     segment: FixedArray::make(771, b'\x00'),
     phase: StartPrefix,
     marker: 0,
@@ -75,6 +80,7 @@ fn HeaderParser::new(limits : Limits, opaque_mapping : Bool) -> HeaderParser {
     markers: [],
     last_component_id: -1,
     preset: FixedArray::make(5, 0),
+    preset_defined: false,
     mappings: {},
     scan_selectors: [],
     scan_mapping_widths: [],
@@ -118,7 +124,9 @@ fn HeaderParser::record_marker(
   scan_index : Int32,
   detail : Int32,
 ) -> Unit {
-  self.markers.push({ code, offset, length, scan_index, detail })
+  if !self.table_only {
+    self.markers.push({ code, offset, length, scan_index, detail })
+  }
 }
 
 ///|
@@ -209,6 +217,7 @@ fn HeaderParser::preset_segment(self : HeaderParser) -> Unit raise CodecError {
     1 => {
       guard self.length == 11 else { raise InvalidData("LSE preset length") }
       self.charge_metadata()
+      self.preset_defined = true
       // An ID=1 segment replaces the raw values, including zeros, preserving default semantics across scans.
       for index in 0..<5 {
         self.preset[index] = self.word(1 + 2 * index)
@@ -268,6 +277,16 @@ fn HeaderParser::start_mapping(
     raise InvalidData("too many mapping table entries")
   }
   self.charge_metadata()
+  if self.table_only {
+    let replaced = if kind == 2 && previous is Some(old) {
+      old.entries * old.width
+    } else {
+      0
+    }
+    guard bytes <= self.limits.max_metadata_bytes - (self.mapping_bytes - replaced) else {
+      raise ResourceLimit("installed mapping table payload budget")
+    }
+  }
   if kind == 2 {
     if previous is Some(old) && (old.width == 1 || self.opaque_mapping) {
       self.mapping_bytes -= old.entries * old.width
@@ -491,7 +510,15 @@ fn HeaderParser::accept(
       if byte != 0xF8 {
         self.continuation_tid = 0
       }
-      if !is_metadata(byte) {
+      if self.table_only {
+        if byte == 0xD9 {
+          self.eoi_offset = self.marker_offset
+          return None
+        }
+        guard byte == 0xF8 || is_metadata(byte) else {
+          raise InvalidData("unexpected marker in table specification stream")
+        }
+      } else if !is_metadata(byte) {
         match byte {
           0xF7 | 0xF8 | 0xDA | 0xDD => ()
           0xD9 =>
