@@ -19,7 +19,7 @@
 | Decoder header scratch | 771 payload bytes and five preset integers. APPn/COM size does not increase this scratch. |
 | Decoder structure | Each variable-count record charges at least four wire bytes to the metadata budget before being retained. SOI, SOF55, EOI and at most one SOS per declared component contribute at most 258 additional records. Each record has 24 logical field bytes. |
 | Embedded mapping payload | One byte per retained `Wt=1` entry and four bytes per sample of the mapped output row buffer. LSE3 appends to the active table. LSE2 replacement releases the previous table's payload. Prediction rows retain indices. |
-| Encoder byte queue | 32 bytes. The first header stage is at most 30 bytes. A subsequent stage drains before more input is coded. |
+| Encoder byte queue | At least 32 bytes, adjusted for frame components and the sample-interleaved vector bound. The first header stage is at most 30 bytes. A subsequent stage drains before more input is coded. Wt=1 table bytes stream from the immutable definitions into caller output. The logical scan workspace count excludes table-definition input and the bridge copy made during setup. |
 | Decoder byte residual | At most eight unread bits from a supplied byte. Partial Golomb/run states use scalar counters. |
 | Completed decoded row | One borrowed prediction line at a time. Next `step` acknowledges the row and allows reuse. |
 

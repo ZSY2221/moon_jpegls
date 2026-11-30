@@ -23,6 +23,19 @@ export interface ComponentSpec {
   readonly vSampling?: number;
 }
 
+export interface EmbeddedMappingDefinition {
+  readonly id: number;
+  /** One unsigned byte per coded index, in index order. */
+  readonly entries: Uint8Array | readonly number[];
+}
+
+export interface ScanMappings {
+  /** SOS component order. Zero denotes identity; an empty list selects identity throughout. */
+  readonly selectors: readonly number[];
+  /** Emitted before the SOS. An existing ID may be replaced. */
+  readonly definitions?: readonly EmbeddedMappingDefinition[];
+}
+
 export interface ScanSpec {
   readonly componentId?: number;
   readonly componentIds?: readonly number[];
@@ -32,6 +45,8 @@ export interface ScanSpec {
   readonly pointTransform?: number;
   /** NEAR in the entropy-coded sample domain. */
   readonly near?: number;
+  /** Samples for mapped components are coded indices. NEAR applies to these indices. */
+  readonly mappings?: ScanMappings;
   readonly maxval?: number;
   readonly preset?: Partial<Omit<Preset, 'maxval'>>;
 }
@@ -129,6 +144,7 @@ export interface Limits {
   maxWidth?: number;
   maxHeight?: number;
   maxPixels?: number;
+  /** Cumulative wire bytes of APPn, COM, LSE1, LSE2/3 and supported DRI. */
   maxMetadataBytes?: number;
 }
 

@@ -17,9 +17,6 @@ priv struct MappingTable {
 }
 
 ///|
-let mapping_payload_limit : Int32 = 65530
-
-///|
 priv struct HeaderParser {
   limits : Limits
   segment : FixedArray[Byte]

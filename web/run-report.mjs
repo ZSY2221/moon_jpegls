@@ -43,11 +43,12 @@ export async function workbenchReport(job) {
     deployedBuild(),
   ]);
   const inputFormat = job.inputFormat ?? (job.decodeOnly ? 'jls' : 'pgm');
-  const provenance = lunarMetadataFor({ sha256: inputSha, bytes: job.file.size, format: inputFormat });
+  const lunar = lunarMetadataFor({ sha256: inputSha, bytes: job.file.size, format: inputFormat });
+  const provenance = lunar ?? job.file.moonjlsMeta?.mappingInput ?? null;
   const outputRetained = job.status === 'passed' && job.sinkMode !== 'bounded';
   const planarBytes = { 'planar-u16le': 2, 'planar-u32le': 4 }[job.outputFormat];
   const firstScan = job.structure?.scans?.[0] ?? job.frame;
-  const physical = provenance && firstScan ? {
+  const physical = lunar && firstScan ? {
     unit: 'm',
     quantity: 'codec_added_elevation_error',
     errorBound: lunarErrorMeters(reconstructionErrorBound(firstScan.near, firstScan.pointTransform)),

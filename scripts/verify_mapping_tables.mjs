@@ -9,7 +9,7 @@ import { decodePlanarImage, encodeImage, loadCore } from '../sdk/index.mjs';
 import { createVerificationReport } from '../sdk/verification-report.mjs';
 
 const { values: options } = parseArgs({
-  options: { 'native-exe': { type: 'string' }, 'native-wsl': { type: 'string' } },
+  options: { 'native-exe': { type: 'string' }, 'native-wsl': { type: 'string' }, 'with-oracle': { type: 'boolean' } },
 });
 const hex = (text) => Buffer.from(text, 'hex');
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -78,13 +78,103 @@ const malformed = [
   ['late trailing byte', stream(cases[0][1], hex('20')), 'TrailingData'],
 ];
 
+const definition = (entries, id = 7) => ({ id, entries: Uint8Array.from(entries) });
+const mapping = (selectors, ...definitions) => ({ selectors, definitions });
+const scan = (componentIds, mappings, interleave = 0) => ({ componentIds, mappings, interleave });
+
+const preset16 = hex('fff8000d01ffff0012004301140040');
+const customPreset16 = hex('fff8000d01fffb0012004301140040');
+const indices16 = [0, 65535, 17, 65528, 65529, 65530, 65531];
+const rg = { width: 4, height: 1, bits: 2, near: 0 };
+const hg = { ...rg, width: 7, bits: 16 };
+const mg = { ...rg, components: [9, 42] };
+const encodeCases = [
+  { name: 'CharLS P2', frame: { ...rg, scans: [scan([1], mapping([7], definition(map)))] },
+    indices: lowIndices, expected: cases[0][1], reconstructed: lowMapped, liveCharls: true },
+  { name: 'CharLS full P16 continued table', frame: { ...hg, scans: [scan([1], mapping([7], definition(large)))] },
+    indices: indices16, expected: stream(gray16, preset16, first, last, highScan, eoi),
+    reconstructed: highMapped, liveCharls: true },
+  { name: 'HP custom MAXVAL 65531 continued table', frame: { ...hg, maxval: 65531,
+    scans: [scan([1], mapping([7], definition(large.subarray(0, 65532))))] },
+    indices: [0, 65531, 17, 65528, 65529, 65530, 65531],
+    expected: stream(gray16, customPreset16, first, mapSegment(large.subarray(65530, 65532), { kind: 3 }),
+      grayScan({ codes: 'a00423855002008000' }), eoi),
+    reconstructed: [201, 146, 132, 113, 124, 135, 146] },
+  { name: 'Independent baseline index scans with inherited table', frame: { ...mg,
+    scans: [scan([9], mapping([7], definition(map))), scan([42], mapping([7]))] },
+    indices: [...lowIndices, ...lowIndices], expected: cases[3][1], reconstructed: cases[3][2] },
+  { name: 'Independent baseline index scans with table replaced', frame: { ...mg,
+    scans: [scan([9], mapping([7], definition(map))), scan([42], mapping([7], definition(replacement)))] },
+    indices: [...lowIndices, ...lowIndices], expected: cases[4][1], reconstructed: cases[4][2] },
+  { name: 'Joint single-pixel run with a mapped component', frame: { ...mg, width: 1,
+    scans: [scan([9, 42], mapping([7, 0], definition(map)), 2)] },
+    indices: [0, 0], expected: cases[5][1], reconstructed: cases[5][2] },
+  { name: 'Annex H indices with duplicate output bytes', frame: { ...rg, width: 3, height: 4,
+    scans: [scan([1], mapping([5], definition([255, 89, 89, 0], 5)))] },
+    indices: [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3],
+    expected: hex('ffd8fff7000b020004000301011100fff80009020501ff595900ffda0008010105000000db95f0ffd9'),
+    reconstructed: [255, 255, 89, 89, 89, 89, 89, 89, 0, 0, 0, 0], liveCharls: true },
+];
+
+assert.equal(sha256(encodeCases[2].expected), '9498c89b7c0c6b69cf57604b71e4a2773e98bd0feef9a0d396f24aeec25c1e86');
+
+// CharLS Wasm 0.10 decodes indexed entropy. Use a spectral copy for single scans,
+// neutralizing only Tmi and taking out the Wt=1 segments before the first SOS.
+function indexStream(bytes) {
+  const parts = [bytes.subarray(0, 2)];
+  for (let offset = 2; offset < bytes.length;) {
+    assert.equal(bytes[offset], 255);
+    const marker = bytes[offset + 1];
+    const end = offset + 2 + bytes.readUInt16BE(offset + 2);
+    if (marker === 0xda) {
+      const header = Buffer.from(bytes.subarray(offset, end));
+      assert.equal(header[4], 1);
+      header[6] = 0;
+      return stream(...parts, header, bytes.subarray(end));
+    }
+    if (!(marker === 0xf8 && [2, 3].includes(bytes[offset + 4]))) {
+      parts.push(bytes.subarray(offset, end));
+    }
+    offset = end;
+  }
+  throw new Error('no SOS found');
+}
+
+const oracle = options['with-oracle'] ? await (await import('./oracle.mjs')).createOracle() : null;
+if (oracle) {
+  const frame = { ...rg, width: 8, bits: 8, near: 3,
+    scans: [scan([1], mapping([7], definition(large.subarray(0, 256))))] };
+  const indices = [0, 3, 14, 31, 100, 199, 247, 255];
+  const bare = Buffer.from(oracle.encode(indices, frame));
+  const sos = bare.indexOf(hex('ffda'));
+  assert.ok(sos > 0);
+  const selected = Buffer.from(bare.subarray(sos));
+  selected[6] = 7;
+  const expected = stream(bare.subarray(0, sos), mapSegment(large.subarray(0, 256)), selected);
+  const reconstructed = Array.from(oracle.decode(bare).pixels, (index) => large[index]);
+  encodeCases.push({ name: 'CharLS NEAR=3 index reconstruction', frame, indices, expected, reconstructed, liveCharls: true });
+}
+
+function checkIndependentEntropy(coded, item) {
+  if (!oracle || !item.liveCharls) return;
+  const result = oracle.decode(indexStream(coded));
+  const table = item.frame.scans[0].mappings.definitions[0].entries;
+  assert.ok(result.pixels.every((value, i) => Math.abs(value - item.indices[i]) <= item.frame.near));
+  assert.deepEqual(Array.from(result.pixels, (index) => table[index]), item.reconstructed, item.name);
+}
+
 function createNativeRunner(path, distro) {
   const binary = resolve(path);
-  if (!distro) return { command: binary, prefix: [] };
+  if (!distro) return { command: binary, prefix: [], nativePath: (file) => file };
   const prefix = ['--distribution', distro, '--exec'];
   const converted = spawnSync('wsl.exe', [...prefix, 'wslpath', '-a', '-u', binary], { encoding: 'utf8' });
   assert.equal(converted.status, 0, converted.stderr);
-  return { command: 'wsl.exe', prefix: [...prefix, converted.stdout.trim()] };
+  function nativePath(file) {
+    const convertedFile = spawnSync('wsl.exe', [...prefix, 'wslpath', '-a', '-u', file], { encoding: 'utf8' });
+    assert.equal(convertedFile.status, 0, convertedFile.stderr);
+    return convertedFile.stdout.trim();
+  }
+  return { command: 'wsl.exe', prefix: [...prefix, converted.stdout.trim()], nativePath };
 }
 
 function tableMarkers(structure) {
@@ -96,7 +186,7 @@ function assertStructure(structure, selectors, markers, label) {
   assert.deepEqual(tableMarkers(structure), markers, label);
 }
 
-const cores = await Promise.all(['js', 'wasm-gc'].map(async (name) => [name, await loadCore(name)]));
+const cores = await Promise.all(['js', 'wasm-gc'].map(async (name) => [name, await loadCore({ backend: name })]));
 const chunks = [1, 7, 4096];
 for (const [backend, core] of cores) {
   for (const [name, bytes, expected, selectors, markers] of cases) {
@@ -123,6 +213,38 @@ for (const [backend, core] of cores) {
   }), { code: 'ResourceLimit' }, backend);
   const exactBudget = await decodePlanarImage(core, cases[1][1], { limits: { maxMetadataBytes: 65550 } });
   assert.deepEqual([...exactBudget.samples], highMapped, backend);
+  for (const item of encodeCases) {
+    for (const size of chunks) {
+      const options = { inputChunkSize: size, outputChunkSize: size };
+      const encoded = await encodeImage(core, item.frame, Uint16Array.from(item.indices), options);
+      const coded = Buffer.from(encoded.bytes);
+      assert.deepEqual(coded, item.expected, `${backend} encode ${item.name} at ${size}`);
+      assert.deepEqual(encoded.scans.flatMap((s) => s.mappingSelectors ?? []),
+        item.frame.scans.flatMap((s) => s.mappings.selectors), item.name);
+      checkIndependentEntropy(coded, item);
+      const decoded = await decodePlanarImage(core, coded, options);
+      assert.deepEqual([...decoded.samples], item.reconstructed, item.name);
+    }
+  }
+  const frame = encodeCases[0].frame;
+  const inSamples = Uint16Array.from(lowIndices);
+  const variant = (mappings) => ({ ...frame, scans: [scan([1], mappings)] });
+  for (const bad of [
+    variant(mapping([7])), variant(mapping([7], definition(map, 9))),
+    variant(mapping([7], definition(map.slice(0, 3)))),
+    variant(mapping([7], { id: 7, entries: [2, 5, -1, 9] })),
+    variant(mapping([256], definition(map))), variant(mapping([7, 0], definition(map))),
+    { ...frame, pointTransform: 1 },
+  ]) {
+    await assert.rejects(encodeImage(core, bad, inSamples), { code: 'InvalidArgument' }, backend);
+  }
+  await assert.rejects(encodeImage(core, frame, Uint16Array.of(4, 3, 1, 2)), { code: 'InvalidArgument' });
+  await assert.rejects(encodeImage(core, frame, inSamples, { limits: { maxMetadataBytes: 10 } }), { code: 'ResourceLimit' });
+  const caps = { limits: { maxMetadataBytes: 65565 } };
+  await assert.rejects(encodeImage(core, encodeCases[1].frame, Uint16Array.from(indices16),
+    { limits: { maxMetadataBytes: 65564 } }), { code: 'ResourceLimit' });
+  assert.deepEqual(Buffer.from((await encodeImage(core, encodeCases[1].frame, Uint16Array.from(indices16), caps)).bytes),
+    encodeCases[1].expected, backend);
   const mapped = await decodePlanarImage(core, cases[0][1]);
   await assert.rejects(encodeImage(core, mapped.frame, Uint16Array.from(lowIndices)), { code: 'UnsupportedFeature' });
   const { mappingSelectors, ...unmappedFrame } = mapped.frame;
@@ -136,9 +258,10 @@ for (const [backend, core] of cores) {
 }
 
 if (options['native-exe']) {
-  const { command, prefix } = createNativeRunner(options['native-exe'], options['native-wsl']);
+  const { command, prefix, nativePath } = createNativeRunner(options['native-exe'], options['native-wsl']);
   const dir = mkdtempSync(join(tmpdir(), 'moonjls-mapping-'));
   const input = join(dir, 'test.jls');
+  const files = [];
   const launch = (args, bytes) => {
     writeFileSync(input, bytes);
     const fd = openSync(input, 'r');
@@ -162,6 +285,37 @@ if (options['native-exe']) {
       assert.equal(inspection.status, 0, name);
       assertStructure(JSON.parse(inspection.stdout), selectors, markers, name);
     }
+    for (const item of encodeCases) {
+      const { frame } = item;
+      const flags = ['--comp-ids', (frame.components ?? [1]).join(','),
+        '--mapping-selectors', frame.scans.flatMap((s) => s.mappings.selectors).join(',')];
+      if (frame.scans[0].interleave) flags.push('--ilv', String(frame.scans[0].interleave));
+      if (frame.maxval) flags.push('--maxval', String(frame.maxval));
+      for (const [scanIndex, s] of frame.scans.entries()) {
+        for (const { id, entries } of s.mappings.definitions) {
+          const file = join(dir, `lut-${files.length}.bin`);
+          files.push(file);
+          writeFileSync(file, entries);
+          flags.push('--scan-table', `${scanIndex},${id},${nativePath(file)}`);
+        }
+      }
+      const raw = Buffer.alloc(item.indices.length * (frame.bits > 8 ? 2 : 1));
+      for (const [i, value] of item.indices.entries()) {
+        if (frame.bits > 8) raw.writeUInt16LE(value, 2 * i);
+        else raw[i] = value;
+      }
+      for (const chunk of chunks) {
+        const args = ['encode-planar', frame.width, frame.height, frame.bits, frame.components?.length ?? 1,
+          frame.near, '-', '-', 'raw-le', chunk].map(String);
+        const encoded = launch([...args, ...flags], raw);
+        assert.equal(encoded.status, 0, encoded.stderr.toString());
+        assert.deepEqual(encoded.stdout, item.expected, `Native encode ${item.name} at ${chunk}`);
+        checkIndependentEntropy(encoded.stdout, item);
+        const decoded = launch(['decode', '-', '-', 'raw32-le', String(chunk)], encoded.stdout);
+        assert.equal(decoded.status, 0, decoded.stderr.toString());
+        assert.deepEqual(item.reconstructed.map((_, i) => decoded.stdout.readUInt32LE(i * 4)), item.reconstructed, item.name);
+      }
+    }
     const pgm = launch(['decode', '-', '-', 'pgm', '1'], cases[0][1]);
     assert.equal(pgm.status, 0, pgm.stderr.toString());
     assert.deepEqual(pgm.stdout, stream(Buffer.from('P5\n4 1\n255\n'), Buffer.from(lowMapped)));
@@ -173,10 +327,12 @@ if (options['native-exe']) {
     }
   } finally {
     rmSync(input, { force: true });
+    for (const file of files) rmSync(file, { force: true });
     rmdirSync(dir);
   }
 }
 
+oracle?.close();
 console.log(JSON.stringify({
   status: 'passed',
   backends: options['native-exe'] ? ['js', 'wasm-gc', 'native'] : ['js', 'wasm-gc'],
@@ -184,4 +340,9 @@ console.log(JSON.stringify({
   cases: cases.map(([name, bytes, reconstructed]) => ({ name, sha256: sha256(bytes), reconstructed })),
   malformed: malformed.map(([name, bytes, code]) => ({ name, sha256: sha256(bytes), code })),
   mappingBudgetBytes: 65550,
+  encodeBudgetIncludingLse1Bytes: 65565,
+  encode: encodeCases.map(({ name, indices, expected, reconstructed, liveCharls }) => ({
+    name, inputIndices: indices, sha256: sha256(expected), reconstructed,
+    liveCharlsIndexedDecode: oracle && liveCharls ? 'passed' : 'not_used',
+  })),
 }));

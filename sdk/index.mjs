@@ -80,7 +80,8 @@ export function componentDimensions(frame) {
   return { maxH, maxV, widths, heights, offsets, total };
 }
 
-function normalizeMultiEncode(frame) {
+function normalizeMultiEncode(frame, metadataLimit) {
+  let mappingBudget = metadataLimit < 0 ? 1_048_576 : metadataLimit;
   const rawComps = frame.components ?? [1];
   const components = rawComps.map((entry, idx) => {
     const obj = typeof entry === 'number' ? { id: entry } : entry;
@@ -107,7 +108,7 @@ function normalizeMultiEncode(frame) {
       throw new CodecError('InvalidArgument', `scans[${idx}] must be an object`);
     }
     if (obj.mappingSelectors !== undefined) {
-      throw new CodecError('UnsupportedFeature', 'Mapping table encoding');
+      throw new CodecError('UnsupportedFeature', 'Encoding requires explicit mappings and coding-domain indices');
     }
     const rawIds = obj.componentIds ?? [obj.componentId];
     if (!Array.isArray(rawIds) || rawIds.length === 0) {
@@ -123,7 +124,33 @@ function normalizeMultiEncode(frame) {
       preset: obj.preset ?? frame.preset,
     };
     const presetValues = requestedPreset(presetSource);
-    return { componentIds, interleave, near, pointTransform, presetValues };
+    let mappings;
+    if (obj.mappings !== undefined) {
+      const { selectors, definitions = [] } = obj.mappings ?? {};
+      if (!Array.isArray(selectors) || !Array.isArray(definitions)
+        || (selectors.length !== 0 && selectors.length !== componentIds.length)) {
+        throw new CodecError('InvalidArgument', 'Mapping selectors must align with SOS components and definitions must be an array');
+      }
+      mappings = {
+        selectors: Object.freeze(Array.from(selectors, (tid) => integer(tid, 'table selector', 0, 255))),
+        definitions: Array.from(definitions, (definition) => {
+          const { id, entries } = definition ?? {};
+          if (!(entries instanceof Uint8Array) && !Array.isArray(entries)) {
+            throw new CodecError('InvalidArgument', 'Mapping entries must be an array of unsigned bytes');
+          }
+          const tid = integer(id, 'table ID', 1, 255);
+          const count = integer(entries.length, 'table entry count', 1, 65536);
+          mappingBudget -= count + (count > 65530 ? 14 : 7);
+          if (mappingBudget < 0) throw new CodecError('ResourceLimit', 'metadata segment budget');
+          return {
+            id: tid,
+            entries: entries instanceof Uint8Array ? entries
+              : Uint8Array.from(entries, (byte) => integer(byte, 'table entry', 0, 255)),
+          };
+        }),
+      };
+    }
+    return { componentIds, interleave, near, pointTransform, presetValues, mappings };
   });
   return { components: Object.freeze(components), scans };
 }
@@ -274,7 +301,7 @@ class Session {
     const budget = limits(options);
     if (this.#encoding) {
       if (frame.mappingSelectors !== undefined) {
-        throw new CodecError('UnsupportedFeature', 'Mapping table encoding');
+        throw new CodecError('UnsupportedFeature', 'Encoding requires explicit mappings and coding-domain indices');
       }
       const frameValues = ['width', 'height', 'bits'].map((key) => integer(frame[key], key, 0));
       const near = integer(frame.near ?? 0, 'near', 0, 255);
@@ -282,7 +309,7 @@ class Session {
         if (frame.components !== undefined && (!Array.isArray(frame.components) || frame.components.length === 0)) {
           throw new CodecError('InvalidArgument', 'frame.components must be a non-empty array');
         }
-        const multi = normalizeMultiEncode(frame);
+        const multi = normalizeMultiEncode(frame, budget[3]);
         if (!bindings.encoder_builder_new) {
           throw new CodecError('UnsupportedFeature', 'Codec artifact does not support multi-component encoding');
         }
@@ -302,13 +329,28 @@ class Session {
             }
             bindings.encoder_builder_scan(builder, s.componentIds[0], s.near, ...s.presetValues);
           }
+          if (s.mappings) {
+            if (!bindings.encoder_builder_mapping_begin || !bindings.encoder_builder_mapping_entry
+              || !bindings.encoder_builder_mapping_selector) {
+              throw new CodecError('UnsupportedFeature', 'Codec artifact does not support embedded mapping encoding');
+            }
+            for (const tid of s.mappings.selectors) bindings.encoder_builder_mapping_selector(builder, tid);
+            for (const { id, entries } of s.mappings.definitions) {
+              if (!bindings.encoder_builder_mapping_begin(builder, id, entries.length)) {
+                throw new CodecError('ResourceLimit', 'metadata segment budget');
+              }
+              for (let i = 0; i < entries.length; i++) {
+                bindings.encoder_builder_mapping_entry(builder, i, entries[i]);
+              }
+            }
+          }
         }
         this.#port = bindings.encoder_builder_build(builder);
         const code = bindings.encoder_status(this.#port);
         if (code < 0) throw new CodecError(errors[-code], bindings.encoder_message(this.#port));
         this.#components = multi.components;
         this.#frameInfo = Object.freeze({ width: frameValues[0], height: frameValues[1], bits: frameValues[2], components: multi.components });
-        const reportScanPresets = bindings.encoder_scan_preset && multi.scans.some((scan) => scan.pointTransform);
+        const reportScanPresets = bindings.encoder_scan_preset && multi.scans.some((scan) => scan.pointTransform || scan.mappings);
         this.#scans = Object.freeze(multi.scans.map((s, scanIndex) => {
           const componentIndices = Object.freeze(s.componentIds.map((cid) => multi.components.findIndex((c) => c.id === cid)));
           const componentIds = Object.freeze([...s.componentIds]);
@@ -323,6 +365,7 @@ class Session {
             near: s.near,
             interleave: s.interleave,
             pointTransform: s.pointTransform,
+            ...(s.mappings?.selectors.some(Boolean) ? { mappingSelectors: s.mappings.selectors } : {}),
             ...(preset ? { preset } : {}),
           });
         }));
@@ -330,6 +373,7 @@ class Session {
         const resolved = resolvedFrame({
           width: frameValues[0], height: frameValues[1], bits: frameValues[2], near: first.near,
           ...(first.pointTransform ? { pointTransform: first.pointTransform } : {}),
+          ...(first.mappingSelectors ? { mappingSelectors: first.mappingSelectors } : {}),
           ...(first.interleave ? { interleave: first.interleave } : {}),
         }, bindings.encoder_preset, this.#port);
         this.#frame = multi.components.length > 1

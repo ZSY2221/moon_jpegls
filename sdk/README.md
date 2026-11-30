@@ -45,3 +45,20 @@ Pass `pointTransform` on a frame or override it per scan. The Node CLI accepts `
 Use `sampleFormat: 'u32'` with `createDecoder`, `decodeStream`, `decodeImage`, `decodePlanarImage` or a decode Worker to receive exact wide samples. Rows, batches and collected planes use `Uint32Array`. Row metadata reports `sampleBytes: 4` and `endianness: 'host-u32'`. Output payload measurements use the actual array byte size, including while an ACK is pending. The default `sampleFormat: 'u16'` rejects reconstructed values above 65,535. The encoder still accepts original unsigned 16-bit samples.
 
 The Node CLI writes unsigned 32-bit little-endian samples in row delivery order with `decode --sample-format u32`. The verification report names the output format `raw-u32le`. `inspectStream` and CLI `inspect` without an output file can inspect wide streams directly.
+
+## Embedded one-byte tables
+
+Pass table bytes and SOS selectors through each scan's `mappings`. Both SDK backends and the Worker accept the same frame configuration. Supply coding-domain indices to the encoder for mapped components. The decoder returns unsigned table values. The mapped values can repeat and do not have a general NEAR-based error bound.
+
+```js
+const frame = { width: 4, height: 1, bits: 2, near: 0, scans: [
+  { componentId: 1, mappings: {
+    selectors: [7], definitions: [{ id: 7, entries: [201, 212, 223, 234] }],
+  } },
+] };
+const { bytes } = await encodeImage(core, frame, Uint16Array.of(0, 3, 1, 2));
+const { samples } = await decodeImage(core, bytes);
+// samples: 201, 234, 212, 223
+```
+
+Selectors follow SOS component order. Zero selects identity. Omit a previously defined table to reuse it in a later scan. Supply a new definition with its ID to replace it. The selected table must have exactly `MAXVAL + 1` entries and needs `Pt = 0`.

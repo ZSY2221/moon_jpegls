@@ -48,6 +48,21 @@ pub(all) struct MultiScanSpec {
 }
 
 ///|
+/// Embedded Wt=1 table. Entry position is the coded index.
+pub(all) struct MappingDefinition {
+  id : Int32
+  entries : Bytes
+}
+
+///|
+/// Tables defined before this SOS, followed by selectors in SOS component order.
+/// An empty selector list is identity for every component.
+pub(all) struct ScanMappings {
+  definitions : Array[MappingDefinition]
+  selectors : Array[Int32]
+}
+
+///|
 /// Decoded or encoded metadata for one JPEG-LS scan segment and its byte boundaries.
 #derive(Eq, Debug)
 pub(all) struct ScanInfo {

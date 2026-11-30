@@ -97,9 +97,27 @@ fn BitWriter::lse1(self : BitWriter, preset : Preset) -> Unit {
 }
 
 ///|
+let mapping_payload_limit : Int32 = 65530
+
+///|
+fn BitWriter::mapping_header(
+  self : BitWriter,
+  kind : Int32,
+  id : Int32,
+  count : Int32,
+) -> Unit {
+  self.word16(0xFFF8)
+  self.word16(5 + count)
+  self.byte(kind)
+  self.byte(id)
+  self.byte(1)
+}
+
+///|
 fn BitWriter::scan_header(
   self : BitWriter,
   component_ids : Array[Int32],
+  selectors : Array[Int32],
   near : Int32,
   interleave : Int32,
   point_transform : Int32,
@@ -108,9 +126,9 @@ fn BitWriter::scan_header(
   self.word16(0xFFDA)
   self.word16(6 + 2 * count)
   self.byte(count)
-  for comp_id in component_ids {
-    self.byte(comp_id)
-    self.byte(0)
+  for slot in 0..<count {
+    self.byte(component_ids[slot])
+    self.byte(if selectors.is_empty() { 0 } else { selectors[slot] })
   }
   self.byte(near)
   self.byte(interleave)

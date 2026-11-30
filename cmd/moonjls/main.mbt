@@ -1,7 +1,7 @@
 ///|
 let help : String =
   #|moonjls encode WIDTH HEIGHT BITS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--pt N] [--maxval N] [preset flags]
-  #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags]
+  #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags] [--mapping-selectors LIST] [--scan-table SCAN,TID,FILE]...
   #|moonjls encode-pgm NEAR INPUT OUTPUT [CHUNK] [--pt N] [preset flags]
   #|moonjls encode-pgms NEAR OUTPUT [--ilv 0|1|2] [--sampling HxV,...] [--chunk N] [--pt N] [preset flags] IN1 [IN2 ...]
   #|moonjls encode-ppm NEAR INPUT OUTPUT [CHUNK] [--ilv 0|1|2] [--pt N] [preset flags]
@@ -12,6 +12,8 @@ let help : String =
   #|
   #|Use - for stdin or stdout. Files are created without overwriting.
   #|Raw samples use one byte for P<=8, two bytes for P>8 (default raw-le).
+  #|With encode-planar, --mapping-selectors follows SOS component order. Mapped inputs are coded indices.
+  #|Repeat --scan-table SCAN,TID,FILE for Wt=1 definitions before a zero-based scan. FILE is raw table bytes.
   #|raw32-le and raw32-be decode each exact sample into four bytes in delivered row order.
   #|PGM/PPM use header MAXVAL. P6 ILV=0 converts the full image. ILV=1 and ILV=2 stream rows.
   #|PGM sampling factors follow input component order. Frame size is the largest input width and height.
@@ -74,6 +76,80 @@ fn parse_int_list(arg : String) -> Array[Int32] raise {
   guard !cur.is_empty() else { raise Usage("empty entry in integer list") }
   parts.push(@string.parse_int(cur.to_string()[:]))
   parts
+}
+
+///|
+fn parse_scan_table(arg : String) -> (Int32, Int32, String) raise {
+  let commas : Array[Int32] = []
+  for i in 0..<arg.length() {
+    if arg.code_unit_at(i) == 44 {
+      commas.push(i)
+      if commas.length() == 2 {
+        break
+      }
+    }
+  }
+  guard commas.length() == 2 && commas[1] + 1 < arg.length() else {
+    raise Usage("expected --scan-table SCAN,TID,FILE")
+  }
+  let scan = @string.parse_int(arg[:commas[0]])
+  let tid = @string.parse_int(arg[commas[0] + 1:commas[1]])
+  let file = arg[commas[1] + 1:].to_owned()
+  guard file != "-" else { raise Usage("mapping table requires a file path") }
+  (scan, tid, file)
+}
+
+///|
+async fn load_scan_mappings(
+  count : Int32,
+  ilv : Int32,
+  selectors : Array[Int32]?,
+  tables : Array[(Int32, Int32, String)],
+) -> Array[@jls.ScanMappings] {
+  if selectors is None && tables.is_empty() {
+    return []
+  }
+  let scans = if ilv == 0 { count } else { 1 }
+  let selections = selectors.unwrap_or(Array::make(count, 0))
+  guard selections.length() == count else {
+    raise @jls.InvalidArgument("mapping selector count must match the components")
+  }
+  let mappings : Array[@jls.ScanMappings] = Array::makei(scans, i => {
+    definitions: [],
+    selectors: if ilv == 0 { [selections[i]] } else { selections },
+  })
+  let mut budget = @jls.Limits::default().max_metadata_bytes
+  for spec in tables {
+    let (scan, tid, file) = spec
+    guard scan >= 0 && scan < scans && tid > 0 && tid <= 255 else {
+      raise @jls.InvalidArgument("mapping definition scan or table ID out of range")
+    }
+    let entries : Array[Byte] = []
+    with_reader(file, reader => {
+      let source = Source::new(reader, 4096)
+      let wire_budget = budget
+      while true {
+        let byte = source.next()
+        if byte < 0 {
+          break
+        }
+        let count = entries.length() + 1
+        guard count <= 65536 else {
+          raise @jls.InvalidArgument("mapping table has more than 65536 entries")
+        }
+        guard count + (if count > 65530 { 14 } else { 7 }) <= wire_budget else {
+          raise @jls.ResourceLimit("metadata segment budget")
+        }
+        entries.push(byte.to_byte())
+      }
+    })
+    guard !entries.is_empty() else {
+      raise @jls.InvalidArgument("mapping table has no entries")
+    }
+    budget -= entries.length() + (if entries.length() > 65530 { 14 } else { 7 })
+    mappings[scan].definitions.push({ id: tid, entries: Bytes::from_array(entries[:]) })
+  }
+  mappings
 }
 
 ///|
@@ -870,6 +946,9 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       let height = @string.parse_int(h_s[:])
       let bits = @string.parse_int(b_s[:])
       let comp_count = @string.parse_int(c_s[:])
+      guard comp_count >= 1 && comp_count <= 255 else {
+        raise @jls.InvalidArgument("component count must be in 1..255")
+      }
       let default_near = @string.parse_int(n_s[:])
       let mut index = 8
       let mut format = RawLittle
@@ -891,6 +970,8 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       let mut scan_order : Array[Int32]? = None
       let mut scan_near : Array[Int32]? = None
       let mut scan_pt : Array[Int32]? = None
+      let mut mapping_selectors : Array[Int32]? = None
+      let mapping_tables : Array[(Int32, Int32, String)] = []
       let mut default_pt = 0
       let mut seen = 0
       while index < args.length() {
@@ -901,6 +982,11 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           "--comp-ids" => comp_ids = Some(parse_int_list(raw_val))
           "--scan-order" => scan_order = Some(parse_int_list(raw_val))
           "--scan-near" => scan_near = Some(parse_int_list(raw_val))
+          "--mapping-selectors" => {
+            guard mapping_selectors is None else { raise Usage("duplicate --mapping-selectors") }
+            mapping_selectors = Some(parse_int_list(raw_val))
+          }
+          "--scan-table" => mapping_tables.push(parse_scan_table(raw_val))
           "--scan-pt" => {
             guard scan_pt is None else { raise Usage("duplicate --scan-pt flag") }
             scan_pt = Some(parse_int_list(raw_val))
@@ -990,6 +1076,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         components.push({ id, h_sampling: 1, v_sampling: 1 })
       }
       let frame_info : @jls.FrameInfo = { width, height, bits, components }
+      let mappings = load_scan_mappings(comp_count, ilv, mapping_selectors, mapping_tables)
       if ilv == 0 {
         let scans : Array[@jls.MultiScanSpec] = []
         for i in 0..<comp_count {
@@ -1005,6 +1092,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           frame_info,
           scans,
           @jls.Limits::default(),
+          mappings~,
         )
         with_reader(input, reader => {
           with_writer(output, writer => {
@@ -1034,6 +1122,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           frame_info,
           scans,
           @jls.Limits::default(),
+          mappings~,
         )
         let total = frame_info.total_samples()
         guard total <= 2_147_483_647L else {

@@ -17,7 +17,21 @@ let (decoded_frame, reconstructed) = @jls.decode(compressed)
 
 For ILV=1 or ILV=2 with equal-sized components, use `Encoder::new_scans` or `encode_scans` with `MultiScanSpec`. ILV=1 takes each component's complete row in SOS order. ILV=2 takes one sample per SOS component at each pixel. `Decoder::step` delivers one planar row at a time with its component ID and row index.
 
-For embedded single-byte mapping tables, `Decoder::row()` and whole-image decoding return the mapped unsigned samples. `Decoder::scan_mapping_selector(scan_index, slot)` reads the SOS selector in scan component order. `Decoder::current_row_mapping_selector()` reads the selector of the last delivered row. APPn, COM and embedded mapping segments share `max_metadata_bytes`. The SDK exposes `scan.mappingSelectors` and `rowMeta.mappingSelector` when a table is used. Native JSON inspection reports `mappingSelectors`. Native and workbench Netpbm exports use MAXVAL 255 for mapped rows; NEAR continues to describe reconstructed indices in the coding domain. [Embedded mapping scope](EMBEDDED_MAPPING_RESULTS.md)
+For embedded single-byte mapping tables, `Decoder::row()` and whole-image decoding return the mapped unsigned samples. `Decoder::scan_mapping_selector(scan_index, slot)` reads the SOS selector in scan component order. `Decoder::current_row_mapping_selector()` reads the selector of the last delivered row. APPn, COM, LSE1, embedded mapping segments and supported DRI share the cumulative `max_metadata_bytes` wire budget. The preset segments emitted by the encoder also charge this limit. The SDK exposes `scan.mappingSelectors` and `rowMeta.mappingSelector` when a table is used. Native JSON inspection reports `mappingSelectors`. Native and workbench Netpbm exports use MAXVAL 255 for mapped rows; NEAR continues to describe reconstructed indices in the coding domain. [Embedded mapping scope](EMBEDDED_MAPPING_RESULTS.md)
+
+Pass `mappings~ : Array[ScanMappings]` to `Encoder::new_scans` or `encode_scans`. Each config corresponds to a scan and holds `definitions : Array[MappingDefinition]` plus `selectors : Array[Int32]` in SOS component order. Provide immutable `Bytes` indexed from 0 to the active MAXVAL. An empty selector array selects identity, and a zero skips mapping for that component. Earlier tables can be reused or replaced. The encoder receives indices for selected components. It writes the tables incrementally under output backpressure. The default budget remains 1 MiB. A caller with a smaller budget should include the emitted full LSE1, LSE2 and LSE3 segment sizes.
+
+```moonbit
+let mappings : Array[@jls.ScanMappings] = [
+  { selectors: [7], definitions: [{ id: 7, entries: b"\xc9\xd4\xdf\xea" }] },
+]
+// For a P2 4×1 frame and its one ILV=0 scan.
+let coded = @jls.encode_scans(frame, scans, [0, 3, 1, 2], mappings~)
+let (_, pixels) = @jls.decode(coded)
+assert_eq(pixels, [201, 234, 212, 223])
+```
+
+The Native raw CLI uses `--mapping-selectors` and repeatable `--scan-table`. For a one-scan P2 file containing the four indices as bytes, use `moonjls encode-planar 4 1 2 1 0 indices.raw mapped.jls --mapping-selectors 7 --scan-table 0,7,table.bin`. The table file contains four bytes in index order.
 
 ### Native CLI (`cmd/moonjls`)
 

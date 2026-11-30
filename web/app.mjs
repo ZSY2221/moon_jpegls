@@ -30,7 +30,7 @@ const setHidden = (id, hidden) => {
 
 const presetFields = ['t1', 't2', 't3', 'reset'];
 const encodeControls = new Set(['near', 'point-transform', ...presetFields.map((field) => `preset-${field}`)]);
-const controls = ['example', 'sample-rgb8', 'sample-multi16', 'sample-sampling', 'file', 'interleave', 'decode-sample-format', 'backend', 'chunk', 'sink', ...encodeControls];
+const controls = ['example', 'sample-rgb8', 'sample-multi16', 'sample-sampling', 'sample-mapping', 'file', 'interleave', 'decode-sample-format', 'backend', 'chunk', 'sink', ...encodeControls];
 const measures = ['frame', 'raw-size', 'encoded', 'ratio', 'error', 'latency', 'first-canvas', 'workspace', 'queues', 'host-conv-buffer', 'preview-buffer'];
 const isJls = (file) => /\.jls$/i.test(file?.name ?? '');
 const isPpm = (file) => /\.ppm$/i.test(file?.name ?? '');
@@ -382,8 +382,10 @@ function renderIdentity() {
 
   setText('selected', name);
   setText('source-name', name);
+  const mapping = source?.moonjlsMeta?.mappingInput;
   const specLabel = !source ? translate('noSourceSpec')
-    : (decodeOnly ? 'JLS' : ((isPpm(source) || sourcePgm?.header?.magic === 'P6') ? 'PPM' : 'PGM'));
+    : (mapping ? 'JLS · LSE2 · Tmi 7' : decodeOnly ? 'JLS'
+      : ((isPpm(source) || sourcePgm?.header?.magic === 'P6') ? 'PPM' : 'PGM'));
   setText('source-spec', specLabel);
   setText('task-id', presented ? `#${presented.id}` : '—');
   const compCount = compCountOf(frame);
@@ -1147,6 +1149,36 @@ for (const [id, { name, ...meta }] of Object.entries(builtInSamples)) {
     }
   });
 }
+
+get('sample-mapping').addEventListener('click', async () => {
+  const selection = ++sourceSelection;
+  const backend = get('backend').value;
+  const indices = [0, 3, 1, 2];
+  const entries = [201, 212, 223, 234];
+  const frame = { width: 4, height: 1, bits: 2, near: 0, scans: [
+    { componentId: 1, mappings: { selectors: [7], definitions: [{ id: 7, entries }] } },
+  ] };
+  const parts = [];
+  let input = Uint16Array.from(indices);
+  try {
+    await startWorker({
+      mode: 'encode', backend, frame, inputChunkSize: 4, outputChunkSize: 7,
+      read() {
+        const next = input;
+        input = null;
+        return next;
+      },
+      onEvent(event) { if (event.type === 'bytes') parts.push(event.chunk); },
+    }).result;
+    if (selection !== sourceSelection || active) return;
+    const file = new File(parts, 'indexed-mapping.jls', { type: 'image/jls' });
+    file.moonjlsMeta = { mappingInput: { kind: 'workbench-mapping-sample', backend, indices, tableId: 7, entries } };
+    get('file').value = '';
+    setSource(file);
+  } catch {
+    if (selection === sourceSelection && !active) transition('failed', 'sampleUnavailable');
+  }
+});
 
 let dragDepth = 0;
 const setDropActive = (on) => setAttr('workspace-view', 'data-drop-active', on ? 'true' : 'false');

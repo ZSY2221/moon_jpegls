@@ -156,6 +156,9 @@ pub struct EncodeBuilder {
   budget : @jls.Limits
   components : Array[@jls.ComponentSpec]
   scans : Array[@jls.MultiScanSpec]
+  selectors : Array[Array[Int32]]
+  definitions : Array[Array[(Int32, FixedArray[Byte])]]
+  mut mapping_budget : Int32
 }
 
 ///|
@@ -171,15 +174,19 @@ pub fn encoder_builder_new(
   max_pixels : Int32,
   max_metadata : Int32,
 ) -> EncodeBuilder {
+  let budget = limits(max_width, max_height, max_pixels, max_metadata)
   {
     width,
     height,
     bits,
     input_capacity,
     output_capacity,
-    budget: limits(max_width, max_height, max_pixels, max_metadata),
+    budget,
     components: [],
     scans: [],
+    selectors: [],
+    definitions: [],
+    mapping_budget: budget.max_metadata_bytes,
   }
 }
 
@@ -206,6 +213,8 @@ pub fn encoder_builder_scan(
   t3 : Int32,
   reset : Int32,
 ) -> Unit {
+  builder.selectors.push([])
+  builder.definitions.push([])
   builder.scans.push({
     component_ids: [component_id],
     interleave: 0,
@@ -228,6 +237,8 @@ pub fn encoder_builder_scan_begin(
   t3 : Int32,
   reset : Int32,
 ) -> Unit {
+  builder.selectors.push([])
+  builder.definitions.push([])
   builder.scans.push({
     component_ids: [],
     interleave,
@@ -250,6 +261,41 @@ pub fn encoder_builder_scan_component(
 }
 
 ///|
+#export_name("encoder_builder_mapping_selector")
+pub fn encoder_builder_mapping_selector(builder : EncodeBuilder, tid : Int32) -> Unit {
+  builder.selectors[builder.scans.length() - 1].push(tid)
+}
+
+///|
+#export_name("encoder_builder_mapping_begin")
+pub fn encoder_builder_mapping_begin(
+  builder : EncodeBuilder,
+  tid : Int32,
+  count : Int32,
+) -> Bool {
+  let scan = builder.scans.length() - 1
+  guard scan >= 0 && count >= 1 && count <= 65536 && tid >= 1 && tid <= 255 else {
+    return false
+  }
+  let cost = count + (if count > 65530 { 14 } else { 7 })
+  guard cost <= builder.mapping_budget else { return false }
+  builder.mapping_budget -= cost
+  builder.definitions[scan].push((tid, FixedArray::make(count, b'\x00')))
+  true
+}
+
+///|
+#export_name("encoder_builder_mapping_entry")
+pub fn encoder_builder_mapping_entry(
+  builder : EncodeBuilder,
+  index : Int32,
+  entry : Int32,
+) -> Unit {
+  let definitions = builder.definitions[builder.scans.length() - 1]
+  definitions[definitions.length() - 1].1[index] = entry.to_byte()
+}
+
+///|
 #export_name("encoder_builder_build")
 pub fn encoder_builder_build(builder : EncodeBuilder) -> EncodePort {
   let frame : @jls.FrameInfo = {
@@ -259,10 +305,23 @@ pub fn encoder_builder_build(builder : EncodeBuilder) -> EncodePort {
     components: builder.components,
   }
   try {
+    let mappings : Array[@jls.ScanMappings] = []
+    if builder.definitions.any(tables => !tables.is_empty()) ||
+      builder.selectors.any(selectors => !selectors.is_empty()) {
+      for i in 0..<builder.scans.length() {
+        let definitions : Array[@jls.MappingDefinition] = []
+        for definition in builder.definitions[i] {
+          let (id, entries) = definition
+          definitions.push({ id, entries: Bytes::makei(entries.length(), j => entries[j]) })
+        }
+        mappings.push({ definitions, selectors: builder.selectors[i] })
+      }
+    }
     let codec = @jls.Encoder::new_scans(
       frame,
       builder.scans,
       builder.budget,
+      mappings~,
     )
     {
       codec: Some(codec),

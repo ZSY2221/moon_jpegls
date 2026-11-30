@@ -343,7 +343,7 @@ test "ILV=2 run interruption and zero-gradient regular context match independent
     }
     let header = BitWriter::with_capacity(64)
     header.frame_header(frame)
-    header.scan_header(ids, 0, 2, 0)
+    header.scan_header(ids, [], 0, 2, 0)
     let expected = Bytes::makei(header.end, i => header.pending[i]) +
       entropy +
       b"\xff\xd9"

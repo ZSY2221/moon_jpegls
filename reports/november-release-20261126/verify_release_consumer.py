@@ -187,7 +187,7 @@ def run(args, temporary, report):
                    "--frozen", "--target", "native", "."],
     )
     assert results["native"] == results["js"] == results["wasm-gc"]
-    assert len(results["native"].splitlines()) == 7
+    assert len(results["native"].splitlines()) == args.expect_lines
 
 
 def main():
@@ -199,6 +199,7 @@ def main():
     parser.add_argument("--wsl-moon", default="/root/.moon/bin/moon")
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--consumer", default=Path(__file__).with_name("release_consumer.mbt"), type=Path)
+    parser.add_argument("--expect-lines", default=7, type=int)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     report = {"module": MODULE, "version": args.version, "mode": args.mode, "commands": []}

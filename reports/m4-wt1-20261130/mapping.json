@@ -1,0 +1,359 @@
+{
+  "status": "passed",
+  "backends": [
+    "js",
+    "wasm-gc",
+    "native"
+  ],
+  "chunks": [
+    1,
+    7,
+    4096
+  ],
+  "cases": [
+    {
+      "name": "P2 mapped above MAXVAL",
+      "sha256": "fe78a55aece2854a06b9a28d088f6cfe8fc630e135759026e80508c887d13cfc",
+      "reconstructed": [
+        201,
+        234,
+        212,
+        223
+      ]
+    },
+    {
+      "name": "P16 continuation",
+      "sha256": "470f3b821aea0990b763f90f82599f677eb291290640c08413e90affc45a61af",
+      "reconstructed": [
+        201,
+        190,
+        132,
+        113,
+        124,
+        135,
+        146
+      ]
+    },
+    {
+      "name": "P16 continuation with fill",
+      "sha256": "ab951ad0561f928715252a85de30226bf091a8f11b18ccf1d33f476f7b5d2ffc",
+      "reconstructed": [
+        201,
+        190,
+        132,
+        113,
+        124,
+        135,
+        146
+      ]
+    },
+    {
+      "name": "reuse across scans",
+      "sha256": "d68b3d6ccce368695777fa47f29192853b03273104de830cd4729ca63ce9a377",
+      "reconstructed": [
+        201,
+        234,
+        212,
+        223,
+        201,
+        234,
+        212,
+        223
+      ]
+    },
+    {
+      "name": "replace across scans",
+      "sha256": "b9c8dae5ca1cec4ae01eeac2cfca55ad99495a04822a5142a62e24935c5a25f3",
+      "reconstructed": [
+        201,
+        234,
+        212,
+        223,
+        39,
+        6,
+        28,
+        17
+      ]
+    },
+    {
+      "name": "per-component selectors in ILV2",
+      "sha256": "e1c08ec0c778892b30ebf498b951051bf931d9ab1a70c7e6e9c57f72286ae1c0",
+      "reconstructed": [
+        201,
+        0
+      ]
+    },
+    {
+      "name": "pre-frame table with explicit MAXVAL",
+      "sha256": "36fee0613d2df848b96929a752a81c61db0b32f7ab69d8309ad0c5702ab88c39",
+      "reconstructed": [
+        241
+      ]
+    },
+    {
+      "name": "unreferenced two-byte table",
+      "sha256": "dcccc8e18e5e8c93e98def7095dc8f176079fe9cb2af1c4c750f3ced3c5b7542",
+      "reconstructed": [
+        0,
+        3,
+        1,
+        2
+      ]
+    }
+  ],
+  "malformed": [
+    {
+      "name": "external table required",
+      "sha256": "bfd64659d5dbd97bd8a02887fcaf852e37f709f693879d6c02551575e3bd10e9",
+      "code": "UnsupportedFeature"
+    },
+    {
+      "name": "unsupported opaque width",
+      "sha256": "60aaa3ce520ce2be3674eea24b955e511dc4df6c1acad6fe2ea644e9049aa1fe",
+      "code": "UnsupportedFeature"
+    },
+    {
+      "name": "nonzero Pt",
+      "sha256": "e1ea924a196deffd029f61fc610ddc574ae533672457dda38399ebd462582bcd",
+      "code": "InvalidData"
+    },
+    {
+      "name": "too few entries",
+      "sha256": "36e477daef6c78520917e7a0904895b946d6d141b74ce9553502c6cca0145b13",
+      "code": "InvalidData"
+    },
+    {
+      "name": "too many entries",
+      "sha256": "c4fe44b5a59c4fd82f9d438e5b275df7ac3ff932010c15e561e627e8ed7c3a9e",
+      "code": "InvalidData"
+    },
+    {
+      "name": "missing continuation",
+      "sha256": "1af36457da4d17301a3660300ace251cda8ebf8a1d01a1dfca0d1cdfe91148f9",
+      "code": "InvalidData"
+    },
+    {
+      "name": "orphan continuation",
+      "sha256": "1e9e722b9000b7c1a529b728e9b440b14c9ce61d908d7591f38e7144701e562e",
+      "code": "InvalidData"
+    },
+    {
+      "name": "wrong continuation TID",
+      "sha256": "ef7c52889eaf1f98b5f50e3dfd5ecad490bdabadf02dd7457e7ba795f06b857f",
+      "code": "InvalidData"
+    },
+    {
+      "name": "wrong continuation Wt",
+      "sha256": "e357c579b4bf5a004cbb7c7eed452429465ab3b9191d408b80d234bd9b249f56",
+      "code": "InvalidData"
+    },
+    {
+      "name": "interrupted continuation",
+      "sha256": "16556617c3fe64c474a1f24ff11b61db87b38c88ce964f75c2f4c6eeb699fc61",
+      "code": "InvalidData"
+    },
+    {
+      "name": "short initial segment",
+      "sha256": "021487a2d5fccf8f8d10fbb1d2f0eea83fd92203081946423feee9f5b71b19fa",
+      "code": "InvalidData"
+    },
+    {
+      "name": "truncated continuation",
+      "sha256": "98dd7ce39fdbfbaadf416af8d6e8f27f89eb5f96c6add2d4fc0f2620101a0e51",
+      "code": "Truncated"
+    },
+    {
+      "name": "late trailing byte",
+      "sha256": "f54b508ea6ab5b73e002a0ad20d2bf573812f7171c6c439350b1887f2e1b651c",
+      "code": "TrailingData"
+    }
+  ],
+  "mappingBudgetBytes": 65550,
+  "encodeBudgetIncludingLse1Bytes": 65565,
+  "encode": [
+    {
+      "name": "CharLS P2",
+      "inputIndices": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "sha256": "fe78a55aece2854a06b9a28d088f6cfe8fc630e135759026e80508c887d13cfc",
+      "reconstructed": [
+        201,
+        234,
+        212,
+        223
+      ],
+      "liveCharlsIndexedDecode": "passed"
+    },
+    {
+      "name": "CharLS full P16 continued table",
+      "inputIndices": [
+        0,
+        65535,
+        17,
+        65528,
+        65529,
+        65530,
+        65531
+      ],
+      "sha256": "7124b84407f1cd0009498ad00b733c7a7d8732776853f4488a942911d2b23168",
+      "reconstructed": [
+        201,
+        190,
+        132,
+        113,
+        124,
+        135,
+        146
+      ],
+      "liveCharlsIndexedDecode": "passed"
+    },
+    {
+      "name": "HP custom MAXVAL 65531 continued table",
+      "inputIndices": [
+        0,
+        65531,
+        17,
+        65528,
+        65529,
+        65530,
+        65531
+      ],
+      "sha256": "9498c89b7c0c6b69cf57604b71e4a2773e98bd0feef9a0d396f24aeec25c1e86",
+      "reconstructed": [
+        201,
+        146,
+        132,
+        113,
+        124,
+        135,
+        146
+      ],
+      "liveCharlsIndexedDecode": "not_used"
+    },
+    {
+      "name": "Independent baseline index scans with inherited table",
+      "inputIndices": [
+        0,
+        3,
+        1,
+        2,
+        0,
+        3,
+        1,
+        2
+      ],
+      "sha256": "d68b3d6ccce368695777fa47f29192853b03273104de830cd4729ca63ce9a377",
+      "reconstructed": [
+        201,
+        234,
+        212,
+        223,
+        201,
+        234,
+        212,
+        223
+      ],
+      "liveCharlsIndexedDecode": "not_used"
+    },
+    {
+      "name": "Independent baseline index scans with table replaced",
+      "inputIndices": [
+        0,
+        3,
+        1,
+        2,
+        0,
+        3,
+        1,
+        2
+      ],
+      "sha256": "b9c8dae5ca1cec4ae01eeac2cfca55ad99495a04822a5142a62e24935c5a25f3",
+      "reconstructed": [
+        201,
+        234,
+        212,
+        223,
+        39,
+        6,
+        28,
+        17
+      ],
+      "liveCharlsIndexedDecode": "not_used"
+    },
+    {
+      "name": "Joint single-pixel run with a mapped component",
+      "inputIndices": [
+        0,
+        0
+      ],
+      "sha256": "e1c08ec0c778892b30ebf498b951051bf931d9ab1a70c7e6e9c57f72286ae1c0",
+      "reconstructed": [
+        201,
+        0
+      ],
+      "liveCharlsIndexedDecode": "not_used"
+    },
+    {
+      "name": "Annex H indices with duplicate output bytes",
+      "inputIndices": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "sha256": "ba0bc21b36b301d6bc970df8f493f49fcce82ab0f097ac0300480cdda94d0d29",
+      "reconstructed": [
+        255,
+        255,
+        89,
+        89,
+        89,
+        89,
+        89,
+        89,
+        0,
+        0,
+        0,
+        0
+      ],
+      "liveCharlsIndexedDecode": "passed"
+    },
+    {
+      "name": "CharLS NEAR=3 index reconstruction",
+      "inputIndices": [
+        0,
+        3,
+        14,
+        31,
+        100,
+        199,
+        247,
+        255
+      ],
+      "sha256": "11289a75e11519716448c4e4bed104281fc3f7146d8179427b91f84f3ecd303a",
+      "reconstructed": [
+        201,
+        201,
+        99,
+        253,
+        255,
+        53,
+        91,
+        190
+      ],
+      "liveCharlsIndexedDecode": "passed"
+    }
+  ]
+}
