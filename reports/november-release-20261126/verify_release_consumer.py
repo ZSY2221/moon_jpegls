@@ -31,15 +31,17 @@ def request(url):
     curl = shutil.which("curl.exe") or shutil.which("curl")
     if curl is None:
         raise RuntimeError("curl is required for the anonymous registry and archive check")
-    result = subprocess.run(
-        [curl, "--location", "--silent", "--show-error", "--fail", "--retry", "2",
-         "--max-time", "30", "--write-out", "\n%{http_code}", url],
-        capture_output=True, timeout=100,
-    )
-    if result.returncode:
-        raise RuntimeError(f"Anonymous HTTPS request failed: {result.stderr.decode(errors='replace')}")
-    data, status = result.stdout.rsplit(b"\n", 1)
-    return int(status), data
+    with TemporaryDirectory(prefix="moonjls-registry-http-") as directory:
+        body = Path(directory) / "response"
+        result = subprocess.run(
+            [curl, "--location", "--silent", "--show-error", "--fail", "--retry", "2",
+             "--retry-all-errors", "--max-time", "30", "--output", str(body),
+             "--write-out", "%{http_code}", url],
+            capture_output=True, timeout=100,
+        )
+        if result.returncode:
+            raise RuntimeError(f"Anonymous HTTPS request failed: {result.stderr.decode(errors='replace')}")
+        return int(result.stdout), body.read_bytes()
 
 
 @contextmanager
@@ -187,7 +189,7 @@ def run(args, temporary, report):
                    "--frozen", "--target", "native", "."],
     )
     assert results["native"] == results["js"] == results["wasm-gc"]
-    assert len(results["native"].splitlines()) == 7
+    assert len(results["native"].splitlines()) == args.expect_lines
 
 
 def main():
@@ -199,6 +201,7 @@ def main():
     parser.add_argument("--wsl-moon", default="/root/.moon/bin/moon")
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--consumer", default=Path(__file__).with_name("release_consumer.mbt"), type=Path)
+    parser.add_argument("--expect-lines", default=7, type=int)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     report = {"module": MODULE, "version": args.version, "mode": args.mode, "commands": []}

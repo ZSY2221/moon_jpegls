@@ -309,3 +309,76 @@ test "high NEAR streams and out-of-range arguments preserve error categories" {
     }
   }
 }
+
+// T.87 C.2.1/D.3 and T.81 B.2.4 permit table and miscellaneous segments before SOS.
+///|
+test "valid preset and zero restart metadata share one bounded budget" {
+  let frame : Frame = { width: 1, height: 1, bits: 8, near: 0, }
+  let coded = encode(frame, [0])
+  let prefix = coded[:15].to_owned()
+  let suffix = coded[15:].to_owned()
+  let lse = b"\xff\xf8\x00\x0d\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+  let dri = b"\xff\xdd\x00\x04\x00\x00"
+  let limits : Limits = {
+    ..Limits::default(),
+    max_metadata_bytes: lse.length() + dri.length(),
+  }
+  for segments in [lse, lse + dri] {
+    let input = prefix + segments + suffix
+    for chunk in [1, 7, 4096] {
+      let decoder = Decoder::new(limits)
+      let mut offset = 0
+      let mut rows = 0
+      while true {
+        let amount = chunk.min(input.length() - offset)
+        let step = decoder.step(input, offset, amount, amount == 0)
+        offset += step.consumed
+        match step.status {
+          Done => break
+          RowReady => {
+            assert_eq(decoder.row()[0], 0)
+            rows += 1
+          }
+          NeedInput => ()
+          _ => fail("valid exact-budget marker sequence")
+        }
+      }
+      assert_eq(offset, input.length())
+      assert_eq(rows, 1)
+      assert_eq(decoder.marker_count(), if segments == lse { 5 } else { 6 })
+    }
+  }
+  for over in [lse, dri] {
+    let admitted = prefix + lse + dri
+    let input = admitted + over + suffix
+    for chunk in [1, 7, 4096] {
+      let decoder = Decoder::new(limits)
+      let mut offset = 0
+      while true {
+        let amount = chunk.min(input.length() - offset)
+        let step = decoder.step(input, offset, amount, amount == 0)
+        offset += step.consumed
+        match step.status {
+          NeedInput => ()
+          Failed(ResourceLimit(_)) => break
+          _ => fail("over-budget marker must fail before any row")
+        }
+      }
+      assert_eq(offset, admitted.length() + over.length())
+      assert_eq(decoder.marker_count(), 4)
+      assert_true(decoder.marker_at(4) is None)
+      let sticky = decoder.step(b"", 0, 0, false)
+      assert_eq(sticky.consumed, 0)
+      assert_true(sticky.status is Failed(ResourceLimit(_)))
+    }
+    let decoder = Decoder::new(limits)
+    let truncated = admitted + over[:over.length() - 1].to_owned()
+    assert_eq(decoder.step(truncated, 0, truncated.length(), true).status, Failed(Truncated))
+  }
+  let cancelled = Decoder::new(limits)
+  let staged = prefix + lse + dri[:2].to_owned()
+  assert_eq(cancelled.step(staged, 0, staged.length(), false).status, NeedInput)
+  cancelled.cancel()
+  assert_eq(cancelled.step(suffix, 0, suffix.length(), false).status, Failed(Cancelled))
+  assert_eq(decode(prefix + lse + dri + suffix, limits~).1, [0])
+}

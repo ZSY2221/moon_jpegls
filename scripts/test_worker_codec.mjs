@@ -343,6 +343,63 @@ if (!isMainThread) {
       await assert.rejects(cancelJob.result, { code: 'Cancelled' });
     });
 
+    test(`real ${backend} decoder reuses immutable markers across row events`, async () => {
+      const core = await loadCore({ backend });
+      const coded = (await encodeImage(core, { width: 1, height: 2, bits: 8, near: 0 }, Uint16Array.of(0, 1))).bytes;
+      const pos = 15;
+      const stream = Buffer.concat([coded.subarray(0, pos), Buffer.from('fff8000d0100000000000000000000ffdd00040000', 'hex'), coded.subarray(pos)]);
+      const session = core.createDecoder({ inputChunkSize: stream.length });
+      session.stage(stream);
+      assert.equal(session.step().status, 'RowReady');
+      const first = session.structure;
+      assert.deepEqual(first.markers.map((m) => m.code), [0xd8, 0xf7, 0xf8, 0xdd, 0xda]);
+      assert.equal(first.eoiOffset, -1);
+      assert.equal(session.step().status, 'RowReady');
+      assert.equal(session.structure.markers, first.markers);
+      assert.equal(session.structure.scans[0].rows, 2);
+      assert.equal(session.step().status, 'Done');
+      const final = session.structure;
+      assert.equal(final.eoiOffset, stream.length - 2);
+      assert.equal(final.markers.at(-1).code, 0xd9);
+      assert.equal(final.markers[0], first.markers[0]);
+      assert.equal(first.markers.length, 5);
+    });
+
+    test(`real ${backend} Worker maps explicit coded indices through the encoder and decoder`, { timeout: 10000 }, async () => {
+      const frame = { width: 4, height: 1, bits: 2, near: 0, scans: [
+        { componentId: 1, mappings: { selectors: [7], definitions: [
+          { id: 7, entries: Uint8Array.of(201, 212, 223, 234) },
+        ] } },
+      ] };
+      const indices = Uint16Array.of(0, 3, 1, 2);
+      const parts = [];
+      let offset = 0;
+      const encode = startWorker({
+        mode: 'encode', backend, frame, inputChunkSize: 1, outputChunkSize: 1,
+        read() { return offset === indices.length ? null : indices.slice(offset, ++offset); },
+        onEvent(event) { if (event.type === 'bytes') parts.push(event.chunk); },
+      });
+      assert.equal((await encode.result).stats.outputQueueBytes, 0);
+      assert.deepEqual([...frame.scans[0].mappings.definitions[0].entries], [201, 212, 223, 234]);
+      const coded = Buffer.concat(parts);
+      assert.equal(coded.toString('hex'),
+        'ffd8fff7000b020001000401011100fff80009020701c9d4dfeaffda0008010107000000a780ffd9');
+      const rows = [];
+      const decode = startWorker({
+        mode: 'decode', backend, inputChunkSize: 1, read: readBytes(new Uint8Array(coded)),
+        onEvent(event) {
+          if (event.type === 'row') {
+            assert.equal(event.mappingSelector, 7);
+            rows.push(...event.row);
+          }
+        },
+      });
+      const result = await decode.result;
+      assert.deepEqual(rows, [201, 234, 212, 223]);
+      assert.equal(result.stats.outputQueueBytes, 0);
+      assert.deepEqual(result.structure.scans[0].mappingSelectors, [7]);
+    });
+
     test(`real ${backend} ILV=2 Worker preserves SOS row order through ACK, cancellation, and restart`, { timeout: 15000 }, async () => {
       const ilvFrame = {
         width: 9, height: 4, bits: 16, near: 0,

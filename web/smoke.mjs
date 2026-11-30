@@ -781,6 +781,25 @@ async function verifyEmbeddedMappingWorkbench() {
     assert.equal(report.stages.compare, 'not_run');
     assert.equal(report.stream.strictEoi, true);
   }
+  for (const backend of ['js', 'wasm-gc']) {
+    await select('backend', backend);
+    await click('sample-mapping');
+    await phase('ready');
+    await page.waitForFunction(() => document.querySelector('#source-name').textContent === 'indexed-mapping.jls');
+    await click('run');
+    await phase('complete');
+    const report = JSON.parse(await download('export-report'));
+    assert.equal(report.input.sha256, createHash('sha256').update(fixture).digest('hex'));
+    assert.deepEqual(report.input.provenance, {
+      kind: 'workbench-mapping-sample', backend, indices: [0, 3, 1, 2],
+      tableId: 7, entries: [201, 212, 223, 234],
+    });
+    assert.deepEqual(report.frame.scanParameters[0].mappingSelectors, [7]);
+    assert.equal(report.samples.errorBound, null);
+    assert.equal(report.reference.status, 'not_run');
+    assert.deepEqual(await download('download'), Buffer.concat([Buffer.from('P5\n4 1\n255\n'), Buffer.of(201, 234, 212, 223)]));
+    await capture(`indexed-mapping-${backend}`);
+  }
   console.log(JSON.stringify({ test: 'Embedded map reaches both browser Workers, PGM and reports', reconstructed: [201, 234, 212, 223] }));
 }
 

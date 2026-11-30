@@ -4,14 +4,16 @@
 /// - ILV=1: each component's group of V_i real rows in scan order per MCU.
 ///   Each row has that component's width; the encoder supplies any final padding rows.
 /// - ILV=2: each pixel's samples in scan component order, then the next pixel.
-/// Supply original samples at frame precision. Nonzero Pt is applied before coding.
+/// Supply original samples at frame precision or indices for mapped components.
+/// Nonzero Pt is applied before coding and requires zero mapping selectors.
 pub fn encode_scans(
   frame : FrameInfo,
   scans : Array[MultiScanSpec],
   samples : FixedArray[Int32],
   limits~ : Limits = Limits::default(),
+  mappings~ : Array[ScanMappings] = [],
 ) -> Bytes raise CodecError {
-  let encoder = Encoder::new_scans(frame, scans, limits)
+  let encoder = Encoder::new_scans(frame, scans, limits, mappings~)
   let mut expected = 0L
   for s in scans {
     for cid in s.component_ids {

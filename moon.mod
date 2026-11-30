@@ -1,9 +1,9 @@
 name = "ZSY2221/moon_jpegls"
-version = "0.1.0"
+version = "0.2.0"
 license = "BSD-3-Clause"
 readme = "README.md"
 repository = "https://github.com/ZSY2221/moon_jpegls"
 preferred_target = "wasm-gc"
 supported_targets = "+native+wasm-gc+js"
 keywords = ["jpeg-ls", "streaming", "image", "lossless", "multicomponent"]
-description = "Pure MoonBit streaming JPEG-LS codec with multicomponent interleave, sampling, point transforms and embedded one-byte mapping decode"
+description = "Pure MoonBit streaming JPEG-LS codec with multicomponent interleave, sampling, point transforms and embedded one-byte mapping tables"

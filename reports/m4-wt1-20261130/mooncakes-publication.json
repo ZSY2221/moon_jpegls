@@ -1,0 +1,84 @@
+{
+  "version": "0.2.0",
+  "module": "ZSY2221/moon_jpegls",
+  "package_source_sha": "38693dc65a6d5f29c402073d43d4600ab8d8034c",
+  "sdk_delivery_source_sha": "d4124cb00df64071a8285cef084770415ba78f04",
+  "packageIdentity": {
+    "sha256": "8bf39d59a22a8c0305b1f84e563a0e0a85c059296b743a092b8a904cbdc7538a",
+    "bytes": 627951,
+    "entries": 219,
+    "fileSha256": {
+      "LICENSE": "f2795ebf2c29aa0fdf90c747b9a32f7542c0af75f857c193afe826bf607d079f",
+      "THIRD_PARTY_NOTICES": "91efd4885204f54620c7e9d6d32aa232a24886ba3681ef573f5e29e65aa6300b",
+      "core/bits.mbt": "2ec9f857a1f880a4bc49db382e7d35eb276dfa37eece6659c202624fcc79b8f0",
+      "core/decoder.mbt": "6319cfc5ee7f7be70052375a83c0e93ed833bdbf38ad6ba7fd388ef8cc181f18",
+      "core/encoder.mbt": "c61300844a4156ea26c45e2381fb1e0f5cdb4e0e94392402f7f769d5dab0476f",
+      "core/image.mbt": "312326573cd3227fec8184d6f4c18ea5b3fcc3fed9cd213542035c17dbdf0e04",
+      "core/interleave_wbtest.mbt": "9f2b9f603074bf48405d48d39e13220c934dc5e0239d483d243f98e54c1ab9f0",
+      "core/mapping_wbtest.mbt": "470289849e09f2f4b6a29961cd5f2015e9505cd1a0ccddb338bf0f1a4a18e628",
+      "core/markers.mbt": "2829b02a3d28d6c98e4b9e8554842c7b769472545e1b8fc311a67fa41c232edd",
+      "core/model.mbt": "1e3674e7dd9a2780d00f4b9b177eb41cd971c8817b43d82660515adc1654c1f6",
+      "core/moon.pkg": "238a4021de06b0055fd9908aa81b24770b692b0a685c07e4b82fee4afed66634",
+      "core/multiscan_wbtest.mbt": "f2dbd7c3722cdc88720a79e242a41a43aa71f492a2f468f216ab4a5b165a804d",
+      "core/parameters.mbt": "424c92622c7ee54ff7bc5ebb555a492b4ec201f55f574a8a38bb90d236e50bbc",
+      "core/point_transform_wbtest.mbt": "2598f77f68e6889ceda4499653112a7a4152bfe4fec09e82f4aa41b6c957f152",
+      "core/preset_wbtest.mbt": "eb125b56480a4104acc83fe58a3db8b9fd8f7858e0e0c7a9c1038ca3c5cd5826",
+      "core/stream_wbtest.mbt": "83191649b5af36c75b9c6c211a593d6f8db281c27afb8c6d783be2a59fae2f81",
+      "core/workspace_wbtest.mbt": "ecba57bbed9b9494027fa7b9243eae543dee8eeff411fad97f69d2cdbceab844",
+      "moon.mod": "66c37c12bb9f75887d2d17e5547b47905e8cab0ebbd6a69e7bb9349745d659c0"
+    }
+  },
+  "consumerSourceSha256": "be6ee454513f37a805d95c1f320386e05d1d55651cf9c82e53d7f4f2166f7434",
+  "registry": {
+    "metadataUrl": "https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.2.0",
+    "metadataStatus": 200,
+    "downloadUrl": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.2.0.zip",
+    "downloadStatus": 200,
+    "archiveSha256": "8bf39d59a22a8c0305b1f84e563a0e0a85c059296b743a092b8a904cbdc7538a"
+  },
+  "publication": {
+    "command": "moon publish --frozen",
+    "dryRunHttpStatus": 202,
+    "httpStatus": 200,
+    "exitCode": 0
+  },
+  "offline": {
+    "verdict": "passed",
+    "registryMode": "offline-candidate-loopback",
+    "backends": {
+      "js": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\n",
+      "wasm-gc": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\n",
+      "native": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\n"
+    }
+  },
+  "online": {
+    "verdict": "passed",
+    "registryMode": "public",
+    "isolation": {
+      "freshDirectory": true,
+      "cacheDisabled": true,
+      "onlyPublishedCoordinate": true,
+      "sameFreshInstallForAllThreeTargets": true,
+      "workspaceOverrides": false
+    },
+    "commands": [
+      "moon add ZSY2221/moon_jpegls@0.2.0",
+      "moon run --release --frozen --target TARGET ."
+    ],
+    "backends": {
+      "js": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\n",
+      "wasm-gc": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\n",
+      "native": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\n"
+    }
+  },
+  "failedVerificationAttempts": [
+    {
+      "phase": "anonymous metadata query",
+      "result": "TLS handshake failure"
+    },
+    {
+      "phase": "anonymous artifact identity",
+      "result": "checksum assertion before HTTP body and status were captured in separate files"
+    }
+  ]
+}

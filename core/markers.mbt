@@ -17,9 +17,6 @@ priv struct MappingTable {
 }
 
 ///|
-let mapping_payload_limit : Int32 = 65530
-
-///|
 priv struct HeaderParser {
   limits : Limits
   segment : FixedArray[Byte]
@@ -27,7 +24,7 @@ priv struct HeaderParser {
   mut marker : Int32
   mut length : Int32
   mut index : Int32
-  mut skipped : Int32
+  mut metadata_bytes : Int32
   mut width : Int32
   mut height : Int32
   mut bits : Int32
@@ -59,7 +56,7 @@ fn HeaderParser::new(limits : Limits) -> HeaderParser {
     marker: 0,
     length: 0,
     index: 0,
-    skipped: 0,
+    metadata_bytes: 0,
     width: 0,
     height: 0,
     bits: 0,
@@ -148,6 +145,15 @@ fn is_metadata(code : Int32) -> Bool {
 }
 
 ///|
+fn HeaderParser::charge_metadata(self : HeaderParser) -> Unit raise CodecError {
+  let cost = self.length + 4
+  guard cost <= self.limits.max_metadata_bytes - self.metadata_bytes else {
+    raise ResourceLimit("metadata segment budget")
+  }
+  self.metadata_bytes += cost
+}
+
+///|
 fn HeaderParser::frame_segment(self : HeaderParser) -> Unit raise CodecError {
   guard self.bits == 0 else { raise InvalidData("duplicate SOF55") }
   let count = self.at(5)
@@ -198,6 +204,7 @@ fn HeaderParser::preset_segment(self : HeaderParser) -> Unit raise CodecError {
   match self.at(0) {
     1 => {
       guard self.length == 11 else { raise InvalidData("LSE preset length") }
+      self.charge_metadata()
       // An ID=1 segment replaces the raw values, including zeros, preserving default semantics across scans.
       for index in 0..<5 {
         self.preset[index] = self.word(1 + 2 * index)
@@ -256,11 +263,7 @@ fn HeaderParser::start_mapping(
   guard entries <= 65536 - table.entries else {
     raise InvalidData("too many mapping table entries")
   }
-  let cost = self.length + 4
-  guard cost <= self.limits.max_metadata_bytes - self.skipped else {
-    raise ResourceLimit("metadata and mapping table budget")
-  }
-  self.skipped += cost
+  self.charge_metadata()
   if kind == 2 {
     if previous is Some(old) && old.width == 1 {
       self.mapping_bytes -= old.entries
@@ -435,6 +438,7 @@ fn HeaderParser::finish_segment(
         nonzero = nonzero || self.at(index) != 0
       }
       guard !nonzero else { raise UnsupportedFeature("restart interval") }
+      self.charge_metadata()
       let scan_hint = if self.bits == 0 { -1 } else { self.scan_count }
       self.record_marker(0xDD, self.marker_offset, self.length + 4, scan_hint, interval)
     }
@@ -510,11 +514,7 @@ fn HeaderParser::accept(
         raise InvalidData("segment length below 2")
       }
       if is_metadata(self.marker) {
-        let cost = self.length + 4
-        guard cost <= self.limits.max_metadata_bytes - self.skipped else {
-          raise ResourceLimit("metadata skip budget")
-        }
-        self.skipped += cost
+        self.charge_metadata()
       } else {
         let valid = match self.marker {
           0xF7 => self.length >= 9 && self.length <= 771

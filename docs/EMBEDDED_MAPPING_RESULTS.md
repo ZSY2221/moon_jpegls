@@ -2,6 +2,14 @@
 
 以已发布的 Pt 版本 `caf99016798e1e4aa23f12426df2266278401825` 为基础，验证 JPEG-LS 交换格式中内嵌的单字节映射表。能力清单将整个映射功能列为 `partially_supported`。
 
+## Wt=1 双向增量（2026-11-30）
+
+编码明确接收索引、映射表字节和每扫描的 SOS 选择器。重复映射值保持原样。编码器写出规范的 LSE2/LSE3 段，暂停时保留段与表的游标，后续扫描可以复用或替换表。Normative checks use [T.87 §7, C.2.3, C.2.4.1.2–3 and Annex H](https://www.itu.int/rec/T-REC-T.87-199806-I/en).
+
+Native、JS、Wasm GC 各通过 8 条编码向量、8 条既有解码向量和 13 条反例。编码输出以 1、7、4096 B 切分并核对完整码流。四条单扫描向量另将实际候选码流的 Tmi 置零、移去 LSE2/LSE3，以实时 CharLS Wasm 0.10.0 解码索引，再独立查表核对重建。带 NEAR=3 的 P8 用例由该参考生成预期索引流。65,532 项自定义 MAXVAL=65,531 向量采用 HP 1.00 和独立 Python 一致的固定索引熵段。CharLS 在该自定义 MAXVAL 上生成不同的索引。跨扫描同 TID 重定义以独立索引流与规范标记的组合核对。固定 CharLS 开发版解码器拒绝重复 TID。
+
+`node scripts/verify_mapping_tables.mjs --native-exe PATH --with-oracle` 复跑并生成结果文件。完整 P16 表的 LSE2/LSE3 计 65,550 B，编码器还固定写 15 B LSE1，预算边界因此为 65,565 B。[逐条哈希](../reports/m4-wt1-20261130/mapping.json) · [API](API.md)
+
 ## 编解码语义
 
 - T.87 §7 在预测解码完成后使用重建索引 `Rx` 查表。分量预测行与熵状态保留索引，流式输出只转换有效行。

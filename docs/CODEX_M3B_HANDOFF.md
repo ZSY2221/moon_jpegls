@@ -140,3 +140,12 @@ node scripts/validate_annex_e.mjs --fixtures .tools/annex-e-ci --native-exe $nat
 - 核对六个 Git 工作树，活动分支从公开的 `58c10b0fdbb0e23dec301dba06bfa943359cd3de` 开始。当前编码与解码核心已公开。原目录保留早期性能实验和本地材料，未纳入候选，二进制 Git 补丁及草稿在本机忽略目录内保全。
 - 新增已核验的构建和源码入口，修正浏览器 16 位平面、SDK CLI 原始输出及直接保存文件名的报告字段。Gray16 示例对 65,540 显式返回 `UnsupportedFeature`，公开核心仍交付精确整数。
 - 受测产品和包来源均为 `e32c9161b4679656aa1aba7f01374150a1a9951a`。正式 Mooncakes `0.1.0` 的匿名查询、归档、全新在线安装与 Native、JS、Wasm GC 消费通过。本轮证据提交更新材料和独立复跑器。交付提交及 Pages 对应由实际 PR 合并与部署核对。[PR #5](https://github.com/ZSY2221/moon_jpegls/pull/5) · [发布对应表](MOONCAKES_RELEASE.md) · [复审事实清单](../submission/2026-11/FACTS_FOR_APPLICANT.md)
+
+
+## 2026-11-30 标记预算和 Wt=1 编码
+
+从 `44ac59e1d4db4431ba358a071692b904b9b2e99e` 建立独立分支 `codex/m4-wt1-resource-20261130`。原工作树历史改动保留。资源修复 `f710ea6` 将 LSE1 和 DRI=0 纳入既有累计预算，SDK 在 `d4124cb` 复用行间不变的标记快照。核心与包源码为 `38693dc65a6d5f29c402073d43d4600ab8d8034c`。[标记探针](../reports/m4-wt1-20261130/marker-budget.json)
+
+内嵌 Wt=1 的默认表、续表、选择器和跨扫描重定义已双向验收，Mooncakes `0.2.0` 从公共注册表全新安装通过。独立参考分开记录标准向量、CharLS 适用索引解码与 HP 自定义 MAXVAL 固定证据。Annex E 仍为 Pt=0 的 12/12。[映射结果](EMBEDDED_MAPPING_RESULTS.md) · [回归](../reports/m4-wt1-20261130/regressions.json) · [PR #6](https://github.com/ZSY2221/moon_jpegls/pull/6) · [版本对应](MOONCAKES_RELEASE.md)
+
+下一项是多字节映射表项的编码字节与重建交付契约，包含条目对齐与 LSE3 边界。其起点为 `MappingDefinition`、`HeaderParser::start_mapping` 和 `scripts/verify_mapping_tables.mjs`。

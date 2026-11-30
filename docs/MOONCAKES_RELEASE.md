@@ -1,5 +1,19 @@
 # Mooncakes 与复审前交付
 
+## 2026-11-30 正式发布
+
+`ZSY2221/moon_jpegls@0.2.0` 已公开。Native、JS、Wasm GC 从全新仓库外项目安装同一版，各通过 8 项公共 API 检查，包括实际生成并核对 40 B 的 Wt=1 码流。离线候选同样通过。注册表与公开归档均返回 HTTP 200，归档为 627,951 B，SHA-256 为 `8bf39d59a22a8c0305b1f84e563a0e0a85c059296b743a092b8a904cbdc7538a`。[匿名版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.2.0) · [归档与新环境消费记录](../reports/m4-wt1-20261130/mooncakes-publication.json)
+
+| 对应项 | 固定版本与复跑 |
+| --- | --- |
+| 受测核心与包源码 | `38693dc65a6d5f29c402073d43d4600ab8d8034c` |
+| SDK 标记快照交付 | `d4124cb00df64071a8285cef084770415ba78f04`。后续差异仅涉及手写 SDK 和测试、证据。核心、MoonBit 桥接、Native 和模块声明相同。浏览器加载 GitHub Pages 构建的 SDK 和生成文件。 |
+| 最终 GitHub 交付及 CI | [PR #6](https://github.com/ZSY2221/moon_jpegls/pull/6) · [main 运行](https://github.com/ZSY2221/moon_jpegls/actions/workflows/verification.yml?query=branch%3Amain) |
+| Pages 构建 | [工作台](https://zsy2221.github.io/moon_jpegls/web/) · [构建标识](https://zsy2221.github.io/moon_jpegls/web/build-info.json) |
+| 回归与验收 | [标记预算和 Wt=1 结果](../reports/m4-wt1-20261130/) |
+
+首次匿名请求遇到 TLS 握手错误，第二次下载的校验断言停止。确认直接下载和候选文件一致后，复跑器分别捕获 HTTP 状态和二进制正文，成功核对归档哈希后调用 `moon add ZSY2221/moon_jpegls@0.2.0`，并在三个目标执行 `moon run --release --frozen`。该消费工程使用公共包核心 API。
+
 ## 2026-11-26 正式发布
 
 `ZSY2221/moon_jpegls@0.1.0` 已由现有 `ZSY2221` 账号正式发布。发布前匿名版本查询为 HTTP 404，`moon publish --frozen` 退出码 0、服务端 200。发布后匿名元数据和公开 ZIP 均返回 200，状态为 PUBLIC。归档为 615,635 B、219 个文件，SHA-256 与预先验收的包一致。

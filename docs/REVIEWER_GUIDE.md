@@ -24,7 +24,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 | M3-A 多分量非交错多扫描与扫描间参数 | [三后端验收](../reports/t87-m3a-20261125/README.md) |
 | M3-B 行交错、样本交错、H/V 采样及边缘 MCU | [官方 12 条逐项证据](CONFORMANCE_RESULTS.md) |
 | 无映射 Pt 与精确 32 位输出 | [独立参考、65,540 样本与复跑](POINT_TRANSFORM_RESULTS.md) |
-| 内嵌 Wt=1 映射表解码 | [LSE2/LSE3、重定义和逐分量选择](EMBEDDED_MAPPING_RESULTS.md) |
+| 内嵌 Wt=1 映射表编解码 | [LSE2/LSE3、重定义和逐分量选择](EMBEDDED_MAPPING_RESULTS.md) |
 
 JS、Wasm GC、Native 实跑 Annex E 12 条的两个方向，所有候选编码与官方码流逐字节一致，解码与本机 HP 1.00 重建逐样本一致。CI 的十条用例即时调用 CharLS Wasm。E.2-7/8 核对官方字节和归档 HP 重建哈希。工作台的原图比较由本次运行执行，兼容视图展示独立参考档案。[报告和重跑入口](CODEX_M3B_HANDOFF.md)
 
@@ -32,5 +32,5 @@ JS、Wasm GC、Native 实跑 Annex E 12 条的两个方向，所有候选编码�
 
 - 三后端执行 MoonBit 核心、黄金流、Native 流式尾部、SDK/Worker、TypeScript 和浏览器检查。官方向量来源、哈希、验收命令与 CI 的实际参考范围由[符合性结果](CONFORMANCE_RESULTS.md)说明。
 - NASA LOLA 用于公开数据实验。固定码流的 1,036,800 个样本已由三后端和 CharLS 重建核对。[LOLA 数据](../tests/fixtures/LUNAR_DATA.md)
-- 12 条 Annex E 均使用 Pt=0。非零 Pt 和内嵌映射各有独立证据。后续分项包括映射编码、多字节表项、外部表与简略格式、重启、DNL 和扩展尺寸，并按 §8 完成完整 Part 1 核验。路线日期为项目内部目标。[范围](SCOPE.md) · [路线](ROADMAP.md)
+- 12 条 Annex E 均使用 Pt=0。非零 Pt 和内嵌映射各有独立证据。后续分项包括多字节映射表项、外部表与简略格式、重启、DNL 和扩展尺寸，并按 §8 完成完整 Part 1 核验。路线日期为项目内部目标。[范围](SCOPE.md) · [路线](ROADMAP.md)
 - [M3-B PR #2](https://github.com/ZSY2221/moon_jpegls/pull/2) · [Pt PR #3](https://github.com/ZSY2221/moon_jpegls/pull/3) · [映射 PR #4](https://github.com/ZSY2221/moon_jpegls/pull/4) · [复审前交付 PR #5](https://github.com/ZSY2221/moon_jpegls/pull/5) · [Mooncakes 0.1.0 在线消费](MOONCAKES_RELEASE.md)

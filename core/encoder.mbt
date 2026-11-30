@@ -3,6 +3,7 @@ priv struct ResolvedScan {
   scan_info : ScanInfo
   params : Parameters
   lse_marker : Preset?
+  mappings : ScanMappings
 }
 
 ///|
@@ -13,6 +14,10 @@ pub struct Encoder {
   priv mut scan : Scan
   priv bits : BitWriter
   priv mut scan_header : Bool
+  priv mut scan_preset_written : Bool
+  priv mut mapping_table : Int32
+  priv mut mapping_offset : Int32
+  priv mut mapping_remaining : Int32
   priv mut trailer : Bool
   priv mut run : Int32
   priv vector : FixedArray[Int32]
@@ -21,11 +26,13 @@ pub struct Encoder {
 }
 
 ///|
-/// Creates a multi-component encoder supporting ILV=0, ILV=1 and ILV=2 scans.
+/// Creates an ILV=0/1/2 encoder. If supplied, mappings align with scans.
+/// Mapped component inputs are coding-domain indices. NEAR applies to these indices.
 pub fn Encoder::new_scans(
   frame_info : FrameInfo,
   scans : Array[MultiScanSpec],
   limits : Limits,
+  mappings~ : Array[ScanMappings] = [],
 ) -> Encoder raise CodecError {
   validate_limits(limits)
   let count = frame_info.components.length()
@@ -53,6 +60,11 @@ pub fn Encoder::new_scans(
   guard scans.length() > 0 else {
     raise InvalidArgument("at least one scan is required")
   }
+  guard mappings.is_empty() || mappings.length() == scans.length() else {
+    raise InvalidArgument("mapping configurations must align with scans")
+  }
+  let active_table_lengths = FixedArray::make(if mappings.is_empty() { 0 } else { 256 }, 0)
+  let mut metadata_budget = limits.max_metadata_bytes
   let seen = Array::make(count, false)
   let mut scanned_count = 0
   let mut max_vector_size = 0
@@ -121,6 +133,46 @@ pub fn Encoder::new_scans(
     } else {
       None
     }
+    if lse_marker is Some(_) {
+      guard metadata_budget >= 15 else {
+        raise ResourceLimit("metadata segment budget")
+      }
+      metadata_budget -= 15
+    }
+    let scan_mappings : ScanMappings = if mappings.is_empty() {
+      { definitions: [], selectors: [] }
+    } else {
+      let supplied = mappings[i]
+      for table in supplied.definitions {
+        let entries = table.entries.length()
+        guard table.id >= 1 && table.id <= 255 && entries >= 1 && entries <= 65536 else {
+          raise InvalidArgument("mapping table id or entry count")
+        }
+        let cost = entries + 7 * ceil_div(entries, mapping_payload_limit)
+        guard cost <= metadata_budget else {
+          raise ResourceLimit("metadata segment budget")
+        }
+        metadata_budget -= cost
+        active_table_lengths[table.id] = entries
+      }
+      guard supplied.selectors.is_empty() || supplied.selectors.length() == ns else {
+        raise InvalidArgument("mapping selectors must align with SOS components")
+      }
+      for tid in supplied.selectors {
+        guard tid >= 0 && tid <= 255 else {
+          raise InvalidArgument("mapping selector must be in 0..255")
+        }
+        if tid != 0 {
+          guard spec.point_transform == 0 else {
+            raise InvalidArgument("point transform requires zero mapping selectors")
+          }
+          guard active_table_lengths[tid] == effective.maxval + 1 else {
+            raise InvalidArgument("mapping selector requires a table with MAXVAL + 1 entries")
+          }
+        }
+      }
+      { definitions: supplied.definitions.copy(), selectors: supplied.selectors.copy() }
+    }
     let scan_info : ScanInfo = {
       scan_index: i,
       component_index: comp_indices[0],
@@ -141,6 +193,7 @@ pub fn Encoder::new_scans(
       scan_info,
       params: Parameters::new(effective, spec.near),
       lse_marker,
+      mappings: scan_mappings,
     })
   }
   guard scanned_count == count else {
@@ -160,6 +213,10 @@ pub fn Encoder::new_scans(
     scan: Scan::new_interleaved(frame_info, first.scan_info, first.params),
     bits,
     scan_header: false,
+    scan_preset_written: false,
+    mapping_table: 0,
+    mapping_offset: 0,
+    mapping_remaining: 0,
     trailer: false,
     run: -1,
     vector: FixedArray::make(max_vector_size, 0),
@@ -495,14 +552,46 @@ pub fn Encoder::step(
         break NeedOutput
       }
       if !self.scan_header {
-        self.scan_header = true
         let cur = self.scans[self.scan_index]
-        if cur.lse_marker is Some(marker_preset) {
-          self.bits.lse1(marker_preset)
+        if !self.scan_preset_written {
+          self.scan_preset_written = true
+          if cur.lse_marker is Some(marker_preset) {
+            self.bits.lse1(marker_preset)
+            if !cur.mappings.definitions.is_empty() {
+              continue
+            }
+          }
         }
+        if self.mapping_table < cur.mappings.definitions.length() {
+          let table = cur.mappings.definitions[self.mapping_table]
+          if self.mapping_remaining == 0 {
+            let count = min(mapping_payload_limit, table.entries.length() - self.mapping_offset)
+            let kind = if self.mapping_offset == 0 { 2 } else { 3 }
+            self.bits.mapping_header(kind, table.id, count)
+            self.mapping_remaining = count
+            continue
+          }
+          if produced == output.length() {
+            break NeedOutput
+          }
+          let count = min(self.mapping_remaining, output.length() - produced)
+          for i in 0..<count {
+            output[produced + i] = table.entries[self.mapping_offset + i]
+          }
+          produced += count
+          self.mapping_offset += count
+          self.mapping_remaining -= count
+          if self.mapping_offset == table.entries.length() {
+            self.mapping_table += 1
+            self.mapping_offset = 0
+          }
+          continue
+        }
+        self.scan_header = true
         let si = cur.scan_info
         self.bits.scan_header(
           si.component_ids,
+          cur.mappings.selectors,
           si.near,
           si.interleave,
           si.point_transform,
@@ -532,6 +621,8 @@ pub fn Encoder::step(
           )
           self.run = -1
           self.scan_header = false
+          self.scan_preset_written = false
+          self.mapping_table = 0
           continue
         }
         guard consumed == length else {
