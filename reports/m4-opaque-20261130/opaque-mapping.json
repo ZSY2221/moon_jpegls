@@ -1,0 +1,140 @@
+{
+  "status": "passed",
+  "backends": [
+    "js",
+    "wasm-gc",
+    "native"
+  ],
+  "chunks": [
+    1,
+    7,
+    4096
+  ],
+  "cases": [
+    {
+      "name": "Annex H.4.5 Wt3",
+      "encodedSha256": "fe257e0f93112d080f7ed158d6e7063d3d63c98ad21831a364b71531f4baacfc",
+      "segments": [
+        17
+      ],
+      "tableHashes": [
+        "668caf0a5325f901d16c2e032fbc8b1ab14a0458aebf9b7b85942027badf0d28"
+      ],
+      "reconstructedSha256": "0006dbbea770ca3850d39cbb06aa663f37f86a2f83d90a3df9423cbf7d3d3ece",
+      "samples": 12,
+      "near": 0,
+      "liveCharlsIndices": "passed"
+    },
+    {
+      "name": "Wt2 duplicate table entries",
+      "encodedSha256": "0762f692bea788dd7d84ef50c0c9e60ca8a6e7066083fb7dba1f51fccb3758ba",
+      "segments": [
+        13
+      ],
+      "tableHashes": [
+        "9c94e5ceb057d34914660056575f14d19ca86ea257c14555c0e2767880dc52e0"
+      ],
+      "reconstructedSha256": "ad9c7309997410f2ab02665d670087a1c80a321bde1d37eb09433494ed81687d",
+      "samples": 4,
+      "near": 0,
+      "liveCharlsIndices": "passed"
+    },
+    {
+      "name": "P16 Wt2 across LSE3",
+      "encodedSha256": "f9065037af96b1f072b6228bc20d0578e5e377ae7ede58512a5ece5f405983c0",
+      "segments": [
+        65535,
+        65535,
+        17
+      ],
+      "tableHashes": [
+        "bf20ed7fc1ff055da2d221cb2a2d1fcee48641516da8c255edc3a370833d5faf"
+      ],
+      "reconstructedSha256": "71134dba8b628130b7cad9e56b3dde1bc2cd88b510711b7ffce3ec428742e10e",
+      "samples": 7,
+      "near": 0,
+      "liveCharlsIndices": "passed"
+    },
+    {
+      "name": "P16 Wt3 whole-entry LSE3",
+      "encodedSha256": "25bc7cde80b37c48a51bc2ec09102721c0fe85c995b8127f358f741f6b24b72c",
+      "segments": [
+        65534,
+        65534,
+        65534,
+        26
+      ],
+      "tableHashes": [
+        "0cfdd53544cf1af839d0cf5c79369593dc075540651dad1bfabecf6d1847d4ca"
+      ],
+      "reconstructedSha256": "b793b7c5d098385f25ed9e60c395f76ca4b444c1f2e4b8279e1410dade512970",
+      "samples": 9,
+      "near": 0,
+      "liveCharlsIndices": "passed"
+    },
+    {
+      "name": "P9 Wt255 whole-entry LSE3",
+      "encodedSha256": "351dab10c0f95b9e9c4513cd8b9a38b9cd0c7d08c52e06690eb9635707d8d66c",
+      "segments": [
+        65285,
+        65285
+      ],
+      "tableHashes": [
+        "6ba1ee683606dbd2d316bd243302333167d5b85531363b5c3b4f2d40ba8ac9ad"
+      ],
+      "reconstructedSha256": "7fc73ed4ff358b8cafd209bb08d0d8bdd9565db809e9d6d30d9007d4edb893aa",
+      "samples": 6,
+      "near": 0,
+      "liveCharlsIndices": "passed"
+    },
+    {
+      "name": "P8 Wt3 with NEAR=3 indices",
+      "encodedSha256": "ba55ade136575e0052560fcdf2d6ab94608761cc1914b23e72a2c7467fd4f67c",
+      "segments": [
+        773
+      ],
+      "tableHashes": [
+        "9d37271fe00c9f08c6fa9dc07253ac500509db376934d313a9d0c4f805310725"
+      ],
+      "reconstructedSha256": "c19eb96c8bb37d3e0674a9bb4bcedfbbd60a7ff0eb3a40c2e3b7f2fa77893bf5",
+      "samples": 8,
+      "near": 3,
+      "liveCharlsIndices": "passed"
+    },
+    {
+      "name": "same TID replacement changes entry width",
+      "encodedSha256": "e71e02e45cf3b45979f6ad3c8d1c488eeb99b9f34cc7d13d840764237e79d149",
+      "segments": [
+        13,
+        17
+      ],
+      "tableHashes": [
+        "162b64f576380b8bacfcf687e9fe97c788d78f650eb3b891f49de65f8bbe8de9",
+        "dd101598c9fe9edcd9fdf53ef3328368690a7b70d1ab2cabce04c4c13b1382ca"
+      ],
+      "reconstructedSha256": "3f7c99df18bb5a92f184fb0814ae73d1cf05dc30deb36d00668c077beb3e3d27",
+      "samples": 8,
+      "near": 0,
+      "liveCharlsIndices": "reference_unsupported",
+      "charlsError": 37
+    },
+    {
+      "name": "ILV2 mixed Wt2 Wt255 and scalar",
+      "encodedSha256": "ccfba712ff1bb6a0adbfc4fed80d85cb8efce31844e1fd4c4a489a64c4dbcbe2",
+      "segments": [
+        13,
+        1025
+      ],
+      "tableHashes": [
+        "162b64f576380b8bacfcf687e9fe97c788d78f650eb3b891f49de65f8bbe8de9",
+        "654532210946c325cc728142c4a6f95d6f900a03016e7a6404d051be2641c24e"
+      ],
+      "reconstructedSha256": "d1e1911a5a51ff218783f3a6f9b377e848457468a139b884e6136a10aca28211",
+      "samples": 6,
+      "near": 0,
+      "liveCharlsIndices": "passed"
+    }
+  ],
+  "tested_source_sha": "7b4e592d92ac3848469fee55dcc519d58a60931a",
+  "reproduce": "node scripts/verify_opaque_mapping.mjs --native-exe PATH [--native-wsl DISTRO]"
+}

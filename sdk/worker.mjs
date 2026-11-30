@@ -40,7 +40,7 @@ async function request(type, data, transfer = []) {
 
 async function run(message) {
   const {
-    mode, backend, frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat,
+    mode, backend, frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, allowOpaqueMapping,
     maxBatchBytes = 0, wasmModule, wasmBytes,
   } = message;
   if (mode !== 'encode' && mode !== 'decode') throw new CodecError('InvalidArgument', 'Unknown job mode');
@@ -88,7 +88,7 @@ async function run(message) {
     }, payload, stats);
   };
   const settings = {
-    frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, signal: abort.signal,
+    frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, allowOpaqueMapping, signal: abort.signal,
     read: (maxElements) => request('needInput', { maxElements }),
     onProgress: (stats, info, preset, structure) => {
       if (deliveredRow) {
@@ -111,9 +111,14 @@ async function run(message) {
       reportedRows = stats.rows;
       lastProgress = stats.elapsedMs;
       const scanKey = rowMeta ? `${rowMeta.scanIndex}:${rowMeta.componentIndex}` : '0:0';
-      if (batch && batch.scanKey !== scanKey) {
+      const mapped = rowMeta?.layout === 'opaque-planar';
+      if (batch && (batch.scanKey !== scanKey || mapped)) {
         recordOutput(stats, row.buffer.byteLength);
         await flushBatch();
+      }
+      if (mapped) {
+        lastBatchFlush = stats.elapsedMs;
+        return sendOutput('opaqueRow', { ...rowMeta, row, index, frame: info, preset }, row, stats);
       }
       const stride = rowMeta?.stride ?? info.width;
       const sampleBytes = row.BYTES_PER_ELEMENT;

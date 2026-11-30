@@ -63,6 +63,21 @@ pub(all) struct ScanMappings {
 }
 
 ///|
+/// Embedded table in transmission order. Each entry occupies exactly entry_bytes opaque bytes.
+pub(all) struct MappingTableSpec {
+  id : Int32
+  entry_bytes : Int32
+  entries : Bytes
+}
+
+///|
+/// Definitions preceding one SOS and selectors in SOS component order.
+pub(all) struct ScanMappingTables {
+  definitions : Array[MappingTableSpec]
+  selectors : Array[Int32]
+}
+
+///|
 /// Decoded or encoded metadata for one JPEG-LS scan segment and its byte boundaries.
 #derive(Eq, Debug)
 pub(all) struct ScanInfo {

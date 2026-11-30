@@ -365,6 +365,81 @@ if (!isMainThread) {
       assert.equal(first.markers.length, 5);
     });
 
+    test(`real ${backend} Worker transfers opaque rows with ACK and restarts after cancellation`, { timeout: 10000 }, async () => {
+      const coded = Uint8Array.from(Buffer.from(
+        'ffd8fff7000b020004000301011100fff80011020503ffffffff000000ff000000ffffda0008010105000000db95f0ffd9', 'hex',
+      ));
+      const expected = [
+        'ffffffffffffff0000', 'ff0000ff000000ff00', '00ff0000ff000000ff', '0000ff0000ff0000ff',
+      ];
+      const entries = Uint8Array.from(Buffer.from('ffffffff000000ff000000ff', 'hex'));
+      const indices = Uint16Array.of(0,0,1,1,1,2,2,2,3,3,3,3);
+      const parts = [];
+      let at = 0;
+      const encoded = startWorker({
+        mode: 'encode', backend, inputChunkSize: 1, outputChunkSize: 1,
+        frame: { width: 3, height: 4, bits: 2, near: 0,
+          scans: [{ componentId: 1, mappings: { selectors: [5], definitions: [{ id: 5, entryBytes: 3, entries }] } }] },
+        read() { return at === indices.length ? null : indices.slice(at, ++at); },
+        onEvent(event) { if (event.type === 'bytes') parts.push(event.chunk); },
+      });
+      assert.equal((await encoded.result).stats.outputQueueBytes, 0);
+      assert.deepEqual(Buffer.concat(parts), Buffer.from(coded));
+      assert.equal(entries.byteLength, 12);
+
+      let release;
+      const hold = new Promise(resolve => { release = resolve; });
+      let delivered;
+      const observed = new Promise(resolve => { delivered = resolve; });
+      let reads = 0;
+      let acks = 0;
+      const source = readBytes(coded);
+      const cancelledJob = startWorker({
+        mode: 'decode', backend, allowOpaqueMapping: true, inputChunkSize: 1, maxBatchBytes: 128,
+        read(size) { reads++; return source(size); },
+        onAck(event) { if (event.type === 'opaqueRow') acks++; },
+        async onEvent(event) {
+          if (event.type !== 'opaqueRow') return;
+          delivered(event);
+          await hold;
+        },
+      });
+      const first = await Promise.race([observed, cancelledJob.result.then(() => assert.fail('Expected an opaque row'))]);
+      assert.equal(first.layout, 'opaque-planar');
+      assert.equal(first.stats.outputQueueBytes, 9);
+      assert.equal(first.row.buffer.byteLength, 9);
+      const before = reads;
+      const rejection = assert.rejects(cancelledJob.result, { code: 'Cancelled' });
+      cancelledJob.pause();
+      await new Promise(resolve => setTimeout(resolve, 20));
+      assert.equal(reads, before);
+      cancelledJob.cancel();
+      await rejection;
+      release();
+      assert.equal(acks, 0);
+
+      const rows = [];
+      const restarted = startWorker({
+        mode: 'decode', backend, allowOpaqueMapping: true, inputChunkSize: 7, maxBatchBytes: 128,
+        read: readBytes(coded),
+        onEvent(event) {
+          if (event.type !== 'opaqueRow') return;
+          assert.ok(event.row instanceof Uint8Array);
+          assert.equal(event.width, 3);
+          assert.equal(event.entryBytes, 3);
+          assert.equal(event.byteStride, 9);
+          assert.equal(event.mappingSelector, 5);
+          assert.equal(event.stats.outputQueueBytes, 9);
+          rows.push(Buffer.from(event.row).toString('hex'));
+        },
+      });
+      const result = await restarted.result;
+      assert.deepEqual(rows, expected);
+      assert.equal(result.stats.outputProduced, 12);
+      assert.equal(result.stats.outputPeakBytes, 9);
+      assert.equal(result.stats.outputQueueBytes, 0);
+    });
+
     test(`real ${backend} Worker maps explicit coded indices through the encoder and decoder`, { timeout: 10000 }, async () => {
       const frame = { width: 4, height: 1, bits: 2, near: 0, scans: [
         { componentId: 1, mappings: { selectors: [7], definitions: [

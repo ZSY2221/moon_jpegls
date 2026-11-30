@@ -104,13 +104,14 @@ fn BitWriter::mapping_header(
   self : BitWriter,
   kind : Int32,
   id : Int32,
+  entry_bytes : Int32,
   count : Int32,
 ) -> Unit {
   self.word16(0xFFF8)
   self.word16(5 + count)
   self.byte(kind)
   self.byte(id)
-  self.byte(1)
+  self.byte(entry_bytes)
 }
 
 ///|

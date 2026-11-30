@@ -19,6 +19,7 @@ priv struct MappingTable {
 ///|
 priv struct HeaderParser {
   limits : Limits
+  opaque_mapping : Bool
   segment : FixedArray[Byte]
   mut phase : HeaderPhase
   mut marker : Int32
@@ -42,15 +43,17 @@ priv struct HeaderParser {
   preset : FixedArray[Int32]
   mappings : Map[Int32, MappingTable]
   scan_selectors : Array[Array[Int32]]
+  scan_mapping_widths : Array[Array[Int32]]
   mut continuation_tid : Int32
   mut mapping_chunk : FixedArray[Byte]
   mut mapping_bytes : Int32
 }
 
 ///|
-fn HeaderParser::new(limits : Limits) -> HeaderParser {
+fn HeaderParser::new(limits : Limits, opaque_mapping : Bool) -> HeaderParser {
   {
     limits,
+    opaque_mapping,
     segment: FixedArray::make(771, b'\x00'),
     phase: StartPrefix,
     marker: 0,
@@ -74,6 +77,7 @@ fn HeaderParser::new(limits : Limits) -> HeaderParser {
     preset: FixedArray::make(5, 0),
     mappings: {},
     scan_selectors: [],
+    scan_mapping_widths: [],
     continuation_tid: 0,
     mapping_chunk: [],
     mapping_bytes: 0,
@@ -265,13 +269,13 @@ fn HeaderParser::start_mapping(
   }
   self.charge_metadata()
   if kind == 2 {
-    if previous is Some(old) && old.width == 1 {
-      self.mapping_bytes -= old.entries
+    if previous is Some(old) && (old.width == 1 || self.opaque_mapping) {
+      self.mapping_bytes -= old.entries * old.width
     }
     self.mappings[tid] = table
   }
   table.entries += entries
-  if width == 1 {
+  if width == 1 || self.opaque_mapping {
     let chunk = FixedArray::make(bytes, b'\x00')
     table.chunks.push(chunk)
     self.mapping_chunk = chunk
@@ -373,6 +377,7 @@ fn HeaderParser::scan_segment(
     InvalidArgument(message) => raise InvalidData(message)
     error => raise error
   }
+  let mapping_widths = Array::make(selectors.length(), 0)
   for i in 0..<selectors.length() {
     let tid = selectors[i]
     if tid != 0 {
@@ -383,9 +388,10 @@ fn HeaderParser::scan_segment(
       guard table.entries == effective.maxval + 1 else {
         raise InvalidData("mapping table size does not match the active MAXVAL")
       }
-      guard table.width == 1 else {
-        raise UnsupportedFeature("mapping table entries wider than one byte")
+      guard table.width == 1 || self.opaque_mapping else {
+        raise UnsupportedFeature("multi-byte mapping requires opaque output")
       }
+      mapping_widths[i] = table.width
     }
   }
   let scan_index = self.scan_count
@@ -395,6 +401,7 @@ fn HeaderParser::scan_segment(
   self.scanned_count += count
   self.scan_count += 1
   self.scan_selectors.push(selectors)
+  self.scan_mapping_widths.push(mapping_widths)
   self.record_marker(
     0xDA,
     self.marker_offset,

@@ -1,0 +1,380 @@
+{
+  "tested_source_sha": "7b4e592d92ac3848469fee55dcc519d58a60931a",
+  "artifactSha256": {
+    "js": "d626bcbd009dce6d7f4da2b8d0e08eab847a3ff3081c8881913a100b28ac015e",
+    "wasm-gc": "5850802685bff1567488abd382ac65916920a93bd87da01f9c300075672e7095",
+    "native": "0ad79e2b6a60fe62bb6e52789da3bacb756cdd9f1e55f63591a3a2169f6b2169"
+  },
+  "annexE": {
+    "reference": "HP 1.00 live",
+    "cases": [
+      {
+        "testId": "E.2-1",
+        "file": "T8C0E0.JLS",
+        "officialSha256": "8c564fbd3a8667bd071cc8d994952fdfae3d62db5c359be4b6d6734e89acea6d",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "8c564fbd3a8667bd071cc8d994952fdfae3d62db5c359be4b6d6734e89acea6d",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "8c564fbd3a8667bd071cc8d994952fdfae3d62db5c359be4b6d6734e89acea6d",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "8c564fbd3a8667bd071cc8d994952fdfae3d62db5c359be4b6d6734e89acea6d",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          }
+        }
+      },
+      {
+        "testId": "E.2-2",
+        "file": "T8C1E0.JLS",
+        "officialSha256": "fdd6fa22f94135f7c3db7932da2154aefc79085fec3b3f65da8a62d6964b8078",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "fdd6fa22f94135f7c3db7932da2154aefc79085fec3b3f65da8a62d6964b8078",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "fdd6fa22f94135f7c3db7932da2154aefc79085fec3b3f65da8a62d6964b8078",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "fdd6fa22f94135f7c3db7932da2154aefc79085fec3b3f65da8a62d6964b8078",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          }
+        }
+      },
+      {
+        "testId": "E.2-3",
+        "file": "T8C2E0.JLS",
+        "officialSha256": "2cbf1d38b9d186a06ea7b19cc74df6259d238c789f49ed7329a8e34afd6ba5ae",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "2cbf1d38b9d186a06ea7b19cc74df6259d238c789f49ed7329a8e34afd6ba5ae",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "2cbf1d38b9d186a06ea7b19cc74df6259d238c789f49ed7329a8e34afd6ba5ae",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "2cbf1d38b9d186a06ea7b19cc74df6259d238c789f49ed7329a8e34afd6ba5ae",
+            "reconstructionSha256": "5661f7ab26f539dcfa25e0cfccfd0650589be78253b978c62dcb469a628d9e16",
+            "samples": 196608
+          }
+        }
+      },
+      {
+        "testId": "E.2-4",
+        "file": "T8C0E3.JLS",
+        "officialSha256": "6356737dbf5168000cebc5e4056e04eb687664cd15797de324fa0845eb407dc3",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "6356737dbf5168000cebc5e4056e04eb687664cd15797de324fa0845eb407dc3",
+            "reconstructionSha256": "524df5f1b20950a5d9ddbd1ca28a6dcf2541850969f22aec1388e62a3ab361e7",
+            "samples": 196608
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "6356737dbf5168000cebc5e4056e04eb687664cd15797de324fa0845eb407dc3",
+            "reconstructionSha256": "524df5f1b20950a5d9ddbd1ca28a6dcf2541850969f22aec1388e62a3ab361e7",
+            "samples": 196608
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "6356737dbf5168000cebc5e4056e04eb687664cd15797de324fa0845eb407dc3",
+            "reconstructionSha256": "524df5f1b20950a5d9ddbd1ca28a6dcf2541850969f22aec1388e62a3ab361e7",
+            "samples": 196608
+          }
+        }
+      },
+      {
+        "testId": "E.2-5",
+        "file": "T8C1E3.JLS",
+        "officialSha256": "be41c9c2687542d452171ae629c76905b7af7073d9db56f9a549b6323df6ed1e",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "be41c9c2687542d452171ae629c76905b7af7073d9db56f9a549b6323df6ed1e",
+            "reconstructionSha256": "ffe911978643bf7cc2b22dd0b0f82501286fb84b6e35ab3a6cc9b71d2bf7276d",
+            "samples": 196608
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "be41c9c2687542d452171ae629c76905b7af7073d9db56f9a549b6323df6ed1e",
+            "reconstructionSha256": "ffe911978643bf7cc2b22dd0b0f82501286fb84b6e35ab3a6cc9b71d2bf7276d",
+            "samples": 196608
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "be41c9c2687542d452171ae629c76905b7af7073d9db56f9a549b6323df6ed1e",
+            "reconstructionSha256": "ffe911978643bf7cc2b22dd0b0f82501286fb84b6e35ab3a6cc9b71d2bf7276d",
+            "samples": 196608
+          }
+        }
+      },
+      {
+        "testId": "E.2-6",
+        "file": "T8C2E3.JLS",
+        "officialSha256": "df1fa8e1ac3256a2ea226996d27c8bd504a7ca08385674aedf77b6edd42be8de",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "df1fa8e1ac3256a2ea226996d27c8bd504a7ca08385674aedf77b6edd42be8de",
+            "reconstructionSha256": "98191a2493540d085e20aebde64314939ccf067244fcf22b9006c4b35ac8ac01",
+            "samples": 196608
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "df1fa8e1ac3256a2ea226996d27c8bd504a7ca08385674aedf77b6edd42be8de",
+            "reconstructionSha256": "98191a2493540d085e20aebde64314939ccf067244fcf22b9006c4b35ac8ac01",
+            "samples": 196608
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "df1fa8e1ac3256a2ea226996d27c8bd504a7ca08385674aedf77b6edd42be8de",
+            "reconstructionSha256": "98191a2493540d085e20aebde64314939ccf067244fcf22b9006c4b35ac8ac01",
+            "samples": 196608
+          }
+        }
+      },
+      {
+        "testId": "E.2-7",
+        "file": "T8SSE0.JLS",
+        "officialSha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+            "reconstructionSha256": "463686f0c05412f411c0c55d0a5b9e265cf2beae7a8e47e15b99a712ded1f8ec",
+            "samples": 98304
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+            "reconstructionSha256": "463686f0c05412f411c0c55d0a5b9e265cf2beae7a8e47e15b99a712ded1f8ec",
+            "samples": 98304
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+            "reconstructionSha256": "463686f0c05412f411c0c55d0a5b9e265cf2beae7a8e47e15b99a712ded1f8ec",
+            "samples": 98304
+          }
+        }
+      },
+      {
+        "testId": "E.2-8",
+        "file": "T8SSE3.JLS",
+        "officialSha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+            "reconstructionSha256": "e120bca2aed453a57201b8fc00cbede3f2c485fa1882ac3effd676796c71c0af",
+            "samples": 98304
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+            "reconstructionSha256": "e120bca2aed453a57201b8fc00cbede3f2c485fa1882ac3effd676796c71c0af",
+            "samples": 98304
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+            "reconstructionSha256": "e120bca2aed453a57201b8fc00cbede3f2c485fa1882ac3effd676796c71c0af",
+            "samples": 98304
+          }
+        }
+      },
+      {
+        "testId": "E.2-9",
+        "file": "T8NDE0.JLS",
+        "officialSha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+            "reconstructionSha256": "9562dc6c137faa78daeedef8e352859caf73bfb1a525031639b987e9713211e6",
+            "samples": 16384
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+            "reconstructionSha256": "9562dc6c137faa78daeedef8e352859caf73bfb1a525031639b987e9713211e6",
+            "samples": 16384
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+            "reconstructionSha256": "9562dc6c137faa78daeedef8e352859caf73bfb1a525031639b987e9713211e6",
+            "samples": 16384
+          }
+        }
+      },
+      {
+        "testId": "E.2-10",
+        "file": "T8NDE3.JLS",
+        "officialSha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+            "reconstructionSha256": "e56d4f4ac81c85a77290afcaaed756bf7fe1545fd09d343cf70029d568c12793",
+            "samples": 16384
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+            "reconstructionSha256": "e56d4f4ac81c85a77290afcaaed756bf7fe1545fd09d343cf70029d568c12793",
+            "samples": 16384
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+            "reconstructionSha256": "e56d4f4ac81c85a77290afcaaed756bf7fe1545fd09d343cf70029d568c12793",
+            "samples": 16384
+          }
+        }
+      },
+      {
+        "testId": "E.2-11",
+        "file": "T16E0.JLS",
+        "officialSha256": "0169aab6eb839925cc781016e3c3ed19d323fadee99d9747375e787b88e4d23f",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "0169aab6eb839925cc781016e3c3ed19d323fadee99d9747375e787b88e4d23f",
+            "reconstructionSha256": "28eb0d3072804a70bf251d77c24a3335de599a137517b9b3719847a6ddaa669d",
+            "samples": 65536
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "0169aab6eb839925cc781016e3c3ed19d323fadee99d9747375e787b88e4d23f",
+            "reconstructionSha256": "28eb0d3072804a70bf251d77c24a3335de599a137517b9b3719847a6ddaa669d",
+            "samples": 65536
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "0169aab6eb839925cc781016e3c3ed19d323fadee99d9747375e787b88e4d23f",
+            "reconstructionSha256": "28eb0d3072804a70bf251d77c24a3335de599a137517b9b3719847a6ddaa669d",
+            "samples": 65536
+          }
+        }
+      },
+      {
+        "testId": "E.2-12",
+        "file": "T16E3.JLS",
+        "officialSha256": "e3b7327d232247949bd6aa4520d3a2627bb60c952ff23d700c92900a70863813",
+        "backends": {
+          "js": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "e3b7327d232247949bd6aa4520d3a2627bb60c952ff23d700c92900a70863813",
+            "reconstructionSha256": "f9f05fc01fa659dbcb18f217266e4f03d968db3aa06980d9c687e0ab755b0adb",
+            "samples": 65536
+          },
+          "wasm-gc": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "e3b7327d232247949bd6aa4520d3a2627bb60c952ff23d700c92900a70863813",
+            "reconstructionSha256": "f9f05fc01fa659dbcb18f217266e4f03d968db3aa06980d9c687e0ab755b0adb",
+            "samples": 65536
+          },
+          "native": {
+            "encode": "passed",
+            "decode": "passed",
+            "encodedSha256": "e3b7327d232247949bd6aa4520d3a2627bb60c952ff23d700c92900a70863813",
+            "reconstructionSha256": "f9f05fc01fa659dbcb18f217266e4f03d968db3aa06980d9c687e0ab755b0adb",
+            "samples": 65536
+          }
+        }
+      }
+    ],
+    "exitCode": 0
+  },
+  "m2": {
+    "bidirectionalCases": 388,
+    "sdkComparisons": 826,
+    "nativeChecks": 413,
+    "nativePgmChecks": 6,
+    "exitCode": 0
+  },
+  "core": {
+    "js": 32,
+    "wasm-gc": 32,
+    "native": 32
+  },
+  "workerProtocol": 21,
+  "node": 39,
+  "typescript": "passed",
+  "localChrome": {
+    "browser": "158.0.8127.38",
+    "test": "Browser workers preserve opaque Annex H rows",
+    "backends": [
+      "js",
+      "wasm-gc"
+    ],
+    "rowsEach": 4,
+    "bytesEach": 36
+  },
+  "ci": "https://github.com/ZSY2221/moon_jpegls/actions/runs/46400951320",
+  "referenceLimitations": {
+    "charls-wasm-0.10.0": "Index output only. Rejects same TID replacement with code 37.",
+    "charls-dev-36255a43": "Raw table extraction and index decoding available. Its Wt=3 and Wt=255 writer can split entries across LSE segments."
+  }
+}

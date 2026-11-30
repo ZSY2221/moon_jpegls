@@ -12,8 +12,9 @@ pub fn encode_scans(
   samples : FixedArray[Int32],
   limits~ : Limits = Limits::default(),
   mappings~ : Array[ScanMappings] = [],
+  mapping_tables~ : Array[ScanMappingTables] = [],
 ) -> Bytes raise CodecError {
-  let encoder = Encoder::new_scans(frame, scans, limits, mappings~)
+  let encoder = Encoder::new_scans(frame, scans, limits, mappings~, mapping_tables~)
   let mut expected = 0L
   for s in scans {
     for cid in s.component_ids {

@@ -320,7 +320,9 @@ if (options['native-exe']) {
     assert.equal(pgm.status, 0, pgm.stderr.toString());
     assert.deepEqual(pgm.stdout, stream(Buffer.from('P5\n4 1\n255\n'), Buffer.from(lowMapped)));
     for (const [name, bytes, code] of malformed) {
-      const result = launch(['verify', '-', '7', '--json'], bytes);
+      const result = launch(name === 'unsupported opaque width'
+        ? ['decode', '-', '-', 'raw32-le', '7']
+        : ['verify', '-', '7', '--json'], bytes);
       assert.equal(result.status, 1, name);
       assert.equal(result.stdout.length, 0, name);
       assert.match(result.stderr.toString(), code === 'TrailingData' ? /trailing bytes after EOI/ : new RegExp(code), name);

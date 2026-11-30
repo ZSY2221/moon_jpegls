@@ -25,7 +25,9 @@ export interface ComponentSpec {
 
 export interface EmbeddedMappingDefinition {
   readonly id: number;
-  /** One unsigned byte per coded index, in index order. */
+  /** Bytes per entry. Defaults to 1. */
+  readonly entryBytes?: number;
+  /** Whole entries in index order, with opaque bytes within each entry. */
   readonly entries: Uint8Array | readonly number[];
 }
 
@@ -59,6 +61,8 @@ export interface ScanInfo {
   readonly componentIds?: readonly number[];
   /** SOS mapping selectors in component order. Zero denotes identity. */
   readonly mappingSelectors?: readonly number[];
+  /** Bytes per entry selected for each SOS component. Zero denotes identity. */
+  readonly mappingEntryBytes?: readonly number[];
   readonly near: number;
   readonly interleave: number;
   readonly pointTransform: number;
@@ -122,6 +126,15 @@ export interface RowMeta<Format extends DecodeSampleFormat = 'u16'> {
   readonly endianness: Format extends 'u32' ? 'host-u32' : 'host-u16';
 }
 
+export interface OpaqueRowMeta extends Omit<RowMeta, 'sampleBytes' | 'endianness' | 'layout' | 'width'> {
+  readonly layout: 'opaque-planar';
+  readonly width: number;
+  readonly entryBytes: number;
+  readonly sampleBytes: number;
+  readonly byteStride: number;
+  readonly endianness: 'table-order';
+}
+
 export interface Frame {
   readonly width: number;
   readonly height: number;
@@ -157,12 +170,12 @@ export interface SessionOptions {
 export type DecoderSessionOptions<Format extends DecodeSampleFormat = 'u16'> =
   SessionOptions & DecodeSampleOptions<Format>;
 
-export interface Step<Output> {
+export interface Step<Output, Meta = RowMeta<RowFormat<Output>>> {
   status: Status;
   consumed: number;
   produced: number;
   chunk?: Output;
-  rowMeta?: RowMeta<RowFormat<Output>>;
+  rowMeta?: Meta;
 }
 
 export class CodecError extends Error {
@@ -177,20 +190,20 @@ export class CodecError extends Error {
   );
 }
 
-export interface Session<Input, Output> {
+export interface Session<Input, Output, Meta = RowMeta<RowFormat<Output>>> {
   readonly frame: Frame | null;
   readonly frameInfo: FrameInfo | null;
   readonly components: readonly ComponentSpec[] | null;
   readonly scans: readonly ScanInfo[] | null;
   readonly currentScan: ScanInfo | null;
   readonly structure: StreamStructure | null;
-  readonly rowMeta: RowMeta<RowFormat<Output>> | null;
+  readonly rowMeta: Meta | null;
   readonly preset: Preset | null;
   readonly remaining: number;
   readonly coreWorkspaceBytes: number;
   readonly bridgeBufferBytes: number;
   stage(input: Input | null): void;
-  step(): Step<Output>;
+  step(): Step<Output, Meta>;
   cancel(): void;
 }
 
@@ -198,6 +211,10 @@ export interface Core {
   readonly backend: Backend;
   readonly loadMs: number;
   createEncoder(frame: Frame, options?: SessionOptions): Session<Uint16Array, Uint8Array>;
+  createDecoder(options: DecoderSessionOptions<'u32'> & { allowOpaqueMapping: true }):
+    Session<Uint8Array, Uint32Array | Uint8Array, RowMeta<'u32'> | OpaqueRowMeta>;
+  createDecoder(options: DecoderSessionOptions & { allowOpaqueMapping: true }):
+    Session<Uint8Array, Uint16Array | Uint8Array, RowMeta | OpaqueRowMeta>;
   createDecoder(options: DecoderSessionOptions<'u32'>): Session<Uint8Array, Uint32Array>;
   createDecoder(options?: DecoderSessionOptions): Session<Uint8Array, Uint16Array>;
 }
@@ -247,6 +264,12 @@ export type DecodeOptions<Format extends DecodeSampleFormat = 'u16'> =
   onScanComplete?(scan: ScanInfo, stats: Stats, structure: StreamStructure | null): Awaitable<void>;
 };
 
+export type OpaqueDecodeOptions<Format extends DecodeSampleFormat = 'u16'> = Omit<DecodeOptions<Format>, 'onRow'> & {
+  allowOpaqueMapping: true;
+  onRow?(row: DecodedSamples<Format> | Uint8Array, index: number, frame: Frame, stats: Stats, preset: Preset | null,
+    rowMeta?: RowMeta<Format> | OpaqueRowMeta): Awaitable<void>;
+};
+
 export function loadCore(options?: {
   backend?: Backend;
   url?: string | URL;
@@ -263,6 +286,8 @@ export interface StreamResult {
   stats: Stats;
 }
 export function encodeStream(core: Core, options: EncodeOptions): Promise<StreamResult>;
+export function decodeStream(core: Core, options: OpaqueDecodeOptions<'u32'>): Promise<StreamResult>;
+export function decodeStream(core: Core, options: OpaqueDecodeOptions): Promise<StreamResult>;
 export function decodeStream(core: Core, options: DecodeOptions<'u32'>): Promise<StreamResult>;
 export function decodeStream(core: Core, options: DecodeOptions): Promise<StreamResult>;
 export function encodeImage(core: Core, frame: Frame, samples: Uint16Array,
@@ -290,4 +315,4 @@ export function decodePlanarImage(core: Core, bytes: Uint8Array,
 export function decodePlanarImage(core: Core, bytes: Uint8Array,
   options?: Omit<DecodeOptions, 'onRow' | 'read'>): Promise<StreamResult & { samples: Uint16Array; planes: Uint16Array[] }>;
 export function inspectStream(core: Core, bytes: Uint8Array,
-  options?: Omit<DecodeOptions, 'onRow' | 'read' | 'sampleFormat'>): Promise<StreamResult>;
+  options?: Omit<DecodeOptions, 'onRow' | 'read' | 'sampleFormat'> & { allowOpaqueMapping?: boolean }): Promise<StreamResult>;

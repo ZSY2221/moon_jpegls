@@ -231,6 +231,7 @@ enum Format {
   RawBig
   Raw32Little
   Raw32Big
+  RawMapped
   Pgm
   Ppm
 }
@@ -251,6 +252,7 @@ fn parse_decode_format(arg : String) -> Format raise CommandError {
   match arg {
     "raw32-le" => Raw32Little
     "raw32-be" => Raw32Big
+    "mapped-bytes" => RawMapped
     _ => parse_format(arg)
   }
 }

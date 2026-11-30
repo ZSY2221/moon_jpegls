@@ -212,7 +212,7 @@ async function main(args) {
           },
         })
       : await decodeStream(core, {
-          ...options, onProgress: observe,
+          ...options, onProgress: observe, allowOpaqueMapping: options.mode === 'inspect',
           read: (size) => readChunk(input, size, inputTracking),
           onRow: output ? (observe ? async (row, _index, frame, stats) => {
             observe(stats, frame);

@@ -7,6 +7,7 @@ import type {
   DecodeSampleOptions,
   Frame,
   FrameInfo,
+  OpaqueRowMeta,
   Preset,
   ScanInfo,
   SessionOptions,
@@ -62,6 +63,17 @@ export type WorkerInput<Format extends DecodeSampleFormat = 'u16'> = WorkerOptio
   DecodeWorkerInput<Format> | (Format extends 'u16' ? EncodeWorkerInput : never)
 );
 
+export type OpaqueWorkerEvent<Format extends DecodeSampleFormat = 'u16'> = WorkerEvent<Format>
+  | ({ type: 'opaqueRow'; seq: number; row: Uint8Array; index: number; frame: Frame; stats: Stats;
+       preset?: Preset | null } & OpaqueRowMeta);
+
+export type OpaqueWorkerInput<Format extends DecodeSampleFormat = 'u16'> =
+  Omit<WorkerOptions<Format>, 'onEvent' | 'onAck'> & DecodeWorkerInput<Format> & {
+    allowOpaqueMapping: true;
+    onEvent?(event: OpaqueWorkerEvent<Format>): Awaitable<void>;
+    onAck?(event: OpaqueWorkerEvent<Format>, hostElapsedMs: number): void;
+  };
+
 export interface WorkerJob {
   result: Promise<{
     type: 'done';
@@ -80,5 +92,7 @@ export interface WorkerJob {
   cancel(): void;
 }
 
+export function startWorker(options: OpaqueWorkerInput<'u32'>): WorkerJob;
+export function startWorker(options: OpaqueWorkerInput): WorkerJob;
 export function startWorker(options: WorkerInput<'u32'>): WorkerJob;
 export function startWorker(options: WorkerInput): WorkerJob;

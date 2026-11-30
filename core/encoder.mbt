@@ -3,7 +3,7 @@ priv struct ResolvedScan {
   scan_info : ScanInfo
   params : Parameters
   lse_marker : Preset?
-  mappings : ScanMappings
+  mappings : ScanMappingTables
 }
 
 ///|
@@ -33,6 +33,7 @@ pub fn Encoder::new_scans(
   scans : Array[MultiScanSpec],
   limits : Limits,
   mappings~ : Array[ScanMappings] = [],
+  mapping_tables~ : Array[ScanMappingTables] = [],
 ) -> Encoder raise CodecError {
   validate_limits(limits)
   let count = frame_info.components.length()
@@ -60,10 +61,23 @@ pub fn Encoder::new_scans(
   guard scans.length() > 0 else {
     raise InvalidArgument("at least one scan is required")
   }
-  guard mappings.is_empty() || mappings.length() == scans.length() else {
+  guard mappings.is_empty() || mapping_tables.is_empty() else {
+    raise InvalidArgument("choose either byte-width mapping tables or Wt=1 mappings")
+  }
+  let tables = if mappings.is_empty() {
+    mapping_tables
+  } else {
+    mappings.map(config => {
+      definitions: config.definitions.map(table => {
+        id: table.id, entries: table.entries, entry_bytes: 1,
+      }),
+      selectors: config.selectors,
+    })
+  }
+  guard tables.is_empty() || tables.length() == scans.length() else {
     raise InvalidArgument("mapping configurations must align with scans")
   }
-  let active_table_lengths = FixedArray::make(if mappings.is_empty() { 0 } else { 256 }, 0)
+  let active_table_lengths = FixedArray::make(if tables.is_empty() { 0 } else { 256 }, 0)
   let mut metadata_budget = limits.max_metadata_bytes
   let seen = Array::make(count, false)
   let mut scanned_count = 0
@@ -139,16 +153,20 @@ pub fn Encoder::new_scans(
       }
       metadata_budget -= 15
     }
-    let scan_mappings : ScanMappings = if mappings.is_empty() {
+    let scan_mappings : ScanMappingTables = if tables.is_empty() {
       { definitions: [], selectors: [] }
     } else {
-      let supplied = mappings[i]
+      let supplied = tables[i]
       for table in supplied.definitions {
-        let entries = table.entries.length()
-        guard table.id >= 1 && table.id <= 255 && entries >= 1 && entries <= 65536 else {
-          raise InvalidArgument("mapping table id or entry count")
+        let bytes = table.entries.length()
+        let width = table.entry_bytes
+        guard table.id >= 1 && table.id <= 255 && width >= 1 &&
+          width <= 255 && bytes >= width && bytes % width == 0 &&
+          bytes / width <= 65536 else {
+          raise InvalidArgument("mapping table id, entry width or byte count")
         }
-        let cost = entries + 7 * ceil_div(entries, mapping_payload_limit)
+        let entries = bytes / width
+        let cost = bytes + 7 * ceil_div(entries, mapping_payload_limit / width)
         guard cost <= metadata_budget else {
           raise ResourceLimit("metadata segment budget")
         }
@@ -565,9 +583,11 @@ pub fn Encoder::step(
         if self.mapping_table < cur.mappings.definitions.length() {
           let table = cur.mappings.definitions[self.mapping_table]
           if self.mapping_remaining == 0 {
-            let count = min(mapping_payload_limit, table.entries.length() - self.mapping_offset)
+            let width = table.entry_bytes
+            let segment_bytes = mapping_payload_limit / width * width
+            let count = min(segment_bytes, table.entries.length() - self.mapping_offset)
             let kind = if self.mapping_offset == 0 { 2 } else { 3 }
-            self.bits.mapping_header(kind, table.id, count)
+            self.bits.mapping_header(kind, table.id, width, count)
             self.mapping_remaining = count
             continue
           }
