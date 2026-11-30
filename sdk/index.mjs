@@ -196,23 +196,32 @@ function readScanRecord(bindings, port, scanIndex) {
   });
 }
 
-function readStructure(bindings, port, frameInfo) {
+function readStructure(bindings, port, frameInfo, previous) {
   if (!frameInfo || !bindings.decoder_scan_count || !bindings.decoder_structure_offset) return null;
   const scanCount = bindings.decoder_scan_count(port);
   const scans = Object.freeze(Array.from({ length: scanCount }, (_, i) => readScanRecord(bindings, port, i)));
   const markerCount = bindings.decoder_marker_count ? bindings.decoder_marker_count(port) : 0;
-  const markers = Object.freeze(Array.from({ length: markerCount }, (_, i) => Object.freeze({
-    code: bindings.decoder_marker_int(port, i, 0),
-    length: bindings.decoder_marker_int(port, i, 1),
-    scanIndex: bindings.decoder_marker_int(port, i, 2),
-    detail: bindings.decoder_marker_int(port, i, 3),
-    offset: bindings.decoder_marker_offset(port, i),
-  })));
+  // The decoder appends records. Retain prior snapshots and reuse their records.
+  let markers = previous?.markers;
+  if (markers?.length !== markerCount) {
+    const next = markers ? [...markers] : [];
+    for (let i = next.length; i < markerCount; i++) {
+      next.push(Object.freeze({
+        code: bindings.decoder_marker_int(port, i, 0),
+        length: bindings.decoder_marker_int(port, i, 1),
+        scanIndex: bindings.decoder_marker_int(port, i, 2),
+        detail: bindings.decoder_marker_int(port, i, 3),
+        offset: bindings.decoder_marker_offset(port, i),
+      }));
+    }
+    markers = Object.freeze(next);
+  }
+  const lastMarker = markers.at(-1);
   return Object.freeze({
-    soiOffset: bindings.decoder_structure_offset(port, 0),
-    sofOffset: bindings.decoder_structure_offset(port, 1),
-    sofLength: bindings.decoder_structure_offset(port, 2),
-    eoiOffset: bindings.decoder_structure_offset(port, 3),
+    soiOffset: previous?.soiOffset ?? bindings.decoder_structure_offset(port, 0),
+    sofOffset: previous?.sofOffset ?? bindings.decoder_structure_offset(port, 1),
+    sofLength: previous?.sofLength ?? bindings.decoder_structure_offset(port, 2),
+    eoiOffset: lastMarker ? (lastMarker.code === 0xd9 ? lastMarker.offset : -1) : bindings.decoder_structure_offset(port, 3),
     frame: frameInfo,
     scans,
     markers,
@@ -449,7 +458,7 @@ class Session {
       this.#frameInfo = Object.freeze({ width, height, bits, components: this.#components });
     }
     const deliverMetadata = status === 'RowReady' || status === 'Done';
-    const st = deliverMetadata ? readStructure(bindings, port, this.#frameInfo) : null;
+    const st = deliverMetadata ? readStructure(bindings, port, this.#frameInfo, this.#structure) : null;
     const scanIndex = bindings.decoder_current_scan ? bindings.decoder_current_scan(port, 0) : -1;
     const activeScan = st?.scans[scanIndex] ?? this.#scans?.[scanIndex];
     const baseFrame = {
