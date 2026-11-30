@@ -156,6 +156,7 @@ pub struct EncodeBuilder {
   budget : @jls.Limits
   components : Array[@jls.ComponentSpec]
   scans : Array[@jls.MultiScanSpec]
+  restart_intervals : Array[Int64]
   selectors : Array[Array[Int32]]
   definitions : Array[Array[(Int32, Int32, FixedArray[Byte])]]
   mut mapping_budget : Int32
@@ -184,6 +185,7 @@ pub fn encoder_builder_new(
     budget,
     components: [],
     scans: [],
+    restart_intervals: [],
     selectors: [],
     definitions: [],
     mapping_budget: budget.max_metadata_bytes,
@@ -214,6 +216,7 @@ pub fn encoder_builder_scan(
   reset : Int32,
 ) -> Unit {
   builder.selectors.push([])
+  builder.restart_intervals.push(0L)
   builder.definitions.push([])
   builder.scans.push({
     component_ids: [component_id],
@@ -238,6 +241,7 @@ pub fn encoder_builder_scan_begin(
   reset : Int32,
 ) -> Unit {
   builder.selectors.push([])
+  builder.restart_intervals.push(0L)
   builder.definitions.push([])
   builder.scans.push({
     component_ids: [],
@@ -258,6 +262,13 @@ pub fn encoder_builder_scan_component(
   if len > 0 {
     builder.scans[len - 1].component_ids.push(component_id)
   }
+}
+
+///|
+#export_name("encoder_builder_restart_interval")
+pub fn encoder_builder_restart_interval(builder : EncodeBuilder, high : Int32, low : Int32) -> Unit {
+  let index = builder.restart_intervals.length() - 1
+  builder.restart_intervals[index] = (high.to_int64() << 16) | low.to_int64()
 }
 
 ///|
@@ -346,6 +357,7 @@ fn build_encoder(builder : EncodeBuilder, external_tables : @jls.TableContext?) 
       builder.budget,
       mapping_tables~,
       external_tables~,
+      restart_intervals=builder.restart_intervals,
     )
     {
       codec: Some(codec),
@@ -839,6 +851,18 @@ pub fn decoder_component_field(
 #export_name("decoder_scan_count")
 pub fn decoder_scan_count(port : DecodePort) -> Int32 {
   port.codec.scans().length()
+}
+
+///|
+#export_name("decoder_scan_restart_interval")
+pub fn decoder_scan_restart_interval(port : DecodePort, index : Int32) -> Double {
+  port.codec.scan_restart_interval(index).unwrap_or(0L).to_double()
+}
+
+///|
+#export_name("decoder_scan_restart_count")
+pub fn decoder_scan_restart_count(port : DecodePort, index : Int32) -> Int32 {
+  port.codec.scan_restart_count(index)
 }
 
 ///|

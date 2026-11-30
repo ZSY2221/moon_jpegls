@@ -22,7 +22,11 @@ pub struct Decoder {
   priv mut restored_rows : Array[FixedArray[Int32]]
   priv mut opaque_rows : Array[FixedArray[Byte]]
   priv scans : Array[ScanInfo]
+  priv restart_intervals : Array[Int64]
+  priv restart_counts : Array[Int32]
   priv mut current_scan : Int32
+  priv mut next_restart_mcu : Int64
+  priv mut restart_due : Bool
   priv mut bytes_read : Int64
   priv mut scan_end_offset : Int64
   priv mut marker_offset : Int64
@@ -65,7 +69,11 @@ pub fn Decoder::new(
     restored_rows: [],
     opaque_rows: [],
     scans: [],
+    restart_intervals: [],
+    restart_counts: [],
     current_scan: -1,
+    next_restart_mcu: 0L,
+    restart_due: false,
     bytes_read: 0L,
     scan_end_offset: -1L,
     marker_offset: -1L,
@@ -108,6 +116,26 @@ pub fn Decoder::current_scan(self : Decoder) -> ScanInfo? {
 ///|
 pub fn Decoder::current_scan_index(self : Decoder) -> Int32 {
   self.current_scan
+}
+
+///|
+/// Active restart interval in MCUs at the specified SOS. Zero denotes disabled.
+pub fn Decoder::scan_restart_interval(self : Decoder, scan : Int32) -> Int64? {
+  if scan >= 0 && scan < self.restart_intervals.length() {
+    Some(self.restart_intervals[scan])
+  } else {
+    None
+  }
+}
+
+///|
+/// Count of validated RST markers in this scan, without retaining every offset.
+pub fn Decoder::scan_restart_count(self : Decoder, scan : Int32) -> Int32 {
+  if scan >= 0 && scan < self.restart_counts.length() {
+    self.restart_counts[scan]
+  } else {
+    0
+  }
 }
 
 ///|
@@ -293,6 +321,9 @@ fn Decoder::start_scan(
   }
   self.frame = Some(frame)
   self.scans.push(scan_info)
+  self.restart_intervals.push(self.header.restart_interval)
+  self.restart_counts.push(0)
+  self.next_restart_mcu = self.header.restart_interval
   self.current_scan = self.scans.length() - 1
   let scan = Scan::new_interleaved(info, scan_info, params)
   let restored : Array[FixedArray[Int32]] = []
@@ -583,16 +614,34 @@ fn Decoder::advance_end(self : Decoder, byte : Int32) -> Int32 raise CodecError 
   match self.phase {
     StuffedPadding => {
       guard byte == 0 else { raise InvalidData("nonzero stuffed pad byte") }
-      self.scan_end_offset = self.bytes_read
+      if !self.restart_due {
+        self.scan_end_offset = self.bytes_read
+      }
       self.phase = EndPrefix
     }
     EndPrefix => {
-      guard byte == 0xFF else { raise InvalidData("missing EOI prefix") }
+      guard byte == 0xFF else {
+        raise InvalidData(if self.restart_due { "missing restart marker prefix" } else { "missing EOI prefix" })
+      }
       self.marker_offset = self.bytes_read - 1L
       self.phase = EndCode
     }
     EndCode => {
       if byte == 0xFF {
+        return 0
+      }
+      if self.restart_due {
+        let count = self.restart_counts[self.current_scan]
+        guard byte == 0xD0 + (count & 7) else {
+          raise InvalidData("missing or out-of-sequence restart marker")
+        }
+        self.scan.unwrap().restart()
+        self.restart_counts[self.current_scan] = count + 1
+        self.next_restart_mcu += self.restart_intervals[self.current_scan]
+        self.restart_due = false
+        self.bits.reset()
+        self.golomb.reset()
+        self.phase = Sample
         return 0
       }
       self.complete_current_scan()
@@ -607,7 +656,7 @@ fn Decoder::advance_end(self : Decoder, byte : Int32) -> Int32 raise CodecError 
       if self.header.all_components_scanned() {
         match byte {
           0xDC => raise UnsupportedFeature("DNL marker")
-          0xD0..<=0xD7 => raise UnsupportedFeature("restart marker")
+          0xD0..<=0xD7 => raise InvalidData("restart marker after final interval")
           _ => raise InvalidData("unexpected marker after final scan")
         }
       }
@@ -645,7 +694,7 @@ pub fn Decoder::step(
     }
     while true {
       match self.scan {
-        Some(scan) if !scan.is_finished() => {
+        Some(scan) if !scan.is_finished() && !self.restart_due => {
           if scan.x == scan.active_width {
             let is_real = scan.next_line_or_finish()
             if self.current_scan >= 0 && self.current_scan < self.scans.length() {
@@ -655,7 +704,10 @@ pub fn Decoder::step(
                 rows_decoded: scan.total_rows,
               }
             }
-            self.phase = if scan.is_finished() { Padding } else { Sample }
+            let complete = scan.is_finished()
+            self.restart_due = !complete && self.next_restart_mcu > 0L &&
+              scan.completed_mcus().to_int64() == self.next_restart_mcu
+            self.phase = if complete || self.restart_due { Padding } else { Sample }
             if is_real {
               let pt = scan.point_transform
               let tid = self.current_row_mapping_selector()
@@ -1184,7 +1236,7 @@ pub fn Decoder::step(
           guard self.bits.take(self.bits.left) == 0 else {
             raise InvalidData("nonzero entropy padding")
           }
-          if !self.bits.stuffed {
+          if !self.bits.stuffed && !self.restart_due {
             self.scan_end_offset = self.bytes_read
           }
           self.phase = if self.bits.stuffed {
@@ -1226,7 +1278,7 @@ pub fn Decoder::step(
             _ => {
               let err_code = self.bits.byte(byte)
               if err_code == 1 {
-                raise UnsupportedFeature("restart marker")
+                raise InvalidData("restart marker before interval boundary")
               } else if err_code == 2 {
                 raise InvalidData("marker inside an incomplete scan")
               }

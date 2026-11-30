@@ -1,0 +1,83 @@
+{
+  "tested_source_sha": "161bb83f4ff2f18d223b101da538fc89dbb4b459",
+  "artifactSha256": {
+    "js": "15739a8bbf7f586a4a3d4f7dfe14c0fdfc975c91d94a3cb4621e18a6db379abe",
+    "wasm-gc": "4ce8333dfc3449576351c9f229bd1b894b1b50f754454827cec2d75a3b036757",
+    "native": "e8679dc416b5a4897582c84cbf99b6cad6aa541f4bd73bd92d166562051b5b70"
+  },
+  "core": {
+    "js": 47,
+    "wasm-gc": 47,
+    "native": 47
+  },
+  "annexE": {
+    "status": "passed",
+    "reference": "HP 1.00 live",
+    "cases": [
+      {
+        "id": "E.2-1",
+        "officialSha256": "8c564fbd3a8667bd071cc8d994952fdfae3d62db5c359be4b6d6734e89acea6d",
+        "samples": 196608
+      },
+      {
+        "id": "E.2-2",
+        "officialSha256": "fdd6fa22f94135f7c3db7932da2154aefc79085fec3b3f65da8a62d6964b8078",
+        "samples": 196608
+      },
+      {
+        "id": "E.2-3",
+        "officialSha256": "2cbf1d38b9d186a06ea7b19cc74df6259d238c789f49ed7329a8e34afd6ba5ae",
+        "samples": 196608
+      },
+      {
+        "id": "E.2-4",
+        "officialSha256": "6356737dbf5168000cebc5e4056e04eb687664cd15797de324fa0845eb407dc3",
+        "samples": 196608
+      },
+      {
+        "id": "E.2-5",
+        "officialSha256": "be41c9c2687542d452171ae629c76905b7af7073d9db56f9a549b6323df6ed1e",
+        "samples": 196608
+      },
+      {
+        "id": "E.2-6",
+        "officialSha256": "df1fa8e1ac3256a2ea226996d27c8bd504a7ca08385674aedf77b6edd42be8de",
+        "samples": 196608
+      },
+      {
+        "id": "E.2-7",
+        "officialSha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+        "samples": 98304
+      },
+      {
+        "id": "E.2-8",
+        "officialSha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+        "samples": 98304
+      },
+      {
+        "id": "E.2-9",
+        "officialSha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+        "samples": 16384
+      },
+      {
+        "id": "E.2-10",
+        "officialSha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+        "samples": 16384
+      },
+      {
+        "id": "E.2-11",
+        "officialSha256": "0169aab6eb839925cc781016e3c3ed19d323fadee99d9747375e787b88e4d23f",
+        "samples": 65536
+      },
+      {
+        "id": "E.2-12",
+        "officialSha256": "e3b7327d232247949bd6aa4520d3a2627bb60c952ff23d700c92900a70863813",
+        "samples": 65536
+      }
+    ]
+  },
+  "ci": {
+    "id": 46429789027,
+    "status": "success"
+  }
+}

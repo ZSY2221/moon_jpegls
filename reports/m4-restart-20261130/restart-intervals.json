@@ -1,0 +1,205 @@
+{
+  "status": "passed",
+  "mode": "codec_validation",
+  "sourceRevision": "5ba5bee329e0eb1a0308d30bd43b0f19fb5120b0",
+  "sourceDirty": true,
+  "node": "v24.20.0",
+  "artifactSha256": {
+    "js": "15739a8bbf7f586a4a3d4f7dfe14c0fdfc975c91d94a3cb4621e18a6db379abe",
+    "wasm-gc": "4ce8333dfc3449576351c9f229bd1b894b1b50f754454827cec2d75a3b036757",
+    "native": "e8679dc416b5a4897582c84cbf99b6cad6aa541f4bd73bd92d166562051b5b70"
+  },
+  "oracle": {
+    "package": "@team-charls/charls-wasm@0.10.0",
+    "directReferenceDecodes": 8,
+    "samplingReference": {
+      "status": "reference_unsupported",
+      "errorCode": 7
+    }
+  },
+  "chunks": [
+    1,
+    7,
+    4096
+  ],
+  "backends": {
+    "js": {
+      "encode": 30,
+      "decode": 33,
+      "directCharls": 24
+    },
+    "wasm-gc": {
+      "encode": 30,
+      "decode": 33,
+      "directCharls": 24
+    },
+    "native": {
+      "encode": 27,
+      "decode": 33,
+      "directCharls": 21,
+      "notApplicableEncode": [
+        "Per-scan override disables inherited DRI in scan 3"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "CharLS strips ILV=0",
+      "wireBytes": 104,
+      "referenceSha256": "57e33cea8dc1942c437cfefb56c602be2802a2af7b665a62732d4969ad4fb80f",
+      "inputU16leSha256": "f25f917b61e07d9336f2158164611896b92591abecbb7cd8bb6014405f894022",
+      "reconstructionU16leSha256": "f25f917b61e07d9336f2158164611896b92591abecbb7cd8bb6014405f894022",
+      "reconstructedSamples": 35,
+      "intervals": [
+        2
+      ],
+      "counts": [
+        2
+      ],
+      "reference": "CharLS direct decode"
+    },
+    {
+      "name": "CharLS strips ILV=1",
+      "wireBytes": 147,
+      "referenceSha256": "0e46d895870a0e95ccbd6fb303ba2ba2e76c4e61b83ecb5d2cd5f212e58737c3",
+      "inputU16leSha256": "7025336f055a7ca3e59d5d33c3416e2a4bd78eb27c0a58334e09079150322a6b",
+      "reconstructionU16leSha256": "4c26943e9c9e1101457b3d59a5c7a5b5b7bb90d73e853efff50ddc2374320e27",
+      "reconstructedSamples": 105,
+      "intervals": [
+        2
+      ],
+      "counts": [
+        2
+      ],
+      "reference": "CharLS direct decode"
+    },
+    {
+      "name": "CharLS strips ILV=2",
+      "wireBytes": 212,
+      "referenceSha256": "1a416ab325d837da0bb688692bc8c7fc2c1d07b1bcc514abe22c30a8af876688",
+      "inputU16leSha256": "7025336f055a7ca3e59d5d33c3416e2a4bd78eb27c0a58334e09079150322a6b",
+      "reconstructionU16leSha256": "7025336f055a7ca3e59d5d33c3416e2a4bd78eb27c0a58334e09079150322a6b",
+      "reconstructedSamples": 105,
+      "intervals": [
+        2
+      ],
+      "counts": [
+        2
+      ],
+      "reference": "CharLS direct decode"
+    },
+    {
+      "name": "Final entropy FF requires stuffed 00",
+      "wireBytes": 39,
+      "referenceSha256": "a2f26b58c324c6a7d61a4ed221115becb76fa8cdf605034cf1c4e76c66bda8b0",
+      "inputU16leSha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+      "reconstructionU16leSha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+      "reconstructedSamples": 24,
+      "intervals": [
+        1
+      ],
+      "counts": [
+        1
+      ],
+      "reference": "CharLS direct decode"
+    },
+    {
+      "name": "RST7 wraps to RST0",
+      "wireBytes": 61,
+      "referenceSha256": "892a639aec1519821c6874731ffc5bf9b391b0e6bbe4c565aea40b46cea16531",
+      "inputU16leSha256": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90",
+      "reconstructionU16leSha256": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90",
+      "reconstructedSamples": 10,
+      "intervals": [
+        1
+      ],
+      "counts": [
+        9
+      ],
+      "reference": "CharLS direct decode"
+    },
+    {
+      "name": "Odd sampled ILV=1, NEAR=3, Pt=2 and alternate padding",
+      "wireBytes": 59,
+      "referenceSha256": "5caac8fe6ddb2805453703f8d6ee554674315296b79b83bcb22e7f99c64227e1",
+      "inputU16leSha256": "9890930956edcbc7afd25448054963cca00c1ca2c96ba4a6482fdb57b0f88c95",
+      "reconstructionU16leSha256": "978e083dc733086b38f047370a3f6d15083d3aab5d51250f99775fadb216c33b",
+      "reconstructedSamples": 34,
+      "intervals": [
+        1
+      ],
+      "counts": [
+        2
+      ],
+      "reference": "fixed T.87 Annex B/D and independent sampled Annex A oracle",
+      "alternatePaddingSha256": "b423cb9a00f12eeb9a83aae405f62ac5b9b6e013810e752b611f7b3b9a039731"
+    },
+    {
+      "name": "Sampled ILV=0, component heights 2 and 4",
+      "wireBytes": 51,
+      "referenceSha256": "1d7d470012f1cd3e8533c3ddd3ef94a2dd874d0a738737e796535ee625334625",
+      "inputU16leSha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "reconstructionU16leSha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "reconstructedSamples": 6,
+      "intervals": [
+        2,
+        2
+      ],
+      "counts": [
+        0,
+        1
+      ],
+      "reference": "fixed T.87 Annex B/D and independent sampled Annex A oracle"
+    },
+    {
+      "name": "Per-scan override disables inherited DRI in scan 3",
+      "wireBytes": 74,
+      "referenceSha256": "9ed982bfac5877a48c344ee9a1d64237bb02e0d36f4b63fa6833f0e99fd24e75",
+      "inputU16leSha256": "60daa3a5f7dbfa200f8c82840ecf5b42640b70f3b7218a4c6bbd67db542e75a4",
+      "reconstructionU16leSha256": "60daa3a5f7dbfa200f8c82840ecf5b42640b70f3b7218a4c6bbd67db542e75a4",
+      "reconstructedSamples": 9,
+      "intervals": [
+        2,
+        2,
+        0
+      ],
+      "counts": [
+        1,
+        1,
+        0
+      ],
+      "reference": "CharLS direct decode"
+    },
+    {
+      "name": "Unsigned DRI 65536 exceeds scan height",
+      "wireBytes": 35,
+      "referenceSha256": "700c6a9976dcee6cb0dfa43a2ee1d5ee96ae49b345651df6eaa60589d089b443",
+      "inputU16leSha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "reconstructionU16leSha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "reconstructedSamples": 1,
+      "intervals": [
+        65536
+      ],
+      "counts": [
+        0
+      ],
+      "reference": "CharLS direct decode"
+    },
+    {
+      "name": "Unsigned DRI 4294967295 exceeds scan height",
+      "wireBytes": 36,
+      "referenceSha256": "31b2fa4ed78f936585297d0a63a9f4ed6a8592196b58a46c137d2fbc3d6ad4cf",
+      "inputU16leSha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "reconstructionU16leSha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "reconstructedSamples": 1,
+      "intervals": [
+        4294967295
+      ],
+      "counts": [
+        0
+      ],
+      "reference": "CharLS direct decode"
+    }
+  ],
+  "tested_source_sha": "161bb83f4ff2f18d223b101da538fc89dbb4b459"
+}

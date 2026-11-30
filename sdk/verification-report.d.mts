@@ -37,6 +37,7 @@ export interface VerificationReport {
     preset: Preset | null;
     scanParameters?: {
       scanIndex: number; near: number; pointTransform: number;
+      restartInterval?: number; restartCount?: number;
       reconstructionErrorBound: number | null; mappingSelectors?: readonly number[]; mappingEntryBytes?: readonly number[];
     }[];
   }) | null;

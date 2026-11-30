@@ -35,6 +35,10 @@ function scanErrorParameters(frame, scanFields) {
       scanIndex: scan.scanIndex ?? index,
       near,
       pointTransform,
+      ...(scan.restartInterval ? {
+        restartInterval: scan.restartInterval,
+        ...(scan.restartCount !== undefined ? { restartCount: scan.restartCount } : {}),
+      } : {}),
       reconstructionErrorBound: mapped ? null : reconstructionErrorBound(near, pointTransform),
       ...(mapped ? { mappingSelectors, ...(scan.mappingEntryBytes ? { mappingEntryBytes: scan.mappingEntryBytes } : {}) } : {}),
     };
@@ -69,7 +73,7 @@ function describeFrame(frame, preset) {
     scans,
     interleave,
     pointTransform,
-    ...(mapping || scanParameters.some((scan) => scan.pointTransform) ? { scanParameters } : {}),
+    ...(mapping || scanParameters.some((scan) => scan.pointTransform || scan.restartInterval) ? { scanParameters } : {}),
     ...(componentGeometry ? { componentGeometry } : {}),
     mapping,
   };
@@ -82,7 +86,8 @@ export function createVerificationReport(fields) {
     throw new TypeError('Invalid verification state');
   }
   const frame = describeFrame(fields.frame, fields.preset);
-  const transformed = frame?.scanParameters;
+  const transformed = frame?.scanParameters?.some((scan) => scan.pointTransform || scan.mappingSelectors)
+    ? frame.scanParameters : undefined;
   const samples = {
     total: frame?.componentGeometry?.reduce((sum, component) => sum + component.width * component.height, 0)
       ?? (frame ? frame.width * frame.height * frame.components : null),

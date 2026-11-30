@@ -1,0 +1,54 @@
+{
+  "page": "https://zsy2221.github.io/moon_jpegls/web/",
+  "build": {
+    "source": {
+      "revision": "5ba5bee329e0eb1a0308d30bd43b0f19fb5120b0",
+      "dirty": false
+    },
+    "artifacts": {
+      "js": {
+        "name": "core.mjs",
+        "sha256": "5352509e6e5e9424cd0a4c684f090db37284a5d570d9015b8ae631d04ce6e285"
+      },
+      "wasm-gc": {
+        "name": "core.wasm",
+        "sha256": "e658431ca81521ed6f7251ba4db5906a98bd2b0660df60d114088c4057f14681"
+      }
+    }
+  },
+  "chrome": "158.0.8127.38",
+  "outputs": [
+    {
+      "backend": "js",
+      "sdk": [
+        201,
+        234,
+        212,
+        223
+      ],
+      "worker": [
+        201,
+        234,
+        212,
+        223
+      ],
+      "queue": 0
+    },
+    {
+      "backend": "wasm-gc",
+      "sdk": [
+        201,
+        234,
+        212,
+        223
+      ],
+      "worker": [
+        201,
+        234,
+        212,
+        223
+      ],
+      "queue": 0
+    }
+  ]
+}

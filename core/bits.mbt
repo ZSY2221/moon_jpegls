@@ -97,6 +97,21 @@ fn BitWriter::lse1(self : BitWriter, preset : Preset) -> Unit {
 }
 
 ///|
+fn restart_interval_byte_width(value : Int64) -> Int32 {
+  if value <= 65535L { 2 } else if value <= 16777215L { 3 } else { 4 }
+}
+
+///|
+fn BitWriter::dri(self : BitWriter, interval : Int64) -> Unit {
+  let count = restart_interval_byte_width(interval)
+  self.word16(0xFFDD)
+  self.word16(2 + count)
+  for i in 0..<count {
+    self.byte((interval >> (8 * (count - i - 1))).to_int() & 255)
+  }
+}
+
+///|
 let mapping_payload_limit : Int32 = 65530
 
 ///|

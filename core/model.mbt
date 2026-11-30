@@ -199,10 +199,47 @@ fn Scan::workspace_bytes(self : Scan) -> Int32 {
 
 ///|
 fn Scan::is_finished(self : Scan) -> Bool {
-  if self.ilv == 0 {
-    self.rows >= self.mcu_rows
+  self.completed_mcus() >= self.mcu_rows
+}
+
+///|
+fn Scan::completed_mcus(self : Scan) -> Int32 {
+  if self.ilv == 0 { self.rows } else { self.mcu_row }
+}
+
+///|
+// Reset coding state at an MCU boundary without moving the scan's row cursors.
+fn Scan::restart(self : Scan) -> Unit {
+  let initial_a = max(2, (self.params.range + 32) / 64).reinterpret_as_uint()
+  for i in 0..<self.ctx_a.length() {
+    self.ctx_a[i] = initial_a
+    self.ctx_b[i] = 0
+    self.ctx_c[i] = 0
+    self.ctx_n[i] = 1
+  }
+  for i in 0..<self.run_a.length() {
+    self.run_a[i] = initial_a
+    self.run_n[i] = 1
+    self.run_neg[i] = 0
+  }
+  self.run_index = 0
+  self.previous_left = 0
+  if self.comp_prev.is_empty() {
+    for x in 0..<self.previous.length() {
+      self.previous[x] = 0
+      self.current[x] = 0
+    }
   } else {
-    self.mcu_row >= self.mcu_rows
+    for slot in 0..<self.comp_run_index.length() {
+      self.comp_run_index[slot] = 0
+    }
+    for slot in 0..<self.comp_prev.length() {
+      self.comp_prev_left[slot] = 0
+      for x in 0..<self.comp_prev[slot].length() {
+        self.comp_prev[slot][x] = 0
+        self.comp_curr[slot][x] = 0
+      }
+    }
   }
 }
 

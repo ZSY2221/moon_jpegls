@@ -39,6 +39,7 @@ priv struct HeaderParser {
   mut sof_length : Int32
   mut marker_offset : Int64
   mut eoi_offset : Int64
+  mut restart_interval : Int64
   markers : Array[MarkerRecord]
   mut last_component_id : Int32
   preset : FixedArray[Int32]
@@ -77,6 +78,7 @@ fn HeaderParser::new(
     sof_length: 0,
     marker_offset: 0L,
     eoi_offset: -1L,
+    restart_interval: 0L,
     markers: [],
     last_component_id: -1,
     preset: FixedArray::make(5, 0),
@@ -455,15 +457,15 @@ fn HeaderParser::finish_segment(
     0xF8 => self.preset_segment()
     0xDA => return Some(self.scan_segment(stream_pos))
     0xDD => {
-      let interval = self.word(0)
-      let mut nonzero = false
+      let mut interval = 0L
       for index in 0..<self.length {
-        nonzero = nonzero || self.at(index) != 0
+        interval = (interval << 8) | self.at(index).to_int64()
       }
-      guard !nonzero else { raise UnsupportedFeature("restart interval") }
       self.charge_metadata()
+      self.restart_interval = interval
       let scan_hint = if self.bits == 0 { -1 } else { self.scan_count }
-      self.record_marker(0xDD, self.marker_offset, self.length + 4, scan_hint, interval)
+      let detail = if interval <= 2147483647L { interval.to_int() } else { -1 }
+      self.record_marker(0xDD, self.marker_offset, self.length + 4, scan_hint, detail)
     }
     code if is_metadata(code) => {
       let scan_hint = if self.bits == 0 { -1 } else { self.scan_count }

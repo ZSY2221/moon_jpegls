@@ -14,8 +14,9 @@ pub fn encode_scans(
   mappings~ : Array[ScanMappings] = [],
   mapping_tables~ : Array[ScanMappingTables] = [],
   external_tables~ : TableContext? = None,
+  restart_intervals~ : Array[Int64] = [],
 ) -> Bytes raise CodecError {
-  let encoder = Encoder::new_scans(frame, scans, limits, mappings~, mapping_tables~, external_tables~)
+  let encoder = Encoder::new_scans(frame, scans, limits, mappings~, mapping_tables~, external_tables~, restart_intervals~)
   let mut expected = 0L
   for s in scans {
     for cid in s.component_ids {
@@ -62,6 +63,7 @@ pub fn encode_multicomponent(
   scans : Array[ScanSpec],
   samples : FixedArray[Int32],
   limits~ : Limits = Limits::default(),
+  restart_intervals~ : Array[Int64] = [],
 ) -> Bytes raise CodecError {
   let multi : Array[MultiScanSpec] = []
   for spec in scans {
@@ -73,7 +75,7 @@ pub fn encode_multicomponent(
       preset: spec.preset,
     })
   }
-  encode_scans(frame, multi, samples, limits~)
+  encode_scans(frame, multi, samples, limits~, restart_intervals~)
 }
 
 ///|
@@ -176,6 +178,7 @@ pub fn encode(
   limits~ : Limits = Limits::default(),
   preset~ : Preset = Preset::defaults(),
   point_transform~ : Int32 = 0,
+  restart_interval~ : Int64 = 0L,
 ) -> Bytes raise CodecError {
   encode_scans(
     {
@@ -195,6 +198,7 @@ pub fn encode(
     ],
     pixels,
     limits~,
+    restart_intervals=if restart_interval == 0L { [] } else { [restart_interval] },
   )
 }
 
