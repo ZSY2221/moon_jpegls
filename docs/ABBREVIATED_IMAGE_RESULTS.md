@@ -15,6 +15,8 @@ For Wt greater than one, choose `mapped-bytes` in the Native decoder or opaque r
 
 The C.3 verifier uses fixed external-table pairs and a separate application of the tables to independently reconstructed indices. CharLS 3.0.0-dev can encode and decode the coded indices and read C.4 table bytes. Its decoder leaves table application to the caller. Its final format classification can miss an early external reference shadowed by a later definition with the same ID. The HP 1.00 reference rejects nonzero mapping selectors. Annex E uses Pt=0 and contains no C.3 case.
 
+JS, Wasm GC and Native each passed seven fixed pairs at 1, 7 and 4096-byte chunks. CharLS Wasm 0.10.0 independently reconstructed indices for all seven, and pinned CharLS 3.0.0-dev cross-decoded all seven Native candidates. The public package passed a fresh three-backend install and C.3 API check. [Fixture hashes](../reports/m4-c3-20261130/abbreviated-images.json) · [Regressions](../reports/m4-c3-20261130/regressions.json) · [Mooncakes receipt](../reports/m4-c3-20261130/mooncakes-publication.json)
+
 ```sh
 node sdk/build.mjs
 node scripts/verify_abbreviated_images.mjs --native-exe _build/native/release/build/cmd/moonjls/moonjls.exe

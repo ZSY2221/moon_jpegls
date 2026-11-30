@@ -167,3 +167,11 @@ node scripts/validate_annex_e.mjs --fixtures .tools/annex-e-ci --native-exe $nat
 `core/table_stream.mbt` 导出 `TableLoader`、`TableContext`、`encode_tables` 和 `load_tables`。加载器通过 `HeaderParser` 的独立表流模式分块读取。确认 EOI 和 EOF 后形成不可变快照。失败与取消会丢弃暂存内容。Native 提供检查、提取和编码，SDK 提供流式加载。LSE1 只记录当前流的原始字段，表库大小和累计段预算分别核对。[API 与参考限制](TABLE_STREAM_RESULTS.md)
 
 下一分项是 C.3 简略图像。沿用 `TableContext` 的只读快照，在 SOS 按当前有效 MAXVAL 和选择器绑定外部表。分别验证外部表省略编码、缺表与冲突、已安装表隔离和候选独立解码。图像 SOI 继续重置预置参数。
+
+## 2026-11-30 C.3 简略图像
+
+本分项工作树为 `D:/Program Files/GPT_project/moon_jpegls-wt1`，工作分支 `codex/m4-abbreviated-image-20261130`。受测产品源码与 Mooncakes `0.5.0` 打包源码为 `4692684c37f0c300ef083f5b6b73470677a4ce40`。三后端全新在线消费已通过。产品 CI 通过，最终合并及部署可按 PR 追溯。[PR #9](https://github.com/ZSY2221/moon_jpegls/pull/9) · [产品 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46424047949) · [版本对应](MOONCAKES_RELEASE.md)
+
+编码器按 SOS 校验外部表，写入表选择器和显式的内嵌表段。解码器在每次 SOS 检查当前表条数与 MAXVAL，图像内 LSE2 可以替换该 ID，调用方快照保持独立。Native 使用 `--table-stream FILE`，SDK 使用 `tableContext`，Worker 使用 `tableStream` 字节。核心测试各 40/40。固定 C.3 七例三后端双向通过，HP 官方 Annex E 全 12 条双向通过。[用法及复跑](ABBREVIATED_IMAGE_RESULTS.md)
+
+下一项 DRI/RST 从 `Scan::next_line_or_finish` 的 MCU 边界和熵结束状态接续，分别核对 ILV=0、ILV=1、ILV=2 的预测与上下文复位、DRI 数值长度、RST 循环和位填充。

@@ -1,0 +1,162 @@
+{
+  "status": "passed",
+  "backends": [
+    "js",
+    "wasm-gc",
+    "native"
+  ],
+  "chunks": [
+    1,
+    7,
+    4096
+  ],
+  "reference": {
+    "charlsWasm": "0.10.0 indices",
+    "charlsDevelopment": "36255a43fb95179d6466f61df2f604ae0b6a3d4d",
+    "liveCandidates": 7,
+    "liveFixtureProbes": 0,
+    "hp": "reference_unsupported",
+    "annexHReconstitutedSha256": "fe257e0f93112d080f7ed158d6e7063d3d63c98ad21831a364b71531f4baacfc",
+    "duplicateTidBoundary": "CharLS reports interchange when an external first use is followed by an embedded definition of the same TID."
+  },
+  "cases": [
+    {
+      "name": "external Wt1",
+      "imageSha256": "bfd64659d5dbd97bd8a02887fcaf852e37f709f693879d6c02551575e3bd10e9",
+      "tableStreamSha256": "5dcfab9401aa8af07fe48a552751e276fe8a37219ce34bb0a8bd8ac47a6c16c5",
+      "deliveredSha256": "068f19d716240ffd4b3968e31f47b4e66f3d4dcc3eabdda833cfd81667b3d1a7",
+      "samples": 4,
+      "selectors": [
+        [
+          7
+        ]
+      ],
+      "entryBytes": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "external Annex H.4.5 palette",
+      "imageSha256": "6e3d255bbb867d827494b375d2d5304a97b2022053bef3229b78b54e825761f1",
+      "tableStreamSha256": "164523c02cdac171f41665ff28cd5668f4fba6e1130005d804500bc79d46d6eb",
+      "deliveredSha256": "0006dbbea770ca3850d39cbb06aa663f37f86a2f83d90a3df9423cbf7d3d3ece",
+      "samples": 12,
+      "selectors": [
+        [
+          5
+        ]
+      ],
+      "entryBytes": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "name": "external Wt255 continuation",
+      "imageSha256": "db4a9b25a13fc13052efa013ebde513064f77768aeeb6ab6179a1053bdf98a77",
+      "tableStreamSha256": "7d5adbceed44b24811cad03a606ffadbe98f716300896c7bf2d87fefa4da4ab7",
+      "deliveredSha256": "7fc73ed4ff358b8cafd209bb08d0d8bdd9565db809e9d6d30d9007d4edb893aa",
+      "samples": 6,
+      "selectors": [
+        [
+          255
+        ]
+      ],
+      "entryBytes": [
+        [
+          255
+        ]
+      ]
+    },
+    {
+      "name": "C.4 preset does not override image SOI defaults",
+      "imageSha256": "bfd64659d5dbd97bd8a02887fcaf852e37f709f693879d6c02551575e3bd10e9",
+      "tableStreamSha256": "6d020736af842f815d7f2bb4c67a82d7f18087e68ab7755682a579f7a3f34dbd",
+      "deliveredSha256": "068f19d716240ffd4b3968e31f47b4e66f3d4dcc3eabdda833cfd81667b3d1a7",
+      "samples": 4,
+      "selectors": [
+        [
+          7
+        ]
+      ],
+      "entryBytes": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "external then distinct embedded",
+      "imageSha256": "cff9a9c613169d8161beaa18ca979d0e69ce906c8396092142c037d0ebb11b7c",
+      "tableStreamSha256": "5dcfab9401aa8af07fe48a552751e276fe8a37219ce34bb0a8bd8ac47a6c16c5",
+      "deliveredSha256": "ddf598e0f3231a32336ff8df3029fc823a4a2d97eb4af15a7f1f3f204983b6ea",
+      "samples": 8,
+      "selectors": [
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "entryBytes": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "late same-TID shadow",
+      "imageSha256": "91b6ac2454c39befa73257fa6b976cae3d1077e578f2479b3f6d87c4354e254e",
+      "tableStreamSha256": "5dcfab9401aa8af07fe48a552751e276fe8a37219ce34bb0a8bd8ac47a6c16c5",
+      "deliveredSha256": "ddf598e0f3231a32336ff8df3029fc823a4a2d97eb4af15a7f1f3f204983b6ea",
+      "samples": 8,
+      "selectors": [
+        [
+          7
+        ],
+        [
+          7
+        ]
+      ],
+      "entryBytes": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "embedded same TID before first SOS",
+      "imageSha256": "14dcae5ea1c129377a6827cae4306cf316d2fe3cf6cd3904636c34456fbd5daa",
+      "tableStreamSha256": "5dcfab9401aa8af07fe48a552751e276fe8a37219ce34bb0a8bd8ac47a6c16c5",
+      "deliveredSha256": "b44a5293fe3e0f4543565941ac6dadd12a6e15e25c96979ade29d834d7b7222d",
+      "samples": 8,
+      "selectors": [
+        [
+          7
+        ],
+        [
+          7
+        ]
+      ],
+      "entryBytes": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  ],
+  "tested_source_sha": "4692684c37f0c300ef083f5b6b73470677a4ce40"
+}
