@@ -170,7 +170,7 @@ node scripts/validate_annex_e.mjs --fixtures .tools/annex-e-ci --native-exe $nat
 
 ## 2026-11-30 C.3 简略图像
 
-本分项工作树为 `D:/Program Files/GPT_project/moon_jpegls-wt1`，工作分支 `codex/m4-abbreviated-image-20261130`。受测产品源码与 Mooncakes `0.5.0` 打包源码为 `4692684c37f0c300ef083f5b6b73470677a4ce40`。三后端全新在线消费已通过。产品 CI 通过，最终合并及部署可按 PR 追溯。[PR #9](https://github.com/ZSY2221/moon_jpegls/pull/9) · [产品 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46424047949) · [版本对应](MOONCAKES_RELEASE.md)
+本分项工作树为 `D:/Program Files/GPT_project/moon_jpegls-wt1`，工作分支 `codex/m4-abbreviated-image-20261130`。受测产品与 Mooncakes `0.5.0` 打包源码为 `4692684c37f0c300ef083f5b6b73470677a4ce40`。三后端全新在线消费通过。交付 main 为 `5ba5bee329e0eb1a0308d30bd43b0f19fb5120b0`。Chrome 加载同一构建并运行两种浏览器后端的 C.3 SDK 与 Worker。[PR #9](https://github.com/ZSY2221/moon_jpegls/pull/9) · [PR CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46426969352) · [main 验证与部署](https://github.com/ZSY2221/moon_jpegls/actions/runs/46428137543) · [浏览器收据](../reports/m4-c3-20261130/pages.json)
 
 编码器按 SOS 校验外部表，写入表选择器和显式的内嵌表段。解码器在每次 SOS 检查当前表条数与 MAXVAL，图像内 LSE2 可以替换该 ID，调用方快照保持独立。Native 使用 `--table-stream FILE`，SDK 使用 `tableContext`，Worker 使用 `tableStream` 字节。核心测试各 40/40。固定 C.3 七例三后端双向通过，HP 官方 Annex E 全 12 条双向通过。[用法及复跑](ABBREVIATED_IMAGE_RESULTS.md)
 

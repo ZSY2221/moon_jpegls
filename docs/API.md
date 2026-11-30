@@ -49,6 +49,10 @@ Pass `external_tables=Some(context)` to `Encoder::new_scans`, `encode_scans`, `D
 
 Native supports `--table-stream FILE` on `encode-planar`, `decode`, `decode-pgms`, `inspect`, and `verify`. Use `--mapping-selectors LIST` when encoding. The SDK takes `tableContext` from its own loaded codec. A Worker takes the C.4 file bytes as `tableStream` and installs them for the current job. [C.3 examples and verification](ABBREVIATED_IMAGE_RESULTS.md)
 
+### Restart intervals
+
+For a grayscale encoder pass `restart_interval=2L`. For an explicit scan sequence pass `restart_intervals=[2L, 0L]` to `Encoder::new_scans` or `encode_scans`, with one interval per scan. Each value counts MCUs. Use zero to disable restarts. A decoder exposes the active value with `scan_restart_interval(index)` and the validated marker count with `scan_restart_count(index)`. Native and Node encode CLIs accept `--restart N` for the common value. SDK and Worker encoders accept `frame.restartInterval` and `scan.restartInterval`. [Restart examples and verification](RESTART_INTERVAL_RESULTS.md)
+
 ### Native CLI (`cmd/moonjls`)
 
 - Single-component: `encode WIDTH HEIGHT BITS NEAR INPUT OUTPUT ...`, `encode-pgm NEAR INPUT OUTPUT [CHUNK] [preset flags]`

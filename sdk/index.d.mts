@@ -45,6 +45,8 @@ export interface ScanSpec {
   readonly interleave?: number;
   /** SOS Pt (0–15). Input samples remain in the original domain. */
   readonly pointTransform?: number;
+  /** MCUs per restart interval. Zero disables restarts in this scan. */
+  readonly restartInterval?: number;
   /** NEAR in the entropy-coded sample domain. */
   readonly near?: number;
   /** Samples for mapped components are coded indices. NEAR applies to these indices. */
@@ -66,6 +68,8 @@ export interface ScanInfo {
   readonly near: number;
   readonly interleave: number;
   readonly pointTransform: number;
+  readonly restartInterval?: number;
+  readonly restartCount?: number;
   readonly preset?: Preset;
   readonly rows?: number;
   readonly completed?: boolean;
@@ -144,6 +148,8 @@ export interface Frame {
   readonly interleave?: number;
   /** SOS Pt (0–15). Per-scan Pt takes precedence when supplied. */
   readonly pointTransform?: number;
+  /** Default MCUs per restart interval. Individual scans can override it. */
+  readonly restartInterval?: number;
   /** Mapping selectors of the active decoded scan, present when used. */
   readonly mappingSelectors?: readonly number[];
   /** Effective MAXVAL in the entropy-coded sample domain. */

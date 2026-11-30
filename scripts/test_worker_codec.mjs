@@ -514,6 +514,37 @@ if (!isMainThread) {
       }).result, { code: 'UnsupportedFeature' });
     });
 
+    test(`real ${backend} Worker delivers restarted rows with split markers and acknowledgements`, { timeout: 10000 }, async () => {
+      // CharLS decoded this stream independently, including FF00 before RST0.
+      const wire = Buffer.from('ffd8fff7000b080002000c01011100ffdd00040001ffda0008010100000000ff00ffd0ff00ffd9', 'hex');
+      const samples = new Uint16Array(24);
+      const chunks = [];
+      let offset = 0;
+      const encoded = await startWorker({
+        mode: 'encode', backend, inputChunkSize: 1, outputChunkSize: 1,
+        frame: { width: 12, height: 2, bits: 8, near: 0, restartInterval: 1 },
+        read() { return offset === samples.length ? null : samples.slice(offset, ++offset); },
+        onEvent(event) { if (event.type === 'bytes') chunks.push(event.chunk); },
+      }).result;
+      assert.deepEqual(Buffer.concat(chunks), wire);
+      assert.equal(encoded.scans[0].restartInterval, 1);
+      const rows = [];
+      const decoded = await startWorker({
+        mode: 'decode', backend, inputChunkSize: 1,
+        read: readBytes(new Uint8Array(wire)),
+        async onEvent(event) {
+          if (event.type === 'row') {
+            assert.deepEqual(event.row, new Uint16Array(12));
+            rows.push(event.index);
+          }
+        },
+      }).result;
+      assert.deepEqual(rows, [0, 1]);
+      assert.equal(decoded.scans[0].restartInterval, 1);
+      assert.equal(decoded.scans[0].restartCount, 1);
+      assert.equal(decoded.stats.outputQueueBytes, 0);
+    });
+
     test(`real ${backend} ILV=2 Worker preserves SOS row order through ACK, cancellation, and restart`, { timeout: 15000 }, async () => {
       const ilvFrame = {
         width: 9, height: 4, bits: 16, near: 0,

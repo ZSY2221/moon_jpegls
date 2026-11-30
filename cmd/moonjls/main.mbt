@@ -16,6 +16,7 @@ let help : String =
   #|Use - for stdin or stdout. Files are created without overwriting.
   #|Raw samples use one byte for P<=8, two bytes for P>8 (default raw-le).
   #|With encode-planar, --mapping-selectors follows SOS component order. Mapped inputs are coded indices.
+  #|Encoder option --restart N sets MCUs per restart interval, from 0 (disabled) through 4294967295.
   #|Repeat --scan-table SCAN,TID,FILE for Wt=1 definitions before a zero-based scan. FILE is raw table bytes.
   #|Use --scan-wide-table for entries containing WT bytes each.
   #|Use --table-stream FILE to supply C.4 mapping definitions for a C.3 image.
@@ -369,8 +370,9 @@ async fn encode_stream(
   preset : @jls.Preset,
   pt : Int32,
   source_maxval~ : Int32 = 65535,
+  restart_interval~ : Int64 = 0L,
 ) -> Unit {
-  let encoder = @jls.Encoder::new(frame, @jls.Limits::default(), preset~, point_transform=pt)
+  let encoder = @jls.Encoder::new(frame, @jls.Limits::default(), preset~, point_transform=pt, restart_interval~)
   encode_with_encoder(encoder, source, sink, frame.bits, big, chunk, near=frame.near, pt~, source_maxval~)
 }
 
@@ -385,6 +387,7 @@ async fn encode_ppm_stream(
   ilv : Int32,
   pt : Int32,
   preset : @jls.Preset,
+  restart_interval : Int64,
 ) -> Unit {
   let scan_preset = if pt != 0 || maxval == frame.maxval() {
     preset
@@ -418,6 +421,7 @@ async fn encode_ppm_stream(
     frame,
     scans,
     @jls.Limits::default(),
+    restart_intervals=Array::make(scans.length(), restart_interval),
   )
   let wide = maxval > 255
   let row_buf = FixedArray::make(frame.width * 3, 0)
@@ -707,8 +711,12 @@ fn structure_json(
     } else {
       ""
     }
+    let ri = decoder.scan_restart_interval(i).unwrap_or(0L)
+    let restart = if ri == 0L { "" } else {
+      ",\"restartInterval\":\{ri},\"restartCount\":\{decoder.scan_restart_count(i)}"
+    }
     scans.write_string(
-      "{\"scanIndex\":\{s.scan_index},\"componentIndex\":\{s.component_index},\"componentId\":\{s.component_id},\"componentIndices\":\{cidxs.to_string()},\"componentIds\":\{cids.to_string()},\"near\":\{s.near},\"interleave\":\{s.interleave},\"pointTransform\":\{s.point_transform}\{mapping},\"preset\":\{preset_json(s.preset)},\"headerOffset\":\{s.header_offset},\"entropyOffset\":\{s.entropy_offset},\"endOffset\":\{s.end_offset},\"rows\":\{s.rows_decoded},\"completed\":\{comp_done}}",
+      "{\"scanIndex\":\{s.scan_index},\"componentIndex\":\{s.component_index},\"componentId\":\{s.component_id},\"componentIndices\":\{cidxs.to_string()},\"componentIds\":\{cids.to_string()},\"near\":\{s.near},\"interleave\":\{s.interleave},\"pointTransform\":\{s.point_transform}\{mapping}\{restart},\"preset\":\{preset_json(s.preset)},\"headerOffset\":\{s.header_offset},\"entropyOffset\":\{s.entropy_offset},\"endOffset\":\{s.end_offset},\"rows\":\{s.rows_decoded},\"completed\":\{comp_done}}",
     )
   }
   scans.write_char(']')
@@ -980,12 +988,23 @@ fn parse_chunk(args : ArrayView[String], index : Int32) -> Int32 raise {
 }
 
 ///|
+fn parse_restart_interval(value : String) -> Int64 raise {
+  let interval = @string.parse_int64(value[:]) catch {
+    _ => raise Usage("--restart must be an integer in 0..4294967295")
+  }
+  guard interval >= 0L && interval <= 4294967295L else {
+    raise Usage("--restart must be an integer in 0..4294967295")
+  }
+  interval
+}
+
+///|
 fn parse_encode_options(
   args : ArrayView[String],
   start : Int32,
   pgm : Bool,
   allow_ilv~ : Bool = false,
-) -> (Format, Int32, Int32, Int32, @jls.Preset) raise {
+) -> (Format, Int32, Int32, Int32, @jls.Preset, Int64) raise {
   let mut index = start
   let mut format = RawLittle
   if !pgm && index < args.length() && !args[index].has_prefix("--") {
@@ -1000,11 +1019,19 @@ fn parse_encode_options(
   }
   let mut ilv = 0
   let mut pt = 0
+  let mut restart_interval = 0L
   let mut preset = @jls.Preset::defaults()
   let mut seen = 0
   while index < args.length() {
     guard index + 1 < args.length() else { raise Usage("missing preset flag value") }
     let flag = args[index]
+    if flag == "--restart" {
+      guard (seen & 128) == 0 else { raise Usage("duplicate --restart flag") }
+      seen = seen | 128
+      restart_interval = parse_restart_interval(args[index + 1])
+      index += 2
+      continue
+    }
     let value = @string.parse_int(args[index + 1][:])
     if allow_ilv && flag == "--ilv" {
       guard (seen & 32) == 0 else { raise Usage("duplicate --ilv flag") }
@@ -1038,7 +1065,7 @@ fn parse_encode_options(
     preset = next
     index += 2
   }
-  (format, chunk, ilv, pt, preset)
+  (format, chunk, ilv, pt, preset, restart_interval)
 }
 
 ///|
@@ -1051,7 +1078,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         bits: @string.parse_int(bits[:]),
         near: @string.parse_int(near[:]),
       }
-      let (format, chunk, _, pt, preset) = parse_encode_options(args, 7, false)
+      let (format, chunk, _, pt, preset, restart_interval) = parse_encode_options(args, 7, false)
       guard !(format is Ppm) else { raise Usage("use encode-ppm for P6 input") }
       with_reader(input, reader => {
         with_writer(output, writer => {
@@ -1063,6 +1090,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
             chunk,
             preset,
             pt,
+            restart_interval~,
           )
         })
       })
@@ -1100,6 +1128,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       let mut table_path : String? = None
       let mapping_definitions : Array[(Int32, Int32, Int32, String)] = []
       let mut default_pt = 0
+      let mut restart_interval = 0L
       let mut seen = 0
       while index < args.length() {
         guard index + 1 < args.length() else { raise Usage("missing flag value") }
@@ -1115,6 +1144,11 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           }
           "--scan-table" => mapping_definitions.push(parse_scan_table(raw_val, false))
           "--scan-wide-table" => mapping_definitions.push(parse_scan_table(raw_val, true))
+          "--restart" => {
+            guard (seen & 128) == 0 else { raise Usage("duplicate --restart flag") }
+            seen = seen | 128
+            restart_interval = parse_restart_interval(raw_val)
+          }
           "--table-stream" => {
             guard table_path is None else { raise Usage("duplicate --table-stream") }
             table_path = Some(raw_val)
@@ -1227,6 +1261,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           @jls.Limits::default(),
           mapping_tables~,
           external_tables~,
+          restart_intervals=Array::make(scans.length(), restart_interval),
         )
         with_reader(input, reader => {
           with_writer(output, writer => {
@@ -1258,6 +1293,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           @jls.Limits::default(),
           mapping_tables~,
           external_tables~,
+          restart_intervals=[restart_interval],
         )
         let total = frame_info.total_samples()
         guard total <= 2_147_483_647L else {
@@ -1336,19 +1372,19 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
     }
     ["encode-pgm", near, input, output, ..] => {
       let near = @string.parse_int(near[:])
-      let (_, chunk, _, pt, preset) = parse_encode_options(args, 4, true)
+      let (_, chunk, _, pt, preset, restart_interval) = parse_encode_options(args, 4, true)
       with_reader(input, reader => {
         let source = Source::new(reader, chunk)
         let (frame, maxval) = read_pgm(source, near)
         let preset = if pt != 0 || maxval == frame.maxval() { preset } else { { ..preset, maxval, } }
         with_writer(output, writer => {
-          encode_stream(source, writer, frame, true, chunk, preset, pt, source_maxval=maxval)
+          encode_stream(source, writer, frame, true, chunk, preset, pt, source_maxval=maxval, restart_interval~)
         })
       })
     }
     ["encode-ppm", near_s, input, output, ..] => {
       let near = @string.parse_int(near_s[:])
-      let (_, chunk, ilv, pt, preset) = parse_encode_options(
+      let (_, chunk, ilv, pt, preset, restart_interval) = parse_encode_options(
         args,
         4,
         true,
@@ -1368,6 +1404,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
             ilv,
             pt,
             preset,
+            restart_interval,
           )
         })
       })
@@ -1378,6 +1415,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       let mut chunk = 65536
       let mut ilv = 0
       let mut pt = 0
+      let mut restart_interval = 0L
       let mut preset = @jls.Preset::defaults()
       let mut sampling : Array[(Int32, Int32)]? = None
       let mut seen = 0
@@ -1389,6 +1427,13 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           if token == "--sampling" {
             guard sampling is None else { raise Usage("duplicate --sampling") }
             sampling = Some(parse_sampling(args[index + 1]))
+            index += 2
+            continue
+          }
+          if token == "--restart" {
+            guard (seen & 128) == 0 else { raise Usage("duplicate --restart flag") }
+            seen = seen | 128
+            restart_interval = parse_restart_interval(args[index + 1])
             index += 2
             continue
           }
@@ -1506,6 +1551,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           frame_info,
           scans,
           @jls.Limits::default(),
+          restart_intervals=Array::make(scans.length(), restart_interval),
         )
         with_writer(output, writer => {
           let out_buf = FixedArray::make(chunk, b'\x00')
@@ -1571,6 +1617,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
             },
           ],
           @jls.Limits::default(),
+          restart_intervals=[restart_interval],
         )
         with_writer(output, writer => {
           let files : Array[@fs.File?] = Array::make(sources.length(), None)

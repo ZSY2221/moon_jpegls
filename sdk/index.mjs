@@ -96,6 +96,7 @@ function normalizeMultiEncode(frame, metadataLimit) {
   const baseNear = integer(frame.near ?? 0, 'near', 0, 255);
   const frameIlv = integer(frame.interleave ?? 0, 'interleave', 0, 2);
   const framePt = integer(frame.pointTransform ?? 0, 'pointTransform', 0, 15);
+  const frameRestart = integer(frame.restartInterval ?? 0, 'restartInterval', 0, 0xffffffff);
   const rawScans = frame.scans ?? (frameIlv > 0
     ? [{ componentIds: components.map((comp) => comp.id), interleave: frameIlv, near: baseNear, pointTransform: framePt }]
     : components.map((comp) => ({ componentId: comp.id })));
@@ -118,6 +119,7 @@ function normalizeMultiEncode(frame, metadataLimit) {
     const defaultIlv = componentIds.length > 1 ? (frameIlv > 0 ? frameIlv : 1) : 0;
     const interleave = integer(obj.interleave ?? defaultIlv, `scans[${idx}].interleave`, 0, 2);
     const pointTransform = integer(obj.pointTransform ?? framePt, `scans[${idx}].pointTransform`, 0, 15);
+    const restartInterval = integer(obj.restartInterval ?? frameRestart, `scans[${idx}].restartInterval`, 0, 0xffffffff);
     const near = integer(obj.near ?? baseNear, `scans[${idx}].near`, 0, 255);
     const presetSource = {
       maxval: obj.maxval ?? frame.maxval,
@@ -153,7 +155,7 @@ function normalizeMultiEncode(frame, metadataLimit) {
         }),
       };
     }
-    return { componentIds, interleave, near, pointTransform, presetValues, mappings };
+    return { componentIds, interleave, near, pointTransform, restartInterval, presetValues, mappings };
   });
   return { components: Object.freeze(components), scans };
 }
@@ -183,6 +185,7 @@ function readScanRecord(bindings, port, scanIndex) {
   const mappingEntryBytes = mappingSelectors?.some(Boolean) && bindings.decoder_scan_mapping_entry_bytes
     ? Object.freeze(Array.from({ length: compCount }, (_, slot) => bindings.decoder_scan_mapping_entry_bytes(port, scanIndex, slot)))
     : undefined;
+  const restartInterval = bindings.decoder_scan_restart_interval?.(port, scanIndex) ?? 0;
   return Object.freeze({
     scanIndex: g(0),
     componentIndex: g(1),
@@ -194,6 +197,9 @@ function readScanRecord(bindings, port, scanIndex) {
     near: g(3),
     interleave: g(4),
     pointTransform: g(5),
+    ...(restartInterval ? {
+      restartInterval, restartCount: bindings.decoder_scan_restart_count(port, scanIndex),
+    } : {}),
     preset: Object.freeze({ maxval: g(6), t1: g(7), t2: g(8), t3: g(9), reset: g(10) }),
     rows: g(11),
     completed: g(12) === 1,
@@ -416,7 +422,8 @@ class Session {
       }
       const frameValues = ['width', 'height', 'bits'].map((key) => integer(frame[key], key, 0));
       const near = integer(frame.near ?? 0, 'near', 0, 255);
-      if (frame.components !== undefined || frame.scans !== undefined || (frame.pointTransform ?? 0) !== 0 || handle !== undefined) {
+      if (frame.components !== undefined || frame.scans !== undefined || (frame.pointTransform ?? 0) !== 0
+        || frame.restartInterval !== undefined || handle !== undefined) {
         if (frame.components !== undefined && (!Array.isArray(frame.components) || frame.components.length === 0)) {
           throw new CodecError('InvalidArgument', 'frame.components must be a non-empty array');
         }
@@ -442,6 +449,12 @@ class Session {
               throw new CodecError('UnsupportedFeature', 'Codec artifact does not support interleaved scans or point transform');
             }
             bindings.encoder_builder_scan(builder, s.componentIds[0], s.near, ...s.presetValues);
+          }
+          if (s.restartInterval) {
+            if (!bindings.encoder_builder_restart_interval) {
+              throw new CodecError('UnsupportedFeature', 'Codec artifact does not support restart intervals');
+            }
+            bindings.encoder_builder_restart_interval(builder, s.restartInterval >>> 16, s.restartInterval & 0xffff);
           }
           if (s.mappings) {
             if (!bindings.encoder_builder_mapping_begin || !bindings.encoder_builder_mapping_entry
@@ -490,6 +503,7 @@ class Session {
             near: s.near,
             interleave: s.interleave,
             pointTransform: s.pointTransform,
+            ...(s.restartInterval ? { restartInterval: s.restartInterval } : {}),
             ...(mappingSelectors ? {
               mappingSelectors,
               mappingEntryBytes: Object.freeze(mappingSelectors.map(tid => activeTableWidths.get(tid) ?? 0)),

@@ -4,6 +4,8 @@ priv struct ResolvedScan {
   params : Parameters
   lse_marker : Preset?
   mappings : ScanMappingTables
+  restart_interval : Int64
+  dri_marker : Int64?
 }
 
 ///|
@@ -14,10 +16,14 @@ pub struct Encoder {
   priv mut scan : Scan
   priv bits : BitWriter
   priv mut scan_header : Bool
+  priv mut scan_dri_written : Bool
   priv mut scan_preset_written : Bool
   priv mut mapping_table : Int32
   priv mut mapping_offset : Int32
   priv mut mapping_remaining : Int32
+  priv mut next_restart_mcu : Int64
+  priv mut restart_number : Int32
+  priv mut restart_due : Bool
   priv mut trailer : Bool
   priv mut run : Int32
   priv vector : FixedArray[Int32]
@@ -29,6 +35,7 @@ pub struct Encoder {
 /// Creates an ILV=0/1/2 encoder. If supplied, mappings align with scans.
 /// Mapped component inputs are coding-domain indices. NEAR applies to these indices.
 /// Selectors may refer to external tables. Those definitions are omitted from the image.
+/// A nonempty restart interval array selects each SOS's interval in MCUs.
 pub fn Encoder::new_scans(
   frame_info : FrameInfo,
   scans : Array[MultiScanSpec],
@@ -36,6 +43,7 @@ pub fn Encoder::new_scans(
   mappings~ : Array[ScanMappings] = [],
   mapping_tables~ : Array[ScanMappingTables] = [],
   external_tables~ : TableContext? = None,
+  restart_intervals~ : Array[Int64] = [],
 ) -> Encoder raise CodecError {
   validate_limits(limits)
   let count = frame_info.components.length()
@@ -62,6 +70,9 @@ pub fn Encoder::new_scans(
   validate_frame_dimensions(frame_info, limits)
   guard scans.length() > 0 else {
     raise InvalidArgument("at least one scan is required")
+  }
+  guard restart_intervals.is_empty() || restart_intervals.length() == scans.length() else {
+    raise InvalidArgument("restart intervals must align with scans")
   }
   guard mappings.is_empty() || mapping_tables.is_empty() else {
     raise InvalidArgument("choose either byte-width mapping tables or Wt=1 mappings")
@@ -102,6 +113,7 @@ pub fn Encoder::new_scans(
   let mut max_vector_size = 0
   let resolved : Array[ResolvedScan] = []
   let mut last_emitted_lse : Preset? = None
+  let mut previous_restart_interval = 0L
   for i in 0..<scans.length() {
     let spec = scans[i]
     let ns = spec.component_ids.length()
@@ -171,6 +183,19 @@ pub fn Encoder::new_scans(
       }
       metadata_budget -= 15
     }
+    let restart_interval = if restart_intervals.is_empty() { 0L } else { restart_intervals[i] }
+    guard restart_interval >= 0L && restart_interval <= 4294967295L else {
+      raise InvalidArgument("restart interval must be an unsigned 32-bit value")
+    }
+    let dri_marker = if restart_interval != previous_restart_interval {
+      let cost = 4 + restart_interval_byte_width(restart_interval)
+      guard cost <= metadata_budget else { raise ResourceLimit("metadata segment budget") }
+      metadata_budget -= cost
+      previous_restart_interval = restart_interval
+      Some(restart_interval)
+    } else {
+      None
+    }
     let scan_mappings : ScanMappingTables = if tables.is_empty() {
       { definitions: [], selectors: [] }
     } else {
@@ -231,6 +256,8 @@ pub fn Encoder::new_scans(
       params: Parameters::new(effective, spec.near),
       lse_marker,
       mappings: scan_mappings,
+      restart_interval,
+      dri_marker,
     })
   }
   guard scanned_count == count else {
@@ -250,10 +277,14 @@ pub fn Encoder::new_scans(
     scan: Scan::new_interleaved(frame_info, first.scan_info, first.params),
     bits,
     scan_header: false,
+    scan_dri_written: false,
     scan_preset_written: false,
     mapping_table: 0,
     mapping_offset: 0,
     mapping_remaining: 0,
+    next_restart_mcu: first.restart_interval,
+    restart_number: 0,
+    restart_due: false,
     trailer: false,
     run: -1,
     vector: FixedArray::make(max_vector_size, 0),
@@ -268,6 +299,7 @@ pub fn Encoder::new_multicomponent(
   frame_info : FrameInfo,
   scans : Array[ScanSpec],
   limits : Limits,
+  restart_intervals~ : Array[Int64] = [],
 ) -> Encoder raise CodecError {
   let multi : Array[MultiScanSpec] = []
   for spec in scans {
@@ -279,7 +311,7 @@ pub fn Encoder::new_multicomponent(
       preset: spec.preset,
     })
   }
-  Encoder::new_scans(frame_info, multi, limits)
+  Encoder::new_scans(frame_info, multi, limits, restart_intervals~)
 }
 
 ///|
@@ -288,6 +320,7 @@ pub fn Encoder::new(
   limits : Limits,
   preset~ : Preset = Preset::defaults(),
   point_transform~ : Int32 = 0,
+  restart_interval~ : Int64 = 0L,
 ) -> Encoder raise CodecError {
   Encoder::new_scans(
     {
@@ -306,6 +339,7 @@ pub fn Encoder::new(
       },
     ],
     limits,
+    restart_intervals=if restart_interval == 0L { [] } else { [restart_interval] },
   )
 }
 
@@ -590,6 +624,13 @@ pub fn Encoder::step(
       }
       if !self.scan_header {
         let cur = self.scans[self.scan_index]
+        if !self.scan_dri_written {
+          self.scan_dri_written = true
+          if cur.dri_marker is Some(interval) {
+            self.bits.dri(interval)
+            continue
+          }
+        }
         if !self.scan_preset_written {
           self.scan_preset_written = true
           if cur.lse_marker is Some(marker_preset) {
@@ -640,9 +681,21 @@ pub fn Encoder::step(
       if self.trailer {
         break Done
       }
+      if self.restart_due {
+        self.bits.finish_scan()
+        self.bits.word16(0xFFD0 + self.restart_number)
+        self.scan.restart()
+        self.next_restart_mcu += self.scans[self.scan_index].restart_interval
+        self.restart_number = (self.restart_number + 1) & 7
+        self.restart_due = false
+        continue
+      }
       if self.scan.x == self.scan.active_width {
         let is_real = self.scan.next_line_or_finish()
         self.run = -1
+        self.restart_due = self.next_restart_mcu > 0L &&
+          self.scan.completed_mcus().to_int64() == self.next_restart_mcu &&
+          !self.scan.is_finished()
         if is_real {
           break RowReady
         }
@@ -660,8 +713,11 @@ pub fn Encoder::step(
           )
           self.run = -1
           self.scan_header = false
+          self.scan_dri_written = false
           self.scan_preset_written = false
           self.mapping_table = 0
+          self.next_restart_mcu = next_cfg.restart_interval
+          self.restart_number = 0
           continue
         }
         guard consumed == length else {
