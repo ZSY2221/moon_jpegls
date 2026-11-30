@@ -158,3 +158,12 @@ node scripts/validate_annex_e.mjs --fixtures .tools/annex-e-ci --native-exe $nat
 `MappingTableSpec` 和 `ScanMappingTables` 向编码器提供完整表项。解码器在 SOS 固定各分量表宽，以 `opaque_row()` 交付表内顺序字节，并保留 `index_row()` 的重建索引。Native 使用 `mapped-bytes`，SDK 需显式设置 `allowOpaqueMapping`，Worker 使用 `opaqueRow` 和原有 ACK。编码和解码均按整表项构建 LSE3。Annex E 12 条继续以 Pt=0 通过，Annex H.4.5 另验证多字节表。
 
 下一分项先做 C.4 表规范流，再接 C.3 简略图像。以 `HeaderParser::start_mapping` 和每次 SOS 的表绑定为起点，先确定表上下文的所有权、替换和累计预算，再验证候选和两个独立解码器的隔离。
+
+
+## 2026-11-30 C.4 独立表规范流
+
+本分项基于 `5bc525100186918ac3e2d8ab5ef3d2fb33027ae5`，分支为 `codex/m4-table-streams-20261130`。受测产品和 Mooncakes 0.4.0 由 `e9d516f2df378cd0780df2027ab1d8058eefd211` 构建。公开版本已完成三后端全新在线消费。[PR #8](https://github.com/ZSY2221/moon_jpegls/pull/8) · [分项证据](../reports/m4-tables-20261130/)
+
+`core/table_stream.mbt` 导出 `TableLoader`、`TableContext`、`encode_tables` 和 `load_tables`。加载器通过 `HeaderParser` 的独立表流模式分块读取。确认 EOI 和 EOF 后形成不可变快照。失败与取消会丢弃暂存内容。Native 提供检查、提取和编码，SDK 提供流式加载。LSE1 只记录当前流的原始字段，表库大小和累计段预算分别核对。[API 与参考限制](TABLE_STREAM_RESULTS.md)
+
+下一分项是 C.3 简略图像。沿用 `TableContext` 的只读快照，在 SOS 按当前有效 MAXVAL 和选择器绑定外部表。分别验证外部表省略编码、缺表与冲突、已安装表隔离和候选独立解码。图像 SOI 继续重置预置参数。

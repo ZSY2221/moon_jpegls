@@ -13,7 +13,12 @@
   "reference": {
     "charls": "36255a43fb95179d6466f61df2f604ae0b6a3d4d",
     "liveCandidates": 5,
-    "hp": "reference_unsupported"
+    "hp": "reference_unsupported",
+    "hpObservation": {
+      "testedStreams": 5,
+      "exitCode": 10,
+      "reason": "Requires SOF55 after SOI"
+    }
   },
   "positive": [
     {
@@ -230,5 +235,8 @@
       "wireSha256": "a454b4d6dca0ecb07c301f3fdb4706a54ca338cfa18ff65aa854510a1a78e1cd",
       "code": "InvalidData"
     }
-  ]
+  ],
+  "tested_source_sha": "e9d516f2df378cd0780df2027ab1d8058eefd211",
+  "positiveReadFixtures": 10,
+  "nativeEncodedFixtures": 9
 }

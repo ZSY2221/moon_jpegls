@@ -1,5 +1,11 @@
 # Mooncakes 与复审前交付
 
+## 0.4.0 正式发布（2026-11-30）
+
+`ZSY2221/moon_jpegls@0.4.0` 已公开。归档大小 656,510 B，SHA-256 为 `1e13323092eabc6a262ea747d6c43bd348143984305fddf44c4cc9385756be65`。在仓库外全新工程在线安装，Native、JS、Wasm GC 各通过 10 项核心 API 检查，包括 15 B 的独立 C.4 编码与原快照隔离。候选离线消费和发布预检也通过。[匿名版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.4.0) · [发布与在线消费记录](../reports/m4-tables-20261130/mooncakes-publication.json)
+
+受测产品与包源码均为 `e9d516f2df378cd0780df2027ab1d8058eefd211`。后续提交追加验证与发布记录。发布后的 Web SDK 由 main 的 Pages 产物交付。[PR #8](https://github.com/ZSY2221/moon_jpegls/pull/8) · [候选 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46415610455) · [工作台构建](https://zsy2221.github.io/moon_jpegls/web/build-info.json)
+
 ## 0.3.0 正式发布（2026-11-30）
 
 `ZSY2221/moon_jpegls@0.3.0` 已公开，归档为 640,228 B，SHA-256 为 `dcf51d901a05e45eabcfae505e6c9d1ec0dbbe58aaae7af4aa4e4fa61afd5f12`。仓库外的全新消费工程从公共注册表安装后，Native、JS、Wasm GC 各通过 9 项核心 API 检查，包括 Annex H.4.5 的精确编码、编码索引和 36 B 交付。已通过候选离线安装和发布预检。[精确版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.3.0) · [发行与消费证据](../reports/m4-opaque-20261130/mooncakes-publication.json)
