@@ -1,6 +1,12 @@
 # Mooncakes 与复审前交付
 
-## 2026-11-30 正式发布
+## 0.3.0 正式发布（2026-11-30）
+
+`ZSY2221/moon_jpegls@0.3.0` 已公开，归档为 640,228 B，SHA-256 为 `dcf51d901a05e45eabcfae505e6c9d1ec0dbbe58aaae7af4aa4e4fa61afd5f12`。仓库外的全新消费工程从公共注册表安装后，Native、JS、Wasm GC 各通过 9 项核心 API 检查，包括 Annex H.4.5 的精确编码、编码索引和 36 B 交付。已通过候选离线安装和发布预检。[精确版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.3.0) · [发行与消费证据](../reports/m4-opaque-20261130/mooncakes-publication.json)
+
+受测产品和包来源为 `7b4e592d92ac3848469fee55dcc519d58a60931a`。其后的证据提交记录发布与回归，对应最终合并与 Pages 构建。浏览器使用静态部署的 SDK 和生成产物。[PR #7](https://github.com/ZSY2221/moon_jpegls/pull/7) · [候选 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46400951320) · [构建标识](https://zsy2221.github.io/moon_jpegls/web/build-info.json)
+
+## 0.2.0 正式发布（2026-11-30）
 
 `ZSY2221/moon_jpegls@0.2.0` 已公开。Native、JS、Wasm GC 从全新仓库外项目安装同一版，各通过 8 项公共 API 检查，包括实际生成并核对 40 B 的 Wt=1 码流。离线候选同样通过。注册表与公开归档均返回 HTTP 200，归档为 627,951 B，SHA-256 为 `8bf39d59a22a8c0305b1f84e563a0e0a85c059296b743a092b8a904cbdc7538a`。[匿名版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.2.0) · [归档与新环境消费记录](../reports/m4-wt1-20261130/mooncakes-publication.json)
 

@@ -149,3 +149,12 @@ node scripts/validate_annex_e.mjs --fixtures .tools/annex-e-ci --native-exe $nat
 内嵌 Wt=1 的默认表、续表、选择器和跨扫描重定义已双向验收，Mooncakes `0.2.0` 从公共注册表全新安装通过。独立参考分开记录标准向量、CharLS 适用索引解码与 HP 自定义 MAXVAL 固定证据。Annex E 仍为 Pt=0 的 12/12。[映射结果](EMBEDDED_MAPPING_RESULTS.md) · [回归](../reports/m4-wt1-20261130/regressions.json) · [PR #6](https://github.com/ZSY2221/moon_jpegls/pull/6) · [版本对应](MOONCAKES_RELEASE.md)
 
 下一项是多字节映射表项的编码字节与重建交付契约，包含条目对齐与 LSE3 边界。其起点为 `MappingDefinition`、`HeaderParser::start_mapping` 和 `scripts/verify_mapping_tables.mjs`。
+
+
+## 2026-11-30 不透明多字节内嵌表
+
+本分项基于 `21532a09e0762b71d267618441d85be6a9cc2b2d`，工作分支为 `codex/m4-opaque-mapping-20261130`。受测核心、SDK、Native、Worker 和包源码为 `7b4e592d92ac3848469fee55dcc519d58a60931a`。包 `0.3.0` 已发布，并通过三后端全新在线消费。[PR #7](https://github.com/ZSY2221/moon_jpegls/pull/7) · [复跑与版本对应](../reports/m4-opaque-20261130/)
+
+`MappingTableSpec` 和 `ScanMappingTables` 向编码器提供完整表项。解码器在 SOS 固定各分量表宽，以 `opaque_row()` 交付表内顺序字节，并保留 `index_row()` 的重建索引。Native 使用 `mapped-bytes`，SDK 需显式设置 `allowOpaqueMapping`，Worker 使用 `opaqueRow` 和原有 ACK。编码和解码均按整表项构建 LSE3。Annex E 12 条继续以 Pt=0 通过，Annex H.4.5 另验证多字节表。
+
+下一分项先做 C.4 表规范流，再接 C.3 简略图像。以 `HeaderParser::start_mapping` 和每次 SOS 的表绑定为起点，先确定表上下文的所有权、替换和累计预算，再验证候选和两个独立解码器的隔离。

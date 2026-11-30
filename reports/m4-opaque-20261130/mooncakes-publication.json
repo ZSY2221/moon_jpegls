@@ -1,0 +1,73 @@
+{
+  "module": "ZSY2221/moon_jpegls",
+  "version": "0.3.0",
+  "tested_source_sha": "7b4e592d92ac3848469fee55dcc519d58a60931a",
+  "package_source_sha": "7b4e592d92ac3848469fee55dcc519d58a60931a",
+  "package": {
+    "bytes": 640228,
+    "sha256": "dcf51d901a05e45eabcfae505e6c9d1ec0dbbe58aaae7af4aa4e4fa61afd5f12",
+    "entries": 220,
+    "fileSha256": {
+      "LICENSE": "f2795ebf2c29aa0fdf90c747b9a32f7542c0af75f857c193afe826bf607d079f",
+      "THIRD_PARTY_NOTICES": "91efd4885204f54620c7e9d6d32aa232a24886ba3681ef573f5e29e65aa6300b",
+      "core/bits.mbt": "b9aaa9c27458d75d2bc8fdce1f1eae9b9273aed04fdc8114f2521d456626e894",
+      "core/decoder.mbt": "20cfc9a1ca97b34522a673423cbb9b520edb0dfe150aa35ef13d1adbbd70753a",
+      "core/encoder.mbt": "f55e091bbc3ab232b3789b17baa1f23a6d98db2931667ba1321e226195bdaf06",
+      "core/image.mbt": "d028c2c2d8b8d5dec5e8932990dfb5d3844cc8dca91115a57ae650c77b187e43",
+      "core/interleave_wbtest.mbt": "9f2b9f603074bf48405d48d39e13220c934dc5e0239d483d243f98e54c1ab9f0",
+      "core/mapping_wbtest.mbt": "92e3233eec10074096bf852e63eb97174262fa361584eb68da273b60ed580862",
+      "core/markers.mbt": "56c1ce4859405d846be34e61e2659777b17efc6cb8ee753b8e5c55bcbe62e7af",
+      "core/model.mbt": "1e3674e7dd9a2780d00f4b9b177eb41cd971c8817b43d82660515adc1654c1f6",
+      "core/moon.pkg": "238a4021de06b0055fd9908aa81b24770b692b0a685c07e4b82fee4afed66634",
+      "core/multiscan_wbtest.mbt": "f2dbd7c3722cdc88720a79e242a41a43aa71f492a2f468f216ab4a5b165a804d",
+      "core/parameters.mbt": "a73a4994d3fda86ac4188d7d71b035e6427b16c1c9c8b0ad5fb88eceaabecaaf",
+      "core/point_transform_wbtest.mbt": "2598f77f68e6889ceda4499653112a7a4152bfe4fec09e82f4aa41b6c957f152",
+      "core/preset_wbtest.mbt": "eb125b56480a4104acc83fe58a3db8b9fd8f7858e0e0c7a9c1038ca3c5cd5826",
+      "core/stream_wbtest.mbt": "83191649b5af36c75b9c6c211a593d6f8db281c27afb8c6d783be2a59fae2f81",
+      "core/workspace_wbtest.mbt": "ecba57bbed9b9494027fa7b9243eae543dee8eeff411fad97f69d2cdbceab844",
+      "moon.mod": "ac9ecb9ace07aa0475b67e7e5844cfbcd243bda9a20c1327225c9a2af12f891f"
+    }
+  },
+  "publication": {
+    "command": "moon publish --frozen",
+    "dryRunHttpStatus": 202,
+    "httpStatus": 200,
+    "exitCode": 0
+  },
+  "registry": {
+    "metadataUrl": "https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.3.0",
+    "metadataStatus": 200,
+    "downloadUrl": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.3.0.zip",
+    "downloadStatus": 200,
+    "archiveSha256": "dcf51d901a05e45eabcfae505e6c9d1ec0dbbe58aaae7af4aa4e4fa61afd5f12"
+  },
+  "online": {
+    "passed": true,
+    "commands": [
+      "moon add ZSY2221/moon_jpegls@0.3.0",
+      "moon run --release --frozen --target TARGET ."
+    ],
+    "isolation": {
+      "freshDirectory": true,
+      "cacheDisabled": true,
+      "onlyPublishedCoordinate": true,
+      "sameFreshInstallForAllThreeTargets": true,
+      "workspaceOverrides": false
+    },
+    "consumerSourceSha256": "59c9443101c906a36f71ecef7a4195e042698471dd8501c6d94dc4845d5b1be0",
+    "backends": {
+      "js": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\nopaque_mapping wt=3 rows=4 bytes=36\n",
+      "wasm-gc": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\nopaque_mapping wt=3 rows=4 bytes=36\n",
+      "native": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\nopaque_mapping wt=3 rows=4 bytes=36\n"
+    }
+  },
+  "offline": {
+    "passed": true,
+    "source": "candidate loopback archive",
+    "backends": {
+      "js": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\nopaque_mapping wt=3 rows=4 bytes=36\n",
+      "wasm-gc": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\nopaque_mapping wt=3 rows=4 bytes=36\n",
+      "native": "gray bits=16 near=0 samples=6 rows_before_eoi=2 max_error=0 strict_tail=passed\ngray bits=16 near=3 samples=6 rows_before_eoi=2 max_error=1 strict_tail=passed\nilv2 planes=2 samples=8\nsampled first=5x3 second=3x2 rows=5 samples=21\nwide point_transform=2 sample=65540\nmapping selector=7 samples=201,234,212,223\nmapping_lse3 entries=65536 samples=7 last=146\nmapping_encode bytes=40 selector=7\nopaque_mapping wt=3 rows=4 bytes=36\n"
+    }
+  }
+}
