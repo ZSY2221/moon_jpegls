@@ -92,6 +92,20 @@ pub fn TableContext::table(self : TableContext, id : Int32) -> MappingTableSpec?
 }
 
 ///|
+// Only the table references are installed. Each stream has its own marker and preset state.
+fn HeaderParser::install_tables(self : HeaderParser, base : TableContext) -> Unit raise CodecError {
+  guard base.payload_bytes <= self.limits.max_metadata_bytes else {
+    raise ResourceLimit("installed mapping table payload budget")
+  }
+  for id in base.table_ids() {
+    if base.mappings.get(id) is Some(table) {
+      self.mappings[id] = table
+    }
+  }
+  self.mapping_bytes = base.payload_bytes
+}
+
+///|
 /// Incremental C.4 loader. The output snapshot becomes available after EOI and EOF.
 pub struct TableLoader {
   priv mut parser : HeaderParser?
@@ -109,16 +123,8 @@ pub fn TableLoader::new(
   let mut terminal : Status? = None
   let parser = try {
     validate_limits(limits)
-    guard base.payload_bytes <= limits.max_metadata_bytes else {
-      raise ResourceLimit("installed mapping table payload budget")
-    }
     let header = HeaderParser::new(limits, true, table_only=true)
-    for id in base.table_ids() {
-      if base.mappings.get(id) is Some(table) {
-        header.mappings[id] = table
-      }
-    }
-    header.mapping_bytes = base.payload_bytes
+    header.install_tables(base)
     Some(header)
   } catch {
     error => {

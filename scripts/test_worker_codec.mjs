@@ -475,6 +475,45 @@ if (!isMainThread) {
       assert.deepEqual(result.structure.scans[0].mappingSelectors, [7]);
     });
 
+    test(`real ${backend} Worker installs C.4 tables for one C.3 image job`, { timeout: 10000 }, async () => {
+      const tableStream = Uint8Array.from(Buffer.from('ffd8fff80009020701c9d4dfeaffd9', 'hex'));
+      const frame = { width: 4, height: 1, bits: 2, near: 0, scans: [
+        { componentId: 1, mappings: { selectors: [7] } },
+      ] };
+      const indices = Uint16Array.of(0, 3, 1, 2);
+      const encodedParts = [];
+      let offset = 0;
+      const encoded = await startWorker({
+        mode: 'encode', backend, tableStream, frame, inputChunkSize: 1, outputChunkSize: 1,
+        read() { return offset === indices.length ? null : indices.slice(offset, ++offset); },
+        onEvent(event) { if (event.type === 'bytes') encodedParts.push(event.chunk); },
+      }).result;
+      assert.deepEqual(encoded.scans[0].mappingEntryBytes, [1]);
+      const coded = Buffer.concat(encodedParts);
+      assert.equal(coded.toString('hex'), 'ffd8fff7000b020001000401011100ffda0008010107000000a780ffd9');
+
+      const rows = [];
+      const decoder = startWorker({
+        mode: 'decode', backend, tableStream, inputChunkSize: 1,
+        read: readBytes(new Uint8Array(coded)),
+        onEvent(event) {
+          if (event.type !== 'row') return;
+          assert.equal(event.mappingSelector, 7);
+          rows.push(...event.row);
+        },
+      });
+      assert.equal(tableStream.byteLength, 15);
+      tableStream.fill(0);
+      const decoded = await decoder.result;
+      assert.deepEqual(rows, [201, 234, 212, 223]);
+      assert.deepEqual(decoded.scans[0].mappingEntryBytes, [1]);
+      assert.equal(decoded.stats.outputQueueBytes, 0);
+
+      await assert.rejects(startWorker({
+        mode: 'decode', backend, inputChunkSize: 1, read: readBytes(new Uint8Array(coded)),
+      }).result, { code: 'UnsupportedFeature' });
+    });
+
     test(`real ${backend} ILV=2 Worker preserves SOS row order through ACK, cancellation, and restart`, { timeout: 15000 }, async () => {
       const ilvFrame = {
         width: 9, height: 4, bits: 16, near: 0,

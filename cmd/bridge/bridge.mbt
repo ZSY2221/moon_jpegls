@@ -308,6 +308,19 @@ pub fn encoder_builder_mapping_entry(
 ///|
 #export_name("encoder_builder_build")
 pub fn encoder_builder_build(builder : EncodeBuilder) -> EncodePort {
+  build_encoder(builder, None)
+}
+
+///|
+#export_name("encoder_builder_build_with_tables")
+pub fn encoder_builder_build_with_tables(
+  builder : EncodeBuilder, tables : @jls.TableContext,
+) -> EncodePort {
+  build_encoder(builder, Some(tables))
+}
+
+///|
+fn build_encoder(builder : EncodeBuilder, external_tables : @jls.TableContext?) -> EncodePort {
   let frame : @jls.FrameInfo = {
     width: builder.width,
     height: builder.height,
@@ -332,6 +345,7 @@ pub fn encoder_builder_build(builder : EncodeBuilder) -> EncodePort {
       builder.scans,
       builder.budget,
       mapping_tables~,
+      external_tables~,
     )
     {
       codec: Some(codec),
@@ -588,11 +602,26 @@ pub fn decoder_new_with_mapping(
   input_capacity : Int32, max_width : Int32, max_height : Int32,
   max_pixels : Int32, max_metadata : Int32, allow_mapping : Int32,
 ) -> DecodePort {
+  build_decoder(input_capacity, limits(max_width, max_height, max_pixels, max_metadata), allow_mapping != 0, None)
+}
+
+///|
+#export_name("decoder_new_with_tables")
+pub fn decoder_new_with_tables(
+  tables : @jls.TableContext,
+  input_capacity : Int32, max_width : Int32, max_height : Int32,
+  max_pixels : Int32, max_metadata : Int32, allow_mapping : Int32,
+) -> DecodePort {
+  build_decoder(input_capacity, limits(max_width, max_height, max_pixels, max_metadata), allow_mapping != 0, Some(tables))
+}
+
+///|
+fn build_decoder(
+  input_capacity : Int32, limits : @jls.Limits, opaque_mapping : Bool,
+  external_tables : @jls.TableContext?,
+) -> DecodePort {
   {
-    codec: @jls.Decoder::new(
-      limits(max_width, max_height, max_pixels, max_metadata),
-      opaque_mapping=allow_mapping != 0,
-    ),
+    codec: @jls.Decoder::new(limits, opaque_mapping~, external_tables~),
     staging: FixedArray::make(input_capacity, 0),
     input: b"",
     row: [],

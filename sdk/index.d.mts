@@ -165,6 +165,8 @@ export interface SessionOptions {
   inputChunkSize?: number;
   outputChunkSize?: number;
   limits?: Limits;
+  /** Installs a completed C.4 snapshot from this codec for C.3 image setup. */
+  tableContext?: TableContext;
 }
 
 export type DecoderSessionOptions<Format extends DecodeSampleFormat = 'u16'> =

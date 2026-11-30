@@ -70,8 +70,8 @@ async function fixture({ width = 8, height = 12, partialInput = false, earlyFlus
   await sdk.link(() => { throw new Error('Unexpected static SDK import'); });
   await sdk.evaluate();
   const core = { backend: 'js', loadMs: 0, createDecoder: () => new Session(), createEncoder: () => new Session() };
-  const imported = new vm.SyntheticModule(['CodecError', 'decodeStream', 'encodeStream', 'loadCore'], function () {
-    for (const name of ['CodecError', 'decodeStream', 'encodeStream']) this.setExport(name, sdk.namespace[name]);
+  const imported = new vm.SyntheticModule(['CodecError', 'decodeStream', 'encodeStream', 'loadCore', 'loadTableStream'], function () {
+    for (const name of ['CodecError', 'decodeStream', 'encodeStream', 'loadTableStream']) this.setExport(name, sdk.namespace[name]);
     this.setExport('loadCore', async () => { state.loads++; return core; });
   }, { context: workerContext });
   let workerApi;
@@ -291,8 +291,8 @@ test('multi-scan fixture flushes batch at scan boundary and tracks component ide
   const sdkMod = new vm.SourceTextModule(sources['index.mjs'], { context: workerCtx });
   await sdkMod.link(() => { throw new Error('unexpected import'); });
   await sdkMod.evaluate();
-  const imported = new vm.SyntheticModule(['CodecError', 'decodeStream', 'encodeStream', 'loadCore'], function () {
-    for (const n of ['CodecError', 'decodeStream', 'encodeStream']) this.setExport(n, sdkMod.namespace[n]);
+  const imported = new vm.SyntheticModule(['CodecError', 'decodeStream', 'encodeStream', 'loadCore', 'loadTableStream'], function () {
+    for (const n of ['CodecError', 'decodeStream', 'encodeStream', 'loadTableStream']) this.setExport(n, sdkMod.namespace[n]);
     this.setExport('loadCore', async () => ({ backend: 'js', loadMs: 0, createDecoder: () => new MultiSession(), createEncoder: () => new MultiSession() }));
   }, { context: workerCtx });
   let workerApi;

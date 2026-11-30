@@ -251,7 +251,7 @@
       "target_milestone": "M4",
       "source_revision": null,
       "evidence_ref": "docs/EMBEDDED_MAPPING_RESULTS.md",
-      "notes": "Interchange encoding from explicit indices and decoding with embedded Wt=1–255 tables, aligned LSE3 and replacement. The opt-in API delivers opaque entries in table byte order. C.4 loads separate table snapshots. C.3 image binding is pending."
+      "notes": "Interchange encoding from explicit indices and decoding with embedded Wt=1–255 tables, aligned LSE3 and replacement. The opt-in API delivers opaque entries in table byte order. C.4 loads separate snapshots for reuse in C.3."
     },
     {
       "feature_id": "table_specification",
@@ -271,12 +271,12 @@
       "feature_id": "abbreviated",
       "display_name": "C.3 abbreviated image data",
       "standard_clause": "§7(c); C.3",
-      "encode_status": "unsupported",
-      "decode_status": "unsupported",
-      "format_status": "planned",
-      "reference_support": "Reference not selected",
-      "test_ids": [],
-      "evidence_path": "docs/T87_CONFORMANCE_PLAN.md",
+      "encode_status": "passed",
+      "decode_status": "passed",
+      "format_status": "passed",
+      "reference_support": "CharLS coded indices with independent table lookup; Annex H.4.5 split and reassembly; HP reference_unsupported",
+      "test_ids": ["scripts/verify_abbreviated_images.mjs", "core/abbreviated_image_wbtest.mbt", "scripts/test_worker_codec.mjs"],
+      "evidence_path": "docs/ABBREVIATED_IMAGE_RESULTS.md",
       "target_milestone": "M4",
       "source_revision": null
     },

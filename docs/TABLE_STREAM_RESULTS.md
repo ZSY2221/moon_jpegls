@@ -22,4 +22,4 @@ moonjls extract-table mappings.jls 7 recovered.bin 7
 
 固定 CharLS `36255a43` 能识别无图像的数据并提取表项与 LSE1。使用 `scripts/table_charls_probe.cpp` 和该版本的静态库构建探针，再将探针路径作为 `--charls-probe` 传给同一验收命令。本机交叉检查候选编码的五条正例。该参考拒绝空封套、仅含 LSE1 的封套和同 TID 重定义，并会接受部分非法分段。整表项对齐由独立标准向量核对。HP 1.00 对五条正例均要求 SOF55 并退出 10，记为 `reference_unsupported`。CI 使用固定向量，本机的实时 CharLS 结果单独留档。[固定 CharLS 源码](https://github.com/team-charls/charls/tree/36255a43fb95179d6466f61df2f604ae0b6a3d4d)
 
-C.3 图像引用已安装表及相应的编码路径是下一分项。
+C.3 图像编解码可通过显式上下文复用已安装的表。[使用说明与验收](ABBREVIATED_IMAGE_RESULTS.md)

@@ -1,14 +1,14 @@
 ///|
 let help : String =
   #|moonjls encode WIDTH HEIGHT BITS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--pt N] [--maxval N] [preset flags]
-  #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags] [--mapping-selectors LIST] [--scan-table SCAN,TID,FILE]... [--scan-wide-table SCAN,TID,WT,FILE]...
+  #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags] [--mapping-selectors LIST] [--scan-table SCAN,TID,FILE]... [--scan-wide-table SCAN,TID,WT,FILE]... [--table-stream FILE]
   #|moonjls encode-pgm NEAR INPUT OUTPUT [CHUNK] [--pt N] [preset flags]
   #|moonjls encode-pgms NEAR OUTPUT [--ilv 0|1|2] [--sampling HxV,...] [--chunk N] [--pt N] [preset flags] IN1 [IN2 ...]
   #|moonjls encode-ppm NEAR INPUT OUTPUT [CHUNK] [--ilv 0|1|2] [--pt N] [preset flags]
-  #|moonjls decode INPUT OUTPUT [raw-le|raw-be|raw32-le|raw32-be|mapped-bytes|pgm|ppm] [CHUNK]
-  #|moonjls decode-pgms [--chunk N] INPUT OUT1 [OUT2 ...]
-  #|moonjls inspect INPUT [CHUNK] [--json]
-  #|moonjls verify INPUT [CHUNK] [--json]
+  #|moonjls decode INPUT OUTPUT [raw-le|raw-be|raw32-le|raw32-be|mapped-bytes|pgm|ppm] [CHUNK] [--table-stream FILE]
+  #|moonjls decode-pgms [--chunk N] [--table-stream FILE] INPUT OUT1 [OUT2 ...]
+  #|moonjls inspect INPUT [CHUNK] [--json] [--table-stream FILE]
+  #|moonjls verify INPUT [CHUNK] [--json] [--table-stream FILE]
   #|moonjls inspect-tables INPUT [CHUNK]
   #|moonjls extract-table INPUT TID OUTPUT [CHUNK]
   #|moonjls encode-tables OUTPUT [--table TID,WT,FILE]... [--preset MAXVAL,T1,T2,T3,RESET]
@@ -18,6 +18,7 @@ let help : String =
   #|With encode-planar, --mapping-selectors follows SOS component order. Mapped inputs are coded indices.
   #|Repeat --scan-table SCAN,TID,FILE for Wt=1 definitions before a zero-based scan. FILE is raw table bytes.
   #|Use --scan-wide-table for entries containing WT bytes each.
+  #|Use --table-stream FILE to supply C.4 mapping definitions for a C.3 image.
   #|mapped-bytes uses delivered row order. Multi-byte entries keep table order. Scalar rows use uint32le.
   #|raw32-le and raw32-be decode each exact sample into four bytes in delivered row order.
   #|PGM/PPM use header MAXVAL. P6 ILV=0 converts the full image. ILV=1 and ILV=2 stream rows.
@@ -195,6 +196,33 @@ async fn read_table_stream(source : Source) -> @jls.TableContext {
     }
   }
   raise Input("unreachable table stream state")
+}
+
+///|
+fn extract_table_path(args : ArrayView[String], start : Int32) -> (Array[String], String?) raise CommandError {
+  let positional : Array[String] = []
+  let mut path : String? = None
+  for index = 0; index < args.length(); {
+    if index >= start && args[index] == "--table-stream" {
+      guard path is None && index + 1 < args.length() else {
+        raise Usage("duplicate --table-stream or missing file path")
+      }
+      path = Some(args[index + 1])
+      continue index + 2
+    }
+    positional.push(args[index])
+    continue index + 1
+  }
+  (positional, path)
+}
+
+///|
+async fn read_external_tables(path : String?, chunk : Int32) -> @jls.TableContext? {
+  guard path is Some(path) else { return None }
+  guard path != "-" else { raise Usage("--table-stream requires a file path") }
+  let file = @fs.open(path[:], mode=ReadOnly)
+  defer file.close()
+  Some(read_table_stream(Source::new(file, chunk)))
 }
 
 ///|
@@ -722,9 +750,12 @@ async fn decode_stream(
   chunk : Int32,
   operation : String,
   json~ : Bool = false,
+  external_tables~ : @jls.TableContext? = None,
 ) -> Unit {
   let mapped_bytes = format is RawMapped
-  let decoder = @jls.Decoder::new(@jls.Limits::default(), opaque_mapping=mapped_bytes || sink is None)
+  let decoder = @jls.Decoder::new(
+    @jls.Limits::default(), opaque_mapping=mapped_bytes || sink is None, external_tables~,
+  )
   let raw32 = format is Raw32Little || format is Raw32Big || mapped_bytes
   let output = FixedArray::make(chunk.max(if raw32 { 4 } else { 2 }), b'\x00')
   let mut out_len = 0
@@ -1066,6 +1097,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       let mut scan_near : Array[Int32]? = None
       let mut scan_pt : Array[Int32]? = None
       let mut mapping_selectors : Array[Int32]? = None
+      let mut table_path : String? = None
       let mapping_definitions : Array[(Int32, Int32, Int32, String)] = []
       let mut default_pt = 0
       let mut seen = 0
@@ -1083,6 +1115,10 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           }
           "--scan-table" => mapping_definitions.push(parse_scan_table(raw_val, false))
           "--scan-wide-table" => mapping_definitions.push(parse_scan_table(raw_val, true))
+          "--table-stream" => {
+            guard table_path is None else { raise Usage("duplicate --table-stream") }
+            table_path = Some(raw_val)
+          }
           "--scan-pt" => {
             guard scan_pt is None else { raise Usage("duplicate --scan-pt flag") }
             scan_pt = Some(parse_int_list(raw_val))
@@ -1173,6 +1209,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       }
       let frame_info : @jls.FrameInfo = { width, height, bits, components }
       let mapping_tables = load_scan_mappings(comp_count, ilv, mapping_selectors, mapping_definitions)
+      let external_tables = read_external_tables(table_path, chunk)
       if ilv == 0 {
         let scans : Array[@jls.MultiScanSpec] = []
         for i in 0..<comp_count {
@@ -1189,6 +1226,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           scans,
           @jls.Limits::default(),
           mapping_tables~,
+          external_tables~,
         )
         with_reader(input, reader => {
           with_writer(output, writer => {
@@ -1219,6 +1257,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           scans,
           @jls.Limits::default(),
           mapping_tables~,
+          external_tables~,
         )
         let total = frame_info.total_samples()
         guard total <= 2_147_483_647L else {
@@ -1631,13 +1670,16 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         })
       }
     }
-    ["decode", input, output, ..] if args.length() <= 5 => {
-      let format = if args.length() > 3 {
-        parse_decode_format(args[3])
+    ["decode", input, output, ..] => {
+      let (positional, table_path) = extract_table_path(args, 3)
+      guard positional.length() <= 5 else { raise Usage(help) }
+      let format = if positional.length() > 3 {
+        parse_decode_format(positional[3])
       } else {
         RawLittle
       }
-      let chunk = parse_chunk(args, 4)
+      let chunk = parse_chunk(positional[:], 4)
+      let external_tables = read_external_tables(table_path, chunk)
       with_reader(input, reader => {
         with_writer(output, writer => {
           decode_stream(
@@ -1646,11 +1688,13 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
             format,
             chunk,
             "decoded",
+            external_tables~,
           )
         })
       })
     }
     ["decode-pgms", ..] => {
+      let (args, table_path) = extract_table_path(args, 1)
       let mut index = 1
       let mut chunk = 65536
       let positional : Array[String] = []
@@ -1669,13 +1713,14 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         raise Usage("decode-pgms requires INPUT and OUT1 [OUT2 ...]")
       }
       let input_path = positional[0]
+      let external_tables = read_external_tables(table_path, chunk)
       let out_paths : Array[String] = []
       for i in 1..<positional.length() {
         out_paths.push(positional[i])
       }
       with_reader(input_path, reader => {
         let source = Source::new(reader, chunk)
-        let decoder = @jls.Decoder::new(@jls.Limits::default())
+        let decoder = @jls.Decoder::new(@jls.Limits::default(), external_tables~)
         let out_buf = FixedArray::make(if chunk < 2 { 2 } else { chunk }, b'\x00')
         let writers : Array[@fs.File?] = Array::make(out_paths.length(), None)
         defer {
@@ -1798,11 +1843,14 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       })
     }
     ["encode-tables", output, ..] => encode_table_file(args, output)
-    ["inspect" | "verify" as operation, input, ..] if args.length() <= 4 => {
+    ["inspect" | "verify" as operation, input, ..] => {
+      let (args, table_path) = extract_table_path(args, 2)
       let json = args.length() > 2 && args[args.length() - 1] == "--json"
       guard args.length() <= 3 || json else { raise Usage(help) }
-      let positional = if json { args[:args.length() - 1] } else { args }
+      let positional = if json { args[:args.length() - 1] } else { args[:] }
+      guard positional.length() <= 3 else { raise Usage(help) }
       let chunk = parse_chunk(positional, 2)
+      let external_tables = read_external_tables(table_path, chunk)
       with_reader(input, reader => {
         decode_stream(
           Source::new(reader, chunk),
@@ -1811,6 +1859,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           chunk,
           operation,
           json~,
+          external_tables~,
         )
       })
     }
