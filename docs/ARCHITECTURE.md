@@ -32,3 +32,5 @@ The convenience functions collect one compressed or reconstructed image. The ind
 ## End-of-stream and failures
 
 An empty chunk is ordinary input. The encoder needs an explicit final signal and an exact sample count. The decoder can reach `Done` with `eof=false` after checking zero padding and EOI. With `eof=true`, a missing required byte is `Truncated`. Codec errors and cancellation are sticky. Budget violations return `ResourceLimit` before the corresponding allocation. Exhaustion inside the runtime allocator itself follows the host's failure behavior. Callers must honor the consumed count and preserve suffixes across row events. Decoded rows are provisional until `Done`, since an error or cancellation can follow an earlier row event. The envelope has no integrity checksum.
+
+The SDK keeps immutable marker snapshots between row events and reads each record once. A new snapshot appends records at scan boundaries or EOI. Row and scan progress still update independently.

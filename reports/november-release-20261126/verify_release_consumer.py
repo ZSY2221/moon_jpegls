@@ -31,15 +31,17 @@ def request(url):
     curl = shutil.which("curl.exe") or shutil.which("curl")
     if curl is None:
         raise RuntimeError("curl is required for the anonymous registry and archive check")
-    result = subprocess.run(
-        [curl, "--location", "--silent", "--show-error", "--fail", "--retry", "2",
-         "--max-time", "30", "--write-out", "\n%{http_code}", url],
-        capture_output=True, timeout=100,
-    )
-    if result.returncode:
-        raise RuntimeError(f"Anonymous HTTPS request failed: {result.stderr.decode(errors='replace')}")
-    data, status = result.stdout.rsplit(b"\n", 1)
-    return int(status), data
+    with TemporaryDirectory(prefix="moonjls-registry-http-") as directory:
+        body = Path(directory) / "response"
+        result = subprocess.run(
+            [curl, "--location", "--silent", "--show-error", "--fail", "--retry", "2",
+             "--retry-all-errors", "--max-time", "30", "--output", str(body),
+             "--write-out", "%{http_code}", url],
+            capture_output=True, timeout=100,
+        )
+        if result.returncode:
+            raise RuntimeError(f"Anonymous HTTPS request failed: {result.stderr.decode(errors='replace')}")
+        return int(result.stdout), body.read_bytes()
 
 
 @contextmanager
