@@ -122,6 +122,7 @@ pub(all) struct Limits {
   max_width : Int32
   max_height : Int32
   max_pixels : Int32
+  /// Cumulative wire bytes of APPn, COM, LSE1, mapping segments and supported DRI.
   max_metadata_bytes : Int32
 }
 

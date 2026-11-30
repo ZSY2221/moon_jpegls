@@ -159,6 +159,19 @@ pub fn Decoder::structure(self : Decoder) -> StreamStructure? {
 }
 
 ///|
+/// Number of retained structure markers, without creating a structure snapshot.
+pub fn Decoder::marker_count(self : Decoder) -> Int32 {
+  self.header.markers.length()
+}
+
+///|
+/// Reads one retained marker without copying the structure.
+pub fn Decoder::marker_at(self : Decoder, index : Int32) -> MarkerRecord? {
+  guard index >= 0 && index < self.header.markers.length() else { return None }
+  Some(self.header.markers[index])
+}
+
+///|
 pub fn Decoder::error_location(self : Decoder) -> ErrorLocation? {
   self.error_location
 }
@@ -245,6 +258,7 @@ fn Decoder::start_scan(
 }
 
 ///|
+/// Logical codec array and counter payload, excluding structure marker records.
 pub fn Decoder::workspace_bytes(self : Decoder) -> Int32 {
   let mut overhead = self.header.segment.length() +
     4 * self.header.preset.length() + self.header.mapping_bytes

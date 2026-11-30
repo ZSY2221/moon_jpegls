@@ -835,10 +835,7 @@ pub fn decoder_structure_offset(port : DecodePort, which : Int32) -> Double {
 ///|
 #export_name("decoder_marker_count")
 pub fn decoder_marker_count(port : DecodePort) -> Int32 {
-  match port.codec.structure() {
-    Some(st) => st.markers.length()
-    None => 0
-  }
+  port.codec.marker_count()
 }
 
 ///|
@@ -848,27 +845,24 @@ pub fn decoder_marker_int(
   index : Int32,
   field : Int32,
 ) -> Int32 {
-  match port.codec.structure() {
-    Some(st) if index >= 0 && index < st.markers.length() => {
-      let m = st.markers[index]
+  match port.codec.marker_at(index) {
+    Some(m) =>
       match field {
         0 => m.code
         1 => m.length
         2 => m.scan_index
         _ => m.detail
       }
-    }
-    _ => -1
+    None => -1
   }
 }
 
 ///|
 #export_name("decoder_marker_offset")
 pub fn decoder_marker_offset(port : DecodePort, index : Int32) -> Double {
-  match port.codec.structure() {
-    Some(st) if index >= 0 && index < st.markers.length() =>
-      st.markers[index].offset.to_double()
-    _ => -1.0
+  match port.codec.marker_at(index) {
+    Some(m) => m.offset.to_double()
+    None => -1.0
   }
 }
 
