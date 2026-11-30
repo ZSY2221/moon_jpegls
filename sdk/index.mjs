@@ -422,8 +422,10 @@ class Session {
       }
       const frameValues = ['width', 'height', 'bits'].map((key) => integer(frame[key], key, 0));
       const near = integer(frame.near ?? 0, 'near', 0, 255);
+      const deferHeight = options.deferHeight ?? false;
+      if (typeof deferHeight !== 'boolean') throw new CodecError('InvalidArgument', 'deferHeight must be a boolean');
       if (frame.components !== undefined || frame.scans !== undefined || (frame.pointTransform ?? 0) !== 0
-        || frame.restartInterval !== undefined || handle !== undefined) {
+        || frame.restartInterval !== undefined || handle !== undefined || deferHeight) {
         if (frame.components !== undefined && (!Array.isArray(frame.components) || frame.components.length === 0)) {
           throw new CodecError('InvalidArgument', 'frame.components must be a non-empty array');
         }
@@ -435,6 +437,12 @@ class Session {
           throw new CodecError('UnsupportedFeature', 'Codec artifact does not support abbreviated image encoding');
         }
         const builder = bindings.encoder_builder_new(...frameValues, inputChunkSize, outputChunkSize, ...budget);
+        if (deferHeight) {
+          if (!bindings.encoder_builder_defer_height) {
+            throw new CodecError('UnsupportedFeature', 'Codec artifact does not support deferred height encoding');
+          }
+          bindings.encoder_builder_defer_height(builder);
+        }
         for (const c of multi.components) {
           bindings.encoder_builder_component(builder, c.id, c.hSampling, c.vSampling);
         }
@@ -546,10 +554,21 @@ class Session {
     } else {
       this.#DecodedSamples = decodedSampleArray(options.sampleFormat);
       const opaque = options.allowOpaqueMapping;
+      const allowHeightRedefinition = options.allowHeightRedefinition ?? false;
+      if (typeof allowHeightRedefinition !== 'boolean') {
+        throw new CodecError('InvalidArgument', 'allowHeightRedefinition must be a boolean');
+      }
       if (opaque && (!bindings.decoder_new_with_mapping || !bindings.decoder_opaque_byte || !bindings.decoder_row_mapping_entry_bytes)) {
         throw new CodecError('UnsupportedFeature', 'Codec artifact does not support opaque mapping output');
       }
-      if (handle !== undefined) {
+      if (allowHeightRedefinition) {
+        const factory = handle !== undefined
+          ? bindings.decoder_new_with_tables_and_height_redefinition
+          : bindings.decoder_new_with_height_redefinition;
+        if (!factory) throw new CodecError('UnsupportedFeature', 'Codec artifact does not support DNL height redefinition');
+        const args = [inputChunkSize, ...budget, opaque ? 1 : 0];
+        this.#port = handle === undefined ? factory(...args) : factory(handle, ...args);
+      } else if (handle !== undefined) {
         if (!bindings.decoder_new_with_tables) {
           throw new CodecError('UnsupportedFeature', 'Codec artifact does not support abbreviated image decoding');
         }

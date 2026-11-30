@@ -15,8 +15,11 @@ pub fn encode_scans(
   mapping_tables~ : Array[ScanMappingTables] = [],
   external_tables~ : TableContext? = None,
   restart_intervals~ : Array[Int64] = [],
+  defer_height~ : Bool = false,
 ) -> Bytes raise CodecError {
-  let encoder = Encoder::new_scans(frame, scans, limits, mappings~, mapping_tables~, external_tables~, restart_intervals~)
+  let encoder = Encoder::new_scans(
+    frame, scans, limits, mappings~, mapping_tables~, external_tables~, restart_intervals~, defer_height~,
+  )
   let mut expected = 0L
   for s in scans {
     for cid in s.component_ids {
@@ -64,6 +67,7 @@ pub fn encode_multicomponent(
   samples : FixedArray[Int32],
   limits~ : Limits = Limits::default(),
   restart_intervals~ : Array[Int64] = [],
+  defer_height~ : Bool = false,
 ) -> Bytes raise CodecError {
   let multi : Array[MultiScanSpec] = []
   for spec in scans {
@@ -75,7 +79,7 @@ pub fn encode_multicomponent(
       preset: spec.preset,
     })
   }
-  encode_scans(frame, multi, samples, limits~, restart_intervals~)
+  encode_scans(frame, multi, samples, limits~, restart_intervals~, defer_height~)
 }
 
 ///|
@@ -85,8 +89,9 @@ pub fn decode_multicomponent(
   input : Bytes,
   limits~ : Limits = Limits::default(),
   external_tables~ : TableContext? = None,
+  allow_height_redefinition~ : Bool = false,
 ) -> (FrameInfo, Array[ScanInfo], FixedArray[Int32]) raise CodecError {
-  let decoder = Decoder::new(limits, external_tables~)
+  let decoder = Decoder::new(limits, external_tables~, allow_height_redefinition~)
   let mut position = 0
   let mut pixels : FixedArray[Int32] = []
   let comp_offsets : Array[Int32] = []
@@ -146,8 +151,9 @@ pub fn inspect(
   limits~ : Limits = Limits::default(),
   external_tables~ : TableContext? = None,
   opaque_mapping~ : Bool = false,
+  allow_height_redefinition~ : Bool = false,
 ) -> StreamStructure raise CodecError {
-  let decoder = Decoder::new(limits, external_tables~, opaque_mapping~)
+  let decoder = Decoder::new(limits, external_tables~, opaque_mapping~, allow_height_redefinition~)
   let mut position = 0
   while true {
     let report = decoder.step(input, position, input.length() - position, true)
@@ -179,6 +185,7 @@ pub fn encode(
   preset~ : Preset = Preset::defaults(),
   point_transform~ : Int32 = 0,
   restart_interval~ : Int64 = 0L,
+  defer_height~ : Bool = false,
 ) -> Bytes raise CodecError {
   encode_scans(
     {
@@ -199,6 +206,7 @@ pub fn encode(
     pixels,
     limits~,
     restart_intervals=if restart_interval == 0L { [] } else { [restart_interval] },
+    defer_height~,
   )
 }
 
@@ -208,8 +216,9 @@ pub fn decode(
   input : Bytes,
   limits~ : Limits = Limits::default(),
   external_tables~ : TableContext? = None,
+  allow_height_redefinition~ : Bool = false,
 ) -> (Frame, FixedArray[Int32]) raise CodecError {
-  let (frame, _, pixels) = decode_with_preset(input, limits~, external_tables~)
+  let (frame, _, pixels) = decode_with_preset(input, limits~, external_tables~, allow_height_redefinition~)
   (frame, pixels)
 }
 
@@ -219,8 +228,9 @@ pub fn decode_with_preset(
   input : Bytes,
   limits~ : Limits = Limits::default(),
   external_tables~ : TableContext? = None,
+  allow_height_redefinition~ : Bool = false,
 ) -> (Frame, Preset, FixedArray[Int32]) raise CodecError {
-  let decoder = Decoder::new(limits, external_tables~)
+  let decoder = Decoder::new(limits, external_tables~, allow_height_redefinition~)
   let mut position = 0
   let mut rows = 0
   let mut pixels : FixedArray[Int32] = []

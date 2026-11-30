@@ -1,7 +1,7 @@
 ///|
 let help : String =
   #|moonjls encode WIDTH HEIGHT BITS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--pt N] [--maxval N] [preset flags]
-  #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags] [--mapping-selectors LIST] [--scan-table SCAN,TID,FILE]... [--scan-wide-table SCAN,TID,WT,FILE]... [--table-stream FILE]
+  #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--dnl] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags] [--mapping-selectors LIST] [--scan-table SCAN,TID,FILE]... [--scan-wide-table SCAN,TID,WT,FILE]... [--table-stream FILE]
   #|moonjls encode-pgm NEAR INPUT OUTPUT [CHUNK] [--pt N] [preset flags]
   #|moonjls encode-pgms NEAR OUTPUT [--ilv 0|1|2] [--sampling HxV,...] [--chunk N] [--pt N] [preset flags] IN1 [IN2 ...]
   #|moonjls encode-ppm NEAR INPUT OUTPUT [CHUNK] [--ilv 0|1|2] [--pt N] [preset flags]
@@ -20,11 +20,14 @@ let help : String =
   #|Repeat --scan-table SCAN,TID,FILE for Wt=1 definitions before a zero-based scan. FILE is raw table bytes.
   #|Use --scan-wide-table for entries containing WT bytes each.
   #|Use --table-stream FILE to supply C.4 mapping definitions for a C.3 image.
+  #|Use --dnl on encode-planar to declare the input height after the first scan.
+  #|Use --allow-height-redefinition on decode, decode-pgms, inspect or verify to honor a differing DNL after a positive SOF height.
   #|mapped-bytes uses delivered row order. Multi-byte entries keep table order. Scalar rows use uint32le.
   #|raw32-le and raw32-be decode each exact sample into four bytes in delivered row order.
   #|PGM/PPM use header MAXVAL. P6 ILV=0 converts the full image. ILV=1 and ILV=2 stream rows.
   #|PGM sampling factors follow input component order. Frame size is the largest input width and height.
   #|CHUNK sets the byte buffer size (1–1048576, default 65536).
+  #|Image commands accept --max-width N and --max-height N (each default 65535).
   #|Inspect and verify each read through EOI and reject trailing bytes.
 
 ///|
@@ -200,21 +203,60 @@ async fn read_table_stream(source : Source) -> @jls.TableContext {
 }
 
 ///|
-fn extract_table_path(args : ArrayView[String], start : Int32) -> (Array[String], String?) raise CommandError {
+fn extract_image_options(
+  args : ArrayView[String],
+  start : Int32,
+  allow_table~ : Bool = false,
+  decoding~ : Bool = false,
+) -> (Array[String], @jls.Limits, String?, Bool) raise {
   let positional : Array[String] = []
   let mut path : String? = None
+  let mut width_set = false
+  let mut height_set = false
+  let mut limits = @jls.Limits::default()
+  let mut allow_height_redefinition = false
   for index = 0; index < args.length(); {
-    if index >= start && args[index] == "--table-stream" {
-      guard path is None && index + 1 < args.length() else {
-        raise Usage("duplicate --table-stream or missing file path")
+    let flag = args[index]
+    if index >= start {
+      match flag {
+        "--max-width" | "--max-height" => {
+          guard index + 1 < args.length() else { raise Usage("missing \{flag} value") }
+          let dimension = @string.parse_int(args[index + 1][:]) catch {
+            _ => raise Usage("\{flag} must be a positive signed 32-bit integer")
+          }
+          guard dimension > 0 else {
+            raise Usage("\{flag} must be a positive signed 32-bit integer")
+          }
+          if flag == "--max-width" {
+            guard !width_set else { raise Usage("duplicate --max-width") }
+            width_set = true
+            limits = { ..limits, max_width: dimension }
+          } else {
+            guard !height_set else { raise Usage("duplicate --max-height") }
+            height_set = true
+            limits = { ..limits, max_height: dimension }
+          }
+          continue index + 2
+        }
+        "--allow-height-redefinition" if decoding => {
+          guard !allow_height_redefinition else { raise Usage("duplicate --allow-height-redefinition") }
+          allow_height_redefinition = true
+          continue index + 1
+        }
+        "--table-stream" if allow_table => {
+          guard path is None && index + 1 < args.length() else {
+            raise Usage("duplicate --table-stream or missing file path")
+          }
+          path = Some(args[index + 1])
+          continue index + 2
+        }
+        _ => ()
       }
-      path = Some(args[index + 1])
-      continue index + 2
     }
-    positional.push(args[index])
+    positional.push(flag)
     continue index + 1
   }
-  (positional, path)
+  (positional, limits, path, allow_height_redefinition)
 }
 
 ///|
@@ -369,10 +411,11 @@ async fn encode_stream(
   chunk : Int32,
   preset : @jls.Preset,
   pt : Int32,
+  limits : @jls.Limits,
   source_maxval~ : Int32 = 65535,
   restart_interval~ : Int64 = 0L,
 ) -> Unit {
-  let encoder = @jls.Encoder::new(frame, @jls.Limits::default(), preset~, point_transform=pt, restart_interval~)
+  let encoder = @jls.Encoder::new(frame, limits, preset~, point_transform=pt, restart_interval~)
   encode_with_encoder(encoder, source, sink, frame.bits, big, chunk, near=frame.near, pt~, source_maxval~)
 }
 
@@ -388,6 +431,7 @@ async fn encode_ppm_stream(
   pt : Int32,
   preset : @jls.Preset,
   restart_interval : Int64,
+  limits : @jls.Limits,
 ) -> Unit {
   let scan_preset = if pt != 0 || maxval == frame.maxval() {
     preset
@@ -420,7 +464,7 @@ async fn encode_ppm_stream(
   let encoder = @jls.Encoder::new_scans(
     frame,
     scans,
-    @jls.Limits::default(),
+    limits,
     restart_intervals=Array::make(scans.length(), restart_interval),
   )
   let wide = maxval > 255
@@ -738,6 +782,12 @@ fn structure_json(
   let first_preset = if st.scans.length() > 0 { st.scans[0].preset } else { preset }
   let ilv = if st.scans.length() > 0 { st.scans[0].interleave } else { 0 }
   let pt = if st.scans.length() > 0 { st.scans[0].point_transform } else { 0 }
+  let deferred_bytes = decoder.deferred_scan_peak_bytes()
+  let deferred_payload = if deferred_bytes > 0 {
+    "\"deferredScanPeakBytes\":\{deferred_bytes},"
+  } else {
+    ""
+  }
   "{\"width\":\{st.frame.width},\"height\":\{st.frame.height},\"bits\":\{st.frame.bits}," +
   "\"maxval\":\{first_preset.maxval},\"near\":\{first_near},\"rows\":\{rows}," +
   "\"samples\":\{st.frame.total_samples()}," +
@@ -747,6 +797,7 @@ fn structure_json(
   "\"scans\":\{scans.to_string()},\"markers\":\{markers.to_string()}," +
   "\"preset\":\{preset_json(first_preset)}," +
   "\"inputBytes\":\{consumed},\"corePayloadBytes\":\{workspace}," +
+  deferred_payload +
   "\"inputPeakBytes\":\{input_peak},\"firstRowInputConsumed\":\{first_row_at}}\n"
 }
 
@@ -757,12 +808,15 @@ async fn decode_stream(
   format : Format,
   chunk : Int32,
   operation : String,
+  limits : @jls.Limits,
   json~ : Bool = false,
   external_tables~ : @jls.TableContext? = None,
+  allow_height_redefinition~ : Bool = false,
 ) -> Unit {
   let mapped_bytes = format is RawMapped
   let decoder = @jls.Decoder::new(
-    @jls.Limits::default(), opaque_mapping=mapped_bytes || sink is None, external_tables~,
+    limits, opaque_mapping=mapped_bytes || sink is None,
+    external_tables~, allow_height_redefinition~,
   )
   let raw32 = format is Raw32Little || format is Raw32Big || mapped_bytes
   let output = FixedArray::make(chunk.max(if raw32 { 4 } else { 2 }), b'\x00')
@@ -1078,7 +1132,8 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         bits: @string.parse_int(bits[:]),
         near: @string.parse_int(near[:]),
       }
-      let (format, chunk, _, pt, preset, restart_interval) = parse_encode_options(args, 7, false)
+      let (options, limits, _, _) = extract_image_options(args, 7)
+      let (format, chunk, _, pt, preset, restart_interval) = parse_encode_options(options[:], 7, false)
       guard !(format is Ppm) else { raise Usage("use encode-ppm for P6 input") }
       with_reader(input, reader => {
         with_writer(output, writer => {
@@ -1090,12 +1145,15 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
             chunk,
             preset,
             pt,
+            limits,
             restart_interval~,
           )
         })
       })
     }
     ["encode-planar", w_s, h_s, b_s, c_s, n_s, input, output, ..] => {
+      let (options, limits, table_path, _) = extract_image_options(args, 8, allow_table=true)
+      let args = options[:]
       let width = @string.parse_int(w_s[:])
       let height = @string.parse_int(h_s[:])
       let bits = @string.parse_int(b_s[:])
@@ -1125,14 +1183,20 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       let mut scan_near : Array[Int32]? = None
       let mut scan_pt : Array[Int32]? = None
       let mut mapping_selectors : Array[Int32]? = None
-      let mut table_path : String? = None
       let mapping_definitions : Array[(Int32, Int32, Int32, String)] = []
       let mut default_pt = 0
       let mut restart_interval = 0L
       let mut seen = 0
+      let mut defer_height = false
       while index < args.length() {
-        guard index + 1 < args.length() else { raise Usage("missing flag value") }
         let flag = args[index]
+        if flag == "--dnl" {
+          guard !defer_height else { raise Usage("duplicate --dnl flag") }
+          defer_height = true
+          index += 1
+          continue
+        }
+        guard index + 1 < args.length() else { raise Usage("missing flag value") }
         let raw_val = args[index + 1]
         match flag {
           "--comp-ids" => comp_ids = Some(parse_int_list(raw_val))
@@ -1148,10 +1212,6 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
             guard (seen & 128) == 0 else { raise Usage("duplicate --restart flag") }
             seen = seen | 128
             restart_interval = parse_restart_interval(raw_val)
-          }
-          "--table-stream" => {
-            guard table_path is None else { raise Usage("duplicate --table-stream") }
-            table_path = Some(raw_val)
           }
           "--scan-pt" => {
             guard scan_pt is None else { raise Usage("duplicate --scan-pt flag") }
@@ -1258,10 +1318,11 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         let encoder = @jls.Encoder::new_scans(
           frame_info,
           scans,
-          @jls.Limits::default(),
+          limits,
           mapping_tables~,
           external_tables~,
           restart_intervals=Array::make(scans.length(), restart_interval),
+          defer_height~,
         )
         with_reader(input, reader => {
           with_writer(output, writer => {
@@ -1290,10 +1351,11 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         let encoder = @jls.Encoder::new_scans(
           frame_info,
           scans,
-          @jls.Limits::default(),
+          limits,
           mapping_tables~,
           external_tables~,
           restart_intervals=[restart_interval],
+          defer_height~,
         )
         let total = frame_info.total_samples()
         guard total <= 2_147_483_647L else {
@@ -1372,20 +1434,22 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
     }
     ["encode-pgm", near, input, output, ..] => {
       let near = @string.parse_int(near[:])
-      let (_, chunk, _, pt, preset, restart_interval) = parse_encode_options(args, 4, true)
+      let (options, limits, _, _) = extract_image_options(args, 4)
+      let (_, chunk, _, pt, preset, restart_interval) = parse_encode_options(options[:], 4, true)
       with_reader(input, reader => {
         let source = Source::new(reader, chunk)
         let (frame, maxval) = read_pgm(source, near)
         let preset = if pt != 0 || maxval == frame.maxval() { preset } else { { ..preset, maxval, } }
         with_writer(output, writer => {
-          encode_stream(source, writer, frame, true, chunk, preset, pt, source_maxval=maxval, restart_interval~)
+          encode_stream(source, writer, frame, true, chunk, preset, pt, limits, source_maxval=maxval, restart_interval~)
         })
       })
     }
     ["encode-ppm", near_s, input, output, ..] => {
       let near = @string.parse_int(near_s[:])
+      let (options, limits, _, _) = extract_image_options(args, 4)
       let (_, chunk, ilv, pt, preset, restart_interval) = parse_encode_options(
-        args,
+        options[:],
         4,
         true,
         allow_ilv=true,
@@ -1405,11 +1469,14 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
             pt,
             preset,
             restart_interval,
+            limits,
           )
         })
       })
     }
     ["encode-pgms", near_s, output, ..] => {
+      let (options, limits, _, _) = extract_image_options(args, 3)
+      let args = options[:]
       let near = @string.parse_int(near_s[:])
       let mut index = 3
       let mut chunk = 65536
@@ -1509,8 +1576,11 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           let s = Source::new(file, 4096)
           read_pgm(s, near)
         }
-        guard f.width > 0 && f.width <= 65535 && f.height > 0 && f.height <= 65535 else {
-          raise Input("component PGM dimensions must be in 1..65535")
+        guard f.width > 0 && f.height > 0 else {
+          raise Input("component PGM dimensions must be positive")
+        }
+        guard f.width <= limits.max_width && f.height <= limits.max_height else {
+          raise @jls.ResourceLimit("component PGM dimensions exceed limits")
         }
         width = width.max(f.width)
         height = height.max(f.height)
@@ -1550,7 +1620,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         let encoder = @jls.Encoder::new_scans(
           frame_info,
           scans,
-          @jls.Limits::default(),
+          limits,
           restart_intervals=Array::make(scans.length(), restart_interval),
         )
         with_writer(output, writer => {
@@ -1616,7 +1686,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
               preset: scan_preset,
             },
           ],
-          @jls.Limits::default(),
+          limits,
           restart_intervals=[restart_interval],
         )
         with_writer(output, writer => {
@@ -1718,7 +1788,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       }
     }
     ["decode", input, output, ..] => {
-      let (positional, table_path) = extract_table_path(args, 3)
+      let (positional, limits, table_path, allow_height_redefinition) = extract_image_options(args, 3, allow_table=true, decoding=true)
       guard positional.length() <= 5 else { raise Usage(help) }
       let format = if positional.length() > 3 {
         parse_decode_format(positional[3])
@@ -1735,13 +1805,16 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
             format,
             chunk,
             "decoded",
+            limits,
             external_tables~,
+            allow_height_redefinition~,
           )
         })
       })
     }
     ["decode-pgms", ..] => {
-      let (args, table_path) = extract_table_path(args, 1)
+      let (options, limits, table_path, allow_height_redefinition) = extract_image_options(args, 1, allow_table=true, decoding=true)
+      let args = options[:]
       let mut index = 1
       let mut chunk = 65536
       let positional : Array[String] = []
@@ -1767,7 +1840,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       }
       with_reader(input_path, reader => {
         let source = Source::new(reader, chunk)
-        let decoder = @jls.Decoder::new(@jls.Limits::default(), external_tables~)
+        let decoder = @jls.Decoder::new(limits, external_tables~, allow_height_redefinition~)
         let out_buf = FixedArray::make(if chunk < 2 { 2 } else { chunk }, b'\x00')
         let writers : Array[@fs.File?] = Array::make(out_paths.length(), None)
         defer {
@@ -1891,7 +1964,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
     }
     ["encode-tables", output, ..] => encode_table_file(args, output)
     ["inspect" | "verify" as operation, input, ..] => {
-      let (args, table_path) = extract_table_path(args, 2)
+      let (args, limits, table_path, allow_height_redefinition) = extract_image_options(args, 2, allow_table=true, decoding=true)
       let json = args.length() > 2 && args[args.length() - 1] == "--json"
       guard args.length() <= 3 || json else { raise Usage(help) }
       let positional = if json { args[:args.length() - 1] } else { args[:] }
@@ -1905,8 +1978,10 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           RawLittle,
           chunk,
           operation,
+          limits,
           json~,
           external_tables~,
+          allow_height_redefinition~,
         )
       })
     }

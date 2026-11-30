@@ -101,6 +101,11 @@ jobs:
           node scripts/verify_opaque_mapping.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/opaque-mapping.json
           node scripts/verify_table_streams.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/table-streams.json
           node scripts/verify_abbreviated_images.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/abbreviated-images.json
+      - name: Verify deferred and extended JPEG-LS geometry
+        run: |
+          node scripts/verify_deferred_height.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/deferred-height.json
+          node scripts/verify_extended_dimensions.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/extended-dimensions.json
+          node scripts/verify_part1_interactions.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/part1-interactions.json
       - name: Verify the separate point transform vectors
         run: |
           node scripts/verify_point_transform.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/point-transform.json

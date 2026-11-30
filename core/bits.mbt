@@ -68,14 +68,39 @@ fn BitWriter::symbol(
 }
 
 ///|
-fn BitWriter::frame_header(self : BitWriter, frame : FrameInfo) -> Unit {
+fn extended_dimension_size(frame : FrameInfo, defer_height~ : Bool = false) -> Int32 {
+  let largest = if defer_height { frame.width } else { max(frame.width, frame.height) }
+  if largest <= 0xFFFF { 0 } else if largest <= 0xFF_FFFF { 3 } else { 4 }
+}
+
+///|
+fn BitWriter::lse4(
+  self : BitWriter, frame : FrameInfo, size : Int32, defer_height~ : Bool = false,
+) -> Unit {
+  self.word16(0xFFF8)
+  self.word16(4 + 2 * size)
+  self.byte(4)
+  self.byte(size)
+  for i in 0..<size {
+    self.byte(if defer_height { 0 } else { frame.height >> (8 * (size - 1 - i)) })
+  }
+  for i in 0..<size {
+    self.byte(frame.width >> (8 * (size - 1 - i)))
+  }
+}
+
+///|
+fn BitWriter::frame_header(
+  self : BitWriter, frame : FrameInfo, defer_height~ : Bool = false,
+) -> Unit {
   self.word16(0xFFD8)
   self.word16(0xFFF7)
   let count = frame.components.length()
   self.word16(8 + 3 * count)
   self.byte(frame.bits)
-  self.word16(frame.height)
-  self.word16(frame.width)
+  let extended = extended_dimension_size(frame, defer_height~) > 0
+  self.word16(if extended || defer_height { 0 } else { frame.height })
+  self.word16(if extended { 0 } else { frame.width })
   self.byte(count)
   for comp in frame.components {
     self.byte(comp.id)
@@ -164,6 +189,21 @@ fn BitWriter::finish_scan(self : BitWriter) -> Unit {
 ///|
 fn BitWriter::finish_frame(self : BitWriter) -> Unit {
   self.word16(0xFFD9)
+}
+
+///|
+fn BitWriter::dnl(self : BitWriter, height : Int32) -> Unit {
+  self.word16(0xFFDC)
+  if height <= 65535 {
+    self.word16(4)
+  } else if height <= 0xFFFFFF {
+    self.word16(5)
+    self.byte((height >> 16) & 255)
+  } else {
+    self.word16(6)
+    self.word16(height >> 16)
+  }
+  self.word16(height & 65535)
 }
 
 ///|

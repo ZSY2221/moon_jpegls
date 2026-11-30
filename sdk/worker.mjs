@@ -41,7 +41,7 @@ async function request(type, data, transfer = []) {
 async function run(message) {
   const {
     mode, backend, frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, allowOpaqueMapping,
-    maxBatchBytes = 0, wasmModule, wasmBytes, tableStream,
+    maxBatchBytes = 0, wasmModule, wasmBytes, tableStream, deferHeight, allowHeightRedefinition,
   } = message;
   if (mode !== 'encode' && mode !== 'decode') throw new CodecError('InvalidArgument', 'Unknown job mode');
   if (!Number.isInteger(maxBatchBytes) || maxBatchBytes < 0 || maxBatchBytes > maximumBatchBytes) {
@@ -90,7 +90,8 @@ async function run(message) {
     }, payload, stats);
   };
   const settings = {
-    frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, allowOpaqueMapping, tableContext, signal: abort.signal,
+    frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, allowOpaqueMapping,
+    tableContext, deferHeight, allowHeightRedefinition, signal: abort.signal,
     read: (maxElements) => request('needInput', { maxElements }),
     onProgress: (stats, info, preset, structure) => {
       if (deliveredRow) {

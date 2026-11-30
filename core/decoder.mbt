@@ -19,6 +19,11 @@ pub struct Decoder {
   priv mut frame : Frame?
   priv mut frame_info : FrameInfo?
   priv mut scan : Scan?
+  priv mut deferred : DeferredScan?
+  priv mut deferred_peak : Int32
+  priv mut height_marker : HeightMarker?
+  priv mut height_marker_seen : Bool
+  priv mut late_lse4_pending : Bool
   priv mut restored_rows : Array[FixedArray[Int32]]
   priv mut opaque_rows : Array[FixedArray[Byte]]
   priv scans : Array[ScanInfo]
@@ -44,12 +49,14 @@ pub struct Decoder {
 ///|
 /// An external table snapshot supplies C.3 selectors without changing image presets.
 /// The scalar row is empty on a multi-byte mapped RowReady with opaque output enabled.
+/// Height redefinition stages the first scan of a positive-height frame before row delivery.
 pub fn Decoder::new(
   limits : Limits,
   opaque_mapping~ : Bool = false,
   external_tables~ : TableContext? = None,
+  allow_height_redefinition~ : Bool = false,
 ) -> Decoder {
-  let header = HeaderParser::new(limits, opaque_mapping)
+  let header = HeaderParser::new(limits, opaque_mapping, allow_height_redefinition~)
   let terminal = try {
     validate_limits(limits)
     if external_tables is Some(tables) {
@@ -66,6 +73,11 @@ pub fn Decoder::new(
     frame: None,
     frame_info: None,
     scan: None,
+    deferred: None,
+    deferred_peak: 0,
+    height_marker: None,
+    height_marker_seen: false,
+    late_lse4_pending: false,
     restored_rows: [],
     opaque_rows: [],
     scans: [],
@@ -311,6 +323,20 @@ fn Decoder::start_scan(
   params : Parameters,
   scan_info : ScanInfo,
 ) -> Unit {
+  if frame.height == 0 || (self.header.allow_height_redefinition && self.current_scan < 0) {
+    self.deferred = Some(DeferredScan::new(frame, params, scan_info))
+    return
+  }
+  self.start_resolved_scan(frame, params, scan_info)
+}
+
+///|
+fn Decoder::start_resolved_scan(
+  self : Decoder,
+  frame : Frame,
+  params : Parameters,
+  scan_info : ScanInfo,
+) -> Unit {
   let info = match self.frame_info {
     Some(existing) => existing
     None => {
@@ -350,7 +376,7 @@ fn Decoder::start_scan(
 }
 
 ///|
-/// Logical codec array and counter payload, excluding structure marker records.
+/// Logical codec array and counter payload, including peak first-scan lookahead.
 pub fn Decoder::workspace_bytes(self : Decoder) -> Int32 {
   let mut overhead = self.header.mapping_bytes.to_int64() +
     (self.header.segment.length() + 4 * self.header.preset.length()).to_int64()
@@ -361,9 +387,21 @@ pub fn Decoder::workspace_bytes(self : Decoder) -> Int32 {
     overhead += row.length().to_int64()
   }
   if self.scan is Some(scan) {
-    overhead += scan.workspace_bytes().to_int64()
+    overhead += scan.workspace_bytes()
+  }
+  if self.scan is None && self.deferred is Some(held) {
+    overhead += 4L * held.params.q_lut.length().to_int64()
+  }
+  if self.deferred_peak > 0 || self.deferred is Some(_) {
+    overhead += self.deferred_peak.to_int64() + deferred_block_size.to_int64()
   }
   overhead.min(2_147_483_647L).to_int()
+}
+
+///|
+/// Peak retained bytes from a first scan awaiting its height marker.
+pub fn Decoder::deferred_scan_peak_bytes(self : Decoder) -> Int32 {
+  self.deferred_peak
 }
 
 ///|
@@ -374,6 +412,7 @@ pub fn Decoder::pending_bits(self : Decoder) -> Int32 {
 ///|
 pub fn Decoder::cancel(self : Decoder) -> Unit {
   if self.terminal is None {
+    self.deferred = None
     self.terminal = Some(Failed(Cancelled))
   }
 }
@@ -630,6 +669,8 @@ fn Decoder::advance_end(self : Decoder, byte : Int32) -> Int32 raise CodecError 
       if byte == 0xFF {
         return 0
       }
+      // The marker starts at the last FF; earlier FF bytes are fill.
+      self.marker_offset = self.bytes_read - 2L
       if self.restart_due {
         let count = self.restart_counts[self.current_scan]
         guard byte == 0xD0 + (count & 7) else {
@@ -645,6 +686,13 @@ fn Decoder::advance_end(self : Decoder, byte : Int32) -> Int32 raise CodecError 
         return 0
       }
       self.complete_current_scan()
+      if byte == 0xDC || (byte == 0xF8 && self.late_lse4_pending) {
+        guard self.current_scan == 0 && !self.height_marker_seen else {
+          raise InvalidData("duplicate or displaced DNL")
+        }
+        self.height_marker = Some(HeightMarker::new(byte, self.bytes_read - 2L))
+        return 0
+      }
       if byte == 0xD9 {
         guard self.header.all_components_scanned() else {
           raise InvalidData("premature EOI: missing frame components")
@@ -655,7 +703,6 @@ fn Decoder::advance_end(self : Decoder, byte : Int32) -> Int32 raise CodecError 
       }
       if self.header.all_components_scanned() {
         match byte {
-          0xDC => raise UnsupportedFeature("DNL marker")
           0xD0..<=0xD7 => raise InvalidData("restart marker after final interval")
           _ => raise InvalidData("unexpected marker after final scan")
         }
@@ -673,8 +720,134 @@ fn Decoder::advance_end(self : Decoder, byte : Int32) -> Int32 raise CodecError 
 }
 
 ///|
+fn Decoder::resolve_deferred(
+  self : Decoder,
+  held : DeferredScan,
+  marker : HeightMarker?,
+) -> Unit raise CodecError {
+  let height = match marker {
+    Some(value) => value.number_of_lines(self.header.width)
+    None => held.frame.height.to_int64()
+  }
+  guard height <= self.header.limits.max_height.to_int64() && height <= 2_147_483_647L else {
+    raise ResourceLimit("deferred height exceeds frame dimensions limit")
+  }
+  self.header.height = height.to_int()
+  let info = self.header.frame_info()
+  validate_frame_dimensions(info, self.header.limits) catch {
+    InvalidArgument(_) => raise ResourceLimit("deferred frame exceeds supported dimensions")
+    error => raise error
+  }
+  if held.info.interleave == 2 {
+    let first = info.component_height(held.info.component_indices[0])
+    for component in held.info.component_indices {
+      guard info.component_height(component) == first else {
+        raise InvalidData("sample-interleaved components must have identical dimensions")
+      }
+    }
+  }
+  if marker is Some(value) {
+    self.header.charge_metadata_bytes(value.size + 4)
+  }
+  held.flush()
+  held.replay = true
+  self.late_lse4_pending = marker is Some(value) && value.code == 0xF8
+  self.bytes_read = held.info.entropy_offset
+  self.start_resolved_scan({ ..held.frame, height: height.to_int(), }, held.params, held.info)
+}
+
+///|
 /// Decodes one slice and stops at a row event or the exact EOI byte.
+/// Deferred geometry retains only the first coded scan until the height is confirmed.
 pub fn Decoder::step(
+  self : Decoder,
+  input : Bytes,
+  offset : Int32,
+  length : Int32,
+  eof : Bool,
+) -> DecodeStep {
+  if self.terminal is Some(status) {
+    return { consumed: 0, status, }
+  }
+  let mut consumed = 0
+  let status = try {
+    guard offset >= 0 && length >= 0 && offset <= input.length() &&
+      length <= input.length() - offset else { raise InvalidArgument("input byte slice") }
+    while true {
+      match self.deferred {
+        None => {
+          let result = self.step_known(input, offset + consumed, length - consumed, eof)
+          consumed += result.consumed
+          if self.deferred is None || !(result.status is NeedInput) {
+            break result.status
+          }
+        }
+        Some(held) if held.replay => {
+          if held.replay_block == held.blocks.length() {
+            guard (held.ordinary_end && self.scan is None) ||
+              (self.height_marker_seen && self.phase is EndPrefix) else {
+              raise InvalidData("first scan does not match the declared line count")
+            }
+            self.deferred = None
+            continue
+          }
+          let bytes = held.blocks[held.replay_block]
+          self.deferred = None
+          let result = self.step_known(
+            bytes, held.replay_offset, bytes.length() - held.replay_offset, false,
+          )
+          if result.status is Failed(_) || result.status is Done {
+            break result.status
+          }
+          held.replay_offset += result.consumed
+          if held.replay_offset == bytes.length() {
+            held.blocks[held.replay_block] = b""
+            held.replay_block += 1
+            held.replay_offset = 0
+          }
+          self.deferred = Some(held)
+          if !(result.status is NeedInput) {
+            break result.status
+          }
+        }
+        Some(held) => {
+          if consumed == length {
+            if eof { raise Truncated }
+            break NeedInput
+          }
+          let byte = input[offset + consumed].to_int()
+          consumed += 1
+          self.bytes_read += 1L
+          let marker = held.accept(byte, self.bytes_read - 1L)
+          self.deferred_peak = held.bytes
+          if marker is Some(_) || held.ordinary_end {
+            self.resolve_deferred(held, marker)
+          }
+        }
+      }
+    } nobreak { NeedInput }
+  } catch {
+    error => {
+      if self.deferred is Some(held) && !held.replay {
+        self.error_location = Some({
+          scan_index: 0,
+          component_id: held.info.component_id,
+          marker: held.marker.map(marker => marker.code).unwrap_or(0xDA),
+          offset: held.marker.map(marker => marker.offset).unwrap_or(self.bytes_read),
+        })
+      } else {
+        self.record_error_location()
+      }
+      self.deferred = None
+      self.terminal = Some(Failed(error))
+      Failed(error)
+    }
+  }
+  { consumed, status, }
+}
+
+///|
+fn Decoder::step_known(
   self : Decoder,
   input : Bytes,
   offset : Int32,
@@ -1261,26 +1434,50 @@ pub fn Decoder::step(
           if self.header.accept(byte, self.bytes_read)
             is Some((frame, params, scan_info)) {
             self.start_scan(frame, params, scan_info)
+            if self.deferred is Some(_) {
+              break NeedInput
+            }
           }
         Some(_) =>
-          match self.phase {
-            StuffedPadding | EndPrefix | EndCode => {
-              let end_state = self.advance_end(byte)
-              if end_state > 0 {
-                break Done
-              } else if end_state < 0 {
-                if self.header.accept(byte, self.bytes_read)
-                  is Some((frame, params, scan_info)) {
-                  self.start_scan(frame, params, scan_info)
+          if self.height_marker is Some(marker) {
+            if marker.accept(byte) {
+              let height = marker.number_of_lines(self.header.width)
+              guard height == self.header.height.to_int64() else {
+                raise UnsupportedFeature("DNL would change the nonzero frame height")
+              }
+              // Deferred replay already charged this marker when resolving the geometry.
+              if self.deferred_peak == 0 {
+                self.header.charge_metadata_bytes(marker.size + 4)
+              }
+              self.header.record_marker(
+                marker.code, marker.offset, marker.size + 4, 0,
+                if marker.code == 0xDC { self.header.height } else { 4 },
+              )
+              self.height_marker_seen = true
+              self.late_lse4_pending = false
+              self.height_marker = None
+              self.phase = EndPrefix
+            }
+          } else {
+            match self.phase {
+              StuffedPadding | EndPrefix | EndCode => {
+                let end_state = self.advance_end(byte)
+                if end_state > 0 {
+                  break Done
+                } else if end_state < 0 {
+                  if self.header.accept(byte, self.bytes_read)
+                    is Some((frame, params, scan_info)) {
+                    self.start_scan(frame, params, scan_info)
+                  }
                 }
               }
-            }
-            _ => {
-              let err_code = self.bits.byte(byte)
-              if err_code == 1 {
-                raise InvalidData("restart marker before interval boundary")
-              } else if err_code == 2 {
-                raise InvalidData("marker inside an incomplete scan")
+              _ => {
+                let err_code = self.bits.byte(byte)
+                if err_code == 1 {
+                  raise InvalidData("restart marker before interval boundary")
+                } else if err_code == 2 {
+                  raise InvalidData("marker inside an incomplete scan")
+                }
               }
             }
           }

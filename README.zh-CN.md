@@ -38,6 +38,7 @@ moon run --target native cmd/moonjls -- inspect sample.jls --json
 | M4 表规范流 | C.4 无帧流读写、替换与不可变表快照 | [C.4 验收](docs/TABLE_STREAM_RESULTS.md) |
 | M4 简略图像 | C.3 编解码从显式外部快照引用映射表 | [C.3 验收](docs/ABBREVIATED_IMAGE_RESULTS.md) |
 | M4 重启间隔 | 三种交错模式的 DRI 与 RST 状态复位 | [重启验收](docs/RESTART_INTERVAL_RESULTS.md) |
+| M4 延后高度与扩展尺寸 | DNL、LSE4 和合法标记位置 | [几何与标记验收](docs/FRAME_GEOMETRY_RESULTS.md) |
 
 HP 1.00 独立双向验证了全部 12 条。CharLS Wasm 0.10.0 验证其支持的 10 条，E.2-7/8 的采样超出该参考版本的能力。报告记录源码、产物、输入、重建和候选码流的身份。NASA LOLA 是公开高程数据实验，核对同一码流的 1,036,800 个重建样本。[复跑与证据](docs/CODEX_M3B_HANDOFF.md) · [LOLA 数据出处](tests/fixtures/LUNAR_DATA.md)
 
@@ -51,4 +52,4 @@ CC=clang moon test core --target native --deny-warn
 
 ## T.87 Part 1 路线
 
-最终目标是完整的 ITU-T T.87 / ISO/IEC 14495-1 Part 1 编码、解码和数据格式能力。官方 Annex E 12 条全部使用 Pt=0。余下阶段包括 DNL、扩展尺寸、标记语法和完整 §8 验收。[阶段路线](docs/ROADMAP.md) · [支持范围](docs/SCOPE.md) · [Mooncakes 与发布证据](docs/MOONCAKES_RELEASE.md)
+MoonJLS 在已公开的资源上限内实现 ITU-T T.87 / ISO/IEC 14495-1 Part 1 的编码、解码和数据格式。官方 Annex E 12 条均使用 Pt=0。Pt、映射和简略格式、重启、扩展尺寸与标记语法另有补充验证。[验收矩阵](docs/T87_CONFORMANCE_PLAN.md) · [支持范围](docs/SCOPE.md) · [发布证据](docs/MOONCAKES_RELEASE.md)

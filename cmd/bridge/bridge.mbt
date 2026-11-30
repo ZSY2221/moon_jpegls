@@ -160,6 +160,7 @@ pub struct EncodeBuilder {
   selectors : Array[Array[Int32]]
   definitions : Array[Array[(Int32, Int32, FixedArray[Byte])]]
   mut mapping_budget : Int32
+  mut defer_height : Bool
 }
 
 ///|
@@ -189,7 +190,14 @@ pub fn encoder_builder_new(
     selectors: [],
     definitions: [],
     mapping_budget: budget.max_metadata_bytes,
+    defer_height: false,
   }
+}
+
+///|
+#export_name("encoder_builder_defer_height")
+pub fn encoder_builder_defer_height(builder : EncodeBuilder) -> Unit {
+  builder.defer_height = true
 }
 
 ///|
@@ -358,6 +366,7 @@ fn build_encoder(builder : EncodeBuilder, external_tables : @jls.TableContext?) 
       mapping_tables~,
       external_tables~,
       restart_intervals=builder.restart_intervals,
+      defer_height=builder.defer_height,
     )
     {
       codec: Some(codec),
@@ -631,15 +640,37 @@ pub fn decoder_new_with_tables(
 fn build_decoder(
   input_capacity : Int32, limits : @jls.Limits, opaque_mapping : Bool,
   external_tables : @jls.TableContext?,
+  allow_height_redefinition~ : Bool = false,
 ) -> DecodePort {
   {
-    codec: @jls.Decoder::new(limits, opaque_mapping~, external_tables~),
+    codec: @jls.Decoder::new(limits, opaque_mapping~, external_tables~, allow_height_redefinition~),
     staging: FixedArray::make(input_capacity, 0),
     input: b"",
     row: [],
     consumed: 0,
     status: NeedInput,
   }
+}
+
+///|
+#export_name("decoder_new_with_height_redefinition")
+pub fn decoder_new_with_height_redefinition(
+  input_capacity : Int32, max_width : Int32, max_height : Int32,
+  max_pixels : Int32, max_metadata : Int32, allow_mapping : Int32,
+) -> DecodePort {
+  build_decoder(input_capacity, limits(max_width, max_height, max_pixels, max_metadata),
+    allow_mapping != 0, None, allow_height_redefinition=true)
+}
+
+///|
+#export_name("decoder_new_with_tables_and_height_redefinition")
+pub fn decoder_new_with_tables_and_height_redefinition(
+  tables : @jls.TableContext,
+  input_capacity : Int32, max_width : Int32, max_height : Int32,
+  max_pixels : Int32, max_metadata : Int32, allow_mapping : Int32,
+) -> DecodePort {
+  build_decoder(input_capacity, limits(max_width, max_height, max_pixels, max_metadata),
+    allow_mapping != 0, Some(tables), allow_height_redefinition=true)
 }
 
 ///|

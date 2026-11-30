@@ -178,6 +178,6 @@ node scripts/validate_annex_e.mjs --fixtures .tools/annex-e-ci --native-exe $nat
 
 ## 2026-11-30 DRI/RST
 
-受测产品与 0.6.0 包源码为 `161bb83f4ff2f18d223b101da538fc89dbb4b459`，分支为 `codex/m4-restart-intervals-20261130`。DRI 保留 16/24/32 位无符号值，RST 在 MCU 边界重置熵、预测和上下文。扫描检查保留 RST 数量。三后端固定向量、Annex E 和公共包全新安装通过。 [PR #10](https://github.com/ZSY2221/moon_jpegls/pull/10) · [产品 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46429789027) · [重启验收](RESTART_INTERVAL_RESULTS.md)
+受测产品与 0.6.0 包源码为 `161bb83f4ff2f18d223b101da538fc89dbb4b459`，交付 main 为 `185e621e9ccc49f374ffd6085bb2e9fb32816e6a`。DRI 保留 16/24/32 位无符号值，RST 在 MCU 边界重置熵、预测和上下文。三后端固定向量、Annex E 和公共包全新安装通过。Chrome 在公开构建验证两种 Worker 后端的重启行及终态队列。[PR #10](https://github.com/ZSY2221/moon_jpegls/pull/10) · [PR CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46432184705) · [main 验证与部署](https://github.com/ZSY2221/moon_jpegls/actions/runs/46434003721) · [重启验收](RESTART_INTERVAL_RESULTS.md)
 
 接续 DNL、LSE4 和 Annex C 标记填充。先确认暂未知高度的首扫描与 RST 共同作用，再核对实际解出的扩展宽高以及合法尺寸超过资源上限的错误。

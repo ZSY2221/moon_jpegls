@@ -176,25 +176,23 @@ fn Scan::decoded_row(self : Scan) -> FixedArray[Int32] {
 }
 
 ///|
-fn Scan::workspace_bytes(self : Scan) -> Int32 {
+fn Scan::workspace_bytes(self : Scan) -> Int64 {
   // Owned 32-bit array payload, including the per-scan gradient lookup table.
   // Shared module tables, scalar fields, references and object overhead are excluded.
   let line_words = if self.comp_prev.length() == 0 {
-    self.previous.length() + self.current.length()
+    self.previous.length().to_int64() + self.current.length().to_int64()
   } else {
-    let mut sum = self.comp_prev_left.length() +
-      self.comp_rows.length() +
-      self.comp_run_index.length()
+    let mut sum = (self.comp_prev_left.length() + self.comp_rows.length() +
+      self.comp_run_index.length()).to_int64()
     for c in 0..<self.comp_prev.length() {
-      sum += self.comp_prev[c].length() + self.comp_curr[c].length()
+      sum += self.comp_prev[c].length().to_int64() + self.comp_curr[c].length().to_int64()
     }
     sum
   }
-  4 *
-  (line_words +
-   self.ctx_a.length() + self.ctx_b.length() + self.ctx_c.length() +
-   self.ctx_n.length() + self.run_a.length() + self.run_n.length() +
-   self.run_neg.length() + self.params.q_lut.length())
+  let context_words = self.ctx_a.length() + self.ctx_b.length() +
+    self.ctx_c.length() + self.ctx_n.length() + self.run_a.length() +
+    self.run_n.length() + self.run_neg.length() + self.params.q_lut.length()
+  4L * (line_words + context_words.to_int64())
 }
 
 ///|

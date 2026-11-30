@@ -55,7 +55,12 @@ interface WorkerOptions<Format extends DecodeSampleFormat> extends Omit<SessionO
   onAck?(event: WorkerEvent<Format>, hostElapsedMs: number): void;
 }
 
-type EncodeWorkerInput = { mode: 'encode'; frame: Frame; read(maxSamples: number): Awaitable<Uint16Array | null> };
+type EncodeWorkerInput = {
+  mode: 'encode';
+  frame: Frame;
+  deferHeight?: boolean;
+  read(maxSamples: number): Awaitable<Uint16Array | null>;
+};
 type DecodeWorkerInput<Format extends DecodeSampleFormat> = DecodeSampleOptions<Format> & {
   mode: 'decode';
   trailing?: 'allow' | 'reject';
