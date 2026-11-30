@@ -38,16 +38,25 @@ pub struct Decoder {
 }
 
 ///|
-/// Enables opaque output explicitly. The scalar row is empty on a multi-byte mapped RowReady.
-pub fn Decoder::new(limits : Limits, opaque_mapping~ : Bool = false) -> Decoder {
+/// An external table snapshot supplies C.3 selectors without changing image presets.
+/// The scalar row is empty on a multi-byte mapped RowReady with opaque output enabled.
+pub fn Decoder::new(
+  limits : Limits,
+  opaque_mapping~ : Bool = false,
+  external_tables~ : TableContext? = None,
+) -> Decoder {
+  let header = HeaderParser::new(limits, opaque_mapping)
   let terminal = try {
     validate_limits(limits)
+    if external_tables is Some(tables) {
+      header.install_tables(tables)
+    }
     None
   } catch {
     error => Some(Failed(error))
   }
   {
-    header: HeaderParser::new(limits, opaque_mapping),
+    header,
     bits: BitReader::new(),
     golomb: GolombReader::new(),
     frame: None,

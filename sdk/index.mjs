@@ -283,6 +283,14 @@ export async function loadCore({ backend = 'wasm-gc', url, module: compiledModul
 // The core retains immutable table snapshots. JS owns each copied table returned by getTable.
 const tableHandles = new WeakMap();
 
+function tableHandle(bindings, context) {
+  const entry = tableHandles.get(context);
+  if (!entry || entry.bindings !== bindings) {
+    throw new CodecError('InvalidArgument', 'Table context belongs to a different loaded codec');
+  }
+  return entry.handle;
+}
+
 function wrapTableContext(bindings, handle) {
   const tables = [];
   for (let id = 1; id <= 255; id++) {
@@ -326,11 +334,7 @@ class TableLoadSession {
     if (options.base === undefined) {
       this.#port = bindings.table_loader_new(...args);
     } else {
-      const base = tableHandles.get(options.base);
-      if (!base || base.bindings !== bindings) {
-        throw new CodecError('InvalidArgument', 'Table context belongs to a different loaded codec');
-      }
-      this.#port = bindings.table_loader_new_with_base(base.handle, ...args);
+      this.#port = bindings.table_loader_new_with_base(tableHandle(bindings, options.base), ...args);
     }
   }
 
@@ -404,19 +408,24 @@ class Session {
     this.#capacity = inputChunkSize;
     this.#outputCapacity = outputChunkSize;
     const budget = limits(options);
+    const tables = options.tableContext;
+    const handle = tables === undefined ? undefined : tableHandle(bindings, tables);
     if (this.#encoding) {
       if (frame.mappingSelectors !== undefined) {
         throw new CodecError('UnsupportedFeature', 'Encoding requires explicit mappings and coding-domain indices');
       }
       const frameValues = ['width', 'height', 'bits'].map((key) => integer(frame[key], key, 0));
       const near = integer(frame.near ?? 0, 'near', 0, 255);
-      if (frame.components !== undefined || frame.scans !== undefined || (frame.pointTransform ?? 0) !== 0) {
+      if (frame.components !== undefined || frame.scans !== undefined || (frame.pointTransform ?? 0) !== 0 || handle !== undefined) {
         if (frame.components !== undefined && (!Array.isArray(frame.components) || frame.components.length === 0)) {
           throw new CodecError('InvalidArgument', 'frame.components must be a non-empty array');
         }
         const multi = normalizeMultiEncode(frame, budget[3]);
         if (!bindings.encoder_builder_new) {
           throw new CodecError('UnsupportedFeature', 'Codec artifact does not support multi-component encoding');
+        }
+        if (handle !== undefined && !bindings.encoder_builder_build_with_tables) {
+          throw new CodecError('UnsupportedFeature', 'Codec artifact does not support abbreviated image encoding');
         }
         const builder = bindings.encoder_builder_new(...frameValues, inputChunkSize, outputChunkSize, ...budget);
         for (const c of multi.components) {
@@ -456,13 +465,15 @@ class Session {
             }
           }
         }
-        this.#port = bindings.encoder_builder_build(builder);
+        this.#port = handle === undefined
+          ? bindings.encoder_builder_build(builder)
+          : bindings.encoder_builder_build_with_tables(builder, handle);
         const code = bindings.encoder_status(this.#port);
         if (code < 0) throw new CodecError(errors[-code], bindings.encoder_message(this.#port));
         this.#components = multi.components;
         this.#frameInfo = Object.freeze({ width: frameValues[0], height: frameValues[1], bits: frameValues[2], components: multi.components });
         const reportScanPresets = bindings.encoder_scan_preset && multi.scans.some((scan) => scan.pointTransform || scan.mappings);
-        const activeTableWidths = new Map();
+        const activeTableWidths = new Map(tables?.tables.map(table => [table.id, table.entryBytes]));
         this.#scans = Object.freeze(multi.scans.map((s, scanIndex) => {
           for (const table of s.mappings?.definitions ?? []) activeTableWidths.set(table.id, table.entryBytes);
           const mappingSelectors = s.mappings?.selectors.some(Boolean) ? s.mappings.selectors : undefined;
@@ -520,10 +531,16 @@ class Session {
       }
     } else {
       this.#DecodedSamples = decodedSampleArray(options.sampleFormat);
-      if (options.allowOpaqueMapping) {
-        if (!bindings.decoder_new_with_mapping || !bindings.decoder_opaque_byte || !bindings.decoder_row_mapping_entry_bytes) {
-          throw new CodecError('UnsupportedFeature', 'Codec artifact does not support opaque mapping output');
+      const opaque = options.allowOpaqueMapping;
+      if (opaque && (!bindings.decoder_new_with_mapping || !bindings.decoder_opaque_byte || !bindings.decoder_row_mapping_entry_bytes)) {
+        throw new CodecError('UnsupportedFeature', 'Codec artifact does not support opaque mapping output');
+      }
+      if (handle !== undefined) {
+        if (!bindings.decoder_new_with_tables) {
+          throw new CodecError('UnsupportedFeature', 'Codec artifact does not support abbreviated image decoding');
         }
+        this.#port = bindings.decoder_new_with_tables(handle, inputChunkSize, ...budget, opaque ? 1 : 0);
+      } else if (opaque) {
         this.#port = bindings.decoder_new_with_mapping(inputChunkSize, ...budget, 1);
       } else {
         this.#port = bindings.decoder_new(inputChunkSize, ...budget);

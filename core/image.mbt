@@ -13,8 +13,9 @@ pub fn encode_scans(
   limits~ : Limits = Limits::default(),
   mappings~ : Array[ScanMappings] = [],
   mapping_tables~ : Array[ScanMappingTables] = [],
+  external_tables~ : TableContext? = None,
 ) -> Bytes raise CodecError {
-  let encoder = Encoder::new_scans(frame, scans, limits, mappings~, mapping_tables~)
+  let encoder = Encoder::new_scans(frame, scans, limits, mappings~, mapping_tables~, external_tables~)
   let mut expected = 0L
   for s in scans {
     for cid in s.component_ids {
@@ -81,8 +82,9 @@ pub fn encode_multicomponent(
 pub fn decode_multicomponent(
   input : Bytes,
   limits~ : Limits = Limits::default(),
+  external_tables~ : TableContext? = None,
 ) -> (FrameInfo, Array[ScanInfo], FixedArray[Int32]) raise CodecError {
-  let decoder = Decoder::new(limits)
+  let decoder = Decoder::new(limits, external_tables~)
   let mut position = 0
   let mut pixels : FixedArray[Int32] = []
   let comp_offsets : Array[Int32] = []
@@ -140,8 +142,10 @@ pub fn decode_multicomponent(
 pub fn inspect(
   input : Bytes,
   limits~ : Limits = Limits::default(),
+  external_tables~ : TableContext? = None,
+  opaque_mapping~ : Bool = false,
 ) -> StreamStructure raise CodecError {
-  let decoder = Decoder::new(limits)
+  let decoder = Decoder::new(limits, external_tables~, opaque_mapping~)
   let mut position = 0
   while true {
     let report = decoder.step(input, position, input.length() - position, true)
@@ -199,8 +203,9 @@ pub fn encode(
 pub fn decode(
   input : Bytes,
   limits~ : Limits = Limits::default(),
+  external_tables~ : TableContext? = None,
 ) -> (Frame, FixedArray[Int32]) raise CodecError {
-  let (frame, _, pixels) = decode_with_preset(input, limits~)
+  let (frame, _, pixels) = decode_with_preset(input, limits~, external_tables~)
   (frame, pixels)
 }
 
@@ -209,8 +214,9 @@ pub fn decode(
 pub fn decode_with_preset(
   input : Bytes,
   limits~ : Limits = Limits::default(),
+  external_tables~ : TableContext? = None,
 ) -> (Frame, Preset, FixedArray[Int32]) raise CodecError {
-  let decoder = Decoder::new(limits)
+  let decoder = Decoder::new(limits, external_tables~)
   let mut position = 0
   let mut rows = 0
   let mut pixels : FixedArray[Int32] = []

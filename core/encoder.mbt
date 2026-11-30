@@ -28,12 +28,14 @@ pub struct Encoder {
 ///|
 /// Creates an ILV=0/1/2 encoder. If supplied, mappings align with scans.
 /// Mapped component inputs are coding-domain indices. NEAR applies to these indices.
+/// Selectors may refer to external tables. Those definitions are omitted from the image.
 pub fn Encoder::new_scans(
   frame_info : FrameInfo,
   scans : Array[MultiScanSpec],
   limits : Limits,
   mappings~ : Array[ScanMappings] = [],
   mapping_tables~ : Array[ScanMappingTables] = [],
+  external_tables~ : TableContext? = None,
 ) -> Encoder raise CodecError {
   validate_limits(limits)
   let count = frame_info.components.length()
@@ -78,6 +80,22 @@ pub fn Encoder::new_scans(
     raise InvalidArgument("mapping configurations must align with scans")
   }
   let active_table_lengths = FixedArray::make(if tables.is_empty() { 0 } else { 256 }, 0)
+  let active_table_bytes = FixedArray::make(if external_tables is Some(_) { 256 } else { 0 }, 0)
+  let mut resident_table_bytes = 0
+  if external_tables is Some(context) {
+    resident_table_bytes = context.retained_table_bytes()
+    guard resident_table_bytes <= limits.max_metadata_bytes else {
+      raise ResourceLimit("installed mapping table payload budget")
+    }
+    if !tables.is_empty() {
+      for id in context.table_ids() {
+        if context.table_info(id) is Some(table) {
+          active_table_lengths[id] = table.entry_count
+          active_table_bytes[id] = table.entry_count * table.entry_bytes
+        }
+      }
+    }
+  }
   let mut metadata_budget = limits.max_metadata_bytes
   let seen = Array::make(count, false)
   let mut scanned_count = 0
@@ -164,6 +182,14 @@ pub fn Encoder::new_scans(
           raise ResourceLimit("metadata segment budget")
         }
         metadata_budget -= cost
+        if !active_table_bytes.is_empty() {
+          resident_table_bytes -= active_table_bytes[table.id]
+          guard table.entries.length() <= limits.max_metadata_bytes - resident_table_bytes else {
+            raise ResourceLimit("installed mapping table payload budget")
+          }
+          active_table_bytes[table.id] = table.entries.length()
+          resident_table_bytes += active_table_bytes[table.id]
+        }
         active_table_lengths[table.id] = entries
       }
       guard supplied.selectors.is_empty() || supplied.selectors.length() == ns else {

@@ -2,7 +2,7 @@
 
 ## MoonBit
 
-Install the published module from an existing project with `moon add ZSY2221/moon_jpegls@0.1.0`. A new external consumer verified the public core API on Native, JS and Wasm GC. Build the browser SDK and Worker from the repository. [Package evidence and reproduction](MOONCAKES_RELEASE.md)
+Install the module from an existing project with `moon add ZSY2221/moon_jpegls`. External consumers verified the public core API on Native, JS and Wasm GC. Build the browser SDK and Worker from the repository. [Exact versions and reproduction](MOONCAKES_RELEASE.md)
 
 Import package `ZSY2221/moon_jpegls/core` as `@jls`. `Frame` holds `width`, `height`, `bits` and `near`. `Frame::maxval()` derives MAXVAL from a valid coded `bits`. For the current profile, coded precision is 2–16 and integer `near` runs through min(255, floor(effective MAXVAL/2)). Pass optional `preset~` to `Encoder::new` or `encode` for non-default MAXVAL, T1/T2/T3 or RESET. Accessors and `decode_with_preset` return the resolved preset. An out-of-range encode argument yields `InvalidArgument`; a coded NEAR beyond the legal MAXVAL bound yields `InvalidData`. `Limits::default()` allows up to 65535 on either axis, 100 million pixels and 1 MiB of APPn/COM marker segments. Applications may choose lower limits before accepting a stream.
 
@@ -42,6 +42,12 @@ The Native raw CLI uses `--mapping-selectors` and repeatable `--scan-table`. For
 `TableLoader::step` supports incremental input. It publishes a snapshot after EOI and EOF. Errors and cancellation release staged data and leave the base snapshot usable. The metadata limit bounds current segment bytes and the resulting installed table payload separately. Earlier snapshots can remain live while users retain references.
 
 Native offers `inspect-tables`, `extract-table` and `encode-tables`. The SDK exposes `loadTableStream` and `core.createTableLoader`. SDK `getTable()` returns a fresh `Uint8Array`. Load steps accept a byte chunk or `null` to confirm EOF. A base snapshot comes from the same loaded codec. [Conformance and examples](TABLE_STREAM_RESULTS.md)
+
+### C.3 images with external tables
+
+Pass `external_tables=Some(context)` to `Encoder::new_scans`, `encode_scans`, `Decoder::new`, or the scalar whole-image decode functions. The encoder writes the SOS selectors and only the inline definitions explicitly listed in each scan. Both codecs check each selected table against the image's effective MAXVAL. The current image's inline LSE2 can shadow that ID from its definition onward. The original snapshot stays usable after success, failure, or cancellation. Image presets always come from the image. For Wt>1 use `opaque_mapping=true` with a streaming decoder or inspector.
+
+Native supports `--table-stream FILE` on `encode-planar`, `decode`, `decode-pgms`, `inspect`, and `verify`. Use `--mapping-selectors LIST` when encoding. The SDK takes `tableContext` from its own loaded codec. A Worker takes the C.4 file bytes as `tableStream` and installs them for the current job. [C.3 examples and verification](ABBREVIATED_IMAGE_RESULTS.md)
 
 ### Native CLI (`cmd/moonjls`)
 

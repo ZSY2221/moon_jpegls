@@ -9,7 +9,7 @@ MoonJLS 面向科研栅格和高位深整数图像的 JPEG-LS 无损或有界近
 - 初审认可项目用途及 MoonBit 核心贡献，并指出既有材料只确立了受限 JPEG-LS 子集，缺少完整 T.87 终点和阶段兼容路径。项目将完整 ITU-T T.87 / ISO/IEC 14495-1 Part 1 的编码、解码和数据格式作为终点，逐阶段给出范围、用例、独立参考和退出条件。路线图日期为内部工作目标。[标准计划](../../docs/T87_CONFORMANCE_PLAN.md) · [阶段路线](../../docs/ROADMAP.md)
 - M2 已验证 2–16 位精度、独立 MAXVAL、合法 NEAR 及 LSE1。M3-A 已验证多分量非交错多扫描和跨扫描预置。M3-B 新增 ILV=1 行交错、ILV=2 样本交错、H/V 采样及边缘 MCU。原始有效分量样本在补行被消耗后依真实尺寸交付。算法和状态机是 MoonBit，Native、JS、Wasm GC 共用核心。[实现地图](../../docs/MOONBIT_IMPLEMENTATION_MAP.md) · [支持范围](../../docs/SCOPE.md)
 - 非零 Pt 已验证无映射流的正逆变换和原始域误差界。Native、SDK、Worker 和工作台能精确交付超过 65,535 的重建整数，独立宽样本实测为 65,540。[Pt 结果、参考与复跑](../../docs/POINT_TRANSFORM_RESULTS.md)
-- M4 首个增量为交换格式内嵌 Wt=1 映射表解码，已支持 LSE2 定义和重定义、LSE3 续表，以及 SOS 按分量选择。P16 已跨 65,530+6 项续表边界，重建报告按编码域索引给出 NEAR。任意查表后的值没有通用 NEAR 误差上界。[映射结果、参考与复跑](../../docs/EMBEDDED_MAPPING_RESULTS.md)
+- M4 已支持内嵌 Wt=1–255 映射的双向编解码、LSE2 定义和重定义、LSE3 续表和 SOS 按分量选择。C.4 可独立装载或编码无帧表流，C.3 可用显式外部表进行图像编解码。NEAR 约束编码索引域，查表后的值由表内容决定。[内嵌映射](../../docs/EMBEDDED_MAPPING_RESULTS.md) · [简略图像](../../docs/ABBREVIATED_IMAGE_RESULTS.md)
 - NASA LOLA 是公开高程数据实验。固定码流的 1,036,800 个样本在三后端与 CharLS 的重建一致。另有显微图像工作台示例，可观察整数样本、误差、扫描和分量几何。[LOLA 原始结果](../../reports/t87-m3b-20261126/lola-fixed-sampling-candidate.json) · [工作台](https://zsy2221.github.io/moon_jpegls/web/)
 
 ## 官方验收
@@ -31,13 +31,14 @@ Pt 验收分别使用可直接解码的 FFmpeg 组合、CharLS 编码域适配�
 
 | 阶段 | 剩余工作 | 退出条件与风险处理 |
 | --- | --- | --- |
-| M4 映射与简略格式 | 映射编码、不透明多字节表项、C.4 表规范流、C.3 简略图像的外部表生命周期 | 核对编码与解码、多字节输出契约、定义及续表、装载与复用、缺表与错误宽度、生命周期和预算 |
 | M4 标记与状态 | DRI/RST、DNL、扩展尺寸和剩余标记语法 | 分别核对重启单位与复位、DNL 终结、有效或超限尺寸、标记位置及截断。以适用参考和独立规范向量验证 |
 | M5 | 完整 Part 1 §8 验收 | 必选能力按编码、解码、格式和三后端逐项通过。干净环境可复跑并能追溯源、产物、参考与样本哈希 |
 
 公开能力矩阵分别记录编码、解码、数据格式和参考能力。Annex E 12/12 覆盖官方最小测试组，M4/M5 的完整标准验收按表推进。[能力清单](../../tests/conformance/manifest.json) · [ITU-T T.87](https://www.itu.int/rec/T-REC-T.87-199806-I/en)
 
 ## 发布与协作事实
+
+- 复审后工程增量已发布至 Mooncakes `0.5.0`。该版本包含内嵌 Wt=1–255、C.4 无帧表流和 C.3 外部表图像编解码。三个后端从公共注册表全新安装后通过 C.3 API 检查。[C.3 PR #9](https://github.com/ZSY2221/moon_jpegls/pull/9) · [版本与证据](../../docs/MOONCAKES_RELEASE.md)
 
 - 本轮受测产品及包源码 `e32c9161b4679656aa1aba7f01374150a1a9951a`。Mooncakes 正式版本为 `ZSY2221/moon_jpegls@0.1.0`，公开查询与 ZIP 校验通过，全新在线安装后 Native、JS、Wasm GC 各通过七项公开 API 检查。GitHub 与工作台部署由 PR 的真实合并提交、main CI 和构建标识核对。[PR #2](https://github.com/ZSY2221/moon_jpegls/pull/2) · [PR #3](https://github.com/ZSY2221/moon_jpegls/pull/3) · [PR #4](https://github.com/ZSY2221/moon_jpegls/pull/4) · [本轮 PR #5](https://github.com/ZSY2221/moon_jpegls/pull/5) · [复审前发布记录](../../docs/MOONCAKES_RELEASE.md)
 - Antigravity 实现 M3-A 和首版 ILV=1。Codex 接手后保全并复验 ILV=1，完成 ILV=2、H/V、边缘 MCU、无映射 Pt、宽输出、内嵌映射解码、独立复跑和复审前发布工作。负责人负责选题、标准路线、仓库治理及申报决策；人工复核进度由负责人按实际情况确认。[协作记录](07_AI_DEVELOPMENT_DISCLOSURE.md)

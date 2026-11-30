@@ -65,3 +65,7 @@ Selectors follow SOS component order. Zero selects identity. Omit a previously d
 
 
 For opaque entries set `entryBytes` on each definition. `entries` holds all table bytes in index order. Use `decodeStream` or `core.createDecoder` with `allowOpaqueMapping: true`. An opaque row is an owned `Uint8Array` with `layout: 'opaque-planar'`, `width` in samples, `entryBytes`, and `byteStride = width × entryBytes`. Mixed scans can deliver scalar rows through the existing arrays. The Worker sends opaque rows as `opaqueRow` events with a transferred buffer and uses the same ACK lifecycle. `outputProduced` counts samples, while queue and peak metrics use bytes. `inspectStream` accepts the opt-in and returns selected widths in `scan.mappingEntryBytes`.
+
+## C.3 abbreviated images
+
+Load a C.4 table stream with `loadTableStream(core, tableBytes)` and pass its returned snapshot as the `tableContext` option to the SDK encoder or decoder. For encode, set `mappings.selectors` and leave `mappings.definitions` empty for scans that use only installed tables. A Worker accepts `tableStream: tableBytes` at job start and loads its own snapshot. Scope and replacement rules apply per image. [Examples and reference results](../docs/ABBREVIATED_IMAGE_RESULTS.md)

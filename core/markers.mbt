@@ -277,24 +277,21 @@ fn HeaderParser::start_mapping(
     raise InvalidData("too many mapping table entries")
   }
   self.charge_metadata()
-  if self.table_only {
-    let replaced = if kind == 2 && previous is Some(old) {
-      old.entries * old.width
-    } else {
-      0
-    }
-    guard bytes <= self.limits.max_metadata_bytes - (self.mapping_bytes - replaced) else {
-      raise ResourceLimit("installed mapping table payload budget")
-    }
+  let replaced = if kind == 2 && previous is Some(old) && !old.chunks.is_empty() {
+    old.entries * old.width
+  } else {
+    0
+  }
+  let retain = width == 1 || self.opaque_mapping
+  guard !retain || bytes <= self.limits.max_metadata_bytes - (self.mapping_bytes - replaced) else {
+    raise ResourceLimit("installed mapping table payload budget")
   }
   if kind == 2 {
-    if previous is Some(old) && (old.width == 1 || self.opaque_mapping) {
-      self.mapping_bytes -= old.entries * old.width
-    }
+    self.mapping_bytes -= replaced
     self.mappings[tid] = table
   }
   table.entries += entries
-  if width == 1 || self.opaque_mapping {
+  if retain {
     let chunk = FixedArray::make(bytes, b'\x00')
     table.chunks.push(chunk)
     self.mapping_chunk = chunk

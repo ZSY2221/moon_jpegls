@@ -1,4 +1,4 @@
-import { CodecError, decodeStream, encodeStream, loadCore } from './index.mjs';
+import { CodecError, decodeStream, encodeStream, loadCore, loadTableStream } from './index.mjs';
 
 let active = false;
 let terminal = false;
@@ -41,13 +41,15 @@ async function request(type, data, transfer = []) {
 async function run(message) {
   const {
     mode, backend, frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, allowOpaqueMapping,
-    maxBatchBytes = 0, wasmModule, wasmBytes,
+    maxBatchBytes = 0, wasmModule, wasmBytes, tableStream,
   } = message;
   if (mode !== 'encode' && mode !== 'decode') throw new CodecError('InvalidArgument', 'Unknown job mode');
   if (!Number.isInteger(maxBatchBytes) || maxBatchBytes < 0 || maxBatchBytes > maximumBatchBytes) {
     throw new CodecError('InvalidArgument', `maxBatchBytes must be an integer in 0..${maximumBatchBytes}`);
   }
   const core = await loadCore({ backend, module: wasmModule, bytes: wasmBytes });
+  if (abort.signal.aborted) throw cancelled();
+  const tableContext = tableStream === undefined ? undefined : loadTableStream(core, tableStream, { inputChunkSize, limits });
   let reportedRows = 0;
   let lastProgress = 0;
   let lastBatchFlush = 0;
@@ -88,7 +90,7 @@ async function run(message) {
     }, payload, stats);
   };
   const settings = {
-    frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, allowOpaqueMapping, signal: abort.signal,
+    frame, inputChunkSize, outputChunkSize, limits, trailing, sampleFormat, allowOpaqueMapping, tableContext, signal: abort.signal,
     read: (maxElements) => request('needInput', { maxElements }),
     onProgress: (stats, info, preset, structure) => {
       if (deliveredRow) {

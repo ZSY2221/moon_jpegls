@@ -5,7 +5,7 @@
 - [当前支持范围](docs/SCOPE.md)和[兼容路线](docs/ROADMAP.md)记录最终 Part 1 目标、现有能力和阶段退出条件。
 - [逐条官方结果](docs/CONFORMANCE_RESULTS.md)和[机器可读清单](tests/conformance/manifest.json)区分实际执行与参考能力限制。
 - [M3-B PR #2](https://github.com/ZSY2221/moon_jpegls/pull/2) · [Pt PR #3](https://github.com/ZSY2221/moon_jpegls/pull/3) · [映射解码 PR #4](https://github.com/ZSY2221/moon_jpegls/pull/4) · [复审前交付版本](docs/MOONCAKES_RELEASE.md)
-- 当前公开版本 `ZSY2221/moon_jpegls@0.4.0` 已在三个后端完成全新在线消费，包含 C.4 的编解码和替换隔离。详见 [PR #8](https://github.com/ZSY2221/moon_jpegls/pull/8) 和[验收证据](reports/m4-tables-20261130/)。
+- 当前公开版本 `ZSY2221/moon_jpegls@0.5.0` 加入 C.3 外部表图像编解码，已完成三后端全新在线消费。[PR #9](https://github.com/ZSY2221/moon_jpegls/pull/9) · [C.3 验收证据](docs/ABBREVIATED_IMAGE_RESULTS.md)
 - 历史 `ZSY2221/moon_jpegls@0.3.0` 已通过三后端的全新在线消费。详见 [PR #7](https://github.com/ZSY2221/moon_jpegls/pull/7) 和[多字节结果](reports/m4-opaque-20261130/)。
 - 历史 `ZSY2221/moon_jpegls@0.2.0` 已通过三个后端的全新在线消费。详见 [PR #6](https://github.com/ZSY2221/moon_jpegls/pull/6) 和[发布记录](docs/MOONCAKES_RELEASE.md)。
 - 历史 `ZSY2221/moon_jpegls@0.1.0` 已公开发布并完成全新在线消费。受测源码、包 SHA-256、交付提交和评审入口见[本轮 PR #5](https://github.com/ZSY2221/moon_jpegls/pull/5)和[发布记录](docs/MOONCAKES_RELEASE.md)。

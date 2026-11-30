@@ -30,8 +30,16 @@ async function getWasmAsset() {
 }
 
 export function startWorker(options) {
+  const { read, onEvent, onAck, signal, tableStream, tableContext, ...settings } = options;
+  if (tableContext !== undefined) {
+    throw new CodecError('InvalidArgument', 'Workers take tableStream bytes, not a codec table context');
+  }
+  if (tableStream !== undefined && !(tableStream instanceof Uint8Array)) {
+    throw new CodecError('InvalidArgument', 'Expected Uint8Array tableStream bytes');
+  }
+  // Wasm preloading can delay postMessage. Capture the exact bytes at the call boundary.
+  if (tableStream !== undefined) settings.tableStream = Uint8Array.from(tableStream);
   const worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
-  const { read, onEvent, onAck, signal, ...settings } = options;
   const Input = settings.mode === 'encode' ? Uint16Array : Uint8Array;
   let paused = false;
   let stopped = false;

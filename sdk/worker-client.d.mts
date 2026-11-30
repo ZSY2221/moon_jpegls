@@ -39,8 +39,10 @@ export type WorkerEvent<Format extends DecodeSampleFormat = 'u16'> = { preset?: 
   | { type: 'scanComplete'; seq: number; scan: ScanInfo; stats: Stats; structure?: StreamStructure | null }
   | { type: 'progress'; seq: number; stats: Stats; frame: Frame | null; structure?: StreamStructure | null });
 
-interface WorkerOptions<Format extends DecodeSampleFormat> extends SessionOptions {
+interface WorkerOptions<Format extends DecodeSampleFormat> extends Omit<SessionOptions, 'tableContext'> {
   backend?: Backend;
+  /** Complete C.4 wire bytes, copied at Worker start and installed locally. */
+  tableStream?: Uint8Array;
   /**
    * Decode batch buffer budget, integer 0..1048576 bytes; 0 disables batching.
    * The first row of each component is delivered immediately, and batches never span components or scans.
