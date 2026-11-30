@@ -1,4 +1,12 @@
-# T.87 Annex E 与 M2 / M3-A / M3-B 独立验证结果
+# T.87 Part 1 验收与 Annex E 独立验证
+
+## M5 项目验收（2026-11-30）
+
+冻结产品 `6f12a5704a92a202bcf8236e80066c3439cf72c7` 在 Native、JS、Wasm GC 完成 Annex E 12/12 双向验收。36 份编码与官方码流逐字节一致，36 份解码与本机 HP 1.00 重建逐样本一致。CI 即时调用 CharLS Wasm 验证十条，E.2-7/8 核对官方字节与固定 HP 重建。Annex E 向量均使用 Pt=0。[本轮逐条哈希](../reports/part1-20261130/acceptance.json) · [候选 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46438797139)
+
+§6 的交换格式编码，以及 §7 的交换流解码、C.4 表规范数据保存、C.3 外部表图像解码，均在同一实现通过。补充矩阵覆盖非零 Pt、LSE1、内嵌和外部映射、DRI/RST、DNL、LSE4 和 Annex C 标记位置。七组跨功能向量在三后端分别以 1、7、4096 字节分块执行，共 63 次检查。应用限额及兼容扩展见范围文档。这是项目符合性验收。[验收记录与复跑](../reports/part1-20261130/README.md) · [资源及兼容范围](SCOPE.md)
+
+## 历史 Annex E 结果
 
 复审前冻结产品 `e32c9161b4679656aa1aba7f01374150a1a9951a` 已再次以本机 HP 1.00 实跑 12 条官方向量，Native、JS、Wasm GC 的 36 份编码均与官方字节一致，36 次官方流解码均匹配参考重建。候选 CI 即时使用 CharLS Wasm 核对十条，E.2-7/8 使用官方字节和归档 HP 重建哈希。全部官方向量均为 Pt=0。[本轮逐条哈希与回归](../reports/november-release-20261126/release-regressions.json) · [候选 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/45823530089)
 

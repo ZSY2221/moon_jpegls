@@ -104,7 +104,7 @@
 | 延后行数 `DNL` | C.2.2；C.2.6 | `passed` | `passed` | `passed` | 16/24/32 位，首扫描后解析和可选非零高度重定义 | 固定 CharLS 适用双扫描；独立码流及参考熵段 | [几何验收](FRAME_GEOMETRY_RESULTS.md) | JS / Wasm GC / Native | 已知高度默认逐行；延迟解析受首扫描缓冲上限保护 |
 | 扩展尺寸 `LSE ID=4` | C.2.2；C.2.4.1.4 | `passed` | `passed` | `passed` | Wxy=2/3/4，宽高超过 65,535，资源限制 | CharLS Wasm 双向及独立标记向量 | [几何验收](FRAME_GEOMETRY_RESULTS.md) | JS / Wasm GC / Native | 通过显式应用配置提高默认尺寸上限 |
 | 标记位置、尾随和 FF 填充 | Annex C 及所引 T.81 | `passed` | `passed` | `passed` | APPn/COM、LSE3 邻接、填充偏移、截断及尾随 | 固定 CharLS 适用向量及独立位置反例 | [几何与标记验收](FRAME_GEOMETRY_RESULTS.md) | JS / Wasm GC / Native | 编码采用规范化标记表示 |
-| 完整 Part 1 符合性闭环验收 | §§6–8；Annex E | `partially_supported` | `partially_supported` | `partially_supported` | `E.2-1` 至 `E.2-12` + §8 补充矩阵 | 官方 Annex E + 经核实参考工具 | [Annex E 结果](CONFORMANCE_RESULTS.md) · [能力清单](../tests/conformance/manifest.json) | 12/12 官方流三后端双向通过，Part 1 补充矩阵待完成 | 目标 **M5（2027-01-20）** 完成全矩阵闭环；在此之前最终完整标签保持未达成 |
+| Part 1 项目符合性验收 | §§6–8；Annex E | `passed` | `passed` | `passed` | Annex E 12/12、三种数据格式及补充交叉向量 | HP、经核实适用范围的 CharLS 与独立向量 | [M5 验收](CONFORMANCE_RESULTS.md) · [版本与复跑](../reports/part1-20261130/README.md) | JS / Wasm GC / Native | 在公开的应用与资源限额内验收。兼容扩展单列 |
 
 > 上表 **M3-A（非交错多分量/多扫描，已于 2026-11-25 提前交付）** 与后续 **M3-B（交错与采样已验收）** 与 [分阶段兼容路线](ROADMAP.md) 及 [机器可读能力清单](../tests/conformance/manifest.json) 保持完全一致。
 

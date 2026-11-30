@@ -181,3 +181,9 @@ node scripts/validate_annex_e.mjs --fixtures .tools/annex-e-ci --native-exe $nat
 受测产品与 0.6.0 包源码为 `161bb83f4ff2f18d223b101da538fc89dbb4b459`，交付 main 为 `185e621e9ccc49f374ffd6085bb2e9fb32816e6a`。DRI 保留 16/24/32 位无符号值，RST 在 MCU 边界重置熵、预测和上下文。三后端固定向量、Annex E 和公共包全新安装通过。Chrome 在公开构建验证两种 Worker 后端的重启行及终态队列。[PR #10](https://github.com/ZSY2221/moon_jpegls/pull/10) · [PR CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46432184705) · [main 验证与部署](https://github.com/ZSY2221/moon_jpegls/actions/runs/46434003721) · [重启验收](RESTART_INTERVAL_RESULTS.md)
 
 接续 DNL、LSE4 和 Annex C 标记填充。先确认暂未知高度的首扫描与 RST 共同作用，再核对实际解出的扩展宽高以及合法尺寸超过资源上限的错误。
+
+## 2026-11-30 DNL、LSE4、标记语法与 M5
+
+工作树 `D:/Program Files/GPT_project/moon_jpegls-wt1`，工作分支 `codex/m4-frame-controls-20261130`。受测产品和 Mooncakes 0.7.0 包源码为 `6f12a5704a92a202bcf8236e80066c3439cf72c7`。原历史工作树保持原状。新候选三后端核心各 66/66，Annex E 12/12、M2 388/388、NEAR 640/640、几何与跨功能向量及公共包全新消费通过。[PR #11](https://github.com/ZSY2221/moon_jpegls/pull/11) · [产品 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46438797139) · [逐项记录](../reports/part1-20261130/)
+
+`core/deferred_height.mbt` 暂存并重放首扫描码流，`HeaderParser::extended_dimensions_segment` 和 `BitWriter::lse4` 负责扩展几何。首扫描延后高度与重启、外部映射和合法 FF 填充交叉通过。已知高度默认仍逐行，正高度重定义可显式启用。以后从范围与 M5 验收查明应用上限和兼容扩展。[范围](SCOPE.md) · [可复跑验收](CONFORMANCE_RESULTS.md)

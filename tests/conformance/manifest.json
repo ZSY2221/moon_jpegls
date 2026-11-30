@@ -237,9 +237,9 @@
       "feature_id": "mapping",
       "display_name": "LSE mapping tables and continuations",
       "standard_clause": "C.2.4.1.2–3",
-      "encode_status": "partially_supported",
-      "decode_status": "partially_supported",
-      "format_status": "partially_supported",
+      "encode_status": "passed",
+      "decode_status": "passed",
+      "format_status": "passed",
       "reference_support": "CharLS index and opaque table extraction, HP custom MAXVAL entropy, exact Annex H.4.5 fixture and whole-entry Annex C marker vectors",
       "test_ids": [
         "scripts/verify_mapping_tables.mjs",
@@ -334,11 +334,11 @@
     },
     {
       "feature_id": "part1_acceptance",
-      "display_name": "Complete Part 1 acceptance",
+      "display_name": "Part 1 project acceptance within documented application limits",
       "standard_clause": "§§6–8; Annex E",
-      "encode_status": "planned",
-      "decode_status": "planned",
-      "format_status": "planned",
+      "encode_status": "passed",
+      "decode_status": "passed",
+      "format_status": "passed",
       "reference_support": "Official data and capability-qualified independent oracles",
       "test_ids": [
         "E.2-1",
@@ -356,8 +356,8 @@
       ],
       "evidence_path": "docs/CONFORMANCE_RESULTS.md",
       "target_milestone": "M5",
-      "source_revision": null,
-      "evidence_ref": "main"
+      "source_revision": "6f12a5704a92a202bcf8236e80066c3439cf72c7",
+      "evidence_ref": "reports/part1-20261130/acceptance.json"
     }
   ],
   "cases": [
