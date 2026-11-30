@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.6.0 DRI/RST 重启间隔（2026-11-30）
+
+`ZSY2221/moon_jpegls@0.6.0` 已发布。归档 682,989 B，SHA-256 为 `eb7084f3fd2a7df913b4341a68d3a9ccd03d6f97b270ea0e1df210a552d5610f`。受测产品及打包源码为 `161bb83f4ff2f18d223b101da538fc89dbb4b459`。Native、JS、Wasm GC 从公共注册表全新安装并验证 39 B 重启流、两行重建和 RST0 计数。[公开包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.6.0) · [发布收据](../reports/m4-restart-20261130/mooncakes-publication.json) · [PR #10](https://github.com/ZSY2221/moon_jpegls/pull/10)
+
 ## 0.5.0 C.3 简略图像（2026-11-30）
 
 `ZSY2221/moon_jpegls@0.5.0` 已发布。归档 669,435 B，SHA-256 为 `727b2e3f23b400d49d180f5721e16aed057aaea7ab3b0095b7618e7661017478`。受测产品和打包源码均为 `4692684c37f0c300ef083f5b6b73470677a4ce40`。全新在线安装在 Native、JS 和 Wasm GC 独立运行 C.3 编解码，核对 29 B 码流与四个映射样本。[公开包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.5.0) · [发布收据](../reports/m4-c3-20261130/mooncakes-publication.json) · [PR #9](https://github.com/ZSY2221/moon_jpegls/pull/9)

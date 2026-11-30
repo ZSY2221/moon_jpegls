@@ -175,3 +175,9 @@ node scripts/validate_annex_e.mjs --fixtures .tools/annex-e-ci --native-exe $nat
 编码器按 SOS 校验外部表，写入表选择器和显式的内嵌表段。解码器在每次 SOS 检查当前表条数与 MAXVAL，图像内 LSE2 可以替换该 ID，调用方快照保持独立。Native 使用 `--table-stream FILE`，SDK 使用 `tableContext`，Worker 使用 `tableStream` 字节。核心测试各 40/40。固定 C.3 七例三后端双向通过，HP 官方 Annex E 全 12 条双向通过。[用法及复跑](ABBREVIATED_IMAGE_RESULTS.md)
 
 下一项 DRI/RST 从 `Scan::next_line_or_finish` 的 MCU 边界和熵结束状态接续，分别核对 ILV=0、ILV=1、ILV=2 的预测与上下文复位、DRI 数值长度、RST 循环和位填充。
+
+## 2026-11-30 DRI/RST
+
+受测产品与 0.6.0 包源码为 `161bb83f4ff2f18d223b101da538fc89dbb4b459`，分支为 `codex/m4-restart-intervals-20261130`。DRI 保留 16/24/32 位无符号值，RST 在 MCU 边界重置熵、预测和上下文。扫描检查保留 RST 数量。三后端固定向量、Annex E 和公共包全新安装通过。 [PR #10](https://github.com/ZSY2221/moon_jpegls/pull/10) · [产品 CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46429789027) · [重启验收](RESTART_INTERVAL_RESULTS.md)
+
+接续 DNL、LSE4 和 Annex C 标记填充。先确认暂未知高度的首扫描与 RST 共同作用，再核对实际解出的扩展宽高以及合法尺寸超过资源上限的错误。
