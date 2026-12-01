@@ -2,7 +2,6 @@
 """Verify regular-file planar encoding against sequential input and an optional frozen CLI."""
 
 import argparse
-import errno
 import hashlib
 import json
 import os
@@ -135,25 +134,40 @@ def check_bad_sources(candidate, baseline, folder):
 def check_pipe_behavior(candidate, folder):
     if os.name != "posix":
         return {"status": "not_run", "reason": "POSIX pipe and FIFO tests"}
+    import array
+    import fcntl
+    import termios
+
     case = (9, 5, 8, "raw-le", 7, 1, 0, [])
     _, raw = input_planes(*case[:3], case[3])
     expected = run(command(candidate, case, "-"), raw)
     metrics(expected)
     fifo = folder / "named-input"
     os.mkfifo(fifo)
-    process = subprocess.Popen(command(candidate, case, fifo), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    # Nonblocking open ensures a failed child cannot stall the test waiting for a FIFO reader.
-    try:
-        with open_fifo_writer(fifo, process) as writer:
-            writer.write(raw)
-        stdout, stderr = process.communicate(timeout=10)
-        fifo_result = subprocess.CompletedProcess(process.args, process.returncode, stdout, stderr)
-        assert fifo_result.stdout == expected.stdout
-        assert "input_mode" not in metrics(fifo_result)
-    finally:
-        if process.poll() is None:
-            process.kill()
-            process.communicate()
+    # Keep the writer connected until the child has opened the FIFO and read the fixture.
+    with os.fdopen(os.open(fifo, os.O_RDONLY | os.O_NONBLOCK), "rb") as anchor:
+        writer = os.fdopen(os.open(fifo, os.O_WRONLY | os.O_NONBLOCK), "wb")
+        process = subprocess.Popen(command(candidate, case, fifo), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            with writer:
+                writer.write(raw)
+                writer.flush()
+                queued = array.array("i", [0])
+                deadline = time.monotonic() + 10
+                while True:
+                    fcntl.ioctl(anchor.fileno(), termios.FIONREAD, queued, True)
+                    if queued[0] == 0:
+                        break
+                    assert process.poll() is None and time.monotonic() < deadline, "Child did not read FIFO"
+                    time.sleep(0.01)
+            stdout, stderr = process.communicate(timeout=10)
+            fifo_result = subprocess.CompletedProcess(process.args, process.returncode, stdout, stderr)
+            assert fifo_result.stdout == expected.stdout
+            assert "input_mode" not in metrics(fifo_result)
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.communicate()
 
     case = (384, 384, 8, "raw-le", 4096, 1, 0, [])
     raw = random.Random(217).randbytes(case[0] * case[1] * COMPONENTS)
@@ -190,19 +204,6 @@ def check_pipe_behavior(candidate, folder):
                 process.kill()
                 process.communicate()
     return {"status": "passed", "namedInputFifoMatchedStdin": True, "interrupted": results}
-
-
-def open_fifo_writer(path, process):
-    deadline = time.monotonic() + 10
-    while time.monotonic() < deadline:
-        assert process.poll() is None, "Child exited before opening the FIFO"
-        try:
-            return os.fdopen(os.open(path, os.O_WRONLY | os.O_NONBLOCK), "wb")
-        except OSError as error:
-            if error.errno != errno.ENXIO:
-                raise
-        time.sleep(0.01)
-    raise AssertionError("Child did not open the input FIFO")
 
 
 def check_charls(candidate, folder, dependencies):
