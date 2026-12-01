@@ -8,7 +8,9 @@ moon -C examples/consumer run . --target wasm-gc
 moon -C examples/consumer run . --target js
 ```
 
-This module declares `ZSY2221/moon_jpegls@0.1.0` as a normal MoonBit dependency. The local `moon.work` resolves it from the checkout for pre-release testing. The first example encodes and reconstructs six 12-bit integer samples using only the public core API. The second encodes a strided 16-bit grayscale `Image` from `moonbitstack/moonimage@0.2.1` and verifies the reconstructed bytes, including samples on both sides of 32768.
+This module declares `ZSY2221/moon_jpegls@0.8.0` as a normal MoonBit dependency. The local `moon.work` resolves it from the checkout for pre-release testing. The first example encodes and reconstructs six 12-bit integer samples using only the public core API. The second encodes a strided 16-bit grayscale `Image` from `moonbitstack/moonimage@0.2.1` and verifies the reconstructed bytes, including samples on both sides of 32768.
+
+For an exact decimal budget and a real downloaded raster restore, use the [independent file example](../raster-restore/README.md).
 
 The release record tracks actual public-registry installation separately from workspace examples and historical loopback-archive tests. It links the independent three-backend consumer without workspace overrides. [Mooncakes release and reproduction](../../docs/MOONCAKES_RELEASE.md)
 

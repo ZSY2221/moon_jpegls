@@ -1,5 +1,6 @@
 ///|
 let help : String =
+  #|moonjls physical-budget MAXVAL SCALE OFFSET EPSILON
   #|moonjls encode WIDTH HEIGHT BITS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--pt N] [--maxval N] [preset flags]
   #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--dnl] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags] [--mapping-selectors LIST] [--scan-table SCAN,TID,FILE]... [--scan-wide-table SCAN,TID,WT,FILE]... [--table-stream FILE]
   #|moonjls encode-pgm NEAR INPUT OUTPUT [CHUNK] [--pt N] [preset flags]
@@ -1998,6 +1999,16 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           allow_height_redefinition~,
         )
       })
+    }
+    ["physical-budget", maxval, scale, offset, epsilon] => {
+      let maximum = @string.parse_int(maxval[:])
+      let plan = @raster.Budget::new(maximum, scale, offset, epsilon) catch {
+        @raster.InvalidDecimal(field) => raise Input("invalid decimal \{field}")
+        @raster.InvalidBudget(message) => raise Input(message)
+      }
+      let error = plan.physical_error(plan.near)
+      let result = "{\"maxval\":\{maximum},\"near\":\{plan.near},\"physicalErrorBound\":\"\{error}\"}"
+      @stdio.stdout.text.write("\{result}\n"[:])
     }
     ["--help"] | ["-h"] => @stdio.stdout.text.write("\{help}\n"[:])
     _ => raise Usage(help)

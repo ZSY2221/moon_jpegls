@@ -1,0 +1,16 @@
+{
+  "obsolete_pr_head": "0a07cb3521682167a36c109c7acd7aae419d122e",
+  "failing_ci": "https://github.com/ZSY2221/moon_jpegls/actions/runs/46583620447",
+  "issue": "Animation frame batching skipped visible mid-scan DNL progress in fast Chrome",
+  "observed": [
+    "replaying-first-scan"
+  ],
+  "expected": [
+    "awaiting-height",
+    "caching-first-scan",
+    "replaying-first-scan"
+  ],
+  "fixed_by": "94369fb8ccfb160f59ee3ef30eb7e06c20e6a637",
+  "candidateConsumerEarlyAttempt": "Concrete MoonBit suberrors do not implement Show. The sample now catches at the boundary and aborts with a fixed diagnostic.",
+  "localDriverEarlyAttempt": "page.goto: url: expected string, got object"
+}

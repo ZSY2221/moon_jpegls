@@ -16,6 +16,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 
 Open [the local workbench](http://127.0.0.1:8000/web/). Load the 8-bit or 16-bit microscopy example, choose ILV and NEAR, and run. The scan inspector shows the coded component order and geometry. The comparison uses the original integer samples. Download the JPEG-LS stream or the run report. [Browser checks](web/README.md)
 
+For a PGM with a physical error budget, enable the setting under Advanced. Enter scale, offset, unit, and the maximum allowed codec error. The workbench chooses a conservative integer NEAR and exports the JLS, a raster sidecar and the verification report. The independent file example can recover canonical unsigned samples from the download. [Raster exchange](docs/RASTER_EXCHANGE.md) · [Restore a real file](examples/raster-restore/README.md)
+
 The Native CLI can encode and inspect a tiny 8-bit image from a pipe.
 
 ~~~sh

@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "oracle": "CharLS Wasm 0.10.0 live direct decode",
+  "cases": [
+    {
+      "name": "nasa-lossless",
+      "near": 0,
+      "samples": 1036800,
+      "maxError": 0,
+      "reconstructionSha256": "d1f607e938a4a38ca06fe4b81be98ba9cda410f1598b1a1177bf096a163a6a1b",
+      "wireSha256": "38129e32c3a27c237628dcbf9b942e6ab35f52878c5e5a30d00e385bef89ab6c",
+      "originalSha256": "1adb4e047099b942c229a8d21d33b6227dd2b6af22984d8d9de6b128b0e858a6"
+    },
+    {
+      "name": "nasa-near",
+      "near": 3,
+      "samples": 1036800,
+      "maxError": 3,
+      "reconstructionSha256": "58c309ec23c735c14367a1a81cdb1c04f7f4db24c3fe80224be8cc22b829e53b",
+      "wireSha256": "b612d131423892919ac2f059bca12c7afd81bbed8c29198879d71d901192bfb9",
+      "originalSha256": "1adb4e047099b942c229a8d21d33b6227dd2b6af22984d8d9de6b128b0e858a6"
+    },
+    {
+      "name": "custom-lossless",
+      "near": 0,
+      "samples": 15984,
+      "maxError": 0,
+      "reconstructionSha256": "5716f2757e8b0f3bcefd8ce8d7f3f033957acc506a525c5a30f195ac30394153",
+      "wireSha256": "e0b846e950b5e9ab78bc0dcddd03a04022134fd037b8159b15a612403a33facd",
+      "originalSha256": "271fa8824d3777d346dd9b40c1d70827314fb7d36c63593f6c467d18b0678dfe"
+    },
+    {
+      "name": "custom-near",
+      "near": 2,
+      "samples": 15984,
+      "maxError": 2,
+      "reconstructionSha256": "508864cf828751b63f88883017eea82a7d17a63f7097152a4253a5f562cadc65",
+      "wireSha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+      "originalSha256": "271fa8824d3777d346dd9b40c1d70827314fb7d36c63593f6c467d18b0678dfe"
+    }
+  ]
+}

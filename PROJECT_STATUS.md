@@ -1,11 +1,14 @@
 # MoonJLS 工程状态
 
-2026-11-30（Asia/Singapore）。MoonJLS 在公开的应用限额内完成 T.87 Part 1 项目验收。三后端复跑 Annex E 12/12，并补充验证内嵌与外部映射、C.3/C.4、DRI/RST、DNL、LSE4 和标记语法。官方 Annex E 均使用 Pt=0，非零 Pt 单列。ZSY2221 决定项目范围与提交，逐阶段协作和复核记录见交接。[受测源码与证据](docs/CODEX_M3B_HANDOFF.md)
+2026-12-01（Asia/Singapore）。MoonJLS 在公开的应用限额内完成 T.87 Part 1 项目验收。三后端复跑 Annex E 12/12，并补充验证内嵌与外部映射、C.3/C.4、DRI/RST、DNL、LSE4 和标记语法。官方 Annex E 均使用 Pt=0，非零 Pt 单列。ZSY2221 决定项目范围与提交，逐阶段协作和复核记录见交接。[受测源码与证据](docs/CODEX_M3B_HANDOFF.md)
 
 - [当前支持范围](docs/SCOPE.md)和[兼容路线](docs/ROADMAP.md)记录最终 Part 1 目标、现有能力和阶段退出条件。
 - [逐条官方结果](docs/CONFORMANCE_RESULTS.md)和[机器可读清单](tests/conformance/manifest.json)区分实际执行与参考能力限制。
 - [M3-B PR #2](https://github.com/ZSY2221/moon_jpegls/pull/2) · [Pt PR #3](https://github.com/ZSY2221/moon_jpegls/pull/3) · [映射解码 PR #4](https://github.com/ZSY2221/moon_jpegls/pull/4) · [复审前交付版本](docs/MOONCAKES_RELEASE.md)
-- 当前公开版本 `ZSY2221/moon_jpegls@0.7.0` 完成三后端全新在线消费。[PR #11](https://github.com/ZSY2221/moon_jpegls/pull/11) · [验收与发布](reports/part1-20261130/)
+- 当前公开包 ZSY2221/moon_jpegls@0.8.0 通过三后端全新在线消费。工作台增加精确物理误差预算、栅格 sidecar、C.4 表载入和真实 DNL 阶段。独立工程从实际下载恢复四份 NASA LOLA 与 Lily 结果。[PR #13](https://github.com/ZSY2221/moon_jpegls/pull/13) · [文件交换实测](reports/raster-exchange-20261201/README.md)
+
+- 历史发布 ZSY2221/moon_jpegls@0.7.1 已完成三后端全新在线消费。Native 交错大图保存一份 planar 原始输入，大图重排载荷约减半。[PR #12](https://github.com/ZSY2221/moon_jpegls/pull/12) · [本轮基准](docs/BENCHMARK.md) · [交付收据](reports/round2-20261201/delivery.json)
+- 历史发布 `ZSY2221/moon_jpegls@0.7.0` 完成三后端全新在线消费。[PR #11](https://github.com/ZSY2221/moon_jpegls/pull/11) · [验收与发布](reports/part1-20261130/)
 - 历史 `ZSY2221/moon_jpegls@0.3.0` 已通过三后端的全新在线消费。详见 [PR #7](https://github.com/ZSY2221/moon_jpegls/pull/7) 和[多字节结果](reports/m4-opaque-20261130/)。
 - 历史 `ZSY2221/moon_jpegls@0.2.0` 已通过三个后端的全新在线消费。详见 [PR #6](https://github.com/ZSY2221/moon_jpegls/pull/6) 和[发布记录](docs/MOONCAKES_RELEASE.md)。
 - 历史 `ZSY2221/moon_jpegls@0.1.0` 已公开发布并完成全新在线消费。受测源码、包 SHA-256、交付提交和评审入口见[本轮 PR #5](https://github.com/ZSY2221/moon_jpegls/pull/5)和[发布记录](docs/MOONCAKES_RELEASE.md)。

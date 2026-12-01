@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "moonjls.verification/1",
+  "runId": "c264f394-37b3-42c9-9f84-ecb00ca3cb8c",
+  "host": "workbench",
+  "backend": "wasm-gc",
+  "status": "passed",
+  "error": null,
+  "source": {
+    "revision": "93632e505cecc88c9e19d74918bade73203a0339",
+    "dirty": false
+  },
+  "artifact": {
+    "name": "core.wasm",
+    "sha256": "87c4358675936dfaca1b04ac6b9638cf45b6684e40ba126007edfc73f3839fac"
+  },
+  "input": {
+    "name": "custom-near.pgm",
+    "format": "pgm",
+    "bytes": 31984,
+    "sha256": "271fa8824d3777d346dd9b40c1d70827314fb7d36c63593f6c467d18b0678dfe",
+    "provenance": null
+  },
+  "output": {
+    "name": "custom-near.jls",
+    "format": "jls",
+    "bytes": 14671,
+    "sha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+    "retained": true,
+    "complete": true
+  },
+  "frame": {
+    "width": 144,
+    "height": 111,
+    "bits": 12,
+    "near": 2,
+    "maxval": 4095,
+    "preset": {
+      "maxval": 4095,
+      "t1": 24,
+      "t2": 77,
+      "t3": 290,
+      "reset": 64
+    },
+    "components": 1,
+    "scans": 1,
+    "interleave": 0,
+    "pointTransform": 0,
+    "mapping": false
+  },
+  "stages": {
+    "encode": "passed",
+    "decode": "passed",
+    "compare": "passed"
+  },
+  "samples": {
+    "total": 15984,
+    "verified": 15984,
+    "maxError": 2,
+    "errorBound": 2,
+    "unit": "sample"
+  },
+  "reference": {
+    "status": "not_run",
+    "name": null,
+    "version": null
+  },
+  "timing": {
+    "elapsedMs": 69.60000014305115,
+    "encodeMs": null,
+    "decodeMs": null,
+    "compareMs": null,
+    "boundary": "From sink open to successful close or failure/cancellation. Includes Worker load and host callbacks. Excludes preflight, host PPM planar conversion, and report hashing."
+  },
+  "memory": {
+    "encode": {
+      "scope": "worker",
+      "corePayloadBytes": 9372,
+      "bridgeBufferPeakBytes": 163840,
+      "inputPayloadPeakBytes": 31968,
+      "outputPayloadPeakBytes": 155,
+      "lastOutputQueueBytes": 0
+    },
+    "decode": {
+      "scope": "worker",
+      "corePayloadBytes": 10131,
+      "bridgeBufferPeakBytes": 32923,
+      "inputPayloadPeakBytes": 155,
+      "outputPayloadPeakBytes": 16416,
+      "lastOutputQueueBytes": 0
+    },
+    "host": {
+      "sink": "buffered",
+      "retainedOutputBytes": 14671,
+      "hostConversionBufferBytes": 0,
+      "previewBufferBytes": 63936
+    }
+  },
+  "stream": {
+    "rowsDecoded": 111,
+    "rowsDelivered": 111,
+    "provisionalRows": 0,
+    "firstRowMs": 8.600000143051147,
+    "firstRowInputConsumed": 162,
+    "acknowledgedEvents": 119,
+    "peakHostAckMs": 4.200000047683716,
+    "trailingPolicy": "reject",
+    "strictEoi": true
+  },
+  "limits": {
+    "maxWidth": 65535,
+    "maxHeight": 65535,
+    "maxPixels": 100000000,
+    "maxMetadataBytes": 1048576,
+    "inputChunkSize": 32768,
+    "outputChunkSize": 32768
+  },
+  "physical": null,
+  "unexecuted": [
+    "independent_reference"
+  ],
+  "rasterExchange": {
+    "sidecar": {
+      "schema": "moonjls.raster-exchange/v1",
+      "sha256": "715ec98f593634534d83d31858d31cf2a07105af6e756cd4826ff62c588ee85f"
+    },
+    "physical": {
+      "quantity": "codec_added_error",
+      "unit": "count",
+      "scale": "-0.25",
+      "offset": "12.5",
+      "epsilon": "0.74999999999999",
+      "source": "user_declared",
+      "errorBound": "0.5",
+      "maxError": "0.5"
+    },
+    "hostCaptureBytes": 31968
+  }
+}

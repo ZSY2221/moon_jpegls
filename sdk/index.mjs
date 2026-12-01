@@ -261,6 +261,7 @@ async function wasmBytes(url) {
 
 const WASM_IMPORT_OPTIONS = { builtins: ['js-string'], importedStringConstants: '_' };
 const INV_2_32 = 1 / 4294967296;
+const DEFERRED_HEIGHT_STAGES = [null, 'awaiting-height', 'caching-first-scan', 'replaying-first-scan'];
 
 export async function loadCore({ backend = 'wasm-gc', url, module: compiledModule, bytes } = {}) {
   if (backend !== 'js' && backend !== 'wasm-gc') {
@@ -283,6 +284,27 @@ export async function loadCore({ backend = 'wasm-gc', url, module: compiledModul
     createEncoder(frame, options = {}) { return new Session(bindings, frame, options, backend); },
     createDecoder(options = {}) { return new Session(bindings, null, options, backend); },
     createTableLoader(options = {}) { return new TableLoadSession(bindings, options); },
+    createPhysicalBudget(maxval, scale, offset, epsilon) {
+      integer(maxval, 'MAXVAL', 1, 65535);
+      if (![scale, offset, epsilon].every((value) => typeof value === 'string')) {
+        throw new CodecError('InvalidArgument', 'Scale, offset and budget must be decimal strings');
+      }
+      if (typeof bindings.physical_budget_new !== 'function') {
+        throw new CodecError('UnsupportedFeature', 'This core does not expose physical budgets');
+      }
+      const port = bindings.physical_budget_new(maxval, scale, offset, epsilon);
+      const near = bindings.physical_budget_near(port);
+      if (near < 0) throw new CodecError('InvalidArgument', bindings.physical_budget_message(port));
+      return Object.freeze({
+        near, maxval, scale, offset, epsilon,
+        physicalError(sampleError) {
+          return bindings.physical_budget_error(port, integer(sampleError, 'Sample error', 0, maxval));
+        },
+        physicalValue(sample) {
+          return bindings.physical_budget_value(port, integer(sample, 'Sample', 0, maxval));
+        },
+      });
+    },
   };
 }
 
@@ -596,6 +618,11 @@ class Session {
       : this.#bindings.decoder_workspace(this.#port);
   }
 
+  get deferredHeightStage() {
+    return this.#encoding ? null
+      : DEFERRED_HEIGHT_STAGES[this.#bindings.decoder_deferred_height_stage?.(this.#port) ?? 0];
+  }
+
   get bridgeBufferBytes() {
     return this.#encoding ? this.#capacity * 4 + this.#outputCapacity : this.#capacity + this.#length;
   }
@@ -900,6 +927,8 @@ async function stream(core, options, encoding) {
       const next = session.step();
       stats.inputConsumed += next.consumed;
       stats.outputProduced += next.produced;
+      const deferredStage = session.deferredHeightStage;
+      if (deferredStage || stats.deferredHeightStage !== undefined) stats.deferredHeightStage = deferredStage;
       recordBuffers();
       stats.outputQueueBytes = next.chunk?.byteLength ?? 0;
       stats.outputPeakBytes = Math.max(stats.outputPeakBytes, stats.outputQueueBytes);

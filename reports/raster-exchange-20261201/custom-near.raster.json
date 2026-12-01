@@ -1,0 +1,40 @@
+{
+  "schema": "moonjls.raster-exchange/v1",
+  "raster": {
+    "width": 144,
+    "height": 111,
+    "dtype": "uint16",
+    "layout": "row-major",
+    "byteOrder": "little",
+    "components": 1
+  },
+  "codec": {
+    "bits": 12,
+    "maxval": 4095,
+    "near": 2,
+    "pointTransform": 0,
+    "mappingSelector": 0
+  },
+  "calibration": {
+    "scale": "-0.25",
+    "offset": "12.5",
+    "epsilon": "0.74999999999999",
+    "unit": "count",
+    "source": "user_declared"
+  },
+  "original": {
+    "bytes": 31984,
+    "sha256": "271fa8824d3777d346dd9b40c1d70827314fb7d36c63593f6c467d18b0678dfe",
+    "format": "pgm",
+    "byteOrder": "big",
+    "sampleBytes": 2
+  },
+  "codestream": {
+    "bytes": 14671,
+    "sha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214"
+  },
+  "reconstruction": {
+    "bytes": 31968,
+    "sha256": "508864cf828751b63f88883017eea82a7d17a63f7097152a4253a5f562cadc65"
+  }
+}

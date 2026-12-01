@@ -14,6 +14,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 
 打开本机工作台的 `/web/`。选 16 位显微样例，设置 ILV=2 和 NEAR 后运行，检查扫描次序、分量尺寸、原始整数、重建整数和误差，再下载码流或运行报告。选择「采样 JPEG-LS」可观察 H/V、实际分量尺寸和末组补行。兼容证据区提供当前构建、固定源码和支持范围。[工作台说明](../web/README.md) · [16 位实跑截图](../reports/t87-m3b-20261126/public-delivery/microscopy-16-ilv2.png) · [采样结构截图](../reports/t87-m3b-20261126/public-delivery/microscopy-sampled-structure.png)
 
+用 90–120 秒演示文件恢复：上传一张 P5 PGM，保持 Pt=0 和缓冲下载。在高级设置启用物理预算。普通图像由使用者声明比例、偏移和单位。运行后检查 NEAR、误差上界、实测误差与核验样本数，下载 JLS、栅格元数据和报告。最后用仓库外的示例恢复同一批整数。有原图时对每个样本核对。兼容路径可另打开 C.3 文件、选 C.4 表流，再下载不透明表项的实际字节。[预算与恢复](RASTER_EXCHANGE.md) · [独立工程](../examples/raster-restore/README.md)
+
 ## 从初审意见到当前证据
 
 早期材料确立了受限 JPEG-LS 子集，对完整标准目标与阶段兼容路径交代不足。MoonJLS 将完整 ITU-T T.87 / ISO/IEC 14495-1 Part 1 的编码、解码和数据格式能力作为最终目标，并为各阶段规定独立参考和可复跑退出条件。[标准计划](T87_CONFORMANCE_PLAN.md) · [阶段路线](ROADMAP.md)

@@ -69,3 +69,5 @@ Run `node sdk/build.mjs` and `python web/samples/extract_lily.py PATH_TO_TIFF` w
 | `lily-8.ppm` | `d0c1829a05f81a996edaf2d55f17599f0164fe9adb4c11c5c18ea58bf06f30a9` |
 | `lily-16.ppm` | `364565515c9623b242a02f92ce3dd6057fff898309c00acf6b9334cbca088239` |
 | `lily-sampled.jls` | `5d07ba5cb525ec4d89998275e562fb992102314ae4603eac477c0dc23e82224c` |
+
+For a PGM workflow with an exact physical error budget, actual sidecar downloads, and independent file recovery, see the [raster exchange guide](../docs/RASTER_EXCHANGE.md) and [browser receipts](../reports/raster-exchange-20261201/README.md).

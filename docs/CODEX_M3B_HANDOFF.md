@@ -1,5 +1,15 @@
 # MoonJLS M3-B 接力交接
 
+## 2026-12-01 · 0.8.0 交付与核验
+
+0.7.0 的 Part 1 项目验收、PR #11、三后端公开消费和上线状态已核对。追加的第一轮跨功能审计仍为 ROUND_1_PARTIAL。标记错误位置修复在本机隔离分支保全，尚未纳入以下候选。待继续的证据包括 DNL 缓存边界与外部快照在背压、取消组合下的隔离。原 0.7.0 收据保留。[Part 1 记录](../reports/part1-20261130/) · [发布历史](MOONCAKES_RELEASE.md)
+
+0.7.1 在 PR #12 接收 Native 大图交错重排优化。512×4096×3 主配置宿主转换缓冲由 48 MiB 降至约 24 MiB，冻结门槛、拒绝的首方案、八组正式配对及原始样本均可复核。0.7.1 独立在线消费及 Pages 资产比对通过。[基准](BENCHMARK.md) · [PR #12](https://github.com/ZSY2221/moon_jpegls/pull/12) · [交付绑定](../reports/round2-20261201/delivery.json)
+
+0.8.0 受测及打包源码为 93632e505cecc88c9e19d74918bade73203a0339。PR #13 的后续证据提交不改变核心、Native、SDK、Worker、Web 运行代码、依赖或构建参数。包通过公共注册表全新消费。实际工作台下载经仓库外恢复和另行执行的 CharLS 同流比对。合并提交与对应 Pages 以 PR 和部署记录核对。[PR #13](https://github.com/ZSY2221/moon_jpegls/pull/13) · [文件恢复与截图](../reports/raster-exchange-20261201/README.md) · [版本绑定](../reports/raster-exchange-20261201/version-bindings.json)
+
+## M3-B 历史交接
+
 2026-11-26（Asia/Singapore）。M3-B 的行交错、样本交错、H/V 采样和边缘 MCU 已在固定候选通过官方 Annex E Table E.2 的 **12/12** 三后端双向验收。 [逐项结果](CONFORMANCE_RESULTS.md) · [能力清单](../tests/conformance/manifest.json)
 
 ## 工作树与固定候选

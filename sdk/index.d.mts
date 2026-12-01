@@ -207,6 +207,7 @@ export class CodecError extends Error {
 }
 
 export interface Session<Input, Output, Meta = RowMeta<RowFormat<Output>>> {
+  readonly deferredHeightStage?: DeferredHeightStage | null;
   readonly frame: Frame | null;
   readonly frameInfo: FrameInfo | null;
   readonly components: readonly ComponentSpec[] | null;
@@ -267,7 +268,25 @@ export interface TableCapableCore extends Core {
   createTableLoader(options?: TableLoadOptions): TableLoadSession;
 }
 
+export interface PhysicalBudget {
+  readonly near: number;
+  readonly maxval: number;
+  readonly scale: string;
+  readonly offset: string;
+  readonly epsilon: string;
+  physicalError(sampleError: number): string;
+  physicalValue(sample: number): string;
+}
+
+export interface PhysicalBudgetCapableCore extends TableCapableCore {
+  createPhysicalBudget(maxval: number, scale: string, offset: string, epsilon: string): PhysicalBudget;
+}
+
+export type DeferredHeightStage = 'awaiting-height' | 'caching-first-scan' | 'replaying-first-scan';
+
 export interface Stats {
+  /** Observed while decoding a frame whose first scan is staged for deferred height. */
+  deferredHeightStage?: DeferredHeightStage | null;
   inputUnit: 'samples' | 'bytes';
   outputUnit: 'samples' | 'bytes';
   inputConsumed: number;
@@ -325,7 +344,7 @@ export function loadCore(options?: {
   url?: string | URL;
   module?: WebAssembly.Module;
   bytes?: BufferSource;
-}): Promise<TableCapableCore>;
+}): Promise<PhysicalBudgetCapableCore>;
 export interface StreamResult {
   frame: Frame;
   frameInfo?: FrameInfo;

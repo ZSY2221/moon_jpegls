@@ -1,0 +1,742 @@
+{
+  "module": "ZSY2221/moon_jpegls",
+  "version": "0.8.0",
+  "mode": "public",
+  "commands": [
+    {
+      "step": "public-moon-add",
+      "command": [
+        "<tool-home>/.moon\\bin\\moon.exe",
+        "add",
+        "ZSY2221/moon_jpegls@0.8.0"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Downloading ZSY2221/moon_jpegls@0.8.0\n"
+    },
+    {
+      "step": "graph",
+      "command": [
+        "<tool-home>/.moon\\bin\\moon.exe",
+        "tree",
+        "--json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"version\":1,\"status\":\"success\",\"error\":null,\"root\":1,\"modules\":[{\"name\":\"ZSY2221/moon_jpegls\",\"version\":\"0.8.0\",\"source\":{\"kind\":\"registry\"},\"workspace_member\":false},{\"name\":\"independent/moonjls_release_probe\",\"version\":\"0.1.0\",\"source\":{\"kind\":\"local\",\"path\":\"C:\\\\Users\\\\sjm\\\\AppData\\\\Local\\\\Temp\\\\clean-moonjls-external-x4sphug1\\\\app\"},\"workspace_member\":false}],\"edges\":[{\"from\":1,\"to\":0,\"name\":\"ZSY2221/moon_jpegls\",\"kind\":\"regular\"}],\"logs\":[]}\n",
+      "stderr": ""
+    },
+    {
+      "step": "js",
+      "command": [
+        "<tool-home>/.moon\\bin\\moon.exe",
+        "run",
+        "--release",
+        "--frozen",
+        "--target",
+        "js",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "near=2 physical_bound=1 restored_bytes=8\n",
+      "stderr": ""
+    },
+    {
+      "step": "wasm-gc",
+      "command": [
+        "<tool-home>/.moon\\bin\\moon.exe",
+        "run",
+        "--release",
+        "--frozen",
+        "--target",
+        "wasm-gc",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "near=2 physical_bound=1 restored_bytes=8\n",
+      "stderr": ""
+    },
+    {
+      "step": "wsl-path-app",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--exec",
+        "wslpath",
+        "-a",
+        "<isolated>\\app"
+      ],
+      "exitCode": 0,
+      "stdout": "<isolated>/app\n",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000"
+    },
+    {
+      "step": "wsl-path-home",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--exec",
+        "wslpath",
+        "-a",
+        "<isolated>\\windows-moon-home"
+      ],
+      "exitCode": 0,
+      "stdout": "<isolated>/windows-moon-home\n",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000"
+    },
+    {
+      "step": "native",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "env",
+        "-u",
+        "MOON_WORK",
+        "-u",
+        "MOONCAKES_REGISTRY",
+        "-u",
+        "MOON_REGISTRY_CACHE",
+        "MOON_HOME=<isolated>/windows-moon-home",
+        "MOON_TOOLCHAIN_ROOT=/root/.moon",
+        "MOON_REGISTRY_API=1",
+        "MOON_DEP_CACHE=off",
+        "/root/.moon/bin/moon",
+        "run",
+        "--release",
+        "--frozen",
+        "--target",
+        "native",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "near=2 physical_bound=1 restored_bytes=8\n",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000"
+    },
+    {
+      "step": "build-external-restore",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "env",
+        "-u",
+        "MOON_WORK",
+        "-u",
+        "MOONCAKES_REGISTRY",
+        "-u",
+        "MOON_REGISTRY_CACHE",
+        "MOON_HOME=<isolated>/windows-moon-home",
+        "MOON_TOOLCHAIN_ROOT=/root/.moon",
+        "MOON_REGISTRY_API=1",
+        "MOON_DEP_CACHE=off",
+        "/root/.moon/bin/moon",
+        "build",
+        "restore_cli",
+        "--target",
+        "native",
+        "--release",
+        "--frozen",
+        "--deny-warn",
+        "-j",
+        "2"
+      ],
+      "exitCode": 0,
+      "stdout": "Artifacts:\n  independent/moonjls_release_probe/restore_cli  native  <isolated>/app/_build/native/release/build/restore_cli/restore_cli.exe\n",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000Finished. moon: ran 6 tasks, now up to date\n"
+    },
+    {
+      "step": "restore-nasa-lossless",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/nasa-lossless/input.jls",
+        "--sidecar",
+        "rasters/nasa-lossless/input.raster.json",
+        "--out",
+        "rasters/nasa-lossless/restored.raw",
+        "--report",
+        "rasters/nasa-lossless/verification.json",
+        "--original",
+        "rasters/nasa-lossless/original.pgm"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000"
+    },
+    {
+      "step": "restore-nasa-near",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/nasa-near/input.jls",
+        "--sidecar",
+        "rasters/nasa-near/input.raster.json",
+        "--out",
+        "rasters/nasa-near/restored.raw",
+        "--report",
+        "rasters/nasa-near/verification.json",
+        "--original",
+        "rasters/nasa-near/original.pgm"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000"
+    },
+    {
+      "step": "restore-custom-lossless",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/custom-lossless/input.jls",
+        "--sidecar",
+        "rasters/custom-lossless/input.raster.json",
+        "--out",
+        "rasters/custom-lossless/restored.raw",
+        "--report",
+        "rasters/custom-lossless/verification.json",
+        "--original",
+        "rasters/custom-lossless/original.pgm"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000"
+    },
+    {
+      "step": "restore-custom-near",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/custom-near/input.jls",
+        "--sidecar",
+        "rasters/custom-near/input.raster.json",
+        "--out",
+        "rasters/custom-near/restored.raw",
+        "--report",
+        "rasters/custom-near/verification.json",
+        "--original",
+        "rasters/custom-near/original.pgm"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000"
+    },
+    {
+      "step": "restore-without-original",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/without-original/input.jls",
+        "--sidecar",
+        "rasters/without-original/input.raster.json",
+        "--out",
+        "rasters/without-original/restored.raw",
+        "--report",
+        "rasters/without-original/verification.json"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000"
+    },
+    {
+      "step": "restore-impossible-original-size",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/impossible-original-size/input.jls",
+        "--sidecar",
+        "rasters/impossible-original-size/input.raster.json",
+        "--out",
+        "rasters/impossible-original-size/restored.raw",
+        "--report",
+        "rasters/impossible-original-size/verification.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000original size disagrees with raster representation\n"
+    },
+    {
+      "step": "restore-unknown-unit",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/unknown-unit/input.jls",
+        "--sidecar",
+        "rasters/unknown-unit/input.raster.json",
+        "--out",
+        "rasters/unknown-unit/restored.raw",
+        "--report",
+        "rasters/unknown-unit/verification.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000missing or invalid unit\n"
+    },
+    {
+      "step": "restore-wrong-hash",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/wrong-hash/input.jls",
+        "--sidecar",
+        "rasters/wrong-hash/input.raster.json",
+        "--out",
+        "rasters/wrong-hash/restored.raw",
+        "--report",
+        "rasters/wrong-hash/verification.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000JPEG-LS SHA-256 disagrees with sidecar\n"
+    },
+    {
+      "step": "restore-wrong-shape",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/wrong-shape/input.jls",
+        "--sidecar",
+        "rasters/wrong-shape/input.raster.json",
+        "--out",
+        "rasters/wrong-shape/restored.raw",
+        "--report",
+        "rasters/wrong-shape/verification.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000public MoonBit consumer failed: ZSY2221/moon_jpegls/core.CodecError.InvalidData: JPEG-LS frame disagrees with raster exchange metadata\n"
+    },
+    {
+      "step": "restore-wrong-representation",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/wrong-representation/input.jls",
+        "--sidecar",
+        "rasters/wrong-representation/input.raster.json",
+        "--out",
+        "rasters/wrong-representation/restored.raw",
+        "--report",
+        "rasters/wrong-representation/verification.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000unsupported output representation\n"
+    },
+    {
+      "step": "restore-truncated",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/truncated/input.jls",
+        "--sidecar",
+        "rasters/truncated/input.raster.json",
+        "--out",
+        "rasters/truncated/restored.raw",
+        "--report",
+        "rasters/truncated/verification.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000public MoonBit consumer failed: ZSY2221/moon_jpegls/core.CodecError.Truncated\n"
+    },
+    {
+      "step": "restore-trailing",
+      "command": [
+        "wsl.exe",
+        "--distribution",
+        "OpenAtom-Validation-2204-20261120",
+        "--cd",
+        "<isolated>/app",
+        "--exec",
+        "/usr/bin/python3",
+        "restore_cli/restore.py",
+        "--consumer",
+        "_build/native/release/build/restore_cli/restore_cli.exe",
+        "--jls",
+        "rasters/trailing/input.jls",
+        "--sidecar",
+        "rasters/trailing/input.raster.json",
+        "--out",
+        "rasters/trailing/restored.raw",
+        "--report",
+        "rasters/trailing/verification.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\n\u0000\n\u0000public MoonBit consumer failed: ZSY2221/moon_jpegls/core.CodecError.InvalidData: trailing bytes after EOI\n"
+    }
+  ],
+  "consumerSourceSha256": "c713c5ffb7c7ca285edd63a3d1a5545822b97f910a8bec6d850f8bc272fbf7f6",
+  "isolation": {
+    "freshDirectory": true,
+    "cacheDisabled": true,
+    "onlyPublishedCoordinate": true,
+    "sameFreshInstallForAllThreeTargets": true,
+    "workspaceOverrides": false
+  },
+  "candidateArchive": {
+    "bytes": 744260,
+    "sha256": "c41ef11b7cd82850ff2e147d0c26b8263030ff9a3e39b957261da130525d372e",
+    "entries": 258,
+    "manifest": "name = \"ZSY2221/moon_jpegls\"\nversion = \"0.8.0\"\nlicense = \"BSD-3-Clause\"\nreadme = \"README.md\"\nrepository = \"https://github.com/ZSY2221/moon_jpegls\"\npreferred_target = \"wasm-gc\"\nsupported_targets = \"+native+wasm-gc+js\"\nkeywords = [\"jpeg-ls\", \"streaming\", \"image\", \"lossless\", \"multicomponent\"]\ndescription = \"Pure MoonBit JPEG-LS Part 1 streaming codec with abbreviated formats, restart intervals and extended geometry\"\n",
+    "fileSha256": {
+      "LICENSE": "f2795ebf2c29aa0fdf90c747b9a32f7542c0af75f857c193afe826bf607d079f",
+      "THIRD_PARTY_NOTICES": "91efd4885204f54620c7e9d6d32aa232a24886ba3681ef573f5e29e65aa6300b",
+      "core/abbreviated_image_wbtest.mbt": "b022d35a5ed08970733eaeaf538d5225f53dfc7342243b3ad63dfaba6b3c5278",
+      "core/bits.mbt": "05010e5097cb50128544a002ba89f32d18898775fd475b74d1e52a3927d67775",
+      "core/decoder.mbt": "71fd12dde5e734fe7d9a6673ebe4f75fe6d382a91a061f5fdd62458b7aaeb51d",
+      "core/deferred_height.mbt": "c559a8437530452fdc3877256844f2a27d629d5930d388e9f5cd9414bedf703a",
+      "core/dnl_wbtest.mbt": "f94c113095f2dbd2780b7cac8a14f44f6e2d27daf3f53940a6d41d317f7b71e6",
+      "core/encoder.mbt": "89f40cc8ade8e237968258e9d1137fe99f4b9ba7bab00f59cf75a63d6b5a5bf4",
+      "core/extended_dimensions_wbtest.mbt": "6acfd285ff6b7627c81aa4ff8dafacff6c2af7604662f4352e05166bdc0fbbf8",
+      "core/image.mbt": "843e0576a67608dcd83435f313beb5ed1879f0933f7b6ceaf24672568db6da5d",
+      "core/interleave_wbtest.mbt": "9f2b9f603074bf48405d48d39e13220c934dc5e0239d483d243f98e54c1ab9f0",
+      "core/mapping_wbtest.mbt": "92e3233eec10074096bf852e63eb97174262fa361584eb68da273b60ed580862",
+      "core/marker_syntax_wbtest.mbt": "fdc518131641a30fbccebd59ea90b1b6eaf29f6ece1aeb461529aac24fd4d9d7",
+      "core/markers.mbt": "1ae1fb9efb7e294c6c1a6fee02378896569629f97d484bda09f6d009950d2f38",
+      "core/model.mbt": "b19757e0bb15cbfc8cf706ecf0b074af85fa5efa5d59b14812caa118863e851d",
+      "core/moon.pkg": "238a4021de06b0055fd9908aa81b24770b692b0a685c07e4b82fee4afed66634",
+      "core/multiscan_wbtest.mbt": "f2dbd7c3722cdc88720a79e242a41a43aa71f492a2f468f216ab4a5b165a804d",
+      "core/parameters.mbt": "92c9208bfed24d8c6356da775c40319b7b25f777fd606d6bec99b0805840c594",
+      "core/point_transform_wbtest.mbt": "2598f77f68e6889ceda4499653112a7a4152bfe4fec09e82f4aa41b6c957f152",
+      "core/preset_wbtest.mbt": "eb125b56480a4104acc83fe58a3db8b9fd8f7858e0e0c7a9c1038ca3c5cd5826",
+      "core/restart_wbtest.mbt": "c8a45f999895405c623b6f908f1304202ae3b1be166adf581920b91d6a96257a",
+      "core/stream_wbtest.mbt": "83191649b5af36c75b9c6c211a593d6f8db281c27afb8c6d783be2a59fae2f81",
+      "core/table_stream.mbt": "4f6d39f342757b38c99e9827e7a6764c2b8d875f167be210bd3661e74823a55f",
+      "core/table_stream_wbtest.mbt": "530d1821e27063d41e62a27db2892ad5558bf915a1225ef0a7f6bdbeab9cc612",
+      "core/workspace_wbtest.mbt": "ecba57bbed9b9494027fa7b9243eae543dee8eeff411fad97f69d2cdbceab844",
+      "moon.mod": "867837cbbd9e3e3c9e05dfc6aefd5d75991c51c44b908b08c32fc0c347e35b3a",
+      "raster/budget.mbt": "561e50ac1a79558bc8e28cfd9f8c83c03b5df8fe0737a7dad275ee26c70490e1",
+      "raster/budget_wbtest.mbt": "68199a2b498d80d1ea3b43a4a6aea328c94e93821f2402c1e802fcfc02dd1684",
+      "raster/moon.pkg": "9ac5371e4837bd70abe00723dd7d648b97b2517d43f51f449aafd569f9bc3796",
+      "raster/recover.mbt": "90c29899900cc70fad306b4239ad6b4d5804e1c06eb5033ccb52ae229be7ad6c",
+      "raster/recover_wbtest.mbt": "628e309f3ffb679407ed5fb13eda7501d5154bdc43a33b0ec64174cf44597d43"
+    }
+  },
+  "registryMode": "public",
+  "registry": {
+    "metadataUrl": "https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.8.0",
+    "metadataStatus": 200,
+    "metadata": {
+      "module": "ZSY2221/moon_jpegls",
+      "visibility": "PUBLIC",
+      "version": "0.8.0",
+      "deps": {},
+      "checksum": "c41ef11b7cd82850ff2e147d0c26b8263030ff9a3e39b957261da130525d372e",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    "downloadUrl": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.8.0.zip",
+    "downloadStatus": 200,
+    "archiveSha256": "c41ef11b7cd82850ff2e147d0c26b8263030ff9a3e39b957261da130525d372e"
+  },
+  "installedSourceMatchesPackage": true,
+  "consumerManifest": "name = \"independent/moonjls_release_probe\"\nversion = \"0.1.0\"\n\nimport {\n  \"ZSY2221/moon_jpegls@0.8.0\",\n}\n",
+  "consumerDependencyGraph": {
+    "version": 1,
+    "status": "success",
+    "error": null,
+    "root": 1,
+    "modules": [
+      {
+        "name": "ZSY2221/moon_jpegls",
+        "version": "0.8.0",
+        "source": {
+          "kind": "registry"
+        },
+        "workspace_member": false
+      },
+      {
+        "name": "independent/moonjls_release_probe",
+        "version": "0.1.0",
+        "source": {
+          "kind": "local",
+          "path": "<tool-home>/AppData\\Local\\Temp\\clean-moonjls-external-x4sphug1\\app"
+        },
+        "workspace_member": false
+      }
+    ],
+    "edges": [
+      {
+        "from": 1,
+        "to": 0,
+        "name": "ZSY2221/moon_jpegls",
+        "kind": "regular"
+      }
+    ],
+    "logs": []
+  },
+  "backends": {
+    "js": "near=2 physical_bound=1 restored_bytes=8\n",
+    "wasm-gc": "near=2 physical_bound=1 restored_bytes=8\n",
+    "native": "near=2 physical_bound=1 restored_bytes=8\n"
+  },
+  "realFileRestore": {
+    "nasa-lossless": {
+      "schema": "moonjls.raster-restore/v1",
+      "status": "passed",
+      "sidecarSha256": "2b80076e6df1414386f50c4752c3460ac5a0dd4bb1a70761695430be8be3a21c",
+      "codestreamSha256": "38129e32c3a27c237628dcbf9b942e6ab35f52878c5e5a30d00e385bef89ab6c",
+      "reconstructionSha256": "d1f607e938a4a38ca06fe4b81be98ba9cda410f1598b1a1177bf096a163a6a1b",
+      "raster": {
+        "width": 1440,
+        "height": 720,
+        "dtype": "uint16",
+        "layout": "row-major",
+        "byteOrder": "little",
+        "components": 1
+      },
+      "samples": 1036800,
+      "physicalErrorBound": "0",
+      "unit": "m",
+      "originalComparison": {
+        "status": "passed",
+        "verifiedSamples": 1036800,
+        "maxSampleError": 0
+      },
+      "reference": {
+        "status": "not_run"
+      }
+    },
+    "nasa-near": {
+      "schema": "moonjls.raster-restore/v1",
+      "status": "passed",
+      "sidecarSha256": "dc7e2a285f12b77d5a73231cc32ee2f080b27d26289401a124e0ee9d297bf4f6",
+      "codestreamSha256": "b612d131423892919ac2f059bca12c7afd81bbed8c29198879d71d901192bfb9",
+      "reconstructionSha256": "58c309ec23c735c14367a1a81cdb1c04f7f4db24c3fe80224be8cc22b829e53b",
+      "raster": {
+        "width": 1440,
+        "height": 720,
+        "dtype": "uint16",
+        "layout": "row-major",
+        "byteOrder": "little",
+        "components": 1
+      },
+      "samples": 1036800,
+      "physicalErrorBound": "1.5",
+      "unit": "m",
+      "originalComparison": {
+        "status": "passed",
+        "verifiedSamples": 1036800,
+        "maxSampleError": 3
+      },
+      "reference": {
+        "status": "not_run"
+      }
+    },
+    "custom-lossless": {
+      "schema": "moonjls.raster-restore/v1",
+      "status": "passed",
+      "sidecarSha256": "c09502c6ddf7b6ea348f8c8f91d2806eec822425b59944abb1bef6c3de1063ad",
+      "codestreamSha256": "e0b846e950b5e9ab78bc0dcddd03a04022134fd037b8159b15a612403a33facd",
+      "reconstructionSha256": "5716f2757e8b0f3bcefd8ce8d7f3f033957acc506a525c5a30f195ac30394153",
+      "raster": {
+        "width": 144,
+        "height": 111,
+        "dtype": "uint16",
+        "layout": "row-major",
+        "byteOrder": "little",
+        "components": 1
+      },
+      "samples": 15984,
+      "physicalErrorBound": "0",
+      "unit": "count",
+      "originalComparison": {
+        "status": "passed",
+        "verifiedSamples": 15984,
+        "maxSampleError": 0
+      },
+      "reference": {
+        "status": "not_run"
+      }
+    },
+    "custom-near": {
+      "schema": "moonjls.raster-restore/v1",
+      "status": "passed",
+      "sidecarSha256": "715ec98f593634534d83d31858d31cf2a07105af6e756cd4826ff62c588ee85f",
+      "codestreamSha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+      "reconstructionSha256": "508864cf828751b63f88883017eea82a7d17a63f7097152a4253a5f562cadc65",
+      "raster": {
+        "width": 144,
+        "height": 111,
+        "dtype": "uint16",
+        "layout": "row-major",
+        "byteOrder": "little",
+        "components": 1
+      },
+      "samples": 15984,
+      "physicalErrorBound": "0.5",
+      "unit": "count",
+      "originalComparison": {
+        "status": "passed",
+        "verifiedSamples": 15984,
+        "maxSampleError": 2
+      },
+      "reference": {
+        "status": "not_run"
+      }
+    },
+    "without-original": {
+      "schema": "moonjls.raster-restore/v1",
+      "status": "passed",
+      "sidecarSha256": "3e08e633783d25fc3a94e2325a76e98f50153aa8e67908b5811dd878cfd77d31",
+      "codestreamSha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+      "reconstructionSha256": "508864cf828751b63f88883017eea82a7d17a63f7097152a4253a5f562cadc65",
+      "raster": {
+        "width": 144,
+        "height": 111,
+        "dtype": "uint16",
+        "layout": "row-major",
+        "byteOrder": "little",
+        "components": 1
+      },
+      "samples": 15984,
+      "physicalErrorBound": "0.5",
+      "unit": "count",
+      "originalComparison": {
+        "status": "not_run",
+        "verifiedSamples": 0,
+        "maxSampleError": null
+      },
+      "reference": {
+        "status": "not_run"
+      }
+    },
+    "impossible-original-size": {
+      "status": "rejected_as_expected",
+      "message": "original size disagrees"
+    },
+    "unknown-unit": {
+      "status": "rejected_as_expected",
+      "message": "missing or invalid unit"
+    },
+    "wrong-hash": {
+      "status": "rejected_as_expected",
+      "message": "JPEG-LS SHA-256 disagrees"
+    },
+    "wrong-shape": {
+      "status": "rejected_as_expected",
+      "message": "frame disagrees"
+    },
+    "wrong-representation": {
+      "status": "rejected_as_expected",
+      "message": "unsupported output representation"
+    },
+    "truncated": {
+      "status": "rejected_as_expected",
+      "message": "Truncated"
+    },
+    "trailing": {
+      "status": "rejected_as_expected",
+      "message": "trailing bytes"
+    }
+  },
+  "verdict": "passed"
+}
