@@ -1,0 +1,322 @@
+{
+  "status": "passed",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "sourceFormat": "deterministic synthetic unsigned uint16 little-endian, 1 component, MAXVAL 65535",
+  "sourceFormula": "(173*x + 47*y + 17*((x ^ y) & 255) + 127*((x + y) & 2)) & 65535",
+  "reference": {
+    "wheel": "2026.11.11",
+    "nativeLibrary": "charls 2.4.5",
+    "measurementScope": "independent complete-buffer decode, outside recorded streaming peaks"
+  },
+  "resourceMethod": "10 ms Linux /proc VmHWM polling for the Python host and its direct children after /proc/PID/exe matches the Native consumer. Observed high-water samples can miss peaks of short-lived processes.",
+  "caps": {
+    "fileBytes": 134217728,
+    "stagingBytes": 167772160,
+    "chunkBytes": 65536
+  },
+  "dependency": {
+    "name": "ZSY2221/moon_jpegls",
+    "version": "0.8.1",
+    "source": {
+      "kind": "registry"
+    },
+    "workspace_member": false
+  },
+  "outsideConsumerSourceSha256": {
+    "main.mbt": "ad0f9b831174f6e89f4576bff0277bb626f766a948546552c7c8057e0247ae82",
+    "moon.mod": "1452918cf4929688acdaf6813bdb5c0dca7c85cee8a8f501b84200d56313ffa2",
+    "moon.pkg": "a9bc2fceade9f62cf73d9f629433df23ae96cc5d881c6ffc9ce8ecfe8719bed1"
+  },
+  "consumerSha256": "c946d3cf3454354efdd189152842cdd7c52a822641364fac53e5bb947f250018",
+  "hostSha256": "5a780a5cd8c21feee81c0eec206f8278d84148468f583002001b836ddd1d6622",
+  "verifierSha256": "c23b6af1c01274453d774a112a5fcead12b1463ab98fbd3cb5168af94000ca32",
+  "cases": [
+    {
+      "width": 4096,
+      "height": 256,
+      "rawBytes": 2097152,
+      "encode": {
+        "exitCode": 0,
+        "wallMs": 885.261,
+        "result": {
+          "status": "passed",
+          "near": 2,
+          "physicalErrorBound": "0.5",
+          "maxPhysicalError": "0.5",
+          "unit": "count",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 1048576,
+            "maxSampleError": 2
+          },
+          "original": {
+            "format": "raw-u16le",
+            "bytes": 2097152,
+            "sha256": "2f83ee93ed274e1abe6a0e64365b311b73c260f438e879bf22602ac92179f43f",
+            "sampleBytes": 2,
+            "byteOrder": "little"
+          },
+          "codestream": {
+            "bytes": 750712,
+            "sha256": "f576dcc6dc64cf448ad9b00ec6cbb5b5a03a2f6b2ed1f3f687218124c2f64433"
+          },
+          "reconstruction": {
+            "bytes": 2097152,
+            "sha256": "9be30a39ef8d42c2d7ab26d54b559e39b38c9c8fdbd7293943568fc5236bfcfa"
+          },
+          "stagingBytes": 2848792
+        },
+        "hostObservedVmHwmKiB": 18788,
+        "nativeChildObservedVmHwmKiB": 2676
+      },
+      "restore": {
+        "exitCode": 0,
+        "wallMs": 805.799,
+        "result": {
+          "schema": "moonjls.raster-restore/v1",
+          "status": "passed",
+          "sidecarSha256": "8c9ff965701982391be682ac0b1e0bf304194f04c5b02f2f8dc31702441eba73",
+          "codestreamSha256": "f576dcc6dc64cf448ad9b00ec6cbb5b5a03a2f6b2ed1f3f687218124c2f64433",
+          "reconstructionSha256": "9be30a39ef8d42c2d7ab26d54b559e39b38c9c8fdbd7293943568fc5236bfcfa",
+          "raster": {
+            "width": 4096,
+            "height": 256,
+            "components": 1,
+            "dtype": "uint16",
+            "layout": "row-major",
+            "byteOrder": "little"
+          },
+          "samples": 1048576,
+          "physicalErrorBound": "0.5",
+          "unit": "count",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 1048576,
+            "maxSampleError": 2
+          },
+          "reference": {
+            "status": "not_run"
+          },
+          "stagingBytes": 2848584
+        },
+        "hostObservedVmHwmKiB": 18756,
+        "nativeChildObservedVmHwmKiB": 2676
+      },
+      "trailing": {
+        "exitCode": 1,
+        "wallMs": 700.132,
+        "stderr": "trailing bytes after EOI\nNative decode failed\n"
+      },
+      "truncated": {
+        "exitCode": 1,
+        "wallMs": 709.07,
+        "stderr": "ZSY2221/moon_jpegls/core.CodecError.Truncated\nNative decode failed\n"
+      },
+      "wrongGeometry": {
+        "exitCode": 1,
+        "wallMs": 669.881,
+        "stderr": "JPEG-LS frame disagrees with exchange metadata\nNative decoder did not deliver a complete row\n"
+      }
+    },
+    {
+      "width": 4096,
+      "height": 1024,
+      "rawBytes": 8388608,
+      "encode": {
+        "exitCode": 0,
+        "wallMs": 1444.849,
+        "result": {
+          "status": "passed",
+          "near": 2,
+          "physicalErrorBound": "0.5",
+          "maxPhysicalError": "0.5",
+          "unit": "count",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 4194304,
+            "maxSampleError": 2
+          },
+          "original": {
+            "format": "raw-u16le",
+            "bytes": 8388608,
+            "sha256": "cb585e374daddb0bf0f8de84624bca9e4cb3babcf9cd96697e8a51a0203b9c43",
+            "sampleBytes": 2,
+            "byteOrder": "little"
+          },
+          "codestream": {
+            "bytes": 3002347,
+            "sha256": "3bf8f3f14e681e361b71c8e6ca7c53a4c51ccfbeccdc2d12e6deb9a353601ee1"
+          },
+          "reconstruction": {
+            "bytes": 8388608,
+            "sha256": "1431ad791716bbb356a971cb3dbda2011e6c07aea318875e2eed943edf805879"
+          },
+          "stagingBytes": 11391885
+        },
+        "hostObservedVmHwmKiB": 19004,
+        "nativeChildObservedVmHwmKiB": 2684
+      },
+      "restore": {
+        "exitCode": 0,
+        "wallMs": 1145.053,
+        "result": {
+          "schema": "moonjls.raster-restore/v1",
+          "status": "passed",
+          "sidecarSha256": "595a5ab9c92bc0665884a1f88312eb61089e8c0b44dcd18a0aa548e0df50d2ca",
+          "codestreamSha256": "3bf8f3f14e681e361b71c8e6ca7c53a4c51ccfbeccdc2d12e6deb9a353601ee1",
+          "reconstructionSha256": "1431ad791716bbb356a971cb3dbda2011e6c07aea318875e2eed943edf805879",
+          "raster": {
+            "width": 4096,
+            "height": 1024,
+            "components": 1,
+            "dtype": "uint16",
+            "layout": "row-major",
+            "byteOrder": "little"
+          },
+          "samples": 4194304,
+          "physicalErrorBound": "0.5",
+          "unit": "count",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 4194304,
+            "maxSampleError": 2
+          },
+          "reference": {
+            "status": "not_run"
+          },
+          "stagingBytes": 11391676
+        },
+        "hostObservedVmHwmKiB": 18908,
+        "nativeChildObservedVmHwmKiB": 2744
+      }
+    },
+    {
+      "width": 4096,
+      "height": 8192,
+      "rawBytes": 67108864,
+      "encode": {
+        "exitCode": 0,
+        "wallMs": 7218.979,
+        "result": {
+          "status": "passed",
+          "near": 2,
+          "physicalErrorBound": "0.5",
+          "maxPhysicalError": "0.5",
+          "unit": "count",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 33554432,
+            "maxSampleError": 2
+          },
+          "original": {
+            "format": "raw-u16le",
+            "bytes": 67108864,
+            "sha256": "48d0e9332dc93d06d19e20532d4a96b33cea545878d90c53d7ed1c4327194a29",
+            "sampleBytes": 2,
+            "byteOrder": "little"
+          },
+          "codestream": {
+            "bytes": 24010657,
+            "sha256": "07a8b76a27a67e11b5eac3ebf954d166498903ba1c2bbf0a5f5fec0dfb20b994"
+          },
+          "reconstruction": {
+            "bytes": 67108864,
+            "sha256": "36f124fbf55ef708beb4849913544fd88a75ff2577952c81256b5394fa765969"
+          },
+          "stagingBytes": 91120454
+        },
+        "hostObservedVmHwmKiB": 18888,
+        "nativeChildObservedVmHwmKiB": 2672
+      },
+      "restore": {
+        "exitCode": 0,
+        "wallMs": 4334.932,
+        "result": {
+          "schema": "moonjls.raster-restore/v1",
+          "status": "passed",
+          "sidecarSha256": "12141a81cdecb33d81217f0d1423c5efeb077bb2e3c8d6a840ce3be20d5e6d0e",
+          "codestreamSha256": "07a8b76a27a67e11b5eac3ebf954d166498903ba1c2bbf0a5f5fec0dfb20b994",
+          "reconstructionSha256": "36f124fbf55ef708beb4849913544fd88a75ff2577952c81256b5394fa765969",
+          "raster": {
+            "width": 4096,
+            "height": 8192,
+            "components": 1,
+            "dtype": "uint16",
+            "layout": "row-major",
+            "byteOrder": "little"
+          },
+          "samples": 33554432,
+          "physicalErrorBound": "0.5",
+          "unit": "count",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 33554432,
+            "maxSampleError": 2
+          },
+          "reference": {
+            "status": "not_run"
+          },
+          "stagingBytes": 91120244
+        },
+        "hostObservedVmHwmKiB": 18992,
+        "nativeChildObservedVmHwmKiB": 2716
+      },
+      "reference": {
+        "status": "passed",
+        "method": "direct same-stream decode using whole-image CharLS",
+        "samples": 33554432,
+        "maxError": 2,
+        "sha256U16LE": "36f124fbf55ef708beb4849913544fd88a75ff2577952c81256b5394fa765969"
+      },
+      "stagingFailure": {
+        "limitBytes": 24027041,
+        "completedRowsBeforeQuota": 2,
+        "rollback": "passed",
+        "exitCode": 1,
+        "wallMs": 700.194,
+        "stderr": "staging byte limit exceeded\n"
+      },
+      "sameArgumentsRetryWithoutOriginal": {
+        "first": {
+          "exitCode": 1,
+          "missingReportDirectory": true,
+          "rollback": "passed"
+        },
+        "retry": {
+          "exitCode": 0,
+          "wallMs": 1927.974,
+          "result": {
+            "schema": "moonjls.raster-restore/v1",
+            "status": "passed",
+            "sidecarSha256": "12141a81cdecb33d81217f0d1423c5efeb077bb2e3c8d6a840ce3be20d5e6d0e",
+            "codestreamSha256": "07a8b76a27a67e11b5eac3ebf954d166498903ba1c2bbf0a5f5fec0dfb20b994",
+            "reconstructionSha256": "36f124fbf55ef708beb4849913544fd88a75ff2577952c81256b5394fa765969",
+            "raster": {
+              "width": 4096,
+              "height": 8192,
+              "components": 1,
+              "dtype": "uint16",
+              "layout": "row-major",
+              "byteOrder": "little"
+            },
+            "samples": 33554432,
+            "physicalErrorBound": "0.5",
+            "unit": "count",
+            "originalComparison": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null
+            },
+            "reference": {
+              "status": "not_run"
+            },
+            "stagingBytes": 91120241
+          },
+          "hostObservedVmHwmKiB": 18828,
+          "nativeChildObservedVmHwmKiB": 2688
+        }
+      }
+    }
+  ]
+}
