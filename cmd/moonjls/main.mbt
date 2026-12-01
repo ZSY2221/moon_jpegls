@@ -3,6 +3,7 @@ let help : String =
   #|moonjls physical-budget MAXVAL SCALE OFFSET EPSILON
   #|moonjls encode WIDTH HEIGHT BITS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--pt N] [--maxval N] [preset flags]
   #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--dnl] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags] [--mapping-selectors LIST] [--scan-table SCAN,TID,FILE]... [--scan-wide-table SCAN,TID,WT,FILE]... [--table-stream FILE]
+  #|moonjls encode-scans CONFIG.json OUTPUT [CHUNK]
   #|moonjls encode-pgm NEAR INPUT OUTPUT [CHUNK] [--pt N] [preset flags]
   #|moonjls encode-pgms NEAR OUTPUT [--ilv 0|1|2] [--sampling HxV,...] [--chunk N] [--pt N] [preset flags] IN1 [IN2 ...]
   #|moonjls encode-ppm NEAR INPUT OUTPUT [CHUNK] [--ilv 0|1|2] [--pt N] [preset flags]
@@ -134,36 +135,12 @@ async fn load_scan_mappings(
   let mut budget = @jls.Limits::default().max_metadata_bytes
   for spec in tables {
     let (scan, tid, width, file) = spec
-    guard scan >= 0 && scan < scans && tid > 0 && tid <= 255 &&
-      width >= 1 && width <= 255 else {
-      raise @jls.InvalidArgument("mapping definition scan, table ID or entry width out of range")
+    guard scan >= 0 && scan < scans else {
+      raise @jls.InvalidArgument("mapping definition scan out of range")
     }
-    let capacity = 65530 / width * width
-    let entries : Array[Byte] = []
-    with_reader(file, reader => {
-      let source = Source::new(reader, 4096)
-      let wire_budget = budget
-      while true {
-        let byte = source.next()
-        if byte < 0 {
-          break
-        }
-        let count = entries.length() + 1
-        guard count <= 65536 * width else {
-          raise @jls.InvalidArgument("mapping table has more than 65536 entries")
-        }
-        guard count + 7 * ((count + capacity - 1) / capacity) <= wire_budget else {
-          raise @jls.ResourceLimit("metadata segment budget")
-        }
-        entries.push(byte.to_byte())
-      }
-    })
-    let count = entries.length()
-    guard count > 0 && count % width == 0 else {
-      raise @jls.InvalidArgument("mapping table requires complete entries")
-    }
-    budget -= count + 7 * ((count + capacity - 1) / capacity)
-    mappings[scan].definitions.push({ id: tid, entry_bytes: width, entries: Bytes::from_array(entries[:]) })
+    let (definition, cost) = load_mapping_definition(tid, width, file, budget)
+    budget -= cost
+    mappings[scan].definitions.push(definition)
   }
   mappings
 }
@@ -1158,6 +1135,11 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           )
         })
       })
+    }
+    ["encode-scans", config, output, ..] => {
+      let (positional, limits, _, _) = extract_image_options(args, 3)
+      guard positional.length() <= 4 else { raise Usage(help) }
+      encode_scans_config(config, output, parse_chunk(positional[:], 3), limits)
     }
     ["encode-planar", w_s, h_s, b_s, c_s, n_s, input, output, ..] => {
       let (options, limits, table_path, _) = extract_image_options(args, 8, allow_table=true)
