@@ -35,6 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.20.0'
+      - name: Check committed 0.8.1 evidence
+        run: node scripts/verify_081_evidence.mjs | tee .evidence/ci/committed-081-evidence.log
       - uses: actions/cache@v4
         id: moonbit-cache
         with:
