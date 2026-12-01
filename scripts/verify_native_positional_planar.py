@@ -87,7 +87,16 @@ def check_case(candidate, baseline, folder, case):
     conversion_bytes = int(report["host_conversion_buffer_bytes"])
     assert report["input_mode"] == "positional_regular"
     assert int(report["host_planar_buffer_bytes"]) == 0
-    assert raw_bytes == width * storage
+    row_bytes = width * storage
+    if "host_raw_window_rows" in report:
+        window_rows = max(1, min(chunk, 16384) // row_bytes)
+        slots = 1 if window_rows == 1 else COMPONENTS
+        assert int(report["host_raw_window_rows"]) == window_rows
+        assert raw_bytes == row_bytes * window_rows * slots
+        if window_rows > 1:
+            assert int(report["input_read_calls"]) == COMPONENTS * ((height + window_rows - 1) // window_rows)
+    else:
+        assert raw_bytes == row_bytes
     assert staged_bytes == width * (1 if ilv == 1 else COMPONENTS) * 4
     assert conversion_bytes == raw_bytes + staged_bytes
     assert 0 < int(report["input_high_water"]) <= chunk
@@ -96,7 +105,7 @@ def check_case(candidate, baseline, folder, case):
     assert int(report["output_bytes"]) == len(regular.stdout)
     return {"width": width, "height": height, "bits": bits, "format": layout, "chunk": chunk,
             "ilv": ilv, "near": near, "flags": flags, "inputBytes": len(raw), "maxError": max_error,
-            "rawRowBytes": raw_bytes, "sampleStagingBytes": staged_bytes, "conversionBytes": conversion_bytes,
+            "rawReadBufferBytes": raw_bytes, "sampleStagingBytes": staged_bytes, "conversionBytes": conversion_bytes,
             "streamSha256": digest(regular.stdout), "baseline": "matched" if baseline else "not_run"}
 
 
@@ -245,6 +254,7 @@ def main():
     shapes = [(9, 5, 8, "raw-le", 1, 0, []), (11, 7, 16, "raw-le", 7, 0, []),
               (13, 5, 16, "raw-be", 4096, 3, ["--restart", "2"]),
               (11, 7, 12, "raw-be", 7, 1, ["--pt", "1", "--restart", "2", "--dnl"]),
+              (8209, 2, 16, "raw-le", 65536, 0, []),
               (257, 87, 16, "raw-be", 4096, 0, []), (257, 174, 16, "raw-be", 4096, 0, [])]
     cases = [(width, height, bits, layout, chunk, ilv, near, flags)
              for ilv in (1, 2) for width, height, bits, layout, chunk, near, flags in shapes]
