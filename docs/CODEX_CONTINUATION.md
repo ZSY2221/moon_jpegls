@@ -1,0 +1,61 @@
+# MoonJLS 续跑记录
+
+更新于 2026-12-01（Asia/Singapore）。0.9.0 的编解码、Native 和大栅格任务已有实际验收。续跑分支只补工作台的入口与内存说明，以及这份交接记录。
+
+## 工作区和固定版本
+
+- 专用工作树为 `moonjls-audit-20261201/moon_jpegls`，续跑分支为 `codex/moonjls-continuation-20261201`。从已合入的产品交付提交 `91e5e87d73ba8388510de574247125d49bc07eb1` 接续。其他工作树的未提交更改仍由各自的工作树保存。
+- 工作台改动提交为 `7e6d55e73bbc06fbc34bcb0e5c0be93b3f76bb44`。本地定向检查已退出，Chrome 报告位于 `.evidence/continuation-20261201/chrome-local/browser-receipt.json`。续跑分支的最终 SHA 用 `git rev-parse HEAD` 查询。
+- 已发布 `ZSY2221/moon_jpegls@0.9.0`。`tested_source_sha` 与 `package_source_sha` 均为 `942d3a93d65fb126d219d7658afa925f0af8e21a`。原产品 `delivery_sha` 为上列合并提交，三者 Git 树均为 `b9f45c156ac963eff324dbd1847b6db2a635c4bd`。[原产品 PR 与机器收据](https://github.com/ZSY2221/moon_jpegls/pull/16) · [原产品 main CI](https://github.com/ZSY2221/moon_jpegls/actions/runs/46623012606)
+- 本次 Pages 可有新的 `source.revision` 与 `buildId`，仍展示包版本 0.9.0。实际分支、合并 SHA、CI 和部署结果从续跑 PR 读取。原产品收据继续使用上述固定身份。[续跑 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-continuation-20261201) · [线上构建清单](https://zsy2221.github.io/moon_jpegls/web/build-info.json)
+
+## 任务和实际证据
+
+| 任务 | 状态 | 实际证据 |
+| --- | --- | --- |
+| 原始三个应用场景 | 已完成且有实际验收 | 源码、公开入口和实跑逐项对应。[需求矩阵](PROJECT_REQUIREMENTS.zh-CN.md) |
+| 采样 DNL/RST 完整流 | 已完成且有实际验收 | `fd22f8d` 的独立模型经 E.2-7/8 校准。四条完整流共通过 36 次解码，覆盖 RST 回卷和末 MCU 补行。HP 1.00N 的直接 DNL 为 `reference_unsupported`，规范化整流为 `samples_mismatch`。[完整流](../reports/host-streaming-20261201/SAMPLED_RESTART.md) · [对照 A/B/C](../reports/081-evidence-closeout-20261201/sampled-restart-controls.json) |
+| Native 常规 planar 文件定位行读 | 已完成且有实际验收 | `9aa26de`、`ec92207`。ILV=1/2，12 条匹配冻结 0.8.1，4 条 CharLS 同流通过。三档高度的 48 次 A/B 测量保留全部原始结果。stdin/FIFO 仍保留完整 planar 输入。[定向验收](../reports/host-streaming-20261201/native-positional.json) · [RSS](../reports/host-streaming-20261201/native-planar-height-rss.json) |
+| Native 混合扫描配置 | 已完成且有实际验收 | `f7f7c08`。三后端各编码、解码 48/48。覆盖混合黄金流、宽值、非法参数、严格尾部和写入失败。[配置命令](API.md#native-mixed-scan-configuration) · [收据](../reports/host-streaming-20261201/native-scan-config.json) |
+| 大栅格精确预算和独立恢复 | 已完成且有实际验收 | `8438941`。64 MiB 合成 U16LE 输入含 33,554,432 个样本。CharLS 与 Native 同流恢复哈希一致。全新公开 0.9.0 再次恢复相同哈希。[复跑指南](../examples/raster-stream/README.md) · [实测](../reports/host-streaming-20261201/raster-stream.json) |
+| 0.8.1 C.4 公开收据 | 已完成且有实际验收 | `ba7498b` 从原 Actions artifact 恢复。三例及必要字段由轻量门禁验证。[历史收据](../reports/080-audit-20261201/dnl-c4-charls-normalized.json) |
+| 工作台入口说明和此次 Pages 部署 | 已完成且有本地实际验收 | 本地 Chrome 1440/390 px 通过版本、链接、键盘展开、中英文、Lily 导出、取消重启、写出失败和 DNL 状态检查。远端 CI 与部署实际结果记录在续跑 PR。[工作台说明](../web/README.md) |
+
+## 失败记录与仍适用的边界
+
+- HP 对照 A 使用 9×4、DRI=1，在 RST0 后分量 1 `(3,2)` 首次从预期 33 变为 0。相同 9×4 输入去掉重启后 54/54 一致。9×5 无重启时，72 个有效样本一致，PGM 几何及补行仍有差异。固定 HP 二进制跳过 DRI，独立完整流已通过校准和回卷验证。[归因和复跑](../reports/081-evidence-closeout-20261201/README.md)
+- 产品冻结前的 FIFO 探针曾在写端过早关闭时超时。门禁改为等待子进程消耗输入后再关闭写端并复跑通过。首次打包目录受 Git 忽略规则影响，产出 22 B 空归档。正式包从固定源码的独立目录生成并校验。公开安装前的一次 WSL HTTPS 断开经有限重试恢复。历史采样与发布收据保留。
+- 大栅格工具验收已知高度、单分量、无符号整数、Pt=0 和无映射。浏览器物理预算继续使用 4 MiB 限额。不可定位 planar 输入的整图缓冲属于保留的实现边界。
+
+## 恢复入口
+
+本机详单在 `.evidence/host-streaming-20261201/`，其中 `progress.md` 是原产品的发布前快照。最终状态读 `release-0.9.0.json`、`public-0.9.0-02.json` 和原产品 PR。此次续跑的本机记录使用 `.evidence/continuation-20261201/`。进程、Actions 和部署状态以实时查询为准，发布结果通过注册表和归档哈希确认。
+
+恢复后先核对现有工作树和任务。能看到已经启动的运行时，先取回该运行结果。完成的产品实验继续使用固定收据。
+
+```sh
+git status --short --branch
+git worktree list --porcelain
+git ls-remote origin refs/heads/main refs/heads/codex/moonjls-continuation-20261201
+node scripts/verify_081_evidence.mjs
+node scripts/verify_host_streaming_evidence.mjs
+```
+
+只复跑这次工作台改动时，使用已构建的 SDK 资产。先看可用内存和磁盘，保持重型任务并发为一。以下命令使用现有的 Chromium 和互不重复的收据目录。[浏览器环境与构建命令](../web/README.md)
+
+```powershell
+node web/build.mjs
+```
+
+```powershell
+# 独立终端，用于本地预览。
+python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
+```
+
+```powershell
+$env:MOONJLS_WEB_URL = 'http://127.0.0.1:8000/'
+$env:MOONJLS_RASTER_RECEIPTS = '.evidence/continuation-20261201/chrome-local'
+node web/smoke-raster.mjs
+```
+
+本次续跑沿用原产品的包版本和发布收据。工作台改动通过正常 PR、CI 和 Pages 交付。后续任务从实际需求启动。

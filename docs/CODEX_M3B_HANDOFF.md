@@ -4,6 +4,8 @@
 
 从 PR #15 的 main 接续。Native 常规 planar 文件的 ILV=1/2 已改为定位行读取，`encode-scans` 覆盖 ILV=2 及 ILV=0 混合扫描。大栅格工具在独立 Native 工程通过 64 MiB 实测。完整采样 DNL/RST 由 Annex E 校准的独立参考核对，HP 的旧整流差异保留。当前可定位输入、顺序输入与 DNL 解码缓存分别计量。[技术说明书](PROJECT_OVERVIEW.zh-CN.md) · [需求对照](PROJECT_REQUIREMENTS.zh-CN.md) · [构建、测试与发布](../reports/host-streaming-20261201/README.md)
 
+从本轮接续时，先看产品固定身份、工作台更新、已完成任务及准确复跑入口。[续跑记录](CODEX_CONTINUATION.md)
+
 ## 2026-12-01 · 0.8.1 历史交付与核验
 
 0.8.1 合入恢复文件失败收尾、SDK 扫描前置校验和实际标记诊断。PR 和 main 验证通过，Pages 已部署。DNL 缓存实流边界、C.4 与真实 Worker 的 ACK 取消及 Native 大图重排已补上定向证据。发布包经仓库外三后端在线安装。公开 Pages 的 Lily 文件也通过独立 Native 恢复。[PR #14](https://github.com/ZSY2221/moon_jpegls/pull/14) · [0.8.1 公开验收](../reports/080-audit-20261201/README.md)
