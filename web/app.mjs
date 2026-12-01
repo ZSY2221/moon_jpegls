@@ -4,7 +4,7 @@ import { CodecError, componentDimensions, loadCore } from '../sdk/index.mjs';
 import { startWorker } from '../sdk/worker-client.mjs';
 import { lunarElevationMeters, lunarErrorMeters } from '../sdk/lunar.mjs';
 import { createRunId, reconstructionErrorBound, serializeVerificationReport } from '../sdk/verification-report.mjs';
-import { boundedSha256, finishWorkbenchReport, lunarIdentity, workbenchReport } from './run-report.mjs';
+import { boundedSha256, deployedBuild, finishWorkbenchReport, lunarIdentity, workbenchReport } from './run-report.mjs';
 import { strings } from './labels.mjs';
 import { openPgm, pgmHeader, pgmRow, sampleByteWidth, sampleMaximum, samplePgm } from './pgm.mjs';
 import { encodePpmFromPlanes, openPpm, readPnmHeader } from './ppm.mjs';
@@ -33,7 +33,7 @@ const setHidden = (id, hidden) => {
 const presetFields = ['t1', 't2', 't3', 'reset'];
 const encodeControls = new Set(['near', 'point-transform', ...presetFields.map((field) => `preset-${field}`)]);
 const budgetControls = ['budget-enabled', 'budget-scale', 'budget-offset', 'budget-unit', 'budget-epsilon'];
-const controls = ['example', 'sample-rgb8', 'sample-multi16', 'sample-sampling', 'sample-mapping', 'file', 'interleave', 'decode-sample-format', 'decode-table', 'clear-table', 'backend', 'chunk', 'sink', ...encodeControls];
+const controls = ['example', 'sample-lily-budget', 'sample-rgb8', 'sample-multi16', 'sample-sampling', 'sample-mapping', 'file', 'interleave', 'decode-sample-format', 'decode-table', 'clear-table', 'backend', 'chunk', 'sink', ...encodeControls];
 const measures = ['frame', 'raw-size', 'encoded', 'ratio', 'error', 'latency', 'first-canvas', 'workspace', 'queues', 'host-conv-buffer', 'preview-buffer'];
 const isJls = (file) => /\.jls$/i.test(file?.name ?? '');
 const isPpm = (file) => /\.ppm$/i.test(file?.name ?? '');
@@ -394,7 +394,8 @@ function renderIdentity() {
   const specLabel = !source ? translate('noSourceSpec')
     : (mapping ? 'JLS · LSE2 · Tmi 7' : decodeOnly ? 'JLS'
       : ((isPpm(source) || sourcePgm?.header?.magic === 'P6') ? 'PPM' : 'PGM'));
-  setText('source-spec', specLabel);
+  const input = sourcePgm?.header;
+  setText('source-spec', input ? `${specLabel} · ${input.width}×${input.height} · 0–${input.maxval}` : specLabel);
   setText('task-id', presented ? `#${presented.id}` : '—');
   const compCount = compCountOf(frame);
   setText('task-meta', [
@@ -414,11 +415,12 @@ function renderIdentity() {
   const formBackend = get('backend')?.value ?? 'wasm-gc';
   const formBackendLabel = formBackend === 'js' ? 'JavaScript' : 'Wasm GC';
   const formNear = Number(get('near')?.value ?? 0);
+  const formBudget = !get('budget-fields')?.hidden;
   const sinkSelect = get('sink');
   const sinkValue = sinkSelect?.value ?? 'buffered';
   const sinkText = translate(sinkValue === 'file' ? 'streamed' : sinkValue);
   setText('settings-summary-meta', [
-    formDecodeOnly ? 'JLS' : `NEAR ${formNear}`,
+    formDecodeOnly ? 'JLS' : formBudget ? translate('budgetTitle') : `NEAR ${formNear}`,
     ...(formDecodeOnly && get('decode-sample-format').value === 'u32' ? [translate('wideSamples')] : []),
     ...(!formDecodeOnly && configuredPt() ? [translate('scanPt', configuredPt())] : []),
     ...(formPpm ? [`ILV ${get('interleave')?.value ?? 0}`] : []),
@@ -526,12 +528,18 @@ function transition(phase, message = phase, ...args) {
 
 function renderBudgetControls(running = Boolean(active)) {
   const header = sourcePgm?.header;
-  const available = !source || header?.magic === 'P5';
+  const unsupported = !source ? null
+    : header?.magic !== 'P5' ? 'budgetPgmOnly'
+      : configuredPt() !== 0 ? 'budgetPtOnly'
+        : get('sink').value !== 'buffered' ? 'budgetBufferedOnly'
+          : source.size > RASTER_EXCHANGE_LIMIT ? 'budgetFileLimit' : null;
+  const available = !unsupported;
   const enabled = available && Boolean(get('budget-enabled')?.checked);
   const nasa = enabled && Boolean(sourcePgm?.lunar);
-  setHidden('raster-budget-controls', !available);
   setHidden('budget-fields', !enabled);
   setHidden('budget-provenance', !enabled);
+  setHidden('budget-unavailable', available || Boolean(sourcePgm?.pending));
+  if (unsupported) setText('budget-unavailable', translate(unsupported));
   setText('budget-provenance', translate(nasa ? 'budgetNasa' : 'budgetDeclared'));
   for (const id of budgetControls) {
     const input = get(id);
@@ -636,17 +644,22 @@ function renderResult(job) {
 }
 
 function renderPhysicalBudget(job) {
+  setHidden('budget-results', !job?.rasterBudget);
   if (job?.rasterBudget) {
-    const { budget, unit } = job.rasterBudget;
-    setHidden('physical-budget', false);
-    setText('physical-budget-value', translate('budgetSummary', budget.near, budget.physicalError(budget.near),
-      job.observedError === undefined ? '—' : budget.physicalError(job.observedError), unit));
+    const { budget, unit, source: calibrationSource } = job.rasterBudget;
+    setHidden('physical-budget', true);
+    setText('budget-result-epsilon', `${budget.epsilon} ${unit}`);
+    setText('budget-result-near', budget.near);
+    setText('budget-result-bound', `${budget.physicalError(budget.near)} ${unit}`);
+    const measured = job.stages.compare === 'passed' && job.observedError !== undefined;
+    setText('budget-result-measured', measured ? `${budget.physicalError(job.observedError)} ${unit}` : '—');
+    setText('budget-result-source', `${calibrationSource} · ${translate(calibrationSource === 'nasa_fixture' ? 'budgetNasa' : 'budgetDeclared')}`);
     return;
   }
   const physical = job?.pgm?.lunar && job.frame;
   setHidden('physical-budget', !physical);
   if (physical) {
-    setText('physical-budget-value', translate('physicalBudget',
+    setText('lunar-budget-value', translate('physicalBudget',
       formatInt(lunarErrorMeters(scanReconstructionBound(firstScan(job)))),
       formatInt(job.observedError === undefined ? null : lunarErrorMeters(job.observedError))));
   }
@@ -664,6 +677,9 @@ function clearOutput() {
   setHidden('opaque-summary', true);
   setHidden('deferred-stage', true);
   setHidden('physical-budget', true);
+  setHidden('budget-results', true);
+  setHidden('archive-status', true);
+  setHidden('raster-archive', true);
   setHidden('pixel-physical', true);
   setText('report-error', '');
   setHidden('report-error', true);
@@ -678,6 +694,45 @@ function clearOutput() {
   renderErrorLegend();
   setHidden('multicomponent-panel', true);
   renderInspector(null);
+}
+
+function reportName(job) {
+  return `moonjls-${job.runId}.json`;
+}
+
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function renderArchive(job) {
+  if (!job?.archive || job.status !== 'passed') return;
+  const { files, reference } = job.archive;
+  setText('archive-status', translate('archiveReady', job.runId, reference));
+  setHidden('archive-status', false);
+  setHidden('raster-archive', false);
+  const items = files.map(({ name, bytes: size, sha256 }) => {
+    const item = document.createElement('li');
+    const digest = document.createElement('code');
+    item.append(`${name} · ${bytes(size)} · SHA-256 `, digest);
+    digest.textContent = sha256;
+    return item;
+  });
+  get('archive-files').replaceChildren(...items);
+  const quote = (value) => "'" + value.replaceAll("'", "'\"'\"'") + "'";
+  const [coded, sidecar] = files;
+  const stem = coded.name.replace(/\.jls$/i, '');
+  const original = job.file.moonjlsMeta?.lilyBudget ? ` --original ${quote(job.file.name)}` : '';
+  setText('restore-command', [
+    'python3 restore.py --consumer /path/to/native-consumer',
+    `  --jls ${quote(coded.name)} --sidecar ${quote(sidecar.name)}`,
+    `  --out ${quote(stem + '.u16le')} --report ${quote(stem + '.restore.json')}${original}`,
+  ].join(' \\\n'));
+  setHidden('export-original', !original);
 }
 
 function setSource(file) {
@@ -1125,6 +1180,7 @@ async function run() {
   const outputName = file.name.replace(/\.[^.]+$/, '') + defaultOutExt;
   const settings = { backend: get('backend').value, inputChunkSize: chunk, outputChunkSize: Math.min(chunk, 32 * 1024) };
   const requestedPreset = Object.fromEntries(presetFields.map((field) => [field, Number(get(`preset-${field}`)?.value ?? 0)]));
+  const useBudget = get('budget-enabled').checked && !get('budget-enabled').disabled;
   const job = {
     id: ++sequence, runId: createRunId(), backend: settings.backend, near, decodeOnly, pgmHeader: pgm?.header,
     interleave: Number(get('interleave')?.value ?? 0), pointTransform,
@@ -1152,7 +1208,7 @@ async function run() {
   let sink;
   try {
     if (pgm?.error) throw pgm.error;
-    if (job.pgmHeader?.magic === 'P5' && get('budget-enabled')?.checked) {
+    if (useBudget) {
       const customSettings = {
         scale: get('budget-scale').value, offset: get('budget-offset').value,
         unit: get('budget-unit').value, epsilon: get('budget-epsilon').value,
@@ -1191,12 +1247,23 @@ async function run() {
     const artifact = await sink.close(mimeType);
     requireActive(job);
     job.elapsed = performance.now() - job.started;
+    job.result = result;
     if (job.rasterBudget) {
-      job.rasterExport = await finalizeRasterExport(job, result, artifact, boundedSha256);
+      transition('finalizing', 'verifyingArchive');
+      const rasterExport = await finalizeRasterExport(job, result, artifact, boundedSha256);
+      const report = await workbenchReport({ ...job, artifact, rasterExport, status: 'passed' });
+      const reportBlob = new Blob([serializeVerificationReport(report)], { type: 'application/json' });
+      const reportSha = await boundedSha256(reportBlob);
       requireActive(job);
+      if (!reportSha) throw new Error('Verification report SHA-256 is unavailable');
+      job.rasterExport = rasterExport;
+      job.archive = { reportBlob, reference: report.reference.status, files: [
+        { name: job.outputName, bytes: artifact.size, sha256: rasterExport.codestreamSha256 },
+        { name: job.outputName.replace(/\.jls$/i, '.raster.json'), bytes: rasterExport.blob.size, sha256: rasterExport.report.sidecar.sha256 },
+        { name: reportName(job), bytes: reportBlob.size, sha256: reportSha },
+      ] };
       setHidden('export-sidecar', false);
     }
-    job.result = result;
     if (artifact instanceof Blob) {
       job.artifact = artifact;
       artifactUrl = URL.createObjectURL(artifact);
@@ -1209,6 +1276,7 @@ async function run() {
     }
     finishWorkbenchReport(job, 'passed');
     setHidden('export-report', false);
+    renderArchive(job);
     renderPhysicalBudget(job);
     renderResult(job);
     transition('complete', decodeOnly ? 'decodeOnly' : 'complete');
@@ -1252,6 +1320,36 @@ get('file').addEventListener('change', (event) => {
   if (file) setSource(file);
 });
 get('example').addEventListener('click', () => { get('file').value = ''; setSource(samplePgm()); });
+get('sample-lily-budget').addEventListener('click', async () => {
+  const selection = ++sourceSelection;
+  setAttr('sample-lily-budget', 'aria-busy', 'true');
+  try {
+    const response = await fetch(new URL('./samples/lily-16.ppm', import.meta.url));
+    if (!response.ok) throw new Error(`Sample request failed (${response.status})`);
+    const { frame, planes } = await openPpm(await response.blob(), 0);
+    if (selection !== sourceSelection || active) return;
+    const raster = { ...frame, maxval: 4095 };
+    if (planes[0].some((sample) => sample > raster.maxval)) throw new Error('Lily exceeds its archived sample range');
+    const file = new File([pgmHeader(raster), pgmRow(planes[0], raster)], 'lily-budget.pgm', { type: 'image/x-portable-graymap' });
+    file.moonjlsMeta = { lilyBudget: true };
+    get('file').value = '';
+    get('point-transform').value = '0';
+    get('sink').value = 'buffered';
+    for (const field of presetFields) get(`preset-${field}`).value = '0';
+    get('budget-enabled').checked = true;
+    get('budget-scale').value = '-0.25';
+    get('budget-offset').value = '12.5';
+    get('budget-unit').value = 'count';
+    get('budget-epsilon').value = '0.74999999999999';
+    setSource(file);
+    get('advanced').open = false;
+    if (isNarrow()) get('settings-drawer').open = false;
+  } catch {
+    if (selection === sourceSelection && !active) transition('failed', 'sampleUnavailable');
+  } finally {
+    setAttr('sample-lily-budget', 'aria-busy', 'false');
+  }
+});
 const builtInSamples = {
   'sample-rgb8': { name: 'lily-8.ppm', labelKey: 'sampleRgb8Desc' },
   'sample-multi16': { name: 'lily-16.ppm', labelKey: 'sampleMulti16Desc', displayMaxval: 4095 },
@@ -1365,16 +1463,16 @@ get('clear-table')?.addEventListener('click', () => {
   get('decode-table').value = '';
   renderTableStatus();
 });
-get('budget-enabled')?.addEventListener('change', () => renderBudgetControls());
+get('budget-enabled')?.addEventListener('change', () => {
+  renderBudgetControls();
+  renderIdentity();
+});
 get('export-sidecar')?.addEventListener('click', () => {
   const job = presented;
-  if (job?.status !== 'passed' || !job.rasterExport) return;
-  const url = URL.createObjectURL(job.rasterExport.blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = job.outputName.replace(/\.jls$/i, '.raster.json');
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  if (job?.status === 'passed' && job.archive) downloadBlob(job.rasterExport.blob, job.archive.files[1].name);
+});
+get('export-original')?.addEventListener('click', () => {
+  if (presented?.archive && presented.file.moonjlsMeta?.lilyBudget) downloadBlob(presented.file, presented.file.name);
 });
 get('export-report')?.addEventListener?.('click', async () => {
   const job = presented;
@@ -1382,14 +1480,13 @@ get('export-report')?.addEventListener?.('click', async () => {
   setText('report-error', '');
   setHidden('report-error', true);
   try {
+    if (job.archive) {
+      downloadBlob(job.archive.reportBlob, reportName(job));
+      return;
+    }
     const report = await workbenchReport(job);
     if (presented !== job) return;
-    const url = URL.createObjectURL(new Blob([serializeVerificationReport(report)], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `moonjls-${job.runId}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 0);
+    downloadBlob(new Blob([serializeVerificationReport(report)], { type: 'application/json' }), reportName(job));
   } catch (error) {
     if (presented !== job) return;
     setText('report-error', translate('reportExportFailed', error.message));
@@ -1399,6 +1496,11 @@ get('export-report')?.addEventListener?.('click', async () => {
 
 get('point-transform')?.addEventListener('change', () => {
   if (!isJls(source)) setNearOptions(nearLimit(pnmCodedMaxval(sourcePgm?.header, configuredPt())));
+  renderBudgetControls();
+  renderIdentity();
+});
+get('sink')?.addEventListener('change', () => {
+  renderBudgetControls();
   renderIdentity();
 });
 for (const id of ['near', 'interleave', 'decode-sample-format', 'backend', 'sink']) {
@@ -1494,6 +1596,7 @@ function applyLocale() {
   renderState();
   renderProgress(presented);
   renderPhysicalBudget(presented);
+  renderArchive(presented);
   renderResult(presented);
   renderPixel();
   renderMulticomponent(presented);
@@ -1520,3 +1623,8 @@ for (const option of document.querySelectorAll?.('.scientific-nav a') ?? []) {
 }
 void mountCompatibility(() => translate('compatibilityUnavailable'));
 void mountBuildIdentity();
+void deployedBuild().then((build) => {
+  if (!build?.source?.revision) return;
+  setText('header-revision', [build.packageVersion, build.source.revision.slice(0, 8)].filter(Boolean).join(' · '));
+  setAttr('header-revision', 'title', build.source.revision);
+});

@@ -8,8 +8,10 @@ checks the original integer raster, with no dependency on the source checkout.
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 from struct import iter_unpack
 from unicodedata import category
@@ -172,6 +174,45 @@ def unique_json(data):
     return json.loads(data, object_pairs_hook=entries)
 
 
+def new_output_path(path):
+    parent = path.parent.resolve(strict=True)
+    require(parent.is_dir(), f"output parent is not a directory: {parent}")
+    target = parent / path.name
+    try:
+        target.lstat()
+    except FileNotFoundError:
+        return target
+    raise ValueError(f"choose new output and report paths; already exists: {target}")
+
+
+def remove_published_link(target, staged):
+    try:
+        current = target.lstat()
+    except FileNotFoundError:
+        return
+    if os.path.samestat(current, staged.stat()):
+        target.unlink(missing_ok=True)
+
+
+def write_outputs(out, report_path, reconstruction, report):
+    report_text = json.dumps(report, indent=2) + "\n"
+    with (
+        tempfile.TemporaryDirectory(dir=out.parent, prefix=".moonjls-restore-") as raw_dir,
+        tempfile.TemporaryDirectory(dir=report_path.parent, prefix=".moonjls-restore-") as report_dir,
+    ):
+        staged_raw = Path(raw_dir) / "raster"
+        staged_report = Path(report_dir) / "report"
+        staged_raw.write_bytes(reconstruction)
+        staged_report.write_text(report_text, encoding="utf-8")
+        # Each link publishes a complete file only if the destination is still free.
+        with ExitStack() as rollback:
+            rollback.callback(remove_published_link, out, staged_raw)
+            out.hardlink_to(staged_raw)
+            rollback.callback(remove_published_link, report_path, staged_report)
+            report_path.hardlink_to(staged_report)
+            rollback.pop_all()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--consumer", type=Path, required=True)
@@ -181,8 +222,9 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    require(args.out.resolve() != args.report.resolve(), "raster and report paths must be distinct")
-    require(not args.out.exists() and not args.report.exists(), "choose new output and report paths")
+    out = new_output_path(args.out)
+    report_path = new_output_path(args.report)
+    require(out != report_path, "raster and report paths must be distinct")
     sidecar_data = read_bounded(args.sidecar, SIDECAR_LIMIT)
     sidecar = unique_json(sidecar_data)
     width, height, bits, maxval, near, linear = validate(sidecar)
@@ -218,11 +260,7 @@ def main():
         "originalComparison": comparison,
         "reference": {"status": "not_run"},
     }
-    with args.out.open("xb") as file:
-        file.write(reconstruction)
-    with args.report.open("x", encoding="utf8") as file:
-        json.dump(report, file, indent=2)
-        file.write("\n")
+    write_outputs(out, report_path, reconstruction, report)
 
 
 if __name__ == "__main__":

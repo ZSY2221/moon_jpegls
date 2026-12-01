@@ -2,6 +2,7 @@ import { lunarErrorMeters, lunarFixture, lunarMetadataFor } from '../sdk/lunar.m
 import { codecMeasurements, createVerificationReport, reconstructionErrorBound } from '../sdk/verification-report.mjs';
 
 const hashLimit = 4 * 1024 * 1024;
+const buildId = new URL('../', import.meta.url).pathname.match(/\/builds\/([a-f0-9]{64})\/$/)?.[1] ?? null;
 let buildInfo;
 
 export async function boundedSha256(data) {
@@ -21,7 +22,9 @@ export async function lunarIdentity(file) {
 
 export function deployedBuild() {
   buildInfo ??= fetch(new URL('./build-info.json', import.meta.url), { cache: 'no-store' })
-    .then((response) => response.ok ? response.json() : null).catch(() => null);
+    .then((response) => response.ok ? response.json() : null)
+    .then((build) => buildId && build?.buildId !== buildId ? null : build)
+    .catch(() => null);
   return buildInfo;
 }
 
@@ -100,6 +103,11 @@ export async function workbenchReport(job) {
     limits: { maxWidth: 65535, maxHeight: 65535, maxPixels: 100_000_000, maxMetadataBytes: 1_048_576,
       inputChunkSize: job.settings.inputChunkSize, outputChunkSize: job.settings.outputChunkSize },
   });
+  report.assetBinding = {
+    status: buildId ? (build ? 'version_pinned' : 'metadata_unavailable') : 'unversioned',
+    buildId,
+    integrity: 'not_run',
+  };
   if (job.tableFile) {
     report.externalTable = {
       name: job.tableFile.name, bytes: job.tableFile.size,

@@ -14,7 +14,16 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 
 打开本机工作台的 `/web/`。选 16 位显微样例，设置 ILV=2 和 NEAR 后运行，检查扫描次序、分量尺寸、原始整数、重建整数和误差，再下载码流或运行报告。选择「采样 JPEG-LS」可观察 H/V、实际分量尺寸和末组补行。兼容证据区提供当前构建、固定源码和支持范围。[工作台说明](../web/README.md) · [16 位实跑截图](../reports/t87-m3b-20261126/public-delivery/microscopy-16-ilv2.png) · [采样结构截图](../reports/t87-m3b-20261126/public-delivery/microscopy-sampled-structure.png)
 
-用 90–120 秒演示文件恢复：上传一张 P5 PGM，保持 Pt=0 和缓冲下载。在高级设置启用物理预算。普通图像由使用者声明比例、偏移和单位。运行后检查 NEAR、误差上界、实测误差与核验样本数，下载 JLS、栅格元数据和报告。最后用仓库外的示例恢复同一批整数。有原图时对每个样本核对。兼容路径可另打开 C.3 文件、选 C.4 表流，再下载不透明表项的实际字节。[预算与恢复](RASTER_EXCHANGE.md) · [独立工程](../examples/raster-restore/README.md)
+## 90–120 秒演示
+
+提前在仓库外构建 Native 恢复示例，记下可执行文件路径。[独立工程](../examples/raster-restore/README.md)
+
+1. **0–20 秒**。打开工作台，选择「Lily · 物理预算」。核对首屏的构建版本、后端和 144×111、0–4095 输入范围。该单分量 PGM 取标本第一通道，比例 `-0.25`、偏移 `12.5`、单位 `count` 由使用者声明。
+2. **20–45 秒**。运行编码。等 EOF 和全样本核验完成，检查请求的 `0.74999999999999 count`、所选 NEAR 2、物理误差上界与实测最大值 `0.5 count`。切到误差图，点选一个像素查看整数重建和精确物理差。
+3. **45–75 秒**。在同一 runId 下下载 `lily-budget.jls`、`lily-budget.raster.json` 和报告。展开文件哈希，下载 Lily 源 PGM，复制本次恢复命令。浏览器报告的独立参考为 `not_run`。
+4. **75–120 秒**。在下载目录运行恢复命令，把 consumer 占位路径换成预建的 Native 可执行文件。查看报告中的哈希与 15,984 个比较样本，最大整数误差为 2。省略原图参数时，恢复报告的 `originalComparison.status` 为 `not_run`。
+
+兼容路径可另打开 C.3 文件、选 C.4 表流，再下载不透明表项的实际字节。[预算与恢复](RASTER_EXCHANGE.md)
 
 ## 从初审意见到当前证据
 

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "width": 257,
+  "height": 86,
+  "components": 3,
+  "samples": 66306,
+  "inputSha256": "2f3cb74bbd0657c5f2021ca61fd3ae9b9302896731b436ddb94194e3d29bb7ec",
+  "reference": "charls 2.4.5",
+  "referenceMethod": "Direct same-stream lossless decode",
+  "binarySha256": [
+    "8be4fbfd8f2f5989cb80487932892804ce654eee9ae211b001021b237b8def15",
+    "b1e22a5ed0f5aec52745bc78094036f17c3ff1f5f8025da507b8b4faf3bbf72b"
+  ],
+  "cases": [
+    {
+      "ilv": 1,
+      "wireSha256": "d7dc5d5369139704fd5793d44c85be110b5629262e149005df573993c1230b10",
+      "wireBytes": 47267,
+      "chunks": [
+        {
+          "chunkBytes": 1,
+          "prefixBytesBeforeWriteError": 8192,
+          "exitCode": 1,
+          "stderr": "moonbitlang/core/async/io.WriterError.TransportError"
+        },
+        {
+          "chunkBytes": 7,
+          "prefixBytesBeforeWriteError": 8192,
+          "exitCode": 1,
+          "stderr": "moonbitlang/core/async/io.WriterError.TransportError"
+        }
+      ]
+    },
+    {
+      "ilv": 2,
+      "wireSha256": "e791ff38262e070da2c666b5c5a94b9f446b18885eb41487a0bce15d3e2251b8",
+      "wireBytes": 47442,
+      "chunks": [
+        {
+          "chunkBytes": 1,
+          "prefixBytesBeforeWriteError": 8192,
+          "exitCode": 1,
+          "stderr": "moonbitlang/core/async/io.WriterError.TransportError"
+        },
+        {
+          "chunkBytes": 7,
+          "prefixBytesBeforeWriteError": 8192,
+          "exitCode": 1,
+          "stderr": "moonbitlang/core/async/io.WriterError.TransportError"
+        }
+      ]
+    }
+  ]
+}

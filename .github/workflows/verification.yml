@@ -69,6 +69,7 @@ jobs:
           moon test core --target js --deny-warn
           moon test core --target wasm-gc --deny-warn
           CC=clang moon test core --target native --deny-warn
+          CC=clang moon test raster --target native --deny-warn
           CC=clang moon build cmd/moonjls --target native --release --deny-warn
           node sdk/build.mjs
           node web/build.mjs
@@ -90,7 +91,8 @@ jobs:
           node scripts/native_report.mjs "$NATIVE_BINARY" verify .evidence/ci/coded.jls > .evidence/ci/native-verify.json
           node -e 'for (const file of process.argv.slice(1)) { const value = require(file); if (value.schemaVersion !== "moonjls.verification/1" || value.status !== "passed") process.exit(1); }' ./.evidence/ci/{sdk-encode,sdk-decode,native-verify}.json
           node --experimental-vm-modules --test scripts/test_worker_protocol.mjs
-          node --test scripts/test_worker_codec.mjs scripts/test_verification_report.mjs web/pgm.test.mjs web/preview.test.mjs sdk/raster-exchange.test.mjs
+          node --test scripts/test_worker_codec.mjs scripts/test_verification_report.mjs web/pgm.test.mjs web/preview.test.mjs sdk/raster-exchange.test.mjs sdk/planar.test.mjs
+          python3 -m unittest discover -s examples/raster-restore -p test_restore.py
           npx --yes --package typescript@7.0.2 tsc --noEmit --strict --module nodenext --target es2022 --lib es2022,dom sdk/*.d.mts
           node scripts/validate_annex_e.mjs --check-manifest
           node scripts/verify_m2_golden.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/m2-golden.json
@@ -106,6 +108,9 @@ jobs:
           node scripts/verify_deferred_height.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/deferred-height.json
           node scripts/verify_extended_dimensions.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/extended-dimensions.json
           node scripts/verify_part1_interactions.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/part1-interactions.json
+          node scripts/verify_dnl_restart_sampling.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/dnl-restart-sampling.json
+          node scripts/verify_dnl_table_reference.mjs | tee .evidence/ci/dnl-c4-reference.json
+          node scripts/verify_dnl_capacity.mjs | tee .evidence/ci/dnl-capacity.json
       - name: Verify the separate point transform vectors
         run: |
           node scripts/verify_point_transform.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/point-transform.json
@@ -138,6 +143,8 @@ jobs:
             "$MOONJLS_WEB_URL/web/build-info.json" > .evidence/ci/web-build-info.json
           npm --prefix web run smoke | tee .evidence/ci/chrome-smoke.log
           node web/smoke-raster.mjs | tee .evidence/ci/chrome-raster-smoke.log
+          MOONJLS_DEPLOYMENT_RECEIPT=.evidence/ci/chrome-deployment.json node web/smoke-deployment.mjs
+          MOONJLS_DNL_CHROME_RECEIPT=.evidence/ci/dnl-c4-chrome.json node web/verify-dnl-table-worker.mjs
       - name: Run the existing three-backend NEAR matrix
         run: |
           python3 -m venv .tools/oracle-venv

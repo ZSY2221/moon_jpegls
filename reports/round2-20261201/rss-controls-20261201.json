@@ -1,0 +1,344 @@
+{
+  "timeUtc": "2026-12-01T07:04:09.025157+00:00",
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "distro": "Ubuntu 22.04.5 LTS",
+    "python": "3.12.16",
+    "compiler": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "pageBytes": 4096,
+    "logicalCpu": 32,
+    "cpu": "AMD Ryzen 9 8945HX with Radeon Graphics",
+    "memory": {
+      "MemTotal": "       12242652 kB",
+      "MemAvailable": "   11106156 kB",
+      "SwapTotal": "      16777216 kB",
+      "SwapFree": "       16777216 kB"
+    }
+  },
+  "identities": {
+    "legacyDriverSha256": "327ab2bba5763e6c70db6a2652c94467670f5a023b7f2c95959aebc661e73006",
+    "targetSha256": "89c77cc9a7d6432f3efba4bf2699764a0f2084892cbb1914bcb1c741450c8779",
+    "launcherSha256": "b02807cedd0cae04f5101ee1ebbfcfaece513a3d220c94e831f2f0c36c1e2dd1",
+    "launcherSourceSha256": "f4bf60bc3b9562613e0535a96cb2b5d0defa28d1c6f334d0c1b92a1abc4ab6e1",
+    "controlSourceSha256": "ee6035b8bebb3c167756561134ddd7980c9208cc7d4b912ba230e6f5ea5c3ef3"
+  },
+  "commands": {
+    "legacyNoRead": [
+      "/mnt/d/Program Files/GPT_project/moon_jpegls/.tools/linux-python312/python/bin/python3.12",
+      "/mnt/c/Users/sjm/.codex/worktrees/moonjls-audit-20261201/moon_jpegls/.evidence/rss-audit/legacy-driver.py",
+      "--resource-child",
+      "20",
+      "/usr/bin/true"
+    ],
+    "launcherNoRead": [
+      "/mnt/c/Users/sjm/.codex/worktrees/moonjls-audit-20261201/moon_jpegls/.evidence/rss-audit/native-rss",
+      "/usr/bin/true"
+    ],
+    "launcherTouchMemory": [
+      "/mnt/c/Users/sjm/.codex/worktrees/moonjls-audit-20261201/moon_jpegls/.evidence/rss-audit/native-rss",
+      "/mnt/d/Program Files/GPT_project/moon_jpegls/.tools/linux-python312/python/bin/python3.12",
+      "-c",
+      "import os\nimport sys\n\nmemory = bytearray(int(sys.argv[1]))\nfor offset in range(0, len(memory), os.sysconf(\"SC_PAGE_SIZE\")):\n    memory[offset] = 1\nprint(len(memory))\n"
+    ]
+  },
+  "legacyNoRead": [
+    {
+      "inputMiB": 0,
+      "samples": [
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 2818628 15068\n",
+          "wallNs": 2818628,
+          "rssKiB": 15068
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 3065376 15592\n",
+          "wallNs": 3065376,
+          "rssKiB": 15592
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 2102592 15300\n",
+          "wallNs": 2102592,
+          "rssKiB": 15300
+        }
+      ],
+      "medianKiB": 15300
+    },
+    {
+      "inputMiB": 1,
+      "samples": [
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1810969 16680\n",
+          "wallNs": 1810969,
+          "rssKiB": 16680
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1391876 16628\n",
+          "wallNs": 1391876,
+          "rssKiB": 16628
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 871060 16624\n",
+          "wallNs": 871060,
+          "rssKiB": 16624
+        }
+      ],
+      "medianKiB": 16628
+    },
+    {
+      "inputMiB": 8,
+      "samples": [
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1052814 24056\n",
+          "wallNs": 1052814,
+          "rssKiB": 24056
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 910040 23784\n",
+          "wallNs": 910040,
+          "rssKiB": 23784
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1129540 23552\n",
+          "wallNs": 1129540,
+          "rssKiB": 23552
+        }
+      ],
+      "medianKiB": 23784
+    },
+    {
+      "inputMiB": 32,
+      "samples": [
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1037660 48108\n",
+          "wallNs": 1037660,
+          "rssKiB": 48108
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1136122 47864\n",
+          "wallNs": 1136122,
+          "rssKiB": 47864
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1111886 48360\n",
+          "wallNs": 1111886,
+          "rssKiB": 48360
+        }
+      ],
+      "medianKiB": 48108
+    }
+  ],
+  "launcherNoRead": [
+    {
+      "inputMiB": 0,
+      "samples": [
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 916997 1048\n",
+          "wallNs": 916997,
+          "rssKiB": 1048
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 946292 1048\n",
+          "wallNs": 946292,
+          "rssKiB": 1048
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 2121358 1048\n",
+          "wallNs": 2121358,
+          "rssKiB": 1048
+        }
+      ],
+      "medianKiB": 1048
+    },
+    {
+      "inputMiB": 1,
+      "samples": [
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 605006 1048\n",
+          "wallNs": 605006,
+          "rssKiB": 1048
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1604173 1048\n",
+          "wallNs": 1604173,
+          "rssKiB": 1048
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 585419 1048\n",
+          "wallNs": 585419,
+          "rssKiB": 1048
+        }
+      ],
+      "medianKiB": 1048
+    },
+    {
+      "inputMiB": 8,
+      "samples": [
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 631205 1048\n",
+          "wallNs": 631205,
+          "rssKiB": 1048
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 1055078 1048\n",
+          "wallNs": 1055078,
+          "rssKiB": 1048
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 839230 1048\n",
+          "wallNs": 839230,
+          "rssKiB": 1048
+        }
+      ],
+      "medianKiB": 1048
+    },
+    {
+      "inputMiB": 32,
+      "samples": [
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 755151 1048\n",
+          "wallNs": 755151,
+          "rssKiB": 1048
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 545523 1048\n",
+          "wallNs": 545523,
+          "rssKiB": 1048
+        },
+        {
+          "stdout": "",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 603558 1048\n",
+          "wallNs": 603558,
+          "rssKiB": 1048
+        }
+      ],
+      "medianKiB": 1048
+    }
+  ],
+  "launcherTouchMemory": [
+    {
+      "targetMemoryMiB": 0,
+      "samples": [
+        {
+          "stdout": "0\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 111803701 9896\n",
+          "wallNs": 111803701,
+          "rssKiB": 9896
+        },
+        {
+          "stdout": "0\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 105790865 9640\n",
+          "wallNs": 105790865,
+          "rssKiB": 9640
+        },
+        {
+          "stdout": "0\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 104849807 9896\n",
+          "wallNs": 104849807,
+          "rssKiB": 9896
+        }
+      ],
+      "medianKiB": 9896
+    },
+    {
+      "targetMemoryMiB": 1,
+      "samples": [
+        {
+          "stdout": "1048576\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 101883774 10640\n",
+          "wallNs": 101883774,
+          "rssKiB": 10640
+        },
+        {
+          "stdout": "1048576\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 92240968 10952\n",
+          "wallNs": 92240968,
+          "rssKiB": 10952
+        },
+        {
+          "stdout": "1048576\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 85976327 10948\n",
+          "wallNs": 85976327,
+          "rssKiB": 10948
+        }
+      ],
+      "medianKiB": 10948
+    },
+    {
+      "targetMemoryMiB": 8,
+      "samples": [
+        {
+          "stdout": "8388608\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 109978319 17556\n",
+          "wallNs": 109978319,
+          "rssKiB": 17556
+        },
+        {
+          "stdout": "8388608\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 132470364 18072\n",
+          "wallNs": 132470364,
+          "rssKiB": 18072
+        },
+        {
+          "stdout": "8388608\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 113400565 18060\n",
+          "wallNs": 113400565,
+          "rssKiB": 18060
+        }
+      ],
+      "medianKiB": 18060
+    },
+    {
+      "targetMemoryMiB": 32,
+      "samples": [
+        {
+          "stdout": "33554432\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 111649349 42368\n",
+          "wallNs": 111649349,
+          "rssKiB": 42368
+        },
+        {
+          "stdout": "33554432\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 102161340 42664\n",
+          "wallNs": 102161340,
+          "rssKiB": 42664
+        },
+        {
+          "stdout": "33554432\n",
+          "stderr": "\nMOONJLS_BENCH_RESOURCE 110410303 42652\n",
+          "wallNs": 110410303,
+          "rssKiB": 42652
+        }
+      ],
+      "medianKiB": 42652
+    }
+  ],
+  "status": "passed",
+  "checks": {
+    "legacyMedianGrowthAtLeast24MiB": true,
+    "newNoReadMedianSpreadAtMost2MiB": true,
+    "newKnownMemoryGrowthWithin2MiB": true
+  }
+}

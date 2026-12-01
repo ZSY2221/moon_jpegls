@@ -16,6 +16,8 @@ The image display retains a maximum of 480 × 320 sampled positions. Click an im
 
 The Streaming view shows actual staging and sink bytes, first-row time, acknowledgements and logical queue peaks. Compatibility displays the build revision, fixed source links, and the support scope. The verification report uses the same build metadata. The conformance table reads archived independent evidence. In-page comparison measures the current run.
 
+The stable workbench URL loads each build from its own `builds/<buildId>/` directory. That directory includes the app, CSS, Worker, both codecs, and their build metadata. If an already open workbench loses access to its build after a deployment, a new run can fail until the page is reloaded. The report's `assetBinding` records the versioned path and the availability of matching metadata. Browser reports record asset integrity as `not_run`. The separate Chrome deployment smoke compares actual response hashes against the build manifest across a switch from A to B.
+
 Multi-component raw downloads use SOF plane order. Their reports record sample width, little-endian order and offsets in samples. For embedded one-byte mapping, the preview and downloads show mapped output values. NEAR applies to the coding-domain indices.
 
 Rows are provisional until the final checks and output close finish. The in-page processing timer starts after opening the sink and includes validation and output close. The first Canvas timestamp records the return of the first reconstruction drawing call. File and save-location selection and sink setup are outside the processing timer.

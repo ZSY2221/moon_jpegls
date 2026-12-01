@@ -1,0 +1,266 @@
+{
+  "status": "passed",
+  "chunks": [
+    1,
+    7,
+    4096
+  ],
+  "frame": {
+    "width": 9,
+    "height": 5,
+    "bits": 8,
+    "components": [
+      {
+        "id": 3,
+        "hSampling": 1,
+        "vSampling": 2
+      },
+      {
+        "id": 9,
+        "hSampling": 1,
+        "vSampling": 1
+      }
+    ]
+  },
+  "scan": {
+    "ids": [
+      3,
+      9
+    ],
+    "ilv": 1,
+    "pt": 0,
+    "near": 1,
+    "lse": [
+      0,
+      0,
+      0,
+      0,
+      4
+    ]
+  },
+  "standard": "ITU-T T.87 搂4.3.1, B.4, C.2.2, C.2.4.1.1, C.2.5, C.2.6 and D.4",
+  "componentSizes": [
+    [
+      9,
+      5
+    ],
+    [
+      9,
+      3
+    ]
+  ],
+  "fixedReference": {
+    "status": "passed",
+    "source": "sampled_point_transform_reference.py independently encoded and decoded each restart interval",
+    "fixtureSha256": "1d2de3dd8e63c0e27cb8e1491f5f7dd2c7ccbbac838d78a35cd0ae16daa39a29",
+    "actualSamples": 72,
+    "mcus": 3,
+    "maxSampleError": 1
+  },
+  "cases": [
+    {
+      "restartInterval": 1,
+      "codedPaddingRows": 1,
+      "paddingMode": "copy",
+      "restartOffsets": [
+        67,
+        88
+      ],
+      "dnlOffset": 109,
+      "consumed": 117,
+      "encoderCopyPaddingScanSha256": "ae3f1f046b7f60328c366a0f7cd792ce26b44f24e8d3bce0959d8f1f6de96648",
+      "originalSha256": "be4501ba1561d6980990a96890efeabe2544785de51e0201c1db34ecc2bbc3a5",
+      "normalizedSha256": "e54e7515ef9be7b7c9713d25ec11b2153c7341eb812491dab17cbb4e818e68f2",
+      "unchangedScanSha256": "ae3f1f046b7f60328c366a0f7cd792ce26b44f24e8d3bce0959d8f1f6de96648",
+      "charls": {
+        "name": "CharLS Wasm",
+        "version": "0.10.0",
+        "direct": {
+          "status": "reference_unsupported",
+          "code": 7,
+          "message": "errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder"
+        },
+        "normalized": {
+          "status": "reference_unsupported",
+          "code": 7,
+          "message": "errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder"
+        }
+      },
+      "hp": {
+        "version": "HP JPEG-LS 1.00N",
+        "executableSha256": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+        "direct": {
+          "status": "reference_unsupported",
+          "exit": 10,
+          "message": "Image size must be positive for this implementation."
+        },
+        "normalizedFull": {
+          "status": "samples_mismatch",
+          "streamedGeometry": [
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "exit": 10,
+          "streamSha256": "ddb0b2f3d3f30ea294930b472733e88e02fd1db56824aa0cd0ef94fc76a4898d",
+          "message": "bitiflush: Warning: discarding nonzero bits; reg=e4000000 bits=-6 discard=6\r\nIn this implementation last marker must be EOI",
+          "firstMismatches": [
+            {
+              "index": 21,
+              "expected": 33,
+              "observed": 0
+            },
+            {
+              "index": 12,
+              "expected": 90,
+              "observed": 75
+            }
+          ]
+        },
+        "normalizedIntervals": {
+          "status": "passed",
+          "intervals": [
+            {
+              "entropySha256": "cb6af1f0c57dcc65b6747689d741bca950ee806787877616d2ab1cf88d64620b",
+              "streamSha256": "ff38b83f5754d88c1770c04b7bfa8c29a82d084834b8718b52f5a3d406303af2",
+              "exit": 0
+            },
+            {
+              "entropySha256": "e37b6988856be9c89ac3e266bdce2f01f42f0195ba31d5217c53a9e10d9401fa",
+              "streamSha256": "211a22ae318580fa029a7fa37121a04384b6832699dc74706f806f4e04c541e9",
+              "exit": 0
+            },
+            {
+              "entropySha256": "c755ff77bc7b5b5da0dada481f4572ae6c5815e48ec0507bbc4463c1588a4517",
+              "streamSha256": "05af22e08fd58cd55863ad70ea5eb8af7ee020111ed60e9c8eff8fadca99bf51",
+              "exit": 0
+            }
+          ],
+          "transformation": "Separate restart intervals, normalize IDs and preset, supply whole MCU height, crop coded padding."
+        }
+      },
+      "backends": {
+        "js": {
+          "fixed": "passed",
+          "knownHeight": "passed",
+          "ownRoundTrip": "passed"
+        },
+        "wasm-gc": {
+          "fixed": "passed",
+          "knownHeight": "passed",
+          "ownRoundTrip": "passed"
+        },
+        "native": {
+          "fixed": "passed",
+          "knownHeight": "passed",
+          "ownRoundTripKnownHeight": "passed",
+          "ownEntropyRewrappedWithDnl": "passed"
+        }
+      }
+    },
+    {
+      "restartInterval": 2,
+      "codedPaddingRows": 1,
+      "paddingMode": "distinct",
+      "restartOffsets": [
+        80
+      ],
+      "dnlOffset": 109,
+      "consumed": 117,
+      "encoderCopyPaddingScanSha256": "82a9ca4c4106385f74c819f127a581505d427be604ab0774e3921dbe1369edf8",
+      "originalSha256": "e64c13adb3453476bc620a008ca320271dfc2a379381fc62baa8280b94dc5d84",
+      "normalizedSha256": "586782da3e0c3fe3ec2df141b08d7ff1db42bdd0d9c81438d42283d99d183f42",
+      "unchangedScanSha256": "efcae40cc825128b26193269e4bff34be022e54b58e52ed8948b1f7e9f0862a7",
+      "charls": {
+        "name": "CharLS Wasm",
+        "version": "0.10.0",
+        "direct": {
+          "status": "reference_unsupported",
+          "code": 7,
+          "message": "errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder"
+        },
+        "normalized": {
+          "status": "reference_unsupported",
+          "code": 7,
+          "message": "errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder"
+        }
+      },
+      "hp": {
+        "version": "HP JPEG-LS 1.00N",
+        "executableSha256": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+        "direct": {
+          "status": "reference_unsupported",
+          "exit": 10,
+          "message": "Image size must be positive for this implementation."
+        },
+        "normalizedFull": {
+          "status": "samples_mismatch",
+          "streamedGeometry": [
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "exit": 0,
+          "streamSha256": "a56d173cf8993fa8992af94a0cfa9bfe5a86123d09866604435ba7e24570fa77",
+          "message": "bitiflush: Warning: discarding nonzero bits; reg=e5be14f0 bits=-5 discard=5",
+          "firstMismatches": [
+            {
+              "index": 38,
+              "expected": 0,
+              "observed": 255
+            },
+            {
+              "index": 18,
+              "expected": 0,
+              "observed": 246
+            }
+          ]
+        },
+        "normalizedIntervals": {
+          "status": "passed",
+          "intervals": [
+            {
+              "entropySha256": "6756ce91152c0ed26aa53e52e981c69b5608a6e8a609421131056769a97b0690",
+              "streamSha256": "e0cf2a4d6042bb0ebfc3f80804c924a011a96717fb90b8c9096a3ebfc056c899",
+              "exit": 0
+            },
+            {
+              "entropySha256": "074175bb85630103f5d21ba27ebc28971f351719d11b900fab288f485c0aedf1",
+              "streamSha256": "bb7e299b6944464c54ca811ccdad65de3131640eedbfbbe0ba52ad50f613afe3",
+              "exit": 0
+            }
+          ],
+          "transformation": "Separate restart intervals, normalize IDs and preset, supply whole MCU height, crop coded padding."
+        }
+      },
+      "backends": {
+        "js": {
+          "fixed": "passed",
+          "knownHeight": "passed",
+          "ownRoundTrip": "passed"
+        },
+        "wasm-gc": {
+          "fixed": "passed",
+          "knownHeight": "passed",
+          "ownRoundTrip": "passed"
+        },
+        "native": {
+          "fixed": "passed",
+          "knownHeight": "passed",
+          "ownRoundTripKnownHeight": "passed",
+          "ownEntropyRewrappedWithDnl": "passed"
+        }
+      }
+    }
+  ]
+}

@@ -193,8 +193,11 @@ try {
   }
 
   const loaded = Object.fromEntries(await Promise.all([...responses].map(async ([path, receipt]) => [path, await receipt])));
-  for (const path of ['/web/', '/web/style.css', '/web/app.mjs', '/web/preview.mjs', '/web/labels.mjs', '/sdk/worker.mjs', '/sdk/generated/core.wasm']) {
-    assert.match(loaded[path]?.sha256 ?? '', /^[a-f0-9]{64}$/, `Missing browser receipt for ${path}`);
+  assert.match(loaded['/web/']?.sha256 ?? '', /^[a-f0-9]{64}$/, 'Missing browser receipt for the workbench HTML');
+  const app = [...responses.keys()].find((path) => path.endsWith('/web/app.mjs'));
+  const prefix = app?.slice(0, -'/web/app.mjs'.length) ?? '';
+  for (const path of ['/web/style.css', '/web/app.mjs', '/web/preview.mjs', '/web/labels.mjs', '/sdk/worker.mjs', '/sdk/generated/core.wasm']) {
+    assert.match(loaded[prefix + path]?.sha256 ?? '', /^[a-f0-9]{64}$/, `Missing browser receipt for ${prefix + path}`);
   }
   await writeFile(join(output, 'capture-receipt.json'), JSON.stringify({
     browser: browser.version(), node: process.version,

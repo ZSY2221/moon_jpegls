@@ -23,20 +23,45 @@ Chrome Worker decode starts timing before Worker creation and verifies every out
 
 ### Native planar encode
 
-Native release binaries built with clang 14 under WSL received the same raw bytes through stdin, emitted JLS through stdout, and alternated A/B then B/A. This measures the entire CLI including process startup and transport. Each cell below uses eight measured pairs and two warmup pairs. Changes in wall time are medians of within-pair percentage changes. RSS is the median fresh CLI child high-water from Linux `getrusage`. [Frozen thresholds](../reports/round2-20261201/plan-ab-02.json) · [Raw samples](../reports/round2-20261201/ab-02.json)
+Native release binaries built with clang 14 under WSL received the same raw bytes through stdin, emitted JLS through stdout, and alternated A/B then B/A. Each case has eight measured pairs and two warmup pairs. Wall time includes CLI startup and stdin/stdout transport. The paired wall changes below come from the original timing run. [Frozen thresholds](../reports/round2-20261201/plan-ab-02.json) · [Original timings and samples](../reports/round2-20261201/ab-02.json)
 
-| Input (16-bit, 3 components) | ILV | Host conversion payload A → B | Child peak RSS A → B | Paired wall change |
-| --- | ---: | ---: | ---: | ---: |
-| 512×4096, NEAR 0 | 1 | 48 → 24 MiB | 50.44 → 27.46 MiB | −3.44% |
-| 512×4096, NEAR 0 | 2 | 48 → 24.006 MiB | 50.44 → 27.47 MiB | −1.24% |
-| 4096×192, NEAR 3 | 1 | 18 → 9 MiB | 20.44 → 19.96 MiB | −1.17% |
-| 4096×192, NEAR 3 | 2 | 18 → 9.047 MiB | 20.43 → 19.95 MiB | −3.53% |
-| 144×111 Lily, NEAR 0 | 1 | 383,616 → 383,616 B | 15.23 → 15.45 MiB | +1.56 ms (median paired difference) |
-| 144×111 Lily, NEAR 0 | 2 | 383,616 → 383,616 B | 15.46 → 15.44 MiB | +0.26 ms (median paired difference) |
+The original Python helper buffered the full input before starting the CLI. Linux attributed an input-dependent portion of that helper's resident memory to the child's peak during startup. In the repeat control under WSL Ubuntu 22.04.5, the old helper reported medians of 15,300, 16,628, 23,784 and 48,108 KiB for 0, 1, 8 and 32 MiB submitted to a fixed program that exits without reading stdin. The C launcher inherits the three standard pipes, starts the child from a small process, and collects Linux peak RSS with `wait4`. The same no-read control gave 1,048 KiB at all four sizes. A target that touched 0, 1, 8 and 32 MiB gave medians of 9,896, 10,948, 18,060 and 42,652 KiB. [Launcher](../reports/round2-20261201/native-rss.c) · [Control environment and all samples](../reports/round2-20261201/rss-controls-20261201.json)
 
-The first implementation always staged by row. Its Lily ILV=1 paired median increased by 9.84 ms, exceeding the frozen 5 ms tolerance for the small fixture. The second candidate keeps bounded block conversion for at most 65,536 samples. Larger ILV=1 images submit slices from the existing planes, and larger ILV=2 images use one reusable pixel-interleaved row. Both larger paths retain the original planar allocation and validate input EOF before emitting output. The Native CLI timing ratios apply to these process-level tests and the reported machine. [First attempt](../reports/round2-20261201/ab-01.json) · [Separate bounded-pipe first-output observations](../reports/round2-20261201/)
+The corrected RSS column uses the two original frozen binaries, verified by the SHA-256 values in `ab-02.json`. The repeat used the same tall/wide inputs, 8,192 B chunks, and pair order. All 80 invocations matched the frozen codestream hashes and allocation counters. RSS covers target startup, runtime and resident pages during the command. The core and host columns are logical allocation payloads. Lily RSS is recorded as `not_run` in this repeat's scope. [All corrected RSS samples](../reports/round2-20261201/rss-ab-02-recheck-20261201.json)
+
+| Input (16-bit, 3 components) | ILV | Core payload | Host conversion payload A → B | Corrected median CLI peak RSS A → B | Original paired wall change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 512×4096, NEAR 0 | 1 | 20,432 B | 48 → 24 MiB | 50.42 → 26.44 MiB | −3.44% |
+| 512×4096, NEAR 0 | 2 | 20,432 B | 48 → 24.006 MiB | 50.44 → 26.39 MiB | −1.24% |
+| 4096×192, NEAR 3 | 1 | 106,616 B | 18 → 9 MiB | 20.41 → 11.54 MiB | −1.17% |
+| 4096×192, NEAR 3 | 2 | 106,616 B | 18 → 9.047 MiB | 20.44 → 11.67 MiB | −3.53% |
+| 144×111 Lily, NEAR 0 | 1 | 11,600 B | 383,616 → 383,616 B | `not_run` | +1.56 ms (median paired difference) |
+| 144×111 Lily, NEAR 0 | 2 | 11,600 B | 383,616 → 383,616 B | `not_run` | +0.26 ms (median paired difference) |
+
+The first implementation always staged by row. Its Lily ILV=1 paired median increased by 9.84 ms, exceeding the frozen 5 ms tolerance for the small fixture. The second candidate keeps bounded block conversion for at most 65,536 samples. Larger ILV=1 images submit slices from the existing planes, and larger ILV=2 images use one reusable pixel-interleaved row. Both larger paths retain the original planar allocation and validate input EOF before emitting output, so total Native CLI memory scales as O(N) in the input sample count. The Native CLI timing ratios apply to these process-level tests and the reported machine. [First attempt](../reports/round2-20261201/ab-01.json) · [Separate bounded-pipe first-output observations](../reports/round2-20261201/)
 
 Each timed pair has identical JLS bytes and each timed fixture was reconstructed independently by CharLS 2.4.5. An additional 34 cases check interleaving, legal IDs, 8/12/16-bit input, block-boundary behavior, Pt, external and embedded opaque mapping, RST, DNL, short and extra raw input, and write failure. CharLS reports unsupported parameters for the six tested 2-component streams. For those the receipt distinguishes exact lossless source comparison, loss bounds and frozen-byte compatibility. Pt and DNL checks preserve their separate reference scope. [Native correctness receipts](../reports/round2-20261201/native-block-correctness-01.json)
+
+#### Reproduce the Native RSS check
+
+The corrected RSS run uses Linux, a C compiler, Python 3.12 and the pinned oracle wheels. Set `baseline` and `candidate` to the two frozen ELF binaries and `deps` to the directory containing the oracle wheels' installed modules. Verify the ELF digests against the `binaries` fields in `ab-02.json`.
+
+```sh
+bench=reports/round2-20261201
+mkdir -p .evidence/rss-recheck
+git show 19fe38131842fa4ba914ea16571ce87ba92e7ee7:"$bench/round2-native-planar.py" \
+  > .evidence/rss-recheck/legacy-driver.py
+cc -std=c11 -O2 -Wall -Wextra -Werror "$bench/native-rss.c" -o .evidence/rss-recheck/native-rss
+python3 "$bench/check-native-rss.py" --legacy-driver .evidence/rss-recheck/legacy-driver.py \
+  --launcher .evidence/rss-recheck/native-rss > .evidence/rss-recheck/controls.json
+python3 "$bench/round2-native-planar.py" --repository . --deps "$deps" \
+  --baseline "$baseline" --candidate "$candidate" \
+  --baseline-source 6f12a5704a92a202bcf8236e80066c3439cf72c7 \
+  --candidate-source 2169b46a31373e773b0ef099218601c15f609243 \
+  --rss-launcher .evidence/rss-recheck/native-rss --cases tall wide --chunk 8192 --warmup 2 --pairs 8 \
+  --output .evidence/rss-recheck/paired.json
+```
+
 ## Historical measurements · 2026-11-23
 
 Measurements were recorded on 2026-11-23 on an AMD Ryzen 9 8945HX with 32 logical CPUs and 16,341,377,024 bytes of host RAM. The release MoonBit SDK was `moon 0.1.20261119` (`738607b`), compiler `v0.10.22+124d61d05`. JS and Wasm GC ran under Windows Node 24.20.0. The Native CLI was built using clang 14 and ran in Ubuntu 22.04 WSL2 on kernel `6.18.33.2-microsoft-standard-WSL2`, glibc 2.35. The [Node and Windows reference samples](../reports/benchmark.json) and [WSL Native samples](../reports/native-wsl.json) contain raw timings and artifact sizes.

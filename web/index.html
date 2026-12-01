@@ -26,6 +26,7 @@
       <div class="masthead-meta">
         <span class="scope-pill" data-label="scopeBits">2–16-bit · ILV=0/1/2</span>
         <span class="scope-pill" data-label="scopeNear">NEAR up to 255</span>
+        <span class="header-build"><span data-label="buildLabel">Build</span> <code id="header-revision">—</code></span>
         <span class="local" data-label="local">Local processing</span>
         <label class="language">
           <span class="visually-hidden" data-label="language">Language</span>
@@ -69,6 +70,9 @@
             <span data-label="example">Load 16-bit sample</span>
           </button>
           <div class="sample-pair">
+            <button type="button" id="sample-lily-budget" class="sample-button sample-secondary">
+              <span data-label="sampleLilyBudget">Lily · Physical budget</span>
+            </button>
             <button type="button" id="sample-rgb8" class="sample-button sample-secondary">
               <span data-label="sampleRgb8">Microscopy · 8-bit</span>
             </button>
@@ -163,7 +167,8 @@
                 <label><span data-label="budgetUnit">Unit</span><input id="budget-unit" type="text" maxlength="40" value="count"></label>
                 <label><span data-label="budgetEpsilon">Error budget</span><input id="budget-epsilon" type="text" inputmode="decimal" maxlength="48" value="0"></label>
               </div>
-              <p class="microcopy" id="budget-hint" data-label="budgetHint">Single-component PGM, Pt=0, buffered output. Each file is limited to 4 MiB. Use inputs without special NoData values.</p>
+              <p class="microcopy" id="budget-hint" data-label="budgetHint">Unsigned single-component PGM, Pt=0, without mapping or special NoData. Buffered output, up to 4 MiB per file.</p>
+              <p class="microcopy" id="budget-unavailable" hidden></p>
               <p class="microcopy" id="budget-provenance" hidden></p>
             </fieldset>
             <fieldset class="preset-settings">
@@ -196,15 +201,25 @@
           <button id="pause" type="button" disabled data-label="pause">Pause</button>
           <button id="cancel" type="button" disabled data-label="cancel">Cancel</button>
         </div>
-        <button type="button" id="export-sidecar" class="button" hidden data-label="budgetSidecar">Download raster sidecar</button>
-        <button type="button" id="export-report" class="button" hidden data-label="exportReport">Download verification report</button>
-        <p class="microcopy" id="report-error" aria-live="polite" hidden></p>
-        <a id="download" class="button download-cta" hidden>
-          <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 2.5v7.8m0 0-3-3m3 3 3-3M3 13.2h10"/>
-          </svg>
-          <span data-label="download">Download result</span>
-        </a>
+        <section class="run-downloads" aria-label="Run downloads" data-aria-label="runDownloads">
+          <p class="microcopy" id="archive-status" hidden></p>
+          <a id="download" class="button download-cta" hidden>
+            <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.5v7.8m0 0-3-3m3 3 3-3M3 13.2h10"/>
+            </svg>
+            <span data-label="download">Download result</span>
+          </a>
+          <button type="button" id="export-sidecar" class="button" hidden data-label="budgetSidecar">Download raster sidecar</button>
+          <button type="button" id="export-report" class="button" hidden data-label="exportReport">Download verification report</button>
+          <p class="microcopy" id="report-error" aria-live="polite" hidden></p>
+          <details id="raster-archive" hidden>
+            <summary data-label="archiveDetails">File hashes and independent restore</summary>
+            <ul id="archive-files"></ul>
+            <a href="https://github.com/ZSY2221/moon_jpegls/tree/main/examples/raster-restore" data-label="restoreGuide">Prepare the Native consumer</a>
+            <pre id="restore-command"></pre>
+            <button id="export-original" type="button" class="button" hidden data-label="downloadExampleOriginal">Download Lily source PGM</button>
+          </details>
+        </section>
       </section>
     </aside>
 
@@ -382,6 +397,15 @@
             <span id="result-mode" class="identity-chip"></span>
           </div>
         </header>
+        <section id="budget-results" class="budget-results" aria-label="Physical error budget" data-aria-label="budgetTitle" hidden>
+          <dl id="physical-budget-value">
+            <div><dt data-label="budgetRequested">Requested epsilon</dt> <dd id="budget-result-epsilon"></dd></div>
+            <div><dt>NEAR</dt> <dd id="budget-result-near"></dd></div>
+            <div><dt data-label="budgetBound">Physical error bound</dt> <dd id="budget-result-bound"></dd></div>
+            <div><dt data-label="budgetMeasured">All-sample maximum</dt> <dd id="budget-result-measured"></dd></div>
+          </dl>
+          <p class="microcopy" id="budget-result-source"></p>
+        </section>
         <div class="kpi-grid">
           <article class="panel kpi-card kpi-primary">
             <span class="kpi-label" data-label="encoded">JLS bytes</span>
@@ -407,7 +431,7 @@
               <span id="opaque-summary" class="microcopy" hidden></span>
               <span id="deferred-stage" class="microcopy" aria-live="polite" hidden></span>
               <span id="physical-budget" class="microcopy" hidden>
-                <span id="physical-budget-value"></span>
+                <span id="lunar-budget-value"></span>
                 <a href="https://svs.gsfc.nasa.gov/4720/#displacement">NASA LOLA</a>
               </span>
             </div>

@@ -78,6 +78,7 @@ priv struct DeferredScan {
   frame : Frame
   params : Parameters
   info : ScanInfo
+  limit : Int32
   blocks : Array[Bytes]
   staging : FixedArray[Byte]
   mut staged : Int32
@@ -85,6 +86,7 @@ priv struct DeferredScan {
   mut marker : HeightMarker?
   mut prefix_length : Int32
   mut prefix_offset : Int64
+  mut rejected_marker : Int32
   mut replay_block : Int32
   mut replay_offset : Int32
   mut replay : Bool
@@ -97,6 +99,7 @@ fn DeferredScan::new(frame : Frame, params : Parameters, info : ScanInfo) -> Def
     frame,
     params,
     info,
+    limit: deferred_scan_limit,
     blocks: [],
     staging: FixedArray::make(deferred_block_size, b'\x00'),
     staged: 0,
@@ -104,6 +107,7 @@ fn DeferredScan::new(frame : Frame, params : Parameters, info : ScanInfo) -> Def
     marker: None,
     prefix_length: 0,
     prefix_offset: -1L,
+    rejected_marker: 0,
     replay_block: 0,
     replay_offset: 0,
     replay: false,
@@ -125,7 +129,7 @@ fn DeferredScan::accept(
   byte : Int32,
   offset : Int64,
 ) -> HeightMarker? raise CodecError {
-  guard self.bytes < deferred_scan_limit else {
+  guard self.bytes < self.limit else {
     raise ResourceLimit("deferred first scan replay buffer")
   }
   self.staging[self.staged] = byte.to_byte()
@@ -157,6 +161,7 @@ fn DeferredScan::accept(
       } else if self.frame.height > 0 {
         self.ordinary_end = true
       } else {
+        self.rejected_marker = byte
         raise InvalidData("first scan is not followed by DNL or late LSE4")
       }
     }

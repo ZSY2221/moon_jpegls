@@ -43,6 +43,7 @@ pub struct Decoder {
   priv mut bytes_read : Int64
   priv mut scan_end_offset : Int64
   priv mut marker_offset : Int64
+  priv mut marker_code : Int32
   priv mut error_location : ErrorLocation?
   priv mut phase : DecodePhase
   priv mut phase_index : Int32
@@ -97,6 +98,7 @@ pub fn Decoder::new(
     bytes_read: 0L,
     scan_end_offset: -1L,
     marker_offset: -1L,
+    marker_code: 0,
     error_location: None,
     phase: Sample,
     phase_index: 0,
@@ -629,44 +631,41 @@ fn Decoder::complete_current_scan(self : Decoder) -> Unit {
 }
 
 ///|
-fn Decoder::record_error_location(self : Decoder) -> Unit {
+fn Decoder::record_scan_error_location(
+  self : Decoder, marker : Int32, offset : Int64,
+) -> Unit {
+  // Entropy errors refer to the component being read, even after earlier row deliveries.
+  let component_id = match self.scan {
+    Some(scan) if scan.ilv == 2 => scan.comp_ids[scan.active_comp]
+    _ => self.current_component_id()
+  }
+  self.error_location = Some({
+    scan_index: self.current_scan, component_id, marker, offset,
+  })
+}
+
+///|
+fn Decoder::record_error_location(self : Decoder, error : CodecError) -> Unit {
+  if self.error_location is Some(_) {
+    return
+  }
   if self.scan is None {
     let scan_idx = if self.header.bits > 0 {
       self.header.scan_count
     } else {
       -1
     }
-    let offset = if self.header.marker_offset >= 0L {
-      self.header.marker_offset
-    } else {
-      self.bytes_read
+    let (component_id, marker, offset) = match self.header.phase {
+      StartPrefix | MarkerPrefix if error is Truncated => (-1, 0, self.bytes_read)
+      _ => (self.header.last_component_id, self.header.marker, self.header.marker_offset)
     }
-    self.error_location = Some({
-      scan_index: scan_idx,
-      component_id: self.header.last_component_id,
-      marker: self.header.marker,
-      offset,
-    })
+    self.error_location = Some({ scan_index: scan_idx, component_id, marker, offset })
   } else {
-    // Entropy errors refer to the component being read, even after earlier row deliveries.
-    let comp_id = match self.scan {
-      Some(scan) if scan.ilv == 2 => scan.comp_ids[scan.active_comp]
-      _ => self.current_component_id()
+    let (marker, offset) = match self.phase {
+      EndCode => (self.marker_code, self.marker_offset)
+      _ => (0, self.bytes_read)
     }
-    let marker = match self.phase {
-      EndPrefix | EndCode => self.header.marker
-      _ => 0xDA
-    }
-    let offset = match self.phase {
-      EndPrefix | EndCode if self.marker_offset >= 0L => self.marker_offset
-      _ => self.bytes_read
-    }
-    self.error_location = Some({
-      scan_index: self.current_scan,
-      component_id: comp_id,
-      marker,
-      offset,
-    })
+    self.record_scan_error_location(marker, offset)
   }
 }
 
@@ -683,20 +682,25 @@ fn Decoder::advance_end(self : Decoder, byte : Int32) -> Int32 raise CodecError 
     }
     EndPrefix => {
       guard byte == 0xFF else {
+        self.record_scan_error_location(0, self.bytes_read - 1L)
         raise InvalidData(if self.restart_due { "missing restart marker prefix" } else { "missing EOI prefix" })
       }
       self.marker_offset = self.bytes_read - 1L
+      self.marker_code = 0
       self.phase = EndCode
     }
     EndCode => {
       if byte == 0xFF {
+        self.marker_offset = self.bytes_read - 1L
         return 0
       }
       // The marker starts at the last FF; earlier FF bytes are fill.
       self.marker_offset = self.bytes_read - 2L
+      self.marker_code = byte
       if self.restart_due {
         let count = self.restart_counts[self.current_scan]
-        guard byte == 0xD0 + (count & 7) else {
+        let expected = 0xD0 + (count & 7)
+        guard byte == expected else {
           raise InvalidData("missing or out-of-sequence restart marker")
         }
         self.scan.unwrap().restart()
@@ -852,14 +856,18 @@ pub fn Decoder::step(
   } catch {
     error => {
       if self.deferred is Some(held) && !held.replay {
+        let (marker, offset) = match held.marker {
+          Some(marker) => (marker.code, marker.offset)
+          None if held.rejected_marker != 0 => (held.rejected_marker, held.prefix_offset)
+          None if error is Truncated && held.prefix_length > 0 => (0, held.prefix_offset)
+          None if error is Truncated || error is InvalidArgument(_) => (0, self.bytes_read)
+          None => (0, self.bytes_read - 1L)
+        }
         self.error_location = Some({
-          scan_index: 0,
-          component_id: held.info.component_id,
-          marker: held.marker.map(marker => marker.code).unwrap_or(0xDA),
-          offset: held.marker.map(marker => marker.offset).unwrap_or(self.bytes_read),
+          scan_index: 0, component_id: held.info.component_id, marker, offset,
         })
       } else {
-        self.record_error_location()
+        self.record_error_location(error)
       }
       self.deferred = None
       self.terminal = Some(Failed(error))
@@ -1496,10 +1504,17 @@ fn Decoder::step_known(
               }
               _ => {
                 let err_code = self.bits.byte(byte)
-                if err_code == 1 {
-                  raise InvalidData("restart marker before interval boundary")
-                } else if err_code == 2 {
-                  raise InvalidData("marker inside an incomplete scan")
+                if err_code != 0 {
+                  if byte == 0xFF {
+                    self.record_scan_error_location(0, self.bytes_read - 1L)
+                  } else {
+                    self.record_scan_error_location(byte, self.bytes_read - 2L)
+                  }
+                  raise InvalidData(if err_code == 1 {
+                    "restart marker before interval boundary"
+                  } else {
+                    "marker inside an incomplete scan"
+                  })
                 }
               }
             }
@@ -1510,7 +1525,7 @@ fn Decoder::step_known(
     }
   } catch {
     error => {
-      self.record_error_location()
+      self.record_error_location(error)
       Failed(error)
     }
   }
