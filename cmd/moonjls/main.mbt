@@ -316,12 +316,15 @@ async fn encode_input(
   input : FixedArray[Int32],
   output : FixedArray[Byte],
   eof : Bool,
+  start~ : Int32 = 0,
+  count? : Int32,
 ) -> (Int64, Int32) {
-  let mut pos = 0
+  let end = start + count.unwrap_or(input.length() - start)
+  let mut pos = start
   let mut written = 0L
   let mut peak = 0
   while true {
-    let step = encoder.step(input, pos, input.length() - pos, output, eof)
+    let step = encoder.step(input, pos, end - pos, output, eof)
     pos += step.consumed
     if step.produced > 0 {
       let bytes = Bytes::from_array(output[:step.produced])
@@ -330,10 +333,14 @@ async fn encode_input(
       peak = peak.max(step.produced)
     }
     match step.status {
-      Done => break
+      Done | NeedInput => {
+        guard pos == end else { raise Input("encoder left staged samples unconsumed") }
+        if step.status is NeedInput && eof {
+          raise @jls.Truncated
+        }
+        break
+      }
       Failed(err) => raise err
-      NeedInput if eof => raise @jls.Truncated
-      NeedInput => break
       NeedOutput | RowReady => ()
     }
   }
@@ -1371,62 +1378,69 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           guard src.samples(FixedArray::make(1, 0), wide, big) == 0 && !src.fill() else {
             raise Input("extra samples after raw planes")
           }
-          let reordered = FixedArray::make(planar.length(), 0)
           let plane_len = width * height
           let component_offsets = order.map(cid => {
             frame_info.find_component(cid).unwrap() * plane_len
           })
-          let mut dst = 0
-          for y in 0..<height {
-            let row_off = y * width
-            if ilv == 1 {
-              for comp_off in component_offsets {
-                for x in 0..<width {
-                  reordered[dst + x] = planar[comp_off + row_off + x]
-                }
-                dst += width
-              }
-            } else {
-              for x in 0..<width {
-                for comp_off in component_offsets {
-                  reordered[dst] = planar[comp_off + row_off + x]
-                  dst += 1
-                }
-              }
-            }
-          }
           with_writer(output, writer => {
             let out_buf = FixedArray::make(chunk, b'\x00')
-            let mut at = 0
+            // Convert a small frame in a single block. For large ILV=2 frames
+            // retain at most one pixel-interleaved row of scratch.
+            let block_rows = if total <= 65536L { height } else { 1 }
+            let staging = if block_rows > 1 || ilv == 2 {
+              FixedArray::make(width * comp_count * block_rows, 0)
+            } else {
+              []
+            }
             let mut out_bytes = 0L
             let mut high_water = 0
-            while true {
-              let step = encoder.step(
-                reordered,
-                at,
-                reordered.length() - at,
-                out_buf,
-                true,
-              )
-              at += step.consumed
-              if step.produced > 0 {
-                let written = Bytes::from_array(out_buf[:step.produced])
-                writer.write(written[:])
-                out_bytes += step.produced.to_int64()
-                if step.produced > high_water {
-                  high_water = step.produced
+            if staging.length() == 0 {
+              // Each ILV=1 component row is contiguous in the source planes.
+              for y in 0..<height {
+                for slot in 0..<component_offsets.length() {
+                  let (bytes, peak) = encode_input(
+                    encoder, writer, planar, out_buf,
+                    y == height - 1 && slot == component_offsets.length() - 1,
+                    start=component_offsets[slot] + y * width, count=width,
+                  )
+                  out_bytes += bytes
+                  high_water = high_water.max(peak)
                 }
               }
-              match step.status {
-                Done => break
-                Failed(error) => raise error
-                NeedInput => raise @jls.Truncated
-                NeedOutput | RowReady => ()
+            } else {
+              let mut y = 0
+              while y < height {
+                let rows = block_rows.min(height - y)
+                let row_samples = width * comp_count
+                for row in 0..<rows {
+                  for slot in 0..<component_offsets.length() {
+                    let src = component_offsets[slot] + (y + row) * width
+                    let dst = row * row_samples
+                    if ilv == 1 {
+                      for x in 0..<width {
+                        staging[dst + slot * width + x] = planar[src + x]
+                      }
+                    } else {
+                      for x in 0..<width {
+                        staging[dst + x * comp_count + slot] = planar[src + x]
+                      }
+                    }
+                  }
+                }
+                y += rows
+                let (bytes, peak) = encode_input(
+                  encoder, writer, staging, out_buf, y == height,
+                  count=rows * row_samples,
+                )
+                out_bytes += bytes
+                high_water = high_water.max(peak)
               }
             }
-            let conv_bytes = total * 8L
+            let planar_bytes = total * 4L
+            let staging_bytes = staging.length().to_int64() * 4L
+            let conv_bytes = planar_bytes + staging_bytes
             log_line(
-              "encoded width=\{width} height=\{height} bits=\{bits} maxval=\{encoder.preset().maxval} near=\{nears[0]} pt=\{transforms[0]} ilv=\{ilv} components=\{comp_count} scans=1 input_bytes=\{src.byte_count} output_bytes=\{out_bytes} core_payload_bytes=\{encoder.workspace_bytes()} host_conversion_buffer_bytes=\{conv_bytes} input_high_water=\{src.high_water} output_high_water=\{high_water}",
+              "encoded width=\{width} height=\{height} bits=\{bits} maxval=\{encoder.preset().maxval} near=\{nears[0]} pt=\{transforms[0]} ilv=\{ilv} components=\{comp_count} scans=1 input_bytes=\{src.byte_count} output_bytes=\{out_bytes} core_payload_bytes=\{encoder.workspace_bytes()} host_conversion_buffer_bytes=\{conv_bytes} host_planar_buffer_bytes=\{planar_bytes} host_reorder_staging_bytes=\{staging_bytes} input_high_water=\{src.high_water} output_high_water=\{high_water}",
             )
           })
         })

@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Singapore",
+  "verdict": "ACCEPTED_OPTIMIZATION",
+  "tested_source_sha": "2169b46a31373e773b0ef099218601c15f609243",
+  "baseline": {
+    "tested_source_sha": "6f12a5704a92a202bcf8236e80066c3439cf72c7",
+    "delivery_sha": "18c1ccf73425ebd754be6c3445289940374ba825",
+    "package": "0.7.0",
+    "nativeSha256": "8be4fbfd8f2f5989cb80487932892804ce654eee9ae211b001021b237b8def15"
+  },
+  "candidate": {
+    "nativeSha256": "84645a410511483b50dcd0240b24ea2f031f7b249d0b1923d7af9f12f0f65bf3",
+    "rejectedTrialSourceSha": "2fdf0444e7cc352c2d8345b9857757e05719df68"
+  },
+  "environment": {
+    "cpu": "AMD Ryzen 9 8945HX",
+    "logicalCpu": 32,
+    "hostBytes": 16341377024,
+    "moon": "0.1.20261119 (738607b)",
+    "moonc": "v0.10.22+124d61d05",
+    "nativeCompiler": "clang 14",
+    "node": "24.20.0",
+    "wslDistro": "Ubuntu 22.04",
+    "charlsWasm": "0.10.0 (7b95b8fcbb3c9bd9183d02820c736afb63fcd2c4)",
+    "charlsNative": "2.4.5 (imagecodecs 2026.11.11)",
+    "hostAvailableBytesApprox": 2035220480,
+    "note": "One heavy harness at a time. Windows available memory was below the preferred 4 GiB, with no WSL swap paging observed."
+  },
+  "artifacts": {
+    "sdk/generated/core.mjs": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+    "sdk/generated/core.wasm": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1",
+    "sdk/index.mjs": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98",
+    "sdk/worker.mjs": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9",
+    "sdk/worker-client.mjs": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568",
+    "scripts/bench_node.mjs": "522fc1d2d06c48c028bb1f6caa5931822df074080660288976f3768b08f93cb1",
+    "web/bench-worker.mjs": "66abfdee9c3f980638fcf9976b2d41ca38b3a2585145b30e4abb2b331052203e",
+    "web/bench-worker-page.mjs": "07aecb1de1c34402fe518774f59b3e033ed5d95fe0f33d00c6d202c9f05f7ed8"
+  },
+  "charlsWasmFiles": {
+    "package.json": "dbb0e9c0128954f9e5206887c058a4dd017828d05fb3edd1ac690f911919a059"
+  },
+  "completeApiAndNodeFixtures": {
+    "edges.raw": {
+      "bytes": 786432,
+      "sha256": "cd95e4b9414e28cf9bf94e0ef2735e96d21edec5784d3bb5eb1d555a0ce46b92"
+    },
+    "lily-channel-1-center.raw": {
+      "bytes": 524288,
+      "sha256": "21ff30ea79036021ff0e01fe5fd4a43a0c2ef8e2eb6bde21680cd1a1992e7ba4"
+    },
+    "lola-moon.raw": {
+      "bytes": 2073600,
+      "sha256": "d1f607e938a4a38ca06fe4b81be98ba9cda410f1598b1a1177bf096a163a6a1b"
+    },
+    "manifest.json": {
+      "bytes": 1032,
+      "sha256": "3b0b36edb1fb7fa5295e7fba80050c24b9fe0bc8eb171e6b6bcb1029c33736d4"
+    },
+    "noise.raw": {
+      "bytes": 786432,
+      "sha256": "fcf7ac36de89abefc557a361d18b62f71f94d8333356b60e2030bc1f83d0e2f5"
+    },
+    "resource-512x4096.jls": {
+      "bytes": 1249961,
+      "sha256": "3b13b43e944157a11a2fe3561011ee6780a207eb654e890ffa8b50d8b855ecab"
+    },
+    "resource-512x512.jls": {
+      "bytes": 156780,
+      "sha256": "43ba35a0396a9f2758e1be0946d17982c978933590dd1a7bbb741e9fcc794213"
+    },
+    "resource-512x64.jls": {
+      "bytes": 20078,
+      "sha256": "1d4e7c7c55781af1a9490b50a7ab543617f379efb6dcdfe4561651bf0870cb0d"
+    },
+    "smooth.raw": {
+      "bytes": 786432,
+      "sha256": "1bee903f88c8b33ed49219c9d7f05b4cf4f4a1457131e15351455518ca9605a7"
+    },
+    "texture.raw": {
+      "bytes": 786432,
+      "sha256": "042a282a84fac23fc757f1658855cc24f650854d10f75fa62e842cbe6011c3a7"
+    }
+  },
+  "nativeFirstOutput": {
+    "first-output-lily-ilv1-01.json": {
+      "baselineMedianMs": 14.353208500000001,
+      "candidateMedianMs": 15.554138,
+      "medianPairedChangeMs": 0.9103469999999998,
+      "allowedChangeMs": 5,
+      "status": "passed"
+    },
+    "first-output-lily-ilv2-01.json": {
+      "baselineMedianMs": 17.256294,
+      "candidateMedianMs": 16.4488495,
+      "medianPairedChangeMs": -0.11813849999999881,
+      "allowedChangeMs": 5,
+      "status": "passed"
+    },
+    "first-output-tall-ilv1-01.json": {
+      "baselineMedianMs": 310.204467,
+      "candidateMedianMs": 273.77368950000005,
+      "medianPairedChangeMs": -48.41404700000001,
+      "allowedChangeMs": 16,
+      "status": "passed"
+    },
+    "first-output-tall-ilv2-01.json": {
+      "baselineMedianMs": 298.9448105,
+      "candidateMedianMs": 272.755531,
+      "medianPairedChangeMs": -20.36821800000004,
+      "allowedChangeMs": 15,
+      "status": "passed"
+    }
+  },
+  "commands": {
+    "build": "CC=clang moon build cmd/moonjls --target native --release --deny-warn -j 2",
+    "completeApi": "node scripts/bench_node.mjs effect CORPUS 2 5",
+    "nodeResource": "node scripts/bench_node.mjs resource BACKEND encode|decode FILE 512 HEIGHT 4096 4096 [pause | --warmup 2 --repeats 5]",
+    "chrome": "node web/bench-worker.mjs --baseline . --fixtures WORKER_FIXTURES --output OUTPUT --warmup 2 --repeats 5 --chunks 4096 --backends js,wasm-gc --nears 0,3",
+    "supplementary": "node reports/round2-20261201/streaming-extra.mjs --repository . --output OUTPUT",
+    "nativeAB": "python reports/round2-20261201/round2-native-planar.py --repository . --deps PINNED_WHEELS --baseline BASELINE --candidate CANDIDATE --baseline-source BASE_SHA --candidate-source CANDIDATE_SHA --output OUTPUT --cases tall wide lily --warmup 2 --pairs 8 --chunk 8192",
+    "nativeCorrectness": "python reports/round2-20261201/verify-native-staging-v3.py BASELINE CANDIDATE --deps PINNED_WHEELS"
+  },
+  "caveat": "Raw trial values are retained. Paths in copied receipts are relative to the benchmark checkout. Size and RSS are distinct measurements. Streaming feature checks with fixed expectations and live reference are identified per item. No third-party incremental equivalent was timed.",
+  "packageCandidateVersion": "0.7.1",
+  "diagnostics": {
+    "correctnessEarlyAttempt": "Initial live CharLS run stopped on 2 components. Final receipt labels this reference limit.",
+    "workerEarlyAttempt": "The old profiler omitted the existing scanComplete acknowledgement. Failure receipt retained."
+  }
+}

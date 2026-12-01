@@ -1,0 +1,4708 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "startedUtc": "2026-12-01T04:47:56.896Z",
+  "sourceRevision": "2169b46a31373e773b0ef099218601c15f609243",
+  "artifactHashes": {
+    "sdk/index.mjs": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98",
+    "sdk/generated/core.mjs": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+    "sdk/generated/core.wasm": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1",
+    "scripts/m5-cross-feature-references.json": "50c598c7a9d7418eae33cd985da4655e0fd0810c6f3083fb1a248042c2bbfb26",
+    "scripts/verify_extended_dimensions.mjs": "3606cdc95b95ed8ad2ead7c25f13ab0322c58d0d4f321e2df5aaac3ca90d2b94",
+    "scripts/oracle.mjs": "464d93ad2352f8d45c41059bfaf1901e27834a32ed6e383e04ba91d33a0f5501"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "./.evidence\\round2\\streaming-extra.mjs",
+    "--output",
+    ".evidence/round2/streaming-extra-01.json"
+  ],
+  "harnessSha256": "99cbc8d820c5b0459b72f9fd390f3c943fb2a1ebe6626a1806e1d8be5aaa9d32",
+  "environment": {
+    "node": "v24.20.0",
+    "v8": "13.6.233.17-node.53",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "AMD Ryzen 9 8945HX with Radeon Graphics        ",
+    "logicalCpuCount": 32,
+    "totalMemoryBytes": 16341377024,
+    "availableMemoryBytesAtStart": 1561899008
+  },
+  "protocol": {
+    "warmup": 2,
+    "repeats": 5,
+    "batch": 24,
+    "chunks": [
+      7,
+      4096
+    ],
+    "backends": [
+      "js",
+      "wasm-gc"
+    ],
+    "timing": "Direct stream decode from preloaded input to checked row callbacks and strict EOF. C.4 load once outside wall timing; fixture creation, asset load and suffix check outside timing. No full-image host assembly.",
+    "counters": "Buffer payload metrics from SDK; whole-process RSS is outside the per-case statistics.",
+    "caveat": "Tiny cases measure stream setup and feature paths; throughput is not representative of a workload.",
+    "independentFixtureSource": "Independently derived fixed words from T.87 A.7.2, B.4, C.2.2, C.2.4.1.4, C.2.5–6 and D; T.81 B.1.1.2 and B.2.5. One literal run bit of 1 reconstructs a zero-valued sample on a one-column line. Restart intervals reset the coding state between complete MCUs. Exact last declared MCU has no following RST. The final scan of the sampled vector emits four run bits before zero padding. Table output is the first 3-byte entry repeated twice. The reference is a direct capability probe, never a reference claim for rejected combinations."
+  },
+  "load": {
+    "js": {
+      "loadMs": 6.395600000000002
+    },
+    "wasm-gc": {
+      "loadMs": 2.65420000000006
+    }
+  },
+  "records": [
+    {
+      "backend": "js",
+      "id": "restart_fill_known_height_control",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 40,
+      "inputSha256": "3b18b32fcd582d2b20bf55669b34b2403b84dece1621085441132e82bfb1fb38",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "archived_decoded",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 6.706299999999999,
+          "wallPerImageMs": 0.2794291666666666,
+          "firstRowMs": {
+            "min": 0.08899999999999864,
+            "median": 0.14005000000000223,
+            "max": 0.39039999999999964
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 4.274600000000021,
+          "wallPerImageMs": 0.1781083333333342,
+          "firstRowMs": {
+            "min": 0.06049999999999045,
+            "median": 0.08409999999997808,
+            "max": 0.6372000000000071
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 3.369200000000035,
+          "wallPerImageMs": 0.14038333333333478,
+          "firstRowMs": {
+            "min": 0.052900000000022374,
+            "median": 0.06860000000000355,
+            "max": 0.14690000000001646
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.711500000000001,
+          "wallPerImageMs": 0.1129791666666667,
+          "firstRowMs": {
+            "min": 0.043299999999987904,
+            "median": 0.052449999999993224,
+            "max": 0.24059999999997217
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.3917000000000144,
+          "wallPerImageMs": 0.09965416666666727,
+          "firstRowMs": {
+            "min": 0.04110000000002856,
+            "median": 0.045250000000038426,
+            "max": 0.11480000000000246
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.426200000000051,
+          "wallPerImageMs": 0.1010916666666688,
+          "firstRowMs": {
+            "min": 0.03819999999996071,
+            "median": 0.04904999999999404,
+            "max": 0.10560000000003811
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.9201999999999657,
+          "wallPerImageMs": 0.0800083333333319,
+          "firstRowMs": {
+            "min": 0.03520000000003165,
+            "median": 0.03870000000000573,
+            "max": 0.2144999999999868
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.0800083333333319,
+        "median": 0.1010916666666688,
+        "max": 0.14038333333333478
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.03870000000000573,
+        "median": 0.04904999999999404,
+        "max": 0.06860000000000355
+      }
+    },
+    {
+      "backend": "js",
+      "id": "restart_fill_known_height_control",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 40,
+      "inputSha256": "3b18b32fcd582d2b20bf55669b34b2403b84dece1621085441132e82bfb1fb38",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "archived_decoded",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 2.936900000000037,
+          "wallPerImageMs": 0.12237083333333487,
+          "firstRowMs": {
+            "min": 0.03700000000003456,
+            "median": 0.05269999999998731,
+            "max": 0.20479999999997744
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.51339999999999,
+          "wallPerImageMs": 0.06305833333333292,
+          "firstRowMs": {
+            "min": 0.032399999999995543,
+            "median": 0.03544999999999732,
+            "max": 0.06099999999997863
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.5050000000000523,
+          "wallPerImageMs": 0.06270833333333552,
+          "firstRowMs": {
+            "min": 0.032399999999995543,
+            "median": 0.03375000000002615,
+            "max": 0.1811999999999898
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.5563000000000216,
+          "wallPerImageMs": 0.1065125000000009,
+          "firstRowMs": {
+            "min": 0.03440000000000509,
+            "median": 0.045350000000013324,
+            "max": 0.45069999999998345
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.5036000000000058,
+          "wallPerImageMs": 0.06265000000000025,
+          "firstRowMs": {
+            "min": 0.032500000000027285,
+            "median": 0.03485000000000582,
+            "max": 0.05770000000001119
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.6182000000000016,
+          "wallPerImageMs": 0.06742500000000007,
+          "firstRowMs": {
+            "min": 0.03170000000000073,
+            "median": 0.034000000000020236,
+            "max": 0.20259999999996126
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.2858999999999696,
+          "wallPerImageMs": 0.0535791666666654,
+          "firstRowMs": {
+            "min": 0.03120000000001255,
+            "median": 0.03200000000001069,
+            "max": 0.055599999999969896
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.0535791666666654,
+        "median": 0.06270833333333552,
+        "max": 0.1065125000000009
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.03200000000001069,
+        "median": 0.034000000000020236,
+        "max": 0.045350000000013324
+      }
+    },
+    {
+      "backend": "js",
+      "id": "restart_fill_h16_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 47,
+      "inputSha256": "80e81caf437fffd8cc0aad6ee0abee6321188627db876d4fb28f1d53b1d21755",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 2.5949000000000524,
+          "wallPerImageMs": 0.10812083333333551,
+          "firstRowMs": {
+            "min": 0.05110000000001946,
+            "median": 0.07110000000000127,
+            "max": 0.11639999999999873
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.372599999999977,
+          "wallPerImageMs": 0.09885833333333238,
+          "firstRowMs": {
+            "min": 0.048900000000003274,
+            "median": 0.05449999999999022,
+            "max": 0.28710000000000946
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 2.8146999999999593,
+          "wallPerImageMs": 0.11727916666666498,
+          "firstRowMs": {
+            "min": 0.04939999999999145,
+            "median": 0.06234999999998081,
+            "max": 0.28860000000003083
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.442199999999957,
+          "wallPerImageMs": 0.10175833333333155,
+          "firstRowMs": {
+            "min": 0.04680000000001883,
+            "median": 0.05340000000001055,
+            "max": 0.22069999999996526
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.2303999999999746,
+          "wallPerImageMs": 0.09293333333333227,
+          "firstRowMs": {
+            "min": 0.03989999999998872,
+            "median": 0.05299999999999727,
+            "max": 0.08089999999998554
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.782199999999989,
+          "wallPerImageMs": 0.07425833333333287,
+          "firstRowMs": {
+            "min": 0.03879999999998063,
+            "median": 0.041400000000010095,
+            "max": 0.20530000000002246
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.2889000000000124,
+          "wallPerImageMs": 0.09537083333333385,
+          "firstRowMs": {
+            "min": 0.0362999999999829,
+            "median": 0.04550000000000409,
+            "max": 0.21000000000003638
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.07425833333333287,
+        "median": 0.09537083333333385,
+        "max": 0.11727916666666498
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.041400000000010095,
+        "median": 0.05299999999999727,
+        "max": 0.06234999999998081
+      }
+    },
+    {
+      "backend": "js",
+      "id": "restart_fill_h16_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 47,
+      "inputSha256": "80e81caf437fffd8cc0aad6ee0abee6321188627db876d4fb28f1d53b1d21755",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 2.437000000000012,
+          "wallPerImageMs": 0.10154166666666715,
+          "firstRowMs": {
+            "min": 0.026499999999998636,
+            "median": 0.03544999999999732,
+            "max": 0.47050000000001546
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.4560000000000173,
+          "wallPerImageMs": 0.06066666666666739,
+          "firstRowMs": {
+            "min": 0.0252999999999588,
+            "median": 0.030149999999991905,
+            "max": 0.17900000000003047
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.7998999999999796,
+          "wallPerImageMs": 0.07499583333333248,
+          "firstRowMs": {
+            "min": 0.023099999999999454,
+            "median": 0.030900000000002592,
+            "max": 0.17270000000002028
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.4519999999999982,
+          "wallPerImageMs": 0.06049999999999992,
+          "firstRowMs": {
+            "min": 0.023099999999999454,
+            "median": 0.02549999999999386,
+            "max": 0.20460000000002765
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0889999999999986,
+          "wallPerImageMs": 0.04537499999999994,
+          "firstRowMs": {
+            "min": 0.02339999999998099,
+            "median": 0.024399999999985766,
+            "max": 0.06639999999998736
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.2311000000000263,
+          "wallPerImageMs": 0.05129583333333443,
+          "firstRowMs": {
+            "min": 0.02359999999998763,
+            "median": 0.024649999999979855,
+            "max": 0.06519999999994752
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1313000000000102,
+          "wallPerImageMs": 0.04713750000000042,
+          "firstRowMs": {
+            "min": 0.02359999999998763,
+            "median": 0.024900000000002365,
+            "max": 0.05269999999995889
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.04537499999999994,
+        "median": 0.05129583333333443,
+        "max": 0.07499583333333248
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.024399999999985766,
+        "median": 0.024900000000002365,
+        "max": 0.030900000000002592
+      }
+    },
+    {
+      "backend": "js",
+      "id": "restart_fill_late_lse4",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 51,
+      "inputSha256": "e117372b233ae2362d23bee40b27fc233e0c83c480c484fde29e4ed2b4fd6946",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.3863000000000056,
+          "wallPerImageMs": 0.05776250000000024,
+          "firstRowMs": {
+            "min": 0.03000000000002956,
+            "median": 0.032399999999995543,
+            "max": 0.05009999999998627
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.6912000000000376,
+          "wallPerImageMs": 0.07046666666666823,
+          "firstRowMs": {
+            "min": 0.02949999999998454,
+            "median": 0.03120000000001255,
+            "max": 0.08159999999998035
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.556600000000003,
+          "wallPerImageMs": 0.06485833333333346,
+          "firstRowMs": {
+            "min": 0.028099999999994907,
+            "median": 0.03145000000000664,
+            "max": 0.19200000000000728
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.7198999999999955,
+          "wallPerImageMs": 0.07166249999999981,
+          "firstRowMs": {
+            "min": 0.028900000000021464,
+            "median": 0.03260000000000218,
+            "max": 0.1856999999999971
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.349300000000028,
+          "wallPerImageMs": 0.0562208333333345,
+          "firstRowMs": {
+            "min": 0.028399999999976444,
+            "median": 0.02980000000002292,
+            "max": 0.05729999999999791
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.477899999999977,
+          "wallPerImageMs": 0.061579166666665706,
+          "firstRowMs": {
+            "min": 0.028500000000008185,
+            "median": 0.02940000000000964,
+            "max": 0.2300999999999931
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.6494000000000142,
+          "wallPerImageMs": 0.06872500000000059,
+          "firstRowMs": {
+            "min": 0.028200000000026648,
+            "median": 0.030750000000011823,
+            "max": 0.23399999999998045
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.0562208333333345,
+        "median": 0.06485833333333346,
+        "max": 0.07166249999999981
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.02940000000000964,
+        "median": 0.030750000000011823,
+        "max": 0.03260000000000218
+      }
+    },
+    {
+      "backend": "js",
+      "id": "restart_fill_late_lse4",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 51,
+      "inputSha256": "e117372b233ae2362d23bee40b27fc233e0c83c480c484fde29e4ed2b4fd6946",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.5871000000000208,
+          "wallPerImageMs": 0.06612916666666753,
+          "firstRowMs": {
+            "min": 0.023199999999974352,
+            "median": 0.025249999999999773,
+            "max": 0.3926999999999907
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.2024000000000115,
+          "wallPerImageMs": 0.05010000000000048,
+          "firstRowMs": {
+            "min": 0.02179999999998472,
+            "median": 0.02394999999998504,
+            "max": 0.07480000000003884
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.2148000000000252,
+          "wallPerImageMs": 0.05061666666666772,
+          "firstRowMs": {
+            "min": 0.021100000000046748,
+            "median": 0.022600000000011278,
+            "max": 0.16559999999998354
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.4019999999999868,
+          "wallPerImageMs": 0.05841666666666612,
+          "firstRowMs": {
+            "min": 0.021099999999989905,
+            "median": 0.024850000000014916,
+            "max": 0.06639999999998736
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.283900000000017,
+          "wallPerImageMs": 0.05349583333333404,
+          "firstRowMs": {
+            "min": 0.02179999999998472,
+            "median": 0.023099999999999454,
+            "max": 0.04879999999997153
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.358000000000004,
+          "wallPerImageMs": 0.056583333333333506,
+          "firstRowMs": {
+            "min": 0.020499999999969987,
+            "median": 0.0221000000000231,
+            "max": 0.19900000000001228
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.6774000000000342,
+          "wallPerImageMs": 0.06989166666666809,
+          "firstRowMs": {
+            "min": 0.021000000000015007,
+            "median": 0.03509999999999991,
+            "max": 0.2810999999999808
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.05061666666666772,
+        "median": 0.056583333333333506,
+        "max": 0.06989166666666809
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.0221000000000231,
+        "median": 0.023099999999999454,
+        "max": 0.03509999999999991
+      }
+    },
+    {
+      "backend": "js",
+      "id": "first_subsampled_component_restart_h24_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 68,
+      "inputSha256": "79f0cef43a5d41e12f13158caa5f544a81355977e6af7bbbd5ab55212f68569b",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 4,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 3.879199999999969,
+          "wallPerImageMs": 0.16163333333333205,
+          "firstRowMs": {
+            "min": 0.0433999999999628,
+            "median": 0.05154999999999177,
+            "max": 0.18880000000001473
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 4.169499999999971,
+          "wallPerImageMs": 0.17372916666666546,
+          "firstRowMs": {
+            "min": 0.03809999999998581,
+            "median": 0.04795000000001437,
+            "max": 0.10099999999999909
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 3.5844000000000165,
+          "wallPerImageMs": 0.14935000000000068,
+          "firstRowMs": {
+            "min": 0.03770000000002938,
+            "median": 0.04604999999997972,
+            "max": 0.07219999999995252
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 3.302599999999984,
+          "wallPerImageMs": 0.13760833333333267,
+          "firstRowMs": {
+            "min": 0.036000000000001364,
+            "median": 0.04095000000000937,
+            "max": 0.2261999999999489
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 3.20739999999995,
+          "wallPerImageMs": 0.13364166666666458,
+          "firstRowMs": {
+            "min": 0.030700000000024374,
+            "median": 0.037850000000020145,
+            "max": 0.0624000000000251
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.780300000000011,
+          "wallPerImageMs": 0.1158458333333338,
+          "firstRowMs": {
+            "min": 0.030399999999985994,
+            "median": 0.03159999999999741,
+            "max": 0.09030000000001337
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.7053999999999974,
+          "wallPerImageMs": 0.1127249999999999,
+          "firstRowMs": {
+            "min": 0.029899999999997817,
+            "median": 0.032250000000004775,
+            "max": 0.061800000000005184
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.1127249999999999,
+        "median": 0.13364166666666458,
+        "max": 0.14935000000000068
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.03159999999999741,
+        "median": 0.037850000000020145,
+        "max": 0.04604999999997972
+      }
+    },
+    {
+      "backend": "js",
+      "id": "first_subsampled_component_restart_h24_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 68,
+      "inputSha256": "79f0cef43a5d41e12f13158caa5f544a81355977e6af7bbbd5ab55212f68569b",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 4,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 3.475999999999999,
+          "wallPerImageMs": 0.1448333333333333,
+          "firstRowMs": {
+            "min": 0.02740000000000009,
+            "median": 0.04064999999999941,
+            "max": 0.199799999999982
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 3.5785999999999945,
+          "wallPerImageMs": 0.1491083333333331,
+          "firstRowMs": {
+            "min": 0.03449999999997999,
+            "median": 0.041449999999997544,
+            "max": 0.08199999999999363
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 3.475400000000036,
+          "wallPerImageMs": 0.14480833333333484,
+          "firstRowMs": {
+            "min": 0.03190000000000737,
+            "median": 0.03864999999998986,
+            "max": 0.08440000000001646
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.6791999999999803,
+          "wallPerImageMs": 0.11163333333333252,
+          "firstRowMs": {
+            "min": 0.025100000000009004,
+            "median": 0.028900000000021464,
+            "max": 0.34010000000000673
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 3.080600000000004,
+          "wallPerImageMs": 0.1283583333333335,
+          "firstRowMs": {
+            "min": 0.02410000000003265,
+            "median": 0.029200000000003,
+            "max": 0.22460000000000946
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.421600000000012,
+          "wallPerImageMs": 0.1009000000000005,
+          "firstRowMs": {
+            "min": 0.023700000000019372,
+            "median": 0.028950000000008913,
+            "max": 0.06719999999995707
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.4314999999999714,
+          "wallPerImageMs": 0.1013124999999988,
+          "firstRowMs": {
+            "min": 0.023000000000024556,
+            "median": 0.030250000000023647,
+            "max": 0.07019999999999982
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.1009000000000005,
+        "median": 0.11163333333333252,
+        "max": 0.14480833333333484
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.028900000000021464,
+        "median": 0.029200000000003,
+        "max": 0.03864999999998986
+      }
+    },
+    {
+      "backend": "js",
+      "id": "external_opaque_ri1_h32_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 49,
+      "inputSha256": "d63ebde3f9d6d4576ca8fd697a518d40bece3cfcf2520384215d1ca739259eaa",
+      "tableContextSha256": "a68f8292d333296324a8cb6ff6ec41a61848addb79f49fc9a4ab6ca8cb356e1d",
+      "tableContextLoadMs": 1.8406999999999698,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 3.882000000000005,
+          "wallPerImageMs": 0.1617500000000002,
+          "firstRowMs": {
+            "min": 0.060300000000040654,
+            "median": 0.08859999999998536,
+            "max": 0.3324999999999818
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.619100000000003,
+          "wallPerImageMs": 0.10912916666666679,
+          "firstRowMs": {
+            "min": 0.05330000000003565,
+            "median": 0.06094999999999118,
+            "max": 0.1138000000000261
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 2.295500000000004,
+          "wallPerImageMs": 0.0956458333333335,
+          "firstRowMs": {
+            "min": 0.04400000000003956,
+            "median": 0.06229999999999336,
+            "max": 0.126199999999983
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.1041000000000167,
+          "wallPerImageMs": 0.08767083333333403,
+          "firstRowMs": {
+            "min": 0.04240000000004329,
+            "median": 0.04559999999997899,
+            "max": 0.23689999999999145
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.0908999999999764,
+          "wallPerImageMs": 0.08712083333333236,
+          "firstRowMs": {
+            "min": 0.04090000000002192,
+            "median": 0.04595000000000482,
+            "max": 0.10040000000003602
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.1581999999999653,
+          "wallPerImageMs": 0.08992499999999855,
+          "firstRowMs": {
+            "min": 0.04009999999999536,
+            "median": 0.04245000000000232,
+            "max": 0.13339999999999463
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.8365999999999758,
+          "wallPerImageMs": 0.076524999999999,
+          "firstRowMs": {
+            "min": 0.03560000000004493,
+            "median": 0.03849999999999909,
+            "max": 0.15299999999996317
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.076524999999999,
+        "median": 0.08767083333333403,
+        "max": 0.0956458333333335
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.03849999999999909,
+        "median": 0.04559999999997899,
+        "max": 0.06229999999999336
+      }
+    },
+    {
+      "backend": "js",
+      "id": "external_opaque_ri1_h32_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 49,
+      "inputSha256": "d63ebde3f9d6d4576ca8fd697a518d40bece3cfcf2520384215d1ca739259eaa",
+      "tableContextSha256": "a68f8292d333296324a8cb6ff6ec41a61848addb79f49fc9a4ab6ca8cb356e1d",
+      "tableContextLoadMs": 0.19690000000002783,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.3211000000000581,
+          "wallPerImageMs": 0.05504583333333576,
+          "firstRowMs": {
+            "min": 0.025300000000015643,
+            "median": 0.029949999999985266,
+            "max": 0.0665000000000191
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.4267999999999574,
+          "wallPerImageMs": 0.059449999999998226,
+          "firstRowMs": {
+            "min": 0.024999999999977263,
+            "median": 0.02780000000001337,
+            "max": 0.17780000000004748
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.2431000000000267,
+          "wallPerImageMs": 0.05179583333333445,
+          "firstRowMs": {
+            "min": 0.025700000000028922,
+            "median": 0.027999999999963165,
+            "max": 0.05169999999998254
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.2270999999999503,
+          "wallPerImageMs": 0.051129166666664595,
+          "firstRowMs": {
+            "min": 0.02549999999996544,
+            "median": 0.027150000000062846,
+            "max": 0.056199999999989814
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.5534999999999854,
+          "wallPerImageMs": 0.06472916666666606,
+          "firstRowMs": {
+            "min": 0.02539999999999054,
+            "median": 0.02755000000001928,
+            "max": 0.2700999999999567
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.2176000000000613,
+          "wallPerImageMs": 0.050733333333335885,
+          "firstRowMs": {
+            "min": 0.02539999999999054,
+            "median": 0.02674999999993588,
+            "max": 0.05340000000001055
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1937000000000353,
+          "wallPerImageMs": 0.04973750000000147,
+          "firstRowMs": {
+            "min": 0.02539999999999054,
+            "median": 0.02729999999996835,
+            "max": 0.0505999999999176
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.04973750000000147,
+        "median": 0.051129166666664595,
+        "max": 0.06472916666666606
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.02674999999993588,
+        "median": 0.02729999999996835,
+        "max": 0.027999999999963165
+      }
+    },
+    {
+      "backend": "js",
+      "id": "extended_width_65536",
+      "origin": "scripts/verify_extended_dimensions.mjs, frozen geometry-and-markers receipt",
+      "chunk": 7,
+      "inputBytes": 12378,
+      "inputSha256": "6e0485d0b9cb83db062ad259e6a7385268a3f393c1632e744a5013c7345d76f3",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "decoded_live",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "reconstructedSamples": 65536
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 65536,
+      "decodedHeight": 1,
+      "warmups": [
+        {
+          "images": 1,
+          "batchWallMs": 10.289700000000039,
+          "wallPerImageMs": 10.289700000000039,
+          "firstRowMs": {
+            "min": 10.061400000000049,
+            "median": 10.061400000000049,
+            "max": 10.061400000000049
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 9.670100000000048,
+          "wallPerImageMs": 9.670100000000048,
+          "firstRowMs": {
+            "min": 9.24739999999997,
+            "median": 9.24739999999997,
+            "max": 9.24739999999997
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 1,
+          "batchWallMs": 8.817499999999995,
+          "wallPerImageMs": 8.817499999999995,
+          "firstRowMs": {
+            "min": 8.297400000000039,
+            "median": 8.297400000000039,
+            "max": 8.297400000000039
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 6.194999999999936,
+          "wallPerImageMs": 6.194999999999936,
+          "firstRowMs": {
+            "min": 6.048999999999978,
+            "median": 6.048999999999978,
+            "max": 6.048999999999978
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 6.286100000000033,
+          "wallPerImageMs": 6.286100000000033,
+          "firstRowMs": {
+            "min": 6.1194000000000415,
+            "median": 6.1194000000000415,
+            "max": 6.1194000000000415
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 5.668299999999931,
+          "wallPerImageMs": 5.668299999999931,
+          "firstRowMs": {
+            "min": 5.510199999999941,
+            "median": 5.510199999999941,
+            "max": 5.510199999999941
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 5.6136000000000195,
+          "wallPerImageMs": 5.6136000000000195,
+          "firstRowMs": {
+            "min": 5.474599999999896,
+            "median": 5.474599999999896,
+            "max": 5.474599999999896
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 5.6136000000000195,
+        "median": 6.194999999999936,
+        "max": 8.817499999999995
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 5.474599999999896,
+        "median": 6.048999999999978,
+        "max": 8.297400000000039
+      }
+    },
+    {
+      "backend": "js",
+      "id": "extended_width_65536",
+      "origin": "scripts/verify_extended_dimensions.mjs, frozen geometry-and-markers receipt",
+      "chunk": 4096,
+      "inputBytes": 12378,
+      "inputSha256": "6e0485d0b9cb83db062ad259e6a7385268a3f393c1632e744a5013c7345d76f3",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "decoded_live",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "reconstructedSamples": 65536
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 65536,
+      "decodedHeight": 1,
+      "warmups": [
+        {
+          "images": 1,
+          "batchWallMs": 12.342399999999998,
+          "wallPerImageMs": 12.342399999999998,
+          "firstRowMs": {
+            "min": 12.204600000000028,
+            "median": 12.204600000000028,
+            "max": 12.204600000000028
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 4.081000000000017,
+          "wallPerImageMs": 4.081000000000017,
+          "firstRowMs": {
+            "min": 3.9517999999999347,
+            "median": 3.9517999999999347,
+            "max": 3.9517999999999347
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 1,
+          "batchWallMs": 4.964799999999968,
+          "wallPerImageMs": 4.964799999999968,
+          "firstRowMs": {
+            "min": 4.797500000000014,
+            "median": 4.797500000000014,
+            "max": 4.797500000000014
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 3.8460999999999785,
+          "wallPerImageMs": 3.8460999999999785,
+          "firstRowMs": {
+            "min": 3.7142000000000053,
+            "median": 3.7142000000000053,
+            "max": 3.7142000000000053
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 4.086599999999976,
+          "wallPerImageMs": 4.086599999999976,
+          "firstRowMs": {
+            "min": 3.9448999999999614,
+            "median": 3.9448999999999614,
+            "max": 3.9448999999999614
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 3.969099999999912,
+          "wallPerImageMs": 3.969099999999912,
+          "firstRowMs": {
+            "min": 3.8355999999999995,
+            "median": 3.8355999999999995,
+            "max": 3.8355999999999995
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 4.166699999999992,
+          "wallPerImageMs": 4.166699999999992,
+          "firstRowMs": {
+            "min": 4.030999999999949,
+            "median": 4.030999999999949,
+            "max": 4.030999999999949
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 3.8460999999999785,
+        "median": 4.086599999999976,
+        "max": 4.964799999999968
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 3.7142000000000053,
+        "median": 3.9448999999999614,
+        "max": 4.797500000000014
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "restart_fill_known_height_control",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 40,
+      "inputSha256": "3b18b32fcd582d2b20bf55669b34b2403b84dece1621085441132e82bfb1fb38",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "archived_decoded",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.7697000000000571,
+          "wallPerImageMs": 0.07373750000000238,
+          "firstRowMs": {
+            "min": 0.02790000000004511,
+            "median": 0.02940000000000964,
+            "max": 0.052800000000047476
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.9583999999999833,
+          "wallPerImageMs": 0.0815999999999993,
+          "firstRowMs": {
+            "min": 0.026399999999966894,
+            "median": 0.030049999999960164,
+            "max": 0.19849999999996726
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.7182999999999993,
+          "wallPerImageMs": 0.0715958333333333,
+          "firstRowMs": {
+            "min": 0.025700000000028922,
+            "median": 0.028500000000008185,
+            "max": 0.1433999999999287
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.3555000000000064,
+          "wallPerImageMs": 0.056479166666666934,
+          "firstRowMs": {
+            "min": 0.023800000000051114,
+            "median": 0.02584999999999127,
+            "max": 0.042699999999967986
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.7039000000000897,
+          "wallPerImageMs": 0.07099583333333707,
+          "firstRowMs": {
+            "min": 0.02369999999996253,
+            "median": 0.02559999999999718,
+            "max": 0.34580000000005384
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.3031000000000859,
+          "wallPerImageMs": 0.05429583333333691,
+          "firstRowMs": {
+            "min": 0.022399999999947795,
+            "median": 0.0233499999999367,
+            "max": 0.045900000000074215
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.5639999999999645,
+          "wallPerImageMs": 0.0651666666666652,
+          "firstRowMs": {
+            "min": 0.021700000000009823,
+            "median": 0.023050000000012005,
+            "max": 0.19860000000005584
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 7
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.05429583333333691,
+        "median": 0.0651666666666652,
+        "max": 0.0715958333333333
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.023050000000012005,
+        "median": 0.02559999999999718,
+        "max": 0.028500000000008185
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "restart_fill_known_height_control",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 40,
+      "inputSha256": "3b18b32fcd582d2b20bf55669b34b2403b84dece1621085441132e82bfb1fb38",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "archived_decoded",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 0.9626999999999271,
+          "wallPerImageMs": 0.04011249999999696,
+          "firstRowMs": {
+            "min": 0.017399999999952342,
+            "median": 0.01779999999996562,
+            "max": 0.0341000000000804
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1938000000000102,
+          "wallPerImageMs": 0.04974166666666709,
+          "firstRowMs": {
+            "min": 0.01740000000006603,
+            "median": 0.019499999999993634,
+            "max": 0.035499999999956344
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.0880000000000791,
+          "wallPerImageMs": 0.04533333333333663,
+          "firstRowMs": {
+            "min": 0.0181999999999789,
+            "median": 0.025650000000041473,
+            "max": 0.03950000000008913
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0971999999999298,
+          "wallPerImageMs": 0.04571666666666374,
+          "firstRowMs": {
+            "min": 0.018899999999916872,
+            "median": 0.02569999999997208,
+            "max": 0.04589999999996053
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.129099999999994,
+          "wallPerImageMs": 0.047045833333333086,
+          "firstRowMs": {
+            "min": 0.018699999999967076,
+            "median": 0.02615000000002965,
+            "max": 0.055799999999976535
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1280000000000427,
+          "wallPerImageMs": 0.04700000000000178,
+          "firstRowMs": {
+            "min": 0.018799999999941974,
+            "median": 0.02580000000000382,
+            "max": 0.03390000000001692
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1399000000000115,
+          "wallPerImageMs": 0.04749583333333381,
+          "firstRowMs": {
+            "min": 0.018400000000042382,
+            "median": 0.026850000000024465,
+            "max": 0.03520000000003165
+          },
+          "telemetry": {
+            "inputConsumed": 40,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 6835,
+            "bridgeBufferPeakBytes": 4136,
+            "inputPeakBytes": 40,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 32,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.04533333333333663,
+        "median": 0.04700000000000178,
+        "max": 0.04749583333333381
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.025650000000041473,
+        "median": 0.02580000000000382,
+        "max": 0.026850000000024465
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "restart_fill_h16_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 47,
+      "inputSha256": "80e81caf437fffd8cc0aad6ee0abee6321188627db876d4fb28f1d53b1d21755",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.1275000000000546,
+          "wallPerImageMs": 0.04697916666666894,
+          "firstRowMs": {
+            "min": 0.02400000000000091,
+            "median": 0.02544999999997799,
+            "max": 0.04900000000009186
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0127999999999702,
+          "wallPerImageMs": 0.04219999999999876,
+          "firstRowMs": {
+            "min": 0.0221000000000231,
+            "median": 0.022899999999992815,
+            "max": 0.03120000000001255
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.096900000000005,
+          "wallPerImageMs": 0.04570416666666688,
+          "firstRowMs": {
+            "min": 0.0221000000000231,
+            "median": 0.023500000000012733,
+            "max": 0.04460000000005948
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.018000000000029,
+          "wallPerImageMs": 0.04241666666666788,
+          "firstRowMs": {
+            "min": 0.023099999999999454,
+            "median": 0.02359999999998763,
+            "max": 0.030799999999999272
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0902000000000953,
+          "wallPerImageMs": 0.04542500000000397,
+          "firstRowMs": {
+            "min": 0.023799999999937427,
+            "median": 0.024400000000014188,
+            "max": 0.04480000000000928
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0287000000000717,
+          "wallPerImageMs": 0.04286250000000299,
+          "firstRowMs": {
+            "min": 0.023400000000037835,
+            "median": 0.024149999999963256,
+            "max": 0.025899999999978718
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.083400000000097,
+          "wallPerImageMs": 0.04514166666667071,
+          "firstRowMs": {
+            "min": 0.02390000000002601,
+            "median": 0.024399999999957345,
+            "max": 0.04210000000000491
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 8
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.04241666666666788,
+        "median": 0.04514166666667071,
+        "max": 0.04570416666666688
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.023500000000012733,
+        "median": 0.024149999999963256,
+        "max": 0.024400000000014188
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "restart_fill_h16_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 47,
+      "inputSha256": "80e81caf437fffd8cc0aad6ee0abee6321188627db876d4fb28f1d53b1d21755",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.1672999999999547,
+          "wallPerImageMs": 0.04863749999999811,
+          "firstRowMs": {
+            "min": 0.019700000000057116,
+            "median": 0.021349999999983993,
+            "max": 0.048499999999989996
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1723000000000638,
+          "wallPerImageMs": 0.048845833333335996,
+          "firstRowMs": {
+            "min": 0.018699999999967076,
+            "median": 0.02719999999999345,
+            "max": 0.03660000000002128
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.1316000000000486,
+          "wallPerImageMs": 0.047150000000002024,
+          "firstRowMs": {
+            "min": 0.018699999999967076,
+            "median": 0.028450000000020736,
+            "max": 0.04679999999996198
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1326999999999998,
+          "wallPerImageMs": 0.047195833333333326,
+          "firstRowMs": {
+            "min": 0.018899999999916872,
+            "median": 0.029850000000010368,
+            "max": 0.03669999999999618
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1730000000000018,
+          "wallPerImageMs": 0.04887500000000008,
+          "firstRowMs": {
+            "min": 0.019499999999993634,
+            "median": 0.02704999999997426,
+            "max": 0.04729999999995016
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.2092999999999847,
+          "wallPerImageMs": 0.05038749999999936,
+          "firstRowMs": {
+            "min": 0.01969999999994343,
+            "median": 0.025100000000009004,
+            "max": 0.04719999999997526
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.2258000000000493,
+          "wallPerImageMs": 0.051075000000002056,
+          "firstRowMs": {
+            "min": 0.01999999999998181,
+            "median": 0.026099999999985357,
+            "max": 0.037900000000036016
+          },
+          "telemetry": {
+            "inputConsumed": 47,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10943,
+            "bridgeBufferPeakBytes": 4143,
+            "inputPeakBytes": 47,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 43,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.047150000000002024,
+        "median": 0.04887500000000008,
+        "max": 0.051075000000002056
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.025100000000009004,
+        "median": 0.02704999999997426,
+        "max": 0.029850000000010368
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "restart_fill_late_lse4",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 51,
+      "inputSha256": "e117372b233ae2362d23bee40b27fc233e0c83c480c484fde29e4ed2b4fd6946",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.0103000000000293,
+          "wallPerImageMs": 0.042095833333334554,
+          "firstRowMs": {
+            "min": 0.02119999999990796,
+            "median": 0.02174999999999727,
+            "max": 0.0342000000000553
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.9758999999999105,
+          "wallPerImageMs": 0.04066249999999627,
+          "firstRowMs": {
+            "min": 0.02070000000003347,
+            "median": 0.021500000000060027,
+            "max": 0.031100000000037653
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 0.9809999999999945,
+          "wallPerImageMs": 0.04087499999999977,
+          "firstRowMs": {
+            "min": 0.020999999999958163,
+            "median": 0.021650000000022374,
+            "max": 0.033999999999991815
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0669000000000324,
+          "wallPerImageMs": 0.044454166666668016,
+          "firstRowMs": {
+            "min": 0.021399999999971442,
+            "median": 0.022299999999972897,
+            "max": 0.02830000000005839
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0158999999999878,
+          "wallPerImageMs": 0.04232916666666616,
+          "firstRowMs": {
+            "min": 0.022299999999972897,
+            "median": 0.022849999999948523,
+            "max": 0.02369999999996253
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0641000000000531,
+          "wallPerImageMs": 0.044337500000002215,
+          "firstRowMs": {
+            "min": 0.022699999999986176,
+            "median": 0.023450000000025284,
+            "max": 0.03150000000005093
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0661000000000058,
+          "wallPerImageMs": 0.044420833333333576,
+          "firstRowMs": {
+            "min": 0.02290000000004966,
+            "median": 0.023500000000012733,
+            "max": 0.036100000000033106
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 9
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.04087499999999977,
+        "median": 0.044337500000002215,
+        "max": 0.044454166666668016
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.021650000000022374,
+        "median": 0.022849999999948523,
+        "max": 0.023500000000012733
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "restart_fill_late_lse4",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 51,
+      "inputSha256": "e117372b233ae2362d23bee40b27fc233e0c83c480c484fde29e4ed2b4fd6946",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 0.9060000000000628,
+          "wallPerImageMs": 0.037750000000002615,
+          "firstRowMs": {
+            "min": 0.018399999999928696,
+            "median": 0.019300000000043838,
+            "max": 0.03120000000001255
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.9878999999999678,
+          "wallPerImageMs": 0.04116249999999866,
+          "firstRowMs": {
+            "min": 0.01789999999994052,
+            "median": 0.019049999999992906,
+            "max": 0.05719999999996617
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 0.8731000000000222,
+          "wallPerImageMs": 0.036379166666667594,
+          "firstRowMs": {
+            "min": 0.017200000000002547,
+            "median": 0.018000000000029104,
+            "max": 0.04349999999999454
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.8787999999999556,
+          "wallPerImageMs": 0.03661666666666482,
+          "firstRowMs": {
+            "min": 0.016599999999925785,
+            "median": 0.017699999999990723,
+            "max": 0.04060000000004038
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.8116999999999734,
+          "wallPerImageMs": 0.033820833333332224,
+          "firstRowMs": {
+            "min": 0.016499999999950887,
+            "median": 0.017150000000015098,
+            "max": 0.02549999999996544
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.918100000000095,
+          "wallPerImageMs": 0.03825416666667062,
+          "firstRowMs": {
+            "min": 0.01630000000000109,
+            "median": 0.019900000000006912,
+            "max": 0.02949999999998454
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.237700000000018,
+          "wallPerImageMs": 0.051570833333334086,
+          "firstRowMs": {
+            "min": 0.017699999999990723,
+            "median": 0.026199999999960255,
+            "max": 0.2317000000000462
+          },
+          "telemetry": {
+            "inputConsumed": 51,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10947,
+            "bridgeBufferPeakBytes": 4147,
+            "inputPeakBytes": 51,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.033820833333332224,
+        "median": 0.03661666666666482,
+        "max": 0.051570833333334086
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.017150000000015098,
+        "median": 0.018000000000029104,
+        "max": 0.026199999999960255
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "first_subsampled_component_restart_h24_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 68,
+      "inputSha256": "79f0cef43a5d41e12f13158caa5f544a81355977e6af7bbbd5ab55212f68569b",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 4,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 2.0860999999999876,
+          "wallPerImageMs": 0.08692083333333282,
+          "firstRowMs": {
+            "min": 0.020000000000095497,
+            "median": 0.020699999999976626,
+            "max": 0.03129999999998745
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.069699999999898,
+          "wallPerImageMs": 0.08623749999999575,
+          "firstRowMs": {
+            "min": 0.02039999999999509,
+            "median": 0.021399999999971442,
+            "max": 0.027800000000070213
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 2.273400000000038,
+          "wallPerImageMs": 0.09472500000000157,
+          "firstRowMs": {
+            "min": 0.02179999999998472,
+            "median": 0.023000000000024556,
+            "max": 0.03560000000004493
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.2754999999999654,
+          "wallPerImageMs": 0.09481249999999856,
+          "firstRowMs": {
+            "min": 0.022699999999986176,
+            "median": 0.023200000000031196,
+            "max": 0.025200000000040745
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.2000000000000455,
+          "wallPerImageMs": 0.09166666666666856,
+          "firstRowMs": {
+            "min": 0.0221000000000231,
+            "median": 0.02250000000003638,
+            "max": 0.027100000000018554
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.2339999999999236,
+          "wallPerImageMs": 0.09308333333333015,
+          "firstRowMs": {
+            "min": 0.022299999999972897,
+            "median": 0.02289999999993597,
+            "max": 0.03370000000006712
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.506999999999948,
+          "wallPerImageMs": 0.10445833333333117,
+          "firstRowMs": {
+            "min": 0.022299999999972897,
+            "median": 0.0233499999999367,
+            "max": 0.04259999999999309
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 11
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.09166666666666856,
+        "median": 0.09472500000000157,
+        "max": 0.10445833333333117
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.02250000000003638,
+        "median": 0.023000000000024556,
+        "max": 0.0233499999999367
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "first_subsampled_component_restart_h24_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 68,
+      "inputSha256": "79f0cef43a5d41e12f13158caa5f544a81355977e6af7bbbd5ab55212f68569b",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 7, message: The JPEG-LS stream is encoded with a parameter value that is not supported by the this decoder",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 4,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.8553999999999178,
+          "wallPerImageMs": 0.07730833333332991,
+          "firstRowMs": {
+            "min": 0.016400000000089676,
+            "median": 0.017499999999984084,
+            "max": 0.029100000000084947
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.9537000000000262,
+          "wallPerImageMs": 0.08140416666666776,
+          "firstRowMs": {
+            "min": 0.016499999999950887,
+            "median": 0.017299999999977445,
+            "max": 0.05550000000005184
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.8476000000000568,
+          "wallPerImageMs": 0.0769833333333357,
+          "firstRowMs": {
+            "min": 0.016600000000039472,
+            "median": 0.01779999999996562,
+            "max": 0.025100000000065847
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.955500000000029,
+          "wallPerImageMs": 0.08147916666666788,
+          "firstRowMs": {
+            "min": 0.017699999999990723,
+            "median": 0.01845000000002983,
+            "max": 0.02580000000000382
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.9162999999999784,
+          "wallPerImageMs": 0.07984583333333244,
+          "firstRowMs": {
+            "min": 0.018100000000004002,
+            "median": 0.018449999999972988,
+            "max": 0.019800000000032014
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 2.0797000000000025,
+          "wallPerImageMs": 0.08665416666666677,
+          "firstRowMs": {
+            "min": 0.017900000000054206,
+            "median": 0.018449999999972988,
+            "max": 0.03350000000000364
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.9238000000000284,
+          "wallPerImageMs": 0.08015833333333451,
+          "firstRowMs": {
+            "min": 0.01779999999996562,
+            "median": 0.0181999999999789,
+            "max": 0.027400000000056934
+          },
+          "telemetry": {
+            "inputConsumed": 68,
+            "outputProduced": 6,
+            "rows": 6,
+            "coreWorkspaceBytes": 10944,
+            "bridgeBufferPeakBytes": 4164,
+            "inputPeakBytes": 68,
+            "outputPeakBytes": 2,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 47,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.0769833333333357,
+        "median": 0.08015833333333451,
+        "max": 0.08665416666666677
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.01779999999996562,
+        "median": 0.018449999999972988,
+        "max": 0.01845000000002983
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "external_opaque_ri1_h32_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 7,
+      "inputBytes": 49,
+      "inputSha256": "d63ebde3f9d6d4576ca8fd697a518d40bece3cfcf2520384215d1ca739259eaa",
+      "tableContextSha256": "a68f8292d333296324a8cb6ff6ec41a61848addb79f49fc9a4ab6ca8cb356e1d",
+      "tableContextLoadMs": 0.5628999999998996,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.203899999999976,
+          "wallPerImageMs": 0.050162499999999,
+          "firstRowMs": {
+            "min": 0.028700000000071668,
+            "median": 0.029599999999959437,
+            "max": 0.04660000000001219
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.1539999999999964,
+          "wallPerImageMs": 0.04808333333333318,
+          "firstRowMs": {
+            "min": 0.028700000000071668,
+            "median": 0.029600000000073123,
+            "max": 0.03300000000001546
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 1.2282000000000153,
+          "wallPerImageMs": 0.05117500000000064,
+          "firstRowMs": {
+            "min": 0.02949999999998454,
+            "median": 0.030950000000075306,
+            "max": 0.05180000000007112
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.2169000000000096,
+          "wallPerImageMs": 0.05070416666666707,
+          "firstRowMs": {
+            "min": 0.02869999999995798,
+            "median": 0.029749999999978627,
+            "max": 0.0584999999999809
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.246499999999969,
+          "wallPerImageMs": 0.051937499999998714,
+          "firstRowMs": {
+            "min": 0.024800000000027467,
+            "median": 0.030349999999998545,
+            "max": 0.05709999999999127
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.0740000000000691,
+          "wallPerImageMs": 0.04475000000000288,
+          "firstRowMs": {
+            "min": 0.024900000000002365,
+            "median": 0.025400000000104228,
+            "max": 0.032100000000014006
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.067700000000059,
+          "wallPerImageMs": 0.044487500000002456,
+          "firstRowMs": {
+            "min": 0.024999999999977263,
+            "median": 0.025300000000015643,
+            "max": 0.026600000000030377
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 8
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.044487500000002456,
+        "median": 0.05070416666666707,
+        "max": 0.051937499999998714
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.025300000000015643,
+        "median": 0.029749999999978627,
+        "max": 0.030950000000075306
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "external_opaque_ri1_h32_dnl",
+      "origin": "scripts/m5-cross-feature-references.json",
+      "chunk": 4096,
+      "inputBytes": 49,
+      "inputSha256": "d63ebde3f9d6d4576ca8fd697a518d40bece3cfcf2520384215d1ca739259eaa",
+      "tableContextSha256": "a68f8292d333296324a8cb6ff6ec41a61848addb79f49fc9a4ab6ca8cb356e1d",
+      "tableContextLoadMs": 0.10310000000004038,
+      "independentReference": {
+        "outcome": "reference_unsupported",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "diagnostic": "JpegLSError: errorCode: 26, message: Invalid JPEG-LS stream: missing expected Define Number of Lines (DNL) marker",
+        "sampleExpectation": "Checked-in independently derived T.87 fixture"
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 1,
+      "decodedHeight": 2,
+      "warmups": [
+        {
+          "images": 24,
+          "batchWallMs": 1.014599999999973,
+          "wallPerImageMs": 0.042274999999998876,
+          "firstRowMs": {
+            "min": 0.019000000000005457,
+            "median": 0.02039999999999509,
+            "max": 0.059000000000082764
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.8781999999999925,
+          "wallPerImageMs": 0.036591666666666356,
+          "firstRowMs": {
+            "min": 0.018399999999928696,
+            "median": 0.019150000000024647,
+            "max": 0.02800000000002001
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 24,
+          "batchWallMs": 0.9604000000000497,
+          "wallPerImageMs": 0.04001666666666873,
+          "firstRowMs": {
+            "min": 0.01850000000001728,
+            "median": 0.019049999999992906,
+            "max": 0.02430000000003929
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.8669999999999618,
+          "wallPerImageMs": 0.03612499999999841,
+          "firstRowMs": {
+            "min": 0.018299999999953798,
+            "median": 0.018950000000018008,
+            "max": 0.023199999999974352
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.8885000000000218,
+          "wallPerImageMs": 0.037020833333334245,
+          "firstRowMs": {
+            "min": 0.01789999999994052,
+            "median": 0.01890000000003056,
+            "max": 0.030600000000049477
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 0.8681000000000267,
+          "wallPerImageMs": 0.03617083333333445,
+          "firstRowMs": {
+            "min": 0.01779999999996562,
+            "median": 0.018400000000042382,
+            "max": 0.023300000000062937
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        },
+        {
+          "images": 24,
+          "batchWallMs": 1.3792000000000826,
+          "wallPerImageMs": 0.05746666666667011,
+          "firstRowMs": {
+            "min": 0.018100000000004002,
+            "median": 0.01875000000001137,
+            "max": 0.33349999999995816
+          },
+          "telemetry": {
+            "inputConsumed": 49,
+            "outputProduced": 2,
+            "rows": 2,
+            "coreWorkspaceBytes": 10816,
+            "bridgeBufferPeakBytes": 4145,
+            "inputPeakBytes": 49,
+            "outputPeakBytes": 3,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 45,
+            "reads": 2
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 0.03612499999999841,
+        "median": 0.037020833333334245,
+        "max": 0.05746666666667011
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 0.018400000000042382,
+        "median": 0.01890000000003056,
+        "max": 0.019049999999992906
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "extended_width_65536",
+      "origin": "scripts/verify_extended_dimensions.mjs, frozen geometry-and-markers receipt",
+      "chunk": 7,
+      "inputBytes": 12378,
+      "inputSha256": "6e0485d0b9cb83db062ad259e6a7385268a3f393c1632e744a5013c7345d76f3",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "decoded_live",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "reconstructedSamples": 65536
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 65536,
+      "decodedHeight": 1,
+      "warmups": [
+        {
+          "images": 1,
+          "batchWallMs": 6.108500000000049,
+          "wallPerImageMs": 6.108500000000049,
+          "firstRowMs": {
+            "min": 5.980199999999968,
+            "median": 5.980199999999968,
+            "max": 5.980199999999968
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 6.294100000000071,
+          "wallPerImageMs": 6.294100000000071,
+          "firstRowMs": {
+            "min": 6.161799999999971,
+            "median": 6.161799999999971,
+            "max": 6.161799999999971
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 1,
+          "batchWallMs": 6.0885999999999285,
+          "wallPerImageMs": 6.0885999999999285,
+          "firstRowMs": {
+            "min": 5.970000000000027,
+            "median": 5.970000000000027,
+            "max": 5.970000000000027
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 6.2771000000000186,
+          "wallPerImageMs": 6.2771000000000186,
+          "firstRowMs": {
+            "min": 6.044000000000096,
+            "median": 6.044000000000096,
+            "max": 6.044000000000096
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 5.330500000000029,
+          "wallPerImageMs": 5.330500000000029,
+          "firstRowMs": {
+            "min": 5.212099999999964,
+            "median": 5.212099999999964,
+            "max": 5.212099999999964
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 5.342399999999998,
+          "wallPerImageMs": 5.342399999999998,
+          "firstRowMs": {
+            "min": 5.2140000000000555,
+            "median": 5.2140000000000555,
+            "max": 5.2140000000000555
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 5.587600000000066,
+          "wallPerImageMs": 5.587600000000066,
+          "firstRowMs": {
+            "min": 5.462499999999977,
+            "median": 5.462499999999977,
+            "max": 5.462499999999977
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 14,
+            "inputPeakBytes": 7,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 1770
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 5.330500000000029,
+        "median": 5.587600000000066,
+        "max": 6.2771000000000186
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 5.212099999999964,
+        "median": 5.462499999999977,
+        "max": 6.044000000000096
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "id": "extended_width_65536",
+      "origin": "scripts/verify_extended_dimensions.mjs, frozen geometry-and-markers receipt",
+      "chunk": 4096,
+      "inputBytes": 12378,
+      "inputSha256": "6e0485d0b9cb83db062ad259e6a7385268a3f393c1632e744a5013c7345d76f3",
+      "tableContextSha256": null,
+      "tableContextLoadMs": null,
+      "independentReference": {
+        "outcome": "decoded_live",
+        "tool": "@team-charls/charls-wasm 0.10.0",
+        "reconstructedSamples": 65536
+      },
+      "strictTrailing": "passed",
+      "decodedWidth": 65536,
+      "decodedHeight": 1,
+      "warmups": [
+        {
+          "images": 1,
+          "batchWallMs": 1.9823999999999842,
+          "wallPerImageMs": 1.9823999999999842,
+          "firstRowMs": {
+            "min": 1.8559999999999945,
+            "median": 1.8559999999999945,
+            "max": 1.8559999999999945
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 2.1376999999999953,
+          "wallPerImageMs": 2.1376999999999953,
+          "firstRowMs": {
+            "min": 2.0066000000000486,
+            "median": 2.0066000000000486,
+            "max": 2.0066000000000486
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        }
+      ],
+      "trials": [
+        {
+          "images": 1,
+          "batchWallMs": 2.114599999999996,
+          "wallPerImageMs": 2.114599999999996,
+          "firstRowMs": {
+            "min": 1.9919999999999618,
+            "median": 1.9919999999999618,
+            "max": 1.9919999999999618
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 2.1100000000000136,
+          "wallPerImageMs": 2.1100000000000136,
+          "firstRowMs": {
+            "min": 1.987799999999993,
+            "median": 1.987799999999993,
+            "max": 1.987799999999993
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 2.113200000000006,
+          "wallPerImageMs": 2.113200000000006,
+          "firstRowMs": {
+            "min": 1.9867000000000417,
+            "median": 1.9867000000000417,
+            "max": 1.9867000000000417
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 2.156600000000026,
+          "wallPerImageMs": 2.156600000000026,
+          "firstRowMs": {
+            "min": 2.0324000000000524,
+            "median": 2.0324000000000524,
+            "max": 2.0324000000000524
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        },
+        {
+          "images": 1,
+          "batchWallMs": 2.139799999999923,
+          "wallPerImageMs": 2.139799999999923,
+          "firstRowMs": {
+            "min": 2.0159000000001015,
+            "median": 2.0159000000001015,
+            "max": 2.0159000000001015
+          },
+          "telemetry": {
+            "inputConsumed": 12378,
+            "outputProduced": 65536,
+            "rows": 1,
+            "coreWorkspaceBytes": 530971,
+            "bridgeBufferPeakBytes": 8192,
+            "inputPeakBytes": 4096,
+            "outputPeakBytes": 131072,
+            "inputQueueBytes": 0,
+            "outputQueueBytes": 0,
+            "firstRowInputConsumed": 12376,
+            "reads": 5
+          }
+        }
+      ],
+      "wallPerImageMs": {
+        "min": 2.1100000000000136,
+        "median": 2.114599999999996,
+        "max": 2.156600000000026
+      },
+      "firstRowMedianMsPerBatch": {
+        "min": 1.9867000000000417,
+        "median": 1.9919999999999618,
+        "max": 2.0324000000000524
+      }
+    }
+  ],
+  "finishedUtc": "2026-12-01T04:47:57.610Z",
+  "processLifetimePeakRssBytes": 114008064
+}

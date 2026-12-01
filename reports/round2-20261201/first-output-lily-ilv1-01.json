@@ -1,0 +1,534 @@
+{
+  "status": "passed",
+  "driverSha256": "b420c9c9a1b629083cb56ca008640c8ee8cf2ea46d41c0e7ca84abd2abceec6a",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "binaries": {
+    "baseline": {
+      "path": "./.evidence/round2/moonjls-baseline.elf",
+      "sha256": "8be4fbfd8f2f5989cb80487932892804ce654eee9ae211b001021b237b8def15",
+      "sourceSha": "6f12a5704a92a202bcf8236e80066c3439cf72c7",
+      "command": [
+        "./.evidence/round2/moonjls-baseline.elf",
+        "encode-planar",
+        "144",
+        "111",
+        "16",
+        "3",
+        "0",
+        "-",
+        "-",
+        "raw-le",
+        "8192",
+        "--ilv",
+        "1"
+      ]
+    },
+    "candidate": {
+      "path": "./.evidence/round2/moonjls-block-staging.elf",
+      "sha256": "84645a410511483b50dcd0240b24ea2f031f7b249d0b1923d7af9f12f0f65bf3",
+      "sourceSha": "2169b46a31373e773b0ef099218601c15f609243",
+      "command": [
+        "./.evidence/round2/moonjls-block-staging.elf",
+        "encode-planar",
+        "144",
+        "111",
+        "16",
+        "3",
+        "0",
+        "-",
+        "-",
+        "raw-le",
+        "8192",
+        "--ilv",
+        "1"
+      ]
+    }
+  },
+  "inputSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+  "inputPath": "./.evidence/round2/lily-ilv1.raw",
+  "expectedOutputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+  "pipeRequestBytes": 4096,
+  "firstUnitBytes": 1,
+  "warmupsPerSide": 2,
+  "pairs": 6,
+  "protocol": "Fresh process. Prefetched immutable input, bounded stdin/stdout/stderr pipes, nonblocking ordered source and incremental hashing sink. Wall starts before spawn. First-output timestamp is host observation. Capturing first output changes the driver; these timings form a separate receipt.",
+  "warmups": [
+    {
+      "index": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "events": {
+          "popenReturnedMs": 3.75839,
+          "stdinClosedMs": 16.823794,
+          "firstObservedStdoutByteMs": 17.682415,
+          "firstObservedUnitMs": 17.684038,
+          "stderrEofMs": 47.786169,
+          "stdoutEofMs": 47.791008,
+          "exitObservedMs": 48.921589
+        },
+        "firstByteSinceInputClosedMs": 0.8586209999999994,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 input_high_water=4096 output_high_water=232"
+      },
+      "candidate": {
+        "events": {
+          "popenReturnedMs": 2.560898,
+          "stdinClosedMs": 15.173546,
+          "firstObservedStdoutByteMs": 16.375673,
+          "firstObservedUnitMs": 16.376875,
+          "stderrEofMs": 44.312674,
+          "stdoutEofMs": 44.317123,
+          "exitObservedMs": 45.444558
+        },
+        "firstByteSinceInputClosedMs": 1.202126999999999,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 host_planar_buffer_bytes=191808 host_reorder_staging_bytes=191808 input_high_water=4096 output_high_water=232"
+      }
+    },
+    {
+      "index": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "events": {
+          "popenReturnedMs": 2.071813,
+          "stdinClosedMs": 14.736626,
+          "firstObservedStdoutByteMs": 15.889149,
+          "firstObservedUnitMs": 15.890341,
+          "stderrEofMs": 44.793479,
+          "stdoutEofMs": 44.798319,
+          "exitObservedMs": 45.924171
+        },
+        "firstByteSinceInputClosedMs": 1.1525230000000004,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 host_planar_buffer_bytes=191808 host_reorder_staging_bytes=191808 input_high_water=4096 output_high_water=232"
+      },
+      "baseline": {
+        "events": {
+          "popenReturnedMs": 2.423772,
+          "stdinClosedMs": 14.108691,
+          "firstObservedStdoutByteMs": 14.956291,
+          "firstObservedUnitMs": 14.957483,
+          "stderrEofMs": 45.079435,
+          "stdoutEofMs": 45.084535,
+          "exitObservedMs": 46.205934
+        },
+        "firstByteSinceInputClosedMs": 0.8475999999999999,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 input_high_water=4096 output_high_water=232"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "index": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "events": {
+          "popenReturnedMs": 2.421924,
+          "stdinClosedMs": 14.285198,
+          "firstObservedStdoutByteMs": 15.185704,
+          "firstObservedUnitMs": 15.187066,
+          "stderrEofMs": 43.381542,
+          "stdoutEofMs": 43.38576,
+          "exitObservedMs": 44.518444
+        },
+        "firstByteSinceInputClosedMs": 0.900506,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 input_high_water=4096 output_high_water=232"
+      },
+      "candidate": {
+        "events": {
+          "popenReturnedMs": 2.30655,
+          "stdinClosedMs": 14.774048,
+          "firstObservedStdoutByteMs": 15.97833,
+          "firstObservedUnitMs": 15.979442,
+          "stderrEofMs": 42.974571,
+          "stdoutEofMs": 42.979139,
+          "exitObservedMs": 44.090615
+        },
+        "firstByteSinceInputClosedMs": 1.2042819999999992,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 host_planar_buffer_bytes=191808 host_reorder_staging_bytes=191808 input_high_water=4096 output_high_water=232"
+      }
+    },
+    {
+      "index": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "events": {
+          "popenReturnedMs": 1.87622,
+          "stdinClosedMs": 11.595964,
+          "firstObservedStdoutByteMs": 12.565841,
+          "firstObservedUnitMs": 12.567033,
+          "stderrEofMs": 39.44264,
+          "stdoutEofMs": 39.446688,
+          "exitObservedMs": 40.555889
+        },
+        "firstByteSinceInputClosedMs": 0.9698770000000003,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 host_planar_buffer_bytes=191808 host_reorder_staging_bytes=191808 input_high_water=4096 output_high_water=232"
+      },
+      "baseline": {
+        "events": {
+          "popenReturnedMs": 1.912629,
+          "stdinClosedMs": 13.216588,
+          "firstObservedStdoutByteMs": 14.156929,
+          "firstObservedUnitMs": 14.158092,
+          "stderrEofMs": 41.32422,
+          "stdoutEofMs": 41.32953,
+          "exitObservedMs": 42.470239
+        },
+        "firstByteSinceInputClosedMs": 0.9403410000000001,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 input_high_water=4096 output_high_water=232"
+      }
+    },
+    {
+      "index": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "events": {
+          "popenReturnedMs": 1.986793,
+          "stdinClosedMs": 13.194311,
+          "firstObservedStdoutByteMs": 14.067826,
+          "firstObservedUnitMs": 14.069018,
+          "stderrEofMs": 40.632705,
+          "stdoutEofMs": 40.638867,
+          "exitObservedMs": 41.771167
+        },
+        "firstByteSinceInputClosedMs": 0.8735149999999994,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 input_high_water=4096 output_high_water=232"
+      },
+      "candidate": {
+        "events": {
+          "popenReturnedMs": 2.475198,
+          "stdinClosedMs": 14.740339,
+          "firstObservedStdoutByteMs": 15.734947,
+          "firstObservedUnitMs": 15.73629,
+          "stderrEofMs": 44.659727,
+          "stdoutEofMs": 44.663804,
+          "exitObservedMs": 45.780359
+        },
+        "firstByteSinceInputClosedMs": 0.9946079999999995,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 host_planar_buffer_bytes=191808 host_reorder_staging_bytes=191808 input_high_water=4096 output_high_water=232"
+      }
+    },
+    {
+      "index": 3,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "events": {
+          "popenReturnedMs": 2.391892,
+          "stdinClosedMs": 16.158205,
+          "firstObservedStdoutByteMs": 17.558958,
+          "firstObservedUnitMs": 17.560641,
+          "stderrEofMs": 45.916601,
+          "stdoutEofMs": 45.920739,
+          "exitObservedMs": 47.054824
+        },
+        "firstByteSinceInputClosedMs": 1.4007530000000017,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 host_planar_buffer_bytes=191808 host_reorder_staging_bytes=191808 input_high_water=4096 output_high_water=232"
+      },
+      "baseline": {
+        "events": {
+          "popenReturnedMs": 1.92133,
+          "stdinClosedMs": 13.378644,
+          "firstObservedStdoutByteMs": 14.361156,
+          "firstObservedUnitMs": 14.362388,
+          "stderrEofMs": 44.70723,
+          "stdoutEofMs": 44.711298,
+          "exitObservedMs": 45.85177
+        },
+        "firstByteSinceInputClosedMs": 0.9825119999999998,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 input_high_water=4096 output_high_water=232"
+      }
+    },
+    {
+      "index": 4,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "events": {
+          "popenReturnedMs": 1.784716,
+          "stdinClosedMs": 13.406278,
+          "firstObservedStdoutByteMs": 14.345261,
+          "firstObservedUnitMs": 14.347135,
+          "stderrEofMs": 44.951483,
+          "stdoutEofMs": 44.956793,
+          "exitObservedMs": 46.080121
+        },
+        "firstByteSinceInputClosedMs": 0.9389830000000003,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 input_high_water=4096 output_high_water=232"
+      },
+      "candidate": {
+        "events": {
+          "popenReturnedMs": 2.596559,
+          "stdinClosedMs": 14.266247,
+          "firstObservedStdoutByteMs": 15.373329,
+          "firstObservedUnitMs": 15.375152,
+          "stderrEofMs": 45.125539,
+          "stdoutEofMs": 45.130418,
+          "exitObservedMs": 46.25361
+        },
+        "firstByteSinceInputClosedMs": 1.1070820000000001,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 host_planar_buffer_bytes=191808 host_reorder_staging_bytes=191808 input_high_water=4096 output_high_water=232"
+      }
+    },
+    {
+      "index": 5,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "candidate": {
+        "events": {
+          "popenReturnedMs": 1.905932,
+          "stdinClosedMs": 13.143787,
+          "firstObservedStdoutByteMs": 14.331194,
+          "firstObservedUnitMs": 14.333298,
+          "stderrEofMs": 44.679469,
+          "stdoutEofMs": 44.683847,
+          "exitObservedMs": 45.834859
+        },
+        "firstByteSinceInputClosedMs": 1.1874070000000003,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 host_planar_buffer_bytes=191808 host_reorder_staging_bytes=191808 input_high_water=4096 output_high_water=232"
+      },
+      "baseline": {
+        "events": {
+          "popenReturnedMs": 2.509253,
+          "stdinClosedMs": 15.3808,
+          "firstObservedStdoutByteMs": 16.369493,
+          "firstObservedUnitMs": 16.371386,
+          "stderrEofMs": 46.537307,
+          "stdoutEofMs": 46.542357,
+          "exitObservedMs": 47.666179
+        },
+        "firstByteSinceInputClosedMs": 0.9886929999999978,
+        "inputBytes": 95904,
+        "outputBytes": 58214,
+        "outputSha256": "5c88a182f8f88e976ac989100fb3c516095c163147854cf7d08ef449a56e2d2c",
+        "exitCode": 0,
+        "capacities": {
+          "stdin": 4096,
+          "stdout": 4096,
+          "stderr": 4096
+        },
+        "stderr": "encoded width=144 height=111 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_conversion_buffer_bytes=383616 input_high_water=4096 output_high_water=232"
+      }
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "firstObservedStdoutByteMs": {
+        "median": 14.353208500000001,
+        "min": 14.067826,
+        "max": 16.369493,
+        "mad": 0.2408310000000009
+      },
+      "firstObservedUnitMs": {
+        "median": 14.354761499999999,
+        "min": 14.069018,
+        "max": 16.371386,
+        "mad": 0.24120649999999877
+      },
+      "stdinClosedMs": {
+        "median": 13.392461,
+        "min": 13.194311,
+        "max": 15.3808,
+        "mad": 0.18701150000000055
+      },
+      "exitObservedMs": {
+        "median": 45.185107,
+        "min": 41.771167,
+        "max": 47.666179,
+        "mad": 1.6880429999999969
+      },
+      "firstByteSinceInputClosedMs": {
+        "median": 0.9396620000000002,
+        "min": 0.8735149999999994,
+        "max": 0.9886929999999978,
+        "mad": 0.0410029999999999
+      }
+    },
+    "candidate": {
+      "firstObservedStdoutByteMs": {
+        "median": 15.554138,
+        "min": 12.565841,
+        "max": 17.558958,
+        "mad": 0.8235679999999999
+      },
+      "firstObservedUnitMs": {
+        "median": 15.555721,
+        "min": 12.567033,
+        "max": 17.560641,
+        "mad": 0.8230720000000007
+      },
+      "stdinClosedMs": {
+        "median": 14.503293,
+        "min": 11.595964,
+        "max": 16.158205,
+        "mad": 0.8151305000000004
+      },
+      "exitObservedMs": {
+        "median": 45.807609,
+        "min": 40.555889,
+        "max": 47.054824,
+        "mad": 0.8466080000000034
+      },
+      "firstByteSinceInputClosedMs": {
+        "median": 1.1472445000000002,
+        "min": 0.9698770000000003,
+        "max": 1.4007530000000017,
+        "mad": 0.10483699999999985
+      }
+    }
+  }
+}

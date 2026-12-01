@@ -1,0 +1,29 @@
+{
+  "runId": "r2-native-ab-01",
+  "warmupsPerSide": 2,
+  "pairs": 7,
+  "chunkBytes": 8192,
+  "main": [
+    "tall-ilv1",
+    "tall-ilv2"
+  ],
+  "secondary": [
+    "wide-ilv1",
+    "wide-ilv2",
+    "lily-ilv1",
+    "lily-ilv2"
+  ],
+  "gates": {
+    "mainMinHostConversionReductionPercent": 40,
+    "tallAndWideMedianPairedSlowdownMaxPercent": 5,
+    "lilyMedianPairedSlowdownMaxMilliseconds": 5,
+    "reasonLilyAbsolute": "Preflight found per-invocation startup jitter of several milliseconds on the small fixture",
+    "correctness": "Byte-identical in every timed trial and same-stream independent reconstruction for timed cases. Also require targeted Native layout/chunk/error matrix.",
+    "resources": "Logical host conversion bytes and isolated child peak RSS are reported separately. Exclude warm-up by design, retain all formal samples."
+  },
+  "baseSource": "6f12a5704a92a202bcf8236e80066c3439cf72c7",
+  "deliveryBase": "18c1ccf73425ebd754be6c3445289940374ba825",
+  "candidate": "2fdf0444e7cc352c2d8345b9857757e05719df68",
+  "frozenUtc": "2026-12-01T04:34:59.4207426Z",
+  "driverSha256": "327ab2bba5763e6c70db6a2652c94467670f5a023b7f2c95959aebc661e73006"
+}

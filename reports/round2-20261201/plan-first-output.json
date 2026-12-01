@@ -1,0 +1,15 @@
+{
+  "frozenUtc": "2026-12-01T04:53:14.4450593Z",
+  "id": "native-first-output-01",
+  "cases": [
+    "tall-ilv1",
+    "tall-ilv2",
+    "lily-ilv1",
+    "lily-ilv2"
+  ],
+  "guard": "Median paired addition must not exceed max(5 ms, 5% of baseline median first observed byte wall time)",
+  "pipes": 4096,
+  "warmups": 2,
+  "pairs": 6,
+  "driverSha256": "b420c9c9a1b629083cb56ca008640c8ee8cf2ea46d41c0e7ca84abd2abceec6a"
+}

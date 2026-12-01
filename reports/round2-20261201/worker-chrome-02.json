@@ -1,0 +1,2085 @@
+{
+  "schemaVersion": 1,
+  "commandArgs": [
+    "--baseline",
+    ".",
+    "--fixtures",
+    "../moon_jpegls/.evidence/rc2/worker-fixtures",
+    "--output",
+    ".evidence/round2/worker-chrome-02.json",
+    "--warmup",
+    "2",
+    "--repeats",
+    "5",
+    "--chunks",
+    "4096",
+    "--backends",
+    "js,wasm-gc",
+    "--nears",
+    "0,3"
+  ],
+  "environment": {
+    "browser": "158.0.8127.38",
+    "node": "v24.20.0",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "AMD Ryzen 9 8945HX with Radeon Graphics        ",
+    "logicalCpus": 32
+  },
+  "profile": false,
+  "warmup": 2,
+  "repeats": 5,
+  "timeoutMs": 180000,
+  "backends": [
+    "js",
+    "wasm-gc"
+  ],
+  "nears": [
+    0,
+    3
+  ],
+  "chunks": [
+    4096
+  ],
+  "fixtures": {
+    "manifestSha256": "09a289b4c214b108cab9420df59e009bacf587d7825b28600457a33d95ea1c19",
+    "oracle": {
+      "wheel": "2026.11.11",
+      "jpegls": "charls 2.4.5"
+    },
+    "records": [
+      {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0,
+        "sourceSamples": {
+          "path": "resource-512x4096.raw",
+          "bytes": 4194304,
+          "sha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89"
+        },
+        "encoded": {
+          "path": "resource-512x4096.jls",
+          "bytes": 1249961,
+          "sha256": "3b13b43e944157a11a2fe3561011ee6780a207eb654e890ffa8b50d8b855ecab"
+        },
+        "reconstructedSamples": {
+          "path": "resource-512x4096-near0.reconstructed.raw",
+          "bytes": 4194304,
+          "sha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89"
+        },
+        "maxError": 0
+      },
+      {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3,
+        "sourceSamples": {
+          "path": "resource-512x4096.raw",
+          "bytes": 4194304,
+          "sha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89"
+        },
+        "encoded": {
+          "path": "resource-512x4096-near3.jls",
+          "bytes": 594831,
+          "sha256": "33944793d7e3acb372917283471954f5210a4d0a95d1254ef1303046175ce5b9"
+        },
+        "reconstructedSamples": {
+          "path": "resource-512x4096-near3.reconstructed.raw",
+          "bytes": 4194304,
+          "sha256": "527faa32cb1e7218413c37e63abe87ee9a9281c4aca28a3b0414e11df9b53766"
+        },
+        "maxError": 3
+      }
+    ]
+  },
+  "assetRecords": {
+    "baseline": {
+      "worker.mjs": {
+        "bytes": 8324,
+        "sha256": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9",
+        "type": "text/javascript",
+        "originalSha256": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9",
+        "instrumented": false
+      },
+      "worker-client.mjs": {
+        "bytes": 5631,
+        "sha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568",
+        "type": "text/javascript",
+        "originalSha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568",
+        "instrumented": false
+      },
+      "index.mjs": {
+        "bytes": 50930,
+        "sha256": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98",
+        "type": "text/javascript",
+        "originalSha256": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98",
+        "instrumented": false
+      },
+      "generated/core.mjs": {
+        "bytes": 417278,
+        "sha256": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+        "type": "text/javascript",
+        "originalSha256": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+        "instrumented": false
+      },
+      "generated/core.wasm": {
+        "bytes": 80757,
+        "sha256": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1",
+        "type": "application/wasm",
+        "originalSha256": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1",
+        "instrumented": false
+      }
+    }
+  },
+  "harness": {
+    "driver": "07aecb1de1c34402fe518774f59b3e033ed5d95fe0f33d00c6d202c9f05f7ed8",
+    "runner": "66abfdee9c3f980638fcf9976b2d41ca38b3a2585145b30e4abb2b331052203e"
+  },
+  "timing": "Wall time from just before Worker creation through done after final acknowledgement. New Worker per sample. Fixture buffers and main module setup are outside timing. Timed samples include bounded source copying, MessagePort transport, output comparison and lightweight message counters. Profile adds per-step/callback timers. Worker waits include host source/sink and transport time and may overlap other recorded timing.",
+  "signature": "002a861b9728c22831a3db7fe2b83d1a1cd4aaed4243a119f59c999c49b4bd2c",
+  "savedAt": "2026-12-01T04:51:48.763Z",
+  "trials": [
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "warmup",
+      "index": 1,
+      "wallMs": 437.2999999523163,
+      "firstRowWallMs": 59.799999952316284,
+      "firstRowBytes": 573,
+      "loadMs": 29.09999990463257,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 6.200000047683716,
+        "elapsedMs": 384
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "warmup",
+      "index": 2,
+      "wallMs": 396,
+      "firstRowWallMs": 16.5,
+      "firstRowBytes": 573,
+      "loadMs": 4.599999904632568,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 5.5,
+        "elapsedMs": 385.10000014305115
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 1,
+      "wallMs": 356.2000000476837,
+      "firstRowWallMs": 16.40000009536743,
+      "firstRowBytes": 573,
+      "loadMs": 4.299999952316284,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 4.799999952316284,
+        "elapsedMs": 344.69999980926514
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 2,
+      "wallMs": 357.40000009536743,
+      "firstRowWallMs": 16.40000009536743,
+      "firstRowBytes": 573,
+      "loadMs": 4.5,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 5.5,
+        "elapsedMs": 346.59999990463257
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 3,
+      "wallMs": 352.2000000476837,
+      "firstRowWallMs": 16.800000190734863,
+      "firstRowBytes": 573,
+      "loadMs": 4.3999998569488525,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 5.299999952316284,
+        "elapsedMs": 340.69999980926514
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 4,
+      "wallMs": 340.90000009536743,
+      "firstRowWallMs": 16,
+      "firstRowBytes": 573,
+      "loadMs": 4.200000047683716,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 5.099999904632568,
+        "elapsedMs": 330.09999990463257
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 5,
+      "wallMs": 351.59999990463257,
+      "firstRowWallMs": 16.5,
+      "firstRowBytes": 573,
+      "loadMs": 4.199999809265137,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 5,
+        "elapsedMs": 340.2000000476837
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "warmup",
+      "index": 1,
+      "wallMs": 308.7000000476837,
+      "firstRowWallMs": 15.400000095367432,
+      "firstRowBytes": 573,
+      "loadMs": 0.2999999523162842,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 4.299999952316284,
+        "elapsedMs": 297.7999999523163
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "warmup",
+      "index": 2,
+      "wallMs": 309,
+      "firstRowWallMs": 8,
+      "firstRowBytes": 573,
+      "loadMs": 0.09999990463256836,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 1.2000000476837158,
+        "elapsedMs": 302.2999999523163
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 1,
+      "wallMs": 249.70000004768372,
+      "firstRowWallMs": 7.900000095367432,
+      "firstRowBytes": 573,
+      "loadMs": 0.10000014305114746,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 1.2000000476837158,
+        "elapsedMs": 243.20000004768372
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 2,
+      "wallMs": 257.5,
+      "firstRowWallMs": 8.200000047683716,
+      "firstRowBytes": 573,
+      "loadMs": 0.09999990463256836,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 1.2000000476837158,
+        "elapsedMs": 250.70000004768372
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 3,
+      "wallMs": 273.09999990463257,
+      "firstRowWallMs": 8.200000047683716,
+      "firstRowBytes": 573,
+      "loadMs": 0.09999990463256836,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 1.2999999523162842,
+        "elapsedMs": 266.2999999523163
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 4,
+      "wallMs": 283,
+      "firstRowWallMs": 7.599999904632568,
+      "firstRowBytes": 573,
+      "loadMs": 0.09999990463256836,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 1.0999999046325684,
+        "elapsedMs": 276.59999990463257
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 5,
+      "wallMs": 317.40000009536743,
+      "firstRowWallMs": 7.400000095367432,
+      "firstRowBytes": 573,
+      "loadMs": 0.20000004768371582,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 1249961,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 12963,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 573,
+        "firstRowMs": 1,
+        "elapsedMs": 311.10000014305115
+      },
+      "messages": {
+        "received": {
+          "needInput": 307,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 307,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 307,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 1249961
+      },
+      "rows": 4096,
+      "checksum": "c4801dc5"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "warmup",
+      "index": 1,
+      "wallMs": 395,
+      "firstRowWallMs": 69.20000004768372,
+      "firstRowBytes": 385,
+      "loadMs": 4.900000095367432,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 5.3999998569488525,
+        "elapsedMs": 331.2000000476837
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "warmup",
+      "index": 2,
+      "wallMs": 346.59999990463257,
+      "firstRowWallMs": 17,
+      "firstRowBytes": 385,
+      "loadMs": 4.400000095367432,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 5.299999952316284,
+        "elapsedMs": 335
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 1,
+      "wallMs": 346.7000000476837,
+      "firstRowWallMs": 16.59999990463257,
+      "firstRowBytes": 385,
+      "loadMs": 4.299999952316284,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 5.5,
+        "elapsedMs": 335.7000000476837
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 2,
+      "wallMs": 334.7999999523163,
+      "firstRowWallMs": 16,
+      "firstRowBytes": 385,
+      "loadMs": 4.1000001430511475,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 5.099999904632568,
+        "elapsedMs": 324.09999990463257
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 3,
+      "wallMs": 352.2999999523163,
+      "firstRowWallMs": 16.40000009536743,
+      "firstRowBytes": 385,
+      "loadMs": 4.5,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 5.400000095367432,
+        "elapsedMs": 341.59999990463257
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 4,
+      "wallMs": 338.40000009536743,
+      "firstRowWallMs": 17.300000190734863,
+      "firstRowBytes": 385,
+      "loadMs": 5.200000047683716,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 5.200000047683716,
+        "elapsedMs": 326.40000009536743
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 5,
+      "wallMs": 384.90000009536743,
+      "firstRowWallMs": 17.700000047683716,
+      "firstRowBytes": 385,
+      "loadMs": 5.1000001430511475,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 5.400000095367432,
+        "elapsedMs": 372.59999990463257
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "warmup",
+      "index": 1,
+      "wallMs": 283.39999985694885,
+      "firstRowWallMs": 8.5,
+      "firstRowBytes": 385,
+      "loadMs": 0.09999990463256836,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 1.2999999523162842,
+        "elapsedMs": 276.2999999523163
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "warmup",
+      "index": 2,
+      "wallMs": 253.39999985694885,
+      "firstRowWallMs": 8.799999952316284,
+      "firstRowBytes": 385,
+      "loadMs": 0.19999980926513672,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 1.2999999523162842,
+        "elapsedMs": 246.09999990463257
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 1,
+      "wallMs": 269.89999985694885,
+      "firstRowWallMs": 7.299999952316284,
+      "firstRowBytes": 385,
+      "loadMs": 0.09999990463256836,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 1.1999998092651367,
+        "elapsedMs": 263.7999999523163
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 2,
+      "wallMs": 275.2999999523163,
+      "firstRowWallMs": 9.5,
+      "firstRowBytes": 385,
+      "loadMs": 0.09999990463256836,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 1.1999998092651367,
+        "elapsedMs": 267.09999990463257
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 3,
+      "wallMs": 270.30000019073486,
+      "firstRowWallMs": 7.700000047683716,
+      "firstRowBytes": 385,
+      "loadMs": 0.09999990463256836,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 1.2999999523162842,
+        "elapsedMs": 263.89999985694885
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 4,
+      "wallMs": 288.10000014305115,
+      "firstRowWallMs": 8.900000095367432,
+      "firstRowBytes": 385,
+      "loadMs": 0.20000004768371582,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 1.2000000476837158,
+        "elapsedMs": 280.60000014305115
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 3,
+      "chunk": 4096,
+      "phase": "formal",
+      "index": 5,
+      "wallMs": 289.59999990463257,
+      "firstRowWallMs": 7.8999998569488525,
+      "firstRowBytes": 385,
+      "loadMs": 0.20000004768371582,
+      "frame": {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3
+      },
+      "stats": {
+        "inputUnit": "bytes",
+        "outputUnit": "samples",
+        "inputConsumed": 594831,
+        "outputProduced": 2097152,
+        "rows": 4096,
+        "coreWorkspaceBytes": 13131,
+        "bridgeBufferPeakBytes": 8192,
+        "inputQueueBytes": 0,
+        "outputQueueBytes": 0,
+        "inputPeakBytes": 4096,
+        "outputPeakBytes": 1024,
+        "firstRowInputConsumed": 385,
+        "firstRowMs": 1.1000001430511475,
+        "elapsedMs": 282.90000009536743
+      },
+      "messages": {
+        "received": {
+          "needInput": 147,
+          "row": 4096,
+          "progress": 0,
+          "scanComplete": 1,
+          "done": 1,
+          "error": 0
+        },
+        "sent": {
+          "start": 1,
+          "input": 147,
+          "rowAck": 4096,
+          "progressAck": 0,
+          "scanAck": 1,
+          "cancel": 0
+        },
+        "peakPending": 1
+      },
+      "source": {
+        "reads": 147,
+        "eofReads": 1,
+        "peakReadBytes": 4096,
+        "logicalSourceCopyBytes": 594831
+      },
+      "rows": 4096,
+      "checksum": "5798bb24"
+    }
+  ],
+  "failures": [],
+  "summary": [
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "wallMs": [
+        356.2000000476837,
+        357.40000009536743,
+        352.2000000476837,
+        340.90000009536743,
+        351.59999990463257
+      ],
+      "firstRowWallMs": [
+        16.40000009536743,
+        16.40000009536743,
+        16.800000190734863,
+        16,
+        16.5
+      ],
+      "summary": {
+        "wallMs": {
+          "median": 352.2000000476837,
+          "min": 340.90000009536743,
+          "max": 357.40000009536743,
+          "mad": 4
+        },
+        "firstRowWallMs": {
+          "median": 16.40000009536743,
+          "min": 16,
+          "max": 16.800000190734863,
+          "mad": 0.09999990463256836
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 0,
+      "chunk": 4096,
+      "wallMs": [
+        249.70000004768372,
+        257.5,
+        273.09999990463257,
+        283,
+        317.40000009536743
+      ],
+      "firstRowWallMs": [
+        7.900000095367432,
+        8.200000047683716,
+        8.200000047683716,
+        7.599999904632568,
+        7.400000095367432
+      ],
+      "summary": {
+        "wallMs": {
+          "median": 273.09999990463257,
+          "min": 249.70000004768372,
+          "max": 317.40000009536743,
+          "mad": 15.599999904632568
+        },
+        "firstRowWallMs": {
+          "median": 7.900000095367432,
+          "min": 7.400000095367432,
+          "max": 8.200000047683716,
+          "mad": 0.2999999523162842
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 3,
+      "chunk": 4096,
+      "wallMs": [
+        346.7000000476837,
+        334.7999999523163,
+        352.2999999523163,
+        338.40000009536743,
+        384.90000009536743
+      ],
+      "firstRowWallMs": [
+        16.59999990463257,
+        16,
+        16.40000009536743,
+        17.300000190734863,
+        17.700000047683716
+      ],
+      "summary": {
+        "wallMs": {
+          "median": 346.7000000476837,
+          "min": 334.7999999523163,
+          "max": 384.90000009536743,
+          "mad": 8.299999952316284
+        },
+        "firstRowWallMs": {
+          "median": 16.59999990463257,
+          "min": 16,
+          "max": 17.700000047683716,
+          "mad": 0.5999999046325684
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "backend": "wasm-gc",
+      "near": 3,
+      "chunk": 4096,
+      "wallMs": [
+        269.89999985694885,
+        275.2999999523163,
+        270.30000019073486,
+        288.10000014305115,
+        289.59999990463257
+      ],
+      "firstRowWallMs": [
+        7.299999952316284,
+        9.5,
+        7.700000047683716,
+        8.900000095367432,
+        7.8999998569488525
+      ],
+      "summary": {
+        "wallMs": {
+          "median": 275.2999999523163,
+          "min": 269.89999985694885,
+          "max": 289.59999990463257,
+          "mad": 5.400000095367432
+        },
+        "firstRowWallMs": {
+          "median": 7.8999998569488525,
+          "min": 7.299999952316284,
+          "max": 9.5,
+          "mad": 0.5999999046325684
+        }
+      }
+    }
+  ],
+  "actualBrowserResponses": {
+    "/": {
+      "status": 200,
+      "deliveredSha256": "e8b5463041774ef406d2e7cce8c06182b8fb8022089b5d01fdac21695e2df774",
+      "browserBodySha256": "e8b5463041774ef406d2e7cce8c06182b8fb8022089b5d01fdac21695e2df774"
+    },
+    "/driver.mjs": {
+      "status": 200,
+      "deliveredSha256": "07aecb1de1c34402fe518774f59b3e033ed5d95fe0f33d00c6d202c9f05f7ed8",
+      "browserBodySha256": "07aecb1de1c34402fe518774f59b3e033ed5d95fe0f33d00c6d202c9f05f7ed8"
+    },
+    "/baseline/sdk/worker-client.mjs": {
+      "status": 200,
+      "deliveredSha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568",
+      "browserBodySha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568"
+    },
+    "/baseline/sdk/index.mjs": {
+      "status": 200,
+      "deliveredSha256": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98",
+      "browserBodySha256": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98"
+    },
+    "/fixtures/0.jls": {
+      "status": 200,
+      "deliveredSha256": "3b13b43e944157a11a2fe3561011ee6780a207eb654e890ffa8b50d8b855ecab",
+      "browserBodySha256": "3b13b43e944157a11a2fe3561011ee6780a207eb654e890ffa8b50d8b855ecab"
+    },
+    "/baseline/sdk/worker.mjs": {
+      "status": 200,
+      "deliveredSha256": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9",
+      "browserBodySha256": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9"
+    },
+    "/fixtures/0.raw": {
+      "status": 200,
+      "deliveredSha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89",
+      "browserBodySha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89"
+    },
+    "/baseline/sdk/generated/core.mjs": {
+      "status": 200,
+      "deliveredSha256": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+      "browserBodySha256": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba"
+    },
+    "/baseline/sdk/generated/core.wasm": {
+      "status": 200,
+      "deliveredSha256": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1",
+      "browserBodySha256": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1"
+    },
+    "/fixtures/3.jls": {
+      "status": 200,
+      "deliveredSha256": "33944793d7e3acb372917283471954f5210a4d0a95d1254ef1303046175ce5b9",
+      "browserBodySha256": "33944793d7e3acb372917283471954f5210a4d0a95d1254ef1303046175ce5b9"
+    },
+    "/fixtures/3.raw": {
+      "status": 200,
+      "deliveredSha256": "527faa32cb1e7218413c37e63abe87ee9a9281c4aca28a3b0414e11df9b53766",
+      "browserBodySha256": "527faa32cb1e7218413c37e63abe87ee9a9281c4aca28a3b0414e11df9b53766"
+    }
+  },
+  "serverDelivered": {
+    "/": {
+      "document <- ": 1
+    },
+    "/driver.mjs": {
+      "script <- ": 1
+    },
+    "/baseline/sdk/worker-client.mjs": {
+      "script <- /driver.mjs": 1
+    },
+    "/baseline/sdk/index.mjs": {
+      "script <- /baseline/sdk/worker-client.mjs": 1,
+      "worker <- /baseline/sdk/worker.mjs": 28
+    },
+    "/fixtures/0.jls": {
+      "empty <- /": 1
+    },
+    "/fixtures/0.raw": {
+      "empty <- /": 1
+    },
+    "/baseline/sdk/worker.mjs": {
+      "worker <- /": 28
+    },
+    "/baseline/sdk/generated/core.mjs": {
+      "script <- /baseline/sdk/index.mjs": 14
+    },
+    "/baseline/sdk/generated/core.wasm": {
+      "empty <- /": 1
+    },
+    "/fixtures/3.jls": {
+      "empty <- /": 1
+    },
+    "/fixtures/3.raw": {
+      "empty <- /": 1
+    }
+  }
+}
