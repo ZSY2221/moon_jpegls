@@ -1,0 +1,433 @@
+{
+  "schema": "moonjls.release-evidence/v1",
+  "status": "passed",
+  "kind": "read_only_projection",
+  "tested_source_sha": "dda7d97e8be5c4fe59cd37f24ea5bf07c46cea7c",
+  "package_source_sha": "dda7d97e8be5c4fe59cd37f24ea5bf07c46cea7c",
+  "delivery_sha": "62e75284df727b7688f7bf7f6d0d25847673164d",
+  "tree": "aef98f0d037804e808e49a276370f26a69d9f4c4",
+  "pr": "https://github.com/ZSY2221/moon_jpegls/pull/14",
+  "ci": {
+    "pr": {
+      "runId": 46597624531,
+      "url": "https://github.com/ZSY2221/moon_jpegls/actions/runs/46597624531",
+      "conclusion": "success",
+      "artifact": "verification-dda7d97e8be5c4fe59cd37f24ea5bf07c46cea7c",
+      "artifactId": 15462901356,
+      "artifactSha256": "9431b9c4fa1032fa9fec777b53e0f3f8faf3558acbc3343ada388581edc0e1aa"
+    },
+    "main": {
+      "runId": 46598299595,
+      "url": "https://github.com/ZSY2221/moon_jpegls/actions/runs/46598299595",
+      "conclusion": "success",
+      "artifact": "verification-62e75284df727b7688f7bf7f6d0d25847673164d",
+      "artifactId": 15463071146,
+      "artifactSha256": "1ba442b98e57a44b44d6adcf3a0183fbdaf0a75ef2288118009b69af6ee52162",
+      "pagesDeployment": "success",
+      "pagesArtifact": "github-pages",
+      "pagesArtifactId": 15462767093,
+      "pagesArtifactSha256": "4029a0251c8516fe62566a7f98a80a752b2c541b3fe3898eddd66d9448db6e8a"
+    }
+  },
+  "package": {
+    "module": "ZSY2221/moon_jpegls",
+    "version": "0.8.1",
+    "visibility": "PUBLIC",
+    "yanked": false,
+    "bytes": 779470,
+    "sha256": "688a7b293243947c01d6b18ab96c4278f9217e877fca79e376331ba00f061dc5",
+    "metadataUrl": "https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.8.1",
+    "archiveUrl": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.8.1.zip",
+    "observedArchiveUrl": "https://d251robtodj7m8.cloudfront.net/user/ZSY2221/moon_jpegls/0.8.1.zip",
+    "onlineConsumption": {
+      "status": "passed",
+      "atUtc": "2026-12-01T07:28:24.645636+00:00",
+      "probe": {
+        "name": "ZSY2221/moon_jpegls",
+        "version": "0.8.1",
+        "source": {
+          "kind": "registry"
+        },
+        "workspace_member": false
+      },
+      "restore": {
+        "name": "ZSY2221/moon_jpegls",
+        "version": "0.8.1",
+        "source": {
+          "kind": "registry"
+        },
+        "workspace_member": false
+      },
+      "installedSourceSha256": {
+        "moon.mod": "e2528ed076f8b17da57c79e2d942dc7de89c8d8c66d0de34256ca4158eda4cca",
+        "core/decoder.mbt": "839d284f3b20c448f53ea323014a9f8505fa413c1bc30420805abf18ece301c0",
+        "raster/budget.mbt": "561e50ac1a79558bc8e28cfd9f8c83c03b5df8fe0737a7dad275ee26c70490e1",
+        "raster/recover.mbt": "90c29899900cc70fad306b4239ad6b4d5804e1c06eb5033ccb52ae229be7ad6c"
+      },
+      "backends": {
+        "native": {
+          "status": "passed",
+          "exitCode": 0,
+          "stdout": "near=2 physical_bound=1 restored_bytes=8\ndiagnostic_marker=211 offset=33\n"
+        },
+        "js": {
+          "status": "passed",
+          "exitCode": 0,
+          "stdout": "near=2 physical_bound=1 restored_bytes=8\ndiagnostic_marker=211 offset=33\n"
+        },
+        "wasm-gc": {
+          "status": "passed",
+          "exitCode": 0,
+          "stdout": "near=2 physical_bound=1 restored_bytes=8\ndiagnostic_marker=211 offset=33\n"
+        }
+      },
+      "localChromeExport": {
+        "source": {
+          "revision": "dda7d97e8be5c4fe59cd37f24ea5bf07c46cea7c",
+          "dirty": false
+        },
+        "runId": "04ba282b-c116-44f3-ac02-f387df64f0a3",
+        "assetBinding": {
+          "status": "version_pinned",
+          "buildId": "c99d5d0365f761d299b79786bd816296d5c232dcd9a80746937ca40584335d66",
+          "integrity": "not_run"
+        }
+      }
+    }
+  },
+  "pages": {
+    "status": "passed",
+    "base": "https://zsy2221.github.io/moon_jpegls/",
+    "checkedAt": "2026-12-01T07:33:02.728Z",
+    "source": {
+      "revision": "62e75284df727b7688f7bf7f6d0d25847673164d",
+      "dirty": false
+    },
+    "packageVersion": "0.8.1",
+    "buildId": "aa81e6a76321384848352da8f024d0129d7723c9d9966864d73040488fdf7821",
+    "checkedAssets": 24,
+    "assets": {
+      "web/index.html": {
+        "bytes": 36666,
+        "sha256": "eb10c93578a71096b265e350983f66ad7862ff55aff6dd9ed55b171402565574"
+      },
+      "web/style.css": {
+        "bytes": 31148,
+        "sha256": "108847141279423d1bf1fcc89ed6e630064d40d8f87c0fd98309d61c37cecb0d"
+      },
+      "web/app.mjs": {
+        "bytes": 70351,
+        "sha256": "708c114a19c786e4d309226b6c62242f928cb7a816bfbc87407d0c71bdabdb89"
+      },
+      "web/labels.mjs": {
+        "bytes": 29360,
+        "sha256": "e63bbf3451e4cea503ce00fbc4094c26596d0db6cb7cb401f4be713bcd097106"
+      },
+      "web/pgm.mjs": {
+        "bytes": 7213,
+        "sha256": "c626b11fa54711eab43e563223498faa78eab1bb4642ec3af10d8789c88189c0"
+      },
+      "web/ppm.mjs": {
+        "bytes": 11153,
+        "sha256": "5ad9cefb957898d6e95bb13c270b1251f2f606c77a16c490c6fd9feddfffbb63"
+      },
+      "web/scan-inspector.mjs": {
+        "bytes": 5859,
+        "sha256": "9363a2a4565aaa1f24f492b1826a7f84403147417fa03e333d03821224967ccd"
+      },
+      "web/preview.mjs": {
+        "bytes": 21941,
+        "sha256": "d04a486b15c99287a9f114c0791660e6d5c9fb51a6e6b04234e1319b36d87024"
+      },
+      "web/transport.mjs": {
+        "bytes": 3566,
+        "sha256": "e55d9b7cc90161b644f385245e6d253b9fdbf1aedcdfd15c9519592d4eafeec5"
+      },
+      "web/run-report.mjs": {
+        "bytes": 6076,
+        "sha256": "e8d92762caa6557510f9c4b8611ee3c58a1644ce6f701e80769152fe2dd7c687"
+      },
+      "web/compatibility.mjs": {
+        "bytes": 4215,
+        "sha256": "2cdbfaefaaa04a3683e3e195ef99531b1201964df1c4e81c40ea70035eb43191"
+      },
+      "web/raster-export.mjs": {
+        "bytes": 4680,
+        "sha256": "1286fa8df685a51d422508314c8eb4e3c95c489972f0c2727c9e0fb10b51bd94"
+      },
+      "web/samples/lily-8.ppm": {
+        "bytes": 47967,
+        "sha256": "d0c1829a05f81a996edaf2d55f17599f0164fe9adb4c11c5c18ea58bf06f30a9"
+      },
+      "web/samples/lily-16.ppm": {
+        "bytes": 95921,
+        "sha256": "364565515c9623b242a02f92ce3dd6057fff898309c00acf6b9334cbca088239"
+      },
+      "web/samples/lily-sampled.jls": {
+        "bytes": 18248,
+        "sha256": "5d07ba5cb525ec4d89998275e562fb992102314ae4603eac477c0dc23e82224c"
+      },
+      "sdk/index.mjs": {
+        "bytes": 52602,
+        "sha256": "fcc8510c5b7d2cc010838d45edc47fcd9863dbddcc75a4f7452a222f015b159f"
+      },
+      "sdk/worker-client.mjs": {
+        "bytes": 5631,
+        "sha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568"
+      },
+      "sdk/worker.mjs": {
+        "bytes": 8655,
+        "sha256": "775dee5fca9701401ba6a70d5b0e4af61334db40bedfdcab1cc3203dd91ab751"
+      },
+      "sdk/lunar.mjs": {
+        "bytes": 1259,
+        "sha256": "9b63d807462c0176cb9d0e38a369f688c4c7d192122c7963d20764b89b02b957"
+      },
+      "sdk/raster-exchange.mjs": {
+        "bytes": 8812,
+        "sha256": "5fdf6e0a6378c0423a278dffddd7993b9c041ebc56b30dbfb7fc66a9acab52df"
+      },
+      "sdk/verification-report.mjs": {
+        "bytes": 6830,
+        "sha256": "72faba50087f9f4eea72c129f92070d97c5b8202b51c390a621ae3e4ca545431"
+      },
+      "sdk/generated/core.mjs": {
+        "bytes": 442469,
+        "sha256": "92a8541f693fd55f4e5cc33af2cb942aa3d2fb4b8a1c54f9e7adfd603ce1e12d"
+      },
+      "sdk/generated/core.wasm": {
+        "bytes": 94730,
+        "sha256": "15ecfbf168dcf4481d31c3d7f7bd25f7e15c583a224c9f8fbbf2c4e28f13137a"
+      },
+      "web/conformance-manifest.json": {
+        "bytes": 38088,
+        "sha256": "b3eec0d14cfa6455ad09fa69652aa3bff5adf68eaf316ad4b092f8d61b8994f6"
+      }
+    },
+    "chrome": {
+      "status": "passed",
+      "browser": "158.0.8127.38",
+      "runs": [
+        {
+          "backend": "js",
+          "reportedStatus": "passed",
+          "samples": {
+            "total": 6,
+            "verified": 6,
+            "maxError": 0,
+            "errorBound": 0,
+            "unit": "sample"
+          },
+          "assetBinding": {
+            "status": "version_pinned",
+            "buildId": "aa81e6a76321384848352da8f024d0129d7723c9d9966864d73040488fdf7821",
+            "integrity": "not_run"
+          }
+        },
+        {
+          "backend": "wasm-gc",
+          "reportedStatus": "passed",
+          "samples": {
+            "total": 6,
+            "verified": 6,
+            "maxError": 0,
+            "errorBound": 0,
+            "unit": "sample"
+          },
+          "assetBinding": {
+            "status": "version_pinned",
+            "buildId": "aa81e6a76321384848352da8f024d0129d7723c9d9966864d73040488fdf7821",
+            "integrity": "not_run"
+          }
+        }
+      ],
+      "networkAssetCount": 20,
+      "networkAssets": [
+        "sdk/generated/core.mjs",
+        "sdk/generated/core.wasm",
+        "sdk/index.mjs",
+        "sdk/lunar.mjs",
+        "sdk/raster-exchange.mjs",
+        "sdk/verification-report.mjs",
+        "sdk/worker-client.mjs",
+        "sdk/worker.mjs",
+        "web/app.mjs",
+        "web/compatibility.mjs",
+        "web/conformance-manifest.json",
+        "web/labels.mjs",
+        "web/pgm.mjs",
+        "web/ppm.mjs",
+        "web/preview.mjs",
+        "web/raster-export.mjs",
+        "web/run-report.mjs",
+        "web/scan-inspector.mjs",
+        "web/style.css",
+        "web/transport.mjs"
+      ]
+    }
+  },
+  "lily": {
+    "hostedRuns": [
+      {
+        "width": 1440,
+        "backend": "wasm-gc",
+        "runId": "1c6f879c-1442-4154-8499-36bf158a29d8",
+        "physical": {
+          "quantity": "codec_added_error",
+          "unit": "count",
+          "scale": "-0.25",
+          "offset": "12.5",
+          "epsilon": "0.74999999999999",
+          "source": "user_declared",
+          "errorBound": "0.5",
+          "maxError": "0.5"
+        },
+        "sha256": {
+          "jls": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+          "sidecar": "715ec98f593634534d83d31858d31cf2a07105af6e756cd4826ff62c588ee85f",
+          "report": "e37acbfe08f4f310ee5cfa218b1137b719728bfc5d73678332a2eb8ec7e4cf55",
+          "original": "271fa8824d3777d346dd9b40c1d70827314fb7d36c63593f6c467d18b0678dfe"
+        },
+        "status": "passed",
+        "samples": {
+          "total": 15984,
+          "verified": 15984,
+          "maxError": 2,
+          "errorBound": 2,
+          "unit": "sample"
+        },
+        "reference": {
+          "status": "not_run",
+          "name": null,
+          "version": null
+        },
+        "assetBinding": {
+          "status": "version_pinned",
+          "buildId": "aa81e6a76321384848352da8f024d0129d7723c9d9966864d73040488fdf7821",
+          "integrity": "not_run"
+        }
+      },
+      {
+        "width": 390,
+        "backend": "js",
+        "runId": "785d3e8f-b63c-4fe2-8a65-8c08e5adc453",
+        "physical": {
+          "quantity": "codec_added_error",
+          "unit": "count",
+          "scale": "-0.25",
+          "offset": "12.5",
+          "epsilon": "0.74999999999999",
+          "source": "user_declared",
+          "errorBound": "0.5",
+          "maxError": "0.5"
+        },
+        "sha256": {
+          "jls": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+          "sidecar": "715ec98f593634534d83d31858d31cf2a07105af6e756cd4826ff62c588ee85f",
+          "report": "c800b3b0c62def0b729f832978b1b253f17113818f429e44c346ef5e50e96d08",
+          "original": "271fa8824d3777d346dd9b40c1d70827314fb7d36c63593f6c467d18b0678dfe"
+        },
+        "status": "passed",
+        "samples": {
+          "total": 15984,
+          "verified": 15984,
+          "maxError": 2,
+          "errorBound": 2,
+          "unit": "sample"
+        },
+        "reference": {
+          "status": "not_run",
+          "name": null,
+          "version": null
+        },
+        "assetBinding": {
+          "status": "version_pinned",
+          "buildId": "aa81e6a76321384848352da8f024d0129d7723c9d9966864d73040488fdf7821",
+          "integrity": "not_run"
+        }
+      }
+    ],
+    "pagesRecovery": {
+      "with-original": {
+        "status": "passed",
+        "samples": 15984,
+        "physicalErrorBound": "0.5",
+        "unit": "count",
+        "originalComparison": {
+          "status": "passed",
+          "verifiedSamples": 15984,
+          "maxSampleError": 2
+        },
+        "reference": {
+          "status": "not_run"
+        },
+        "codestreamSha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+        "sidecarSha256": "715ec98f593634534d83d31858d31cf2a07105af6e756cd4826ff62c588ee85f",
+        "reconstructionSha256": "508864cf828751b63f88883017eea82a7d17a63f7097152a4253a5f562cadc65",
+        "rawBytes": 31968,
+        "reportSha256": "7b6fd24caeac0b8bbf7bd9c4602dd77445c81f25a42d54e3bdd7ec36093badb5"
+      },
+      "without-original": {
+        "status": "passed",
+        "samples": 15984,
+        "physicalErrorBound": "0.5",
+        "unit": "count",
+        "originalComparison": {
+          "status": "not_run",
+          "verifiedSamples": 0,
+          "maxSampleError": null
+        },
+        "reference": {
+          "status": "not_run"
+        },
+        "codestreamSha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+        "sidecarSha256": "715ec98f593634534d83d31858d31cf2a07105af6e756cd4826ff62c588ee85f",
+        "reconstructionSha256": "508864cf828751b63f88883017eea82a7d17a63f7097152a4253a5f562cadc65",
+        "rawBytes": 31968,
+        "reportSha256": "b565129e4610ad37f3eaa6ff0b9bc677cd7040339fff0b8c02c7a0b819d46c05"
+      }
+    },
+    "independentCharLS": {
+      "status": "passed",
+      "reference": "CharLS Wasm 0.10.0 live same-stream decode",
+      "samples": 15984,
+      "maxIntegerError": 2,
+      "maxPhysicalError": "0.5",
+      "rawSha256": "508864cf828751b63f88883017eea82a7d17a63f7097152a4253a5f562cadc65",
+      "codestreamSha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214",
+      "sourceReceipt": "lily-charls-final.json"
+    }
+  },
+  "sourceReceipts": {
+    "delivery.json": {
+      "sha256": "1b3500583e3a20bb6768a26d769162d236d13b340a182c36e2c0321d45cd22a0"
+    },
+    "pages-lily-ui/browser-receipt.json": {
+      "sha256": "2a08c21a9b2eb0a4d4cd02e80a87d9adab6f8e93c62be2c485b72b74bc19e6f6"
+    },
+    "pages-lily-ui/lily-1440.verification.json": {
+      "sha256": "e37acbfe08f4f310ee5cfa218b1137b719728bfc5d73678332a2eb8ec7e4cf55"
+    },
+    "pages-lily-ui/lily-390.verification.json": {
+      "sha256": "c800b3b0c62def0b729f832978b1b253f17113818f429e44c346ef5e50e96d08"
+    },
+    "pages-lily-ui/lily-with-original.restore.json": {
+      "sha256": "7b6fd24caeac0b8bbf7bd9c4602dd77445c81f25a42d54e3bdd7ec36093badb5"
+    },
+    "pages-lily-ui/lily-without-original.restore.json": {
+      "sha256": "b565129e4610ad37f3eaa6ff0b9bc677cd7040339fff0b8c02c7a0b819d46c05"
+    },
+    "pages-online-assets.json": {
+      "sha256": "ed71ef8b1f09b79d4a4321b3133a359a2aa876594a92afa5a4837be528aaf08c"
+    },
+    "pages-online-chrome.json": {
+      "sha256": "030e92c43ff8982ff908e7001d5a186664c47fdb17fc6d7c3ef24c3d93903cd0"
+    },
+    "release/public-0.8.1-01.json": {
+      "sha256": "82c08380e5512b1a3480d49313fc6fc948d8d94d4512bfcbddec1ef1ed35121c"
+    },
+    "lily-charls-final.json": {
+      "sha256": "dc800bd7ba5e536d65dae4d171f95378bf4e429e551ed81f358f2242cfa76d7b"
+    }
+  }
+}

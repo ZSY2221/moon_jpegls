@@ -1,6 +1,6 @@
 # MoonJLS
 
-[简体中文](README.zh-CN.md) · [Two-minute review](docs/REVIEWER_GUIDE.md) · [Conformance results](docs/CONFORMANCE_RESULTS.md) · [Workbench](https://zsy2221.github.io/moon_jpegls/web/)
+[简体中文](README.zh-CN.md) · [Two-minute review](docs/REVIEWER_GUIDE.md) · [Conformance results](docs/CONFORMANCE_RESULTS.md) · [Workbench](https://zsy2221.github.io/moon_jpegls/web/) · [0.8.1 release evidence](reports/080-audit-20261201/README.md)
 
 MoonJLS preserves high-precision integer images through lossless or bounded near-lossless JPEG-LS exchange. The same MoonBit codec runs as a Native CLI and drives the JavaScript and Wasm GC SDKs. It keeps prediction rows in core memory and lets a pipe or Worker deliver reconstructed rows while the input is still arriving.
 

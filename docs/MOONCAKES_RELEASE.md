@@ -1,6 +1,14 @@
 # Mooncakes 与复审前交付
 
+## 公开发布 0.8.1 · 2026-12-01
+
+`ZSY2221/moon_jpegls@0.8.1` 已公开。受测和打包源码为 `dda7d97e8be5c4fe59cd37f24ea5bf07c46cea7c`，GitHub 交付提交为 `62e75284df727b7688f7bf7f6d0d25847673164d`。公开 ZIP 为 779,470 B，SHA-256 为 `688a7b293243947c01d6b18ab96c4278f9217e877fca79e376331ba00f061dc5`。[PR #14](https://github.com/ZSY2221/moon_jpegls/pull/14) · [匿名包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.8.1) · [公开 ZIP](https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.8.1.zip)
+
+在仓库外使用全新工具目录在线安装，Native、JS、Wasm GC 均通过公开核心与栅格 API 探针。独立 Native 工程恢复发布时 Chrome 导出的 15,984 个 Lily 样本。提供原图时最大整数误差为 2，物理误差界限为 0.5 count。省略原图时，恢复报告的 `originalComparison.status` 为 `not_run`。[公开验收索引](../reports/080-audit-20261201/README.md) · [机器可读收据](../reports/080-audit-20261201/release-0.8.1.json)
+
 ## 公开发布 0.8.0 · 2026-12-01
+
+以下旧版本段落保留各自发布时的历史状态。
 
 ZSY2221/moon_jpegls@0.8.0 已公开。冻结产品与打包源码为 93632e505cecc88c9e19d74918bade73203a0339。归档 744,260 B，SHA-256 为 c41ef11b7cd82850ff2e147d0c26b8263030ff9a3e39b957261da130525d372e。公共注册表全新安装后，Native、JS、Wasm GC 验证精确十进制 NEAR 与整数恢复。独立 Native 工程恢复实际 NASA LOLA 和 Lily 的四份下载，并核对 sidecar、尺寸、样本字节、原图误差和严格尾部。仅有 JLS 和 sidecar 时，原图误差记录为 not_run。
 
