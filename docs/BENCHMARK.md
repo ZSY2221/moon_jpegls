@@ -1,5 +1,9 @@
 # Benchmarks
 
+## 2026-12-01 · Native output batching in 0.9.2
+
+Against the Native executable built from the public 0.9.1 ZIP, 24 paired runs at three heights matched all codestream hashes. At 512×8,192 with three U16 planes, ILV=1 took 2.25 → 0.58 s and ILV=2 took 1.86 → 1.29 s. A separate libc probe counted 24,577 → 514 and 8,193 → 514 stdout writes respectively. The extra output allocation was 64 KiB at every height. Peak RSS observations were 2,708–2,776 KiB on this WSL2 setup. [Raw samples, write probe and regressions](../reports/native-output-batch-20261201/README.md)
+
 ## 2026-12-01 · Native read-ahead in 0.9.1
 
 Against the frozen 0.9.0 positioned reader, 24 paired runs at three heights matched all codestream hashes. At 512×8,192 with three U16 planes, ILV=1 took 3.47 → 2.03 s and ILV=2 took 2.89 → 1.60 s. A separate probe observed 24,576 → 1,536 positioned reads for each ILV. The new 50/54 KiB logical conversion capacities are height-independent, and observed candidate peak RSS was 2,464–2,540 KiB on this WSL2 setup. [Method, all samples and regressions](../reports/native-read-ahead-20261201/README.md)
