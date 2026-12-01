@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from struct import iter_unpack
+from unicodedata import category
 
 FILE_LIMIT = 4 * 1024 * 1024
 SIDECAR_LIMIT = 16 * 1024
@@ -61,7 +62,8 @@ def validate(sidecar):
     width = integer(raster, "width", 1, 65535)
     height = integer(raster, "height", 1, 65535)
     require(width * height * 2 <= FILE_LIMIT, "uint16 raster exceeds bounded exchange limit")
-    require((raster["dtype"], raster["layout"], raster["byteOrder"], raster["components"])
+    components = integer(raster, "components", 1, 1)
+    require((raster["dtype"], raster["layout"], raster["byteOrder"], components)
             == ("uint16", "row-major", "little", 1), "unsupported output representation")
     codec = sidecar["codec"]
     bits = integer(codec, "bits", 2, 16)
@@ -74,7 +76,11 @@ def validate(sidecar):
     require(all(isinstance(field, str) and 0 < len(field) <= 48 for field in fields),
             "decimal calibration fields must be strings")
     unit = calibration["unit"]
-    require(isinstance(unit, str) and 0 < len(unit.strip()) <= 32, "missing or invalid unit")
+    require(isinstance(unit, str) and unit.strip() == unit and
+            0 < len(unit.encode("utf-16-le", errors="surrogatepass")) // 2 <= 32 and
+            unit.casefold() not in ("unknown", "unspecified", "未知") and
+            not any(category(char) in ("Cc", "Zl", "Zp") for char in unit),
+            "missing or invalid unit")
     require(calibration["source"] in ("nasa_fixture", "user_declared"), "unknown calibration source")
     original = sidecar["original"]
     require(original["format"] in ("pgm", "raw-u16le", "raw-u16be"),
@@ -87,6 +93,9 @@ def validate(sidecar):
             "sample storage disagrees with original format")
     for key in ("original", "codestream", "reconstruction"):
         declaration_fields(sidecar[key], FILE_LIMIT)
+    extra_bytes = original["bytes"] - width * height * expected_storage
+    require(0 < extra_bytes <= PGM_HEADER_LIMIT if original["format"] == "pgm" else extra_bytes == 0,
+            "original size disagrees with raster representation")
     if calibration["source"] == "nasa_fixture":
         require((width, height, maxval, original["format"], original["bytes"], original["sha256"])
                 == (1440, 720, 65535, "pgm", 2073618,

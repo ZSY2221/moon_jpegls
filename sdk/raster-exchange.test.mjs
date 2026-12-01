@@ -55,6 +55,9 @@ test('NASA calibration requires the real pinned file identity and published para
   };
   assert.equal(buildRasterSidecar(nasaFields).calibration.source, 'nasa_fixture');
   assert.throws(() => buildRasterSidecar({
+    ...nasaFields, width: nasaFields.height, height: nasaFields.width,
+  }), /pinned original/u);
+  assert.throws(() => buildRasterSidecar({
     ...nasaFields, original: { ...nasaFields.original, sha256: 'a'.repeat(64) },
   }), /pinned original/u);
   assert.throws(() => buildRasterSidecar({

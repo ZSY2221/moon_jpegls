@@ -80,7 +80,7 @@ export function validatePhysicalUnit(unit) {
   return unit;
 }
 
-function calibrationDescriptor(value, original) {
+function calibrationDescriptor(value, original, raster, codec) {
   const data = record(value, 'calibration');
   const { source } = data;
   const unit = validatePhysicalUnit(data.unit);
@@ -90,7 +90,9 @@ function calibrationDescriptor(value, original) {
   const epsilon = decimalString(data.epsilon, 'epsilon');
   if (source === 'nasa_fixture') {
     const nasa = lunarMetadataFor(original);
-    require(nasa && scale === '0.5' && offset === '-10000' && unit === nasa.elevationUnit,
+    require(nasa && raster.width === nasa.width && raster.height === nasa.height &&
+      codec.bits === nasa.bits && codec.maxval === 65535 &&
+      scale === '0.5' && offset === '-10000' && unit === nasa.elevationUnit,
       'NASA calibration disagrees with the pinned original');
   }
   return { scale, offset, epsilon, unit, source };
@@ -103,7 +105,7 @@ export function validateRasterSidecar(input) {
   const raster = rasterDescriptor(sidecar.raster);
   const codec = codecDescriptor(sidecar.codec);
   const original = sourceDescriptor(sidecar.original, raster, codec);
-  const calibration = calibrationDescriptor(sidecar.calibration, original);
+  const calibration = calibrationDescriptor(sidecar.calibration, original, raster, codec);
   const codestream = fingerprint(sidecar.codestream, 'JPEG-LS');
   const reconstruction = fingerprint(sidecar.reconstruction, 'reconstructed raster');
   require(reconstruction.bytes === raster.width * raster.height * 2, 'Reconstruction size disagrees with raster geometry');

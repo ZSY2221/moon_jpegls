@@ -254,6 +254,12 @@ def restore_suite(args, app, report, command, wsl, posix_app, posix_home):
 
     restore("without-original", wire, sidecar)
     altered = json.loads(json.dumps(sidecar))
+    altered["original"]["bytes"] = 1
+    restore("impossible-original-size", wire, altered, expected_error="original size disagrees")
+    altered = json.loads(json.dumps(sidecar))
+    altered["calibration"]["unit"] = "unknown"
+    restore("unknown-unit", wire, altered, expected_error="missing or invalid unit")
+    altered = json.loads(json.dumps(sidecar))
     altered["codestream"]["sha256"] = "0" * 64
     restore("wrong-hash", wire, altered, expected_error="JPEG-LS SHA-256 disagrees")
     altered = json.loads(json.dumps(sidecar))
