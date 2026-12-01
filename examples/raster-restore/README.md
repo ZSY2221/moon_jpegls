@@ -1,6 +1,6 @@
 # Recover a MoonJLS raster exchange
 
-Copy the files in this directory into a fresh directory outside the MoonJLS checkout. The example declares one exact public dependency, `ZSY2221/moon_jpegls@0.8.0`. It has no workspace override. Use MoonBit 0.1.20261119 or the matching toolchain described in the release guide, plus Python 3.10 or later.
+Copy the files in this directory into a fresh directory outside the MoonJLS checkout. The example declares the exact registry dependency `ZSY2221/moon_jpegls@0.8.1` and uses MoonBit 0.1.20261119 or the matching toolchain described in the release guide, plus Python 3.10 or later.
 
 ```sh
 moon update

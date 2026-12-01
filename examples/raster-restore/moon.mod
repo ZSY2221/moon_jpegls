@@ -4,5 +4,5 @@ preferred_target = "native"
 supported_targets = "native"
 
 import {
-  "ZSY2221/moon_jpegls@0.8.0",
+  "ZSY2221/moon_jpegls@0.8.1",
 }
