@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "method": "Test-only libc write/pwrite probe on file descriptor 1, separately from wall/RSS trials.",
+  "geometry": {
+    "width": 512,
+    "height": 8192,
+    "components": 3,
+    "bits": 16,
+    "chunk": 65536,
+    "seed": 20269393
+  },
+  "baseline": {
+    "binarySha256": "9c38483debc055bb0b75258ae3640755066d38abd485e1df8bc0ba6115ed7deb",
+    "cases": [
+      {
+        "ilv": 1,
+        "calls": 24577,
+        "bytes": 25963322,
+        "maxRequestBytes": 1119,
+        "outputSha256": "9198392480c47977b02f08627dcd2b051b1e216f2cfcb700298875062952f1ea",
+        "cliMetrics": "encoded width=512 height=8192 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=25165824 output_bytes=25963322 core_payload_bytes=20432 host_conversion_buffer_bytes=51200 host_planar_buffer_bytes=0 host_reorder_staging_bytes=2048 host_raw_read_buffer_bytes=49152 input_high_water=16384 output_high_water=1119 input_mode=positional_regular host_raw_window_rows=16 input_read_calls=1536"
+      },
+      {
+        "ilv": 2,
+        "calls": 8193,
+        "bytes": 25963235,
+        "maxRequestBytes": 3240,
+        "outputSha256": "9b6827873d8b92f6c7648fb1c50419561f3987fb56a74a58109fe85f01cc356e",
+        "cliMetrics": "encoded width=512 height=8192 bits=16 maxval=65535 near=0 pt=0 ilv=2 components=3 scans=1 input_bytes=25165824 output_bytes=25963235 core_payload_bytes=20432 host_conversion_buffer_bytes=55296 host_planar_buffer_bytes=0 host_reorder_staging_bytes=6144 host_raw_read_buffer_bytes=49152 input_high_water=16384 output_high_water=3240 input_mode=positional_regular host_raw_window_rows=16 input_read_calls=1536"
+      }
+    ]
+  },
+  "candidate": {
+    "binarySha256": "ee00ea76286884ff81471ac5d6b6f7a98001e6cd624b187ae341538330eafadc",
+    "cases": [
+      {
+        "ilv": 1,
+        "calls": 514,
+        "bytes": 25963322,
+        "maxRequestBytes": 50766,
+        "outputSha256": "9198392480c47977b02f08627dcd2b051b1e216f2cfcb700298875062952f1ea",
+        "cliMetrics": "encoded width=512 height=8192 bits=16 maxval=65535 near=0 pt=0 ilv=1 components=3 scans=1 input_bytes=25165824 output_bytes=25963322 core_payload_bytes=20432 host_conversion_buffer_bytes=51200 host_planar_buffer_bytes=0 host_reorder_staging_bytes=2048 host_raw_read_buffer_bytes=49152 input_high_water=16384 output_high_water=1119 input_mode=positional_regular host_raw_window_rows=16 input_read_calls=1536 host_output_buffer_bytes=65536"
+      },
+      {
+        "ilv": 2,
+        "calls": 514,
+        "bytes": 25963235,
+        "maxRequestBytes": 50755,
+        "outputSha256": "9b6827873d8b92f6c7648fb1c50419561f3987fb56a74a58109fe85f01cc356e",
+        "cliMetrics": "encoded width=512 height=8192 bits=16 maxval=65535 near=0 pt=0 ilv=2 components=3 scans=1 input_bytes=25165824 output_bytes=25963235 core_payload_bytes=20432 host_conversion_buffer_bytes=55296 host_planar_buffer_bytes=0 host_reorder_staging_bytes=6144 host_raw_read_buffer_bytes=49152 input_high_water=16384 output_high_water=3240 input_mode=positional_regular host_raw_window_rows=16 input_read_calls=1536 host_output_buffer_bytes=65536"
+      }
+    ]
+  }
+}

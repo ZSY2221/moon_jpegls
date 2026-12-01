@@ -167,13 +167,22 @@ async fn encode_positioned_planar(
   with_writer(output, writer => {
     let staging = FixedArray::make(if ilv == 1 { width } else { width * components }, 0)
     let out_buf = FixedArray::make(chunk, b'\x00')
+    let batch = if source.window_rows > 1 && chunk >= 1024 {
+      Some(@io.BufferedWriter(writer, size=chunk.min(65536)))
+    } else {
+      None
+    }
+    let sink : &@io.BinaryWriter = match batch {
+      Some(buffered) => buffered as &@io.BinaryWriter
+      None => writer
+    }
     let mut written = 0L
     let mut out_peak = 0
     for y in 0..<height {
       if ilv == 1 {
         for slot in 0..<components {
           source.samples_at(offsets[slot], y, slot, staging)
-          let (bytes, peak) = encode_input(encoder, writer, staging, out_buf, false)
+          let (bytes, peak) = encode_input(encoder, sink, staging, out_buf, false)
           written += bytes
           out_peak = out_peak.max(peak)
         }
@@ -181,20 +190,33 @@ async fn encode_positioned_planar(
         for slot in 0..<components {
           source.samples_at(offsets[slot], y, slot, staging, start=slot, stride=components)
         }
-        let (bytes, peak) = encode_input(encoder, writer, staging, out_buf, false)
+        let (bytes, peak) = encode_input(encoder, sink, staging, out_buf, false)
         written += bytes
         out_peak = out_peak.max(peak)
       }
+      // Publish the first image row promptly, then await the sink at each
+      // input window boundary even when the coded rows are very small.
+      if batch is Some(buffered) &&
+        (y == 0 || (y + 1) % source.window_rows == 0) {
+        buffered.flush()
+      }
     }
     source.finish()
-    let (bytes, peak) = encode_input(encoder, writer, [], out_buf, true)
+    let (bytes, peak) = encode_input(encoder, sink, [], out_buf, true)
     written += bytes
     out_peak = out_peak.max(peak)
+    let output_buffer_bytes = match batch {
+      Some(buffered) => {
+        buffered.flush()
+        buffered.capacity()
+      }
+      None => 0
+    }
     let raw_bytes = source.buffer.length().to_int64()
     let staged_bytes = staging.length().to_int64() * 4L
     let conversion_bytes = raw_bytes + staged_bytes
     log_line(
-      "encoded width=\{width} height=\{height} bits=\{bits} maxval=\{encoder.preset().maxval} near=\{near} pt=\{pt} ilv=\{ilv} components=\{components} scans=1 input_bytes=\{source.byte_count} output_bytes=\{written} core_payload_bytes=\{encoder.workspace_bytes()} host_conversion_buffer_bytes=\{conversion_bytes} host_planar_buffer_bytes=0 host_reorder_staging_bytes=\{staged_bytes} host_raw_read_buffer_bytes=\{raw_bytes} input_high_water=\{source.high_water} output_high_water=\{out_peak} input_mode=positional_regular host_raw_window_rows=\{source.window_rows} input_read_calls=\{source.read_calls}",
+      "encoded width=\{width} height=\{height} bits=\{bits} maxval=\{encoder.preset().maxval} near=\{near} pt=\{pt} ilv=\{ilv} components=\{components} scans=1 input_bytes=\{source.byte_count} output_bytes=\{written} core_payload_bytes=\{encoder.workspace_bytes()} host_conversion_buffer_bytes=\{conversion_bytes} host_planar_buffer_bytes=0 host_reorder_staging_bytes=\{staged_bytes} host_raw_read_buffer_bytes=\{raw_bytes} input_high_water=\{source.high_water} output_high_water=\{out_peak} input_mode=positional_regular host_raw_window_rows=\{source.window_rows} input_read_calls=\{source.read_calls} host_output_buffer_bytes=\{output_buffer_bytes}",
     )
   })
 }
