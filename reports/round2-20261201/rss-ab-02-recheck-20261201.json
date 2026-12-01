@@ -1,0 +1,1907 @@
+{
+  "status": "passed",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "oracle": {
+    "wheel": "2026.11.11",
+    "charls": "charls 2.4.5"
+  },
+  "driverSha256": "62ff86f702b267203c63b2879a4c348cf0a90b0086f381c158b77daa2ba32cf3",
+  "sources": {
+    "baseline": "6f12a5704a92a202bcf8236e80066c3439cf72c7",
+    "candidate": "2169b46a31373e773b0ef099218601c15f609243"
+  },
+  "binaries": {
+    "baseline": {
+      "path": "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-baseline.elf",
+      "sha256": "8be4fbfd8f2f5989cb80487932892804ce654eee9ae211b001021b237b8def15"
+    },
+    "candidate": {
+      "path": "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-block-staging.elf",
+      "sha256": "84645a410511483b50dcd0240b24ea2f031f7b249d0b1923d7af9f12f0f65bf3"
+    }
+  },
+  "protocol": {
+    "timing": "Fresh target per trial, same stdin/stdout pipe, whole CLI wall time including target startup and transport. Preparation and independent reconstruction outside timing.",
+    "rss": "Linux wait4 peak RSS of the target child, including startup, KiB × 1024",
+    "rssLauncher": {
+      "path": "/mnt/c/Users/sjm/.codex/worktrees/moonjls-audit-20261201/moon_jpegls/.evidence/rss-audit/native-rss",
+      "sha256": "b02807cedd0cae04f5101ee1ebbfcfaece513a3d220c94e831f2f0c36c1e2dd1"
+    },
+    "logicalPayload": "CLI counters describe allocated buffers, separate from process RSS",
+    "chunkBytes": 8192,
+    "warmupsPerSide": 2,
+    "pairs": 8,
+    "formalSampleCount": true
+  },
+  "cases": [
+    {
+      "name": "tall-ilv1",
+      "ilv": 1,
+      "near": 0,
+      "format": "raw-le",
+      "width": 512,
+      "height": 4096,
+      "source": "deterministic 3-plane x/y/component ramp and edge pattern",
+      "rawBytes": 12582912,
+      "rawSha256": "de8b4641ee2ab3361261e04c1c22d9f27b579e2809e21363320d44a87e97f748",
+      "commands": {
+        "baseline": [
+          "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-baseline.elf",
+          "encode-planar",
+          "512",
+          "4096",
+          "16",
+          "3",
+          "0",
+          "-",
+          "-",
+          "raw-le",
+          "8192",
+          "--ilv",
+          "1"
+        ],
+        "candidate": [
+          "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-block-staging.elf",
+          "encode-planar",
+          "512",
+          "4096",
+          "16",
+          "3",
+          "0",
+          "-",
+          "-",
+          "raw-le",
+          "8192",
+          "--ilv",
+          "1"
+        ]
+      },
+      "warmups": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1384.342953,
+            "peakRssBytes": 52940800,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1425.570725,
+            "peakRssBytes": 27725824,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1295.972042,
+            "peakRssBytes": 27738112,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1326.738403,
+            "peakRssBytes": 52916224,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1344.39735,
+            "peakRssBytes": 52842496,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1354.395527,
+            "peakRssBytes": 27758592,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1328.793318,
+            "peakRssBytes": 27672576,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1332.827814,
+            "peakRssBytes": 52834304,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1393.888467,
+            "peakRssBytes": 52879360,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1292.130945,
+            "peakRssBytes": 27693056,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1302.250779,
+            "peakRssBytes": 27725824,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1252.194677,
+            "peakRssBytes": 52887552,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1261.130741,
+            "peakRssBytes": 52834304,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1377.54965,
+            "peakRssBytes": 27725824,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        },
+        {
+          "index": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1386.457978,
+            "peakRssBytes": 27713536,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1252.590188,
+            "peakRssBytes": 52862976,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        },
+        {
+          "index": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1255.17373,
+            "peakRssBytes": 52883456,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1206.000236,
+            "peakRssBytes": 27701248,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        },
+        {
+          "index": 7,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1243.930707,
+            "peakRssBytes": 27725824,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25165824,
+              "input_high_water": 8192,
+              "output_high_water": 583,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1678.675756,
+            "peakRssBytes": 52879360,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3710193,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 583
+            },
+            "wireSha256": "a53ddbe9d02f30509bcbf8fa5e3e3c111611cbb71bb7606a61ac874cee1ce68a"
+          }
+        }
+      ],
+      "independentReconstruction": {
+        "samples": 6291456,
+        "maxError": 0,
+        "sha256U16LE": "de8b4641ee2ab3361261e04c1c22d9f27b579e2809e21363320d44a87e97f748"
+      },
+      "summary": {
+        "baseline": {
+          "wallMs": {
+            "median": 1296.9792775,
+            "min": 1252.194677,
+            "max": 1678.675756,
+            "mad": 44.58684500000015
+          },
+          "rawMiBPerSecond": 9.252268103412314,
+          "hostConversionBufferBytes": {
+            "median": 50331648.0,
+            "min": 50331648,
+            "max": 50331648,
+            "mad": 0.0
+          },
+          "peakRssBytes": {
+            "median": 52871168.0,
+            "min": 52834304,
+            "max": 52887552,
+            "mad": 14336.0
+          }
+        },
+        "candidate": {
+          "wallMs": {
+            "median": 1315.5220485,
+            "min": 1206.000236,
+            "max": 1386.457978,
+            "mad": 50.45053999999993
+          },
+          "rawMiBPerSecond": 9.121853954240281,
+          "hostConversionBufferBytes": {
+            "median": 25165824.0,
+            "min": 25165824,
+            "max": 25165824,
+            "mad": 0.0
+          },
+          "peakRssBytes": {
+            "median": 27719680.0,
+            "min": 27672576,
+            "max": 27758592,
+            "mad": 12288.0
+          }
+        }
+      },
+      "medianPairedWallPercentReduction": -0.22049507115732836
+    },
+    {
+      "name": "tall-ilv2",
+      "ilv": 2,
+      "near": 0,
+      "format": "raw-le",
+      "width": 512,
+      "height": 4096,
+      "source": "deterministic 3-plane x/y/component ramp and edge pattern",
+      "rawBytes": 12582912,
+      "rawSha256": "de8b4641ee2ab3361261e04c1c22d9f27b579e2809e21363320d44a87e97f748",
+      "commands": {
+        "baseline": [
+          "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-baseline.elf",
+          "encode-planar",
+          "512",
+          "4096",
+          "16",
+          "3",
+          "0",
+          "-",
+          "-",
+          "raw-le",
+          "8192",
+          "--ilv",
+          "2"
+        ],
+        "candidate": [
+          "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-block-staging.elf",
+          "encode-planar",
+          "512",
+          "4096",
+          "16",
+          "3",
+          "0",
+          "-",
+          "-",
+          "raw-le",
+          "8192",
+          "--ilv",
+          "2"
+        ]
+      },
+      "warmups": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 1164.743775,
+            "peakRssBytes": 52887552,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 1010.336335,
+            "peakRssBytes": 27713536,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 917.485427,
+            "peakRssBytes": 27693056,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 893.62749,
+            "peakRssBytes": 52842496,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 846.163157,
+            "peakRssBytes": 52883456,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 835.447037,
+            "peakRssBytes": 27693056,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 822.160458,
+            "peakRssBytes": 27717632,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 983.404623,
+            "peakRssBytes": 52654080,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 849.875734,
+            "peakRssBytes": 52838400,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 814.826814,
+            "peakRssBytes": 27656192,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 809.568257,
+            "peakRssBytes": 27672576,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 838.606904,
+            "peakRssBytes": 52916224,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 809.405903,
+            "peakRssBytes": 52920320,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 808.527547,
+            "peakRssBytes": 27656192,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        },
+        {
+          "index": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 813.440555,
+            "peakRssBytes": 27713536,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 876.776985,
+            "peakRssBytes": 52887552,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        },
+        {
+          "index": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 810.724494,
+            "peakRssBytes": 52629504,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 810.022593,
+            "peakRssBytes": 27668480,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        },
+        {
+          "index": 7,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 820.42299,
+            "peakRssBytes": 27656192,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 25171968,
+              "input_high_water": 8192,
+              "output_high_water": 1611,
+              "host_planar_buffer_bytes": 25165824,
+              "host_reorder_staging_bytes": 6144
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 828.540144,
+            "peakRssBytes": 52887552,
+            "telemetry": {
+              "input_bytes": 12582912,
+              "output_bytes": 3713297,
+              "core_payload_bytes": 20432,
+              "host_conversion_buffer_bytes": 50331648,
+              "input_high_water": 8192,
+              "output_high_water": 1611
+            },
+            "wireSha256": "daebb5f4355ff88c2e5d397a9ba1a8fd80c544e7891c60f17ce8c86355e0850a"
+          }
+        }
+      ],
+      "independentReconstruction": {
+        "samples": 6291456,
+        "maxError": 0,
+        "sha256U16LE": "de8b4641ee2ab3361261e04c1c22d9f27b579e2809e21363320d44a87e97f748"
+      },
+      "summary": {
+        "baseline": {
+          "wallMs": {
+            "median": 842.3850305,
+            "min": 809.405903,
+            "max": 983.404623,
+            "mad": 22.75271149999992
+          },
+          "rawMiBPerSecond": 14.245267384295001,
+          "hostConversionBufferBytes": {
+            "median": 50331648.0,
+            "min": 50331648,
+            "max": 50331648,
+            "mad": 0.0
+          },
+          "peakRssBytes": {
+            "median": 52885504.0,
+            "min": 52629504,
+            "max": 52920320,
+            "mad": 32768.0
+          }
+        },
+        "candidate": {
+          "wallMs": {
+            "median": 814.1336845000001,
+            "min": 808.527547,
+            "max": 835.447037,
+            "mad": 5.08578250000005
+          },
+          "rawMiBPerSecond": 14.739594035308581,
+          "hostConversionBufferBytes": {
+            "median": 25171968.0,
+            "min": 25171968,
+            "max": 25171968,
+            "mad": 0.0
+          },
+          "peakRssBytes": {
+            "median": 27670528.0,
+            "min": 27656192,
+            "max": 27717632,
+            "mad": 14336.0
+          }
+        }
+      },
+      "medianPairedWallPercentReduction": 2.364580571451441
+    },
+    {
+      "name": "wide-ilv1",
+      "ilv": 1,
+      "near": 3,
+      "format": "raw-be",
+      "width": 4096,
+      "height": 192,
+      "source": "deterministic 3-plane x/y/component ramp and edge pattern",
+      "rawBytes": 4718592,
+      "rawSha256": "98b6d3e88959c1a1f4dc2a567181c0649f5ec8b353a09882175b4cd0f1215a71",
+      "commands": {
+        "baseline": [
+          "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-baseline.elf",
+          "encode-planar",
+          "4096",
+          "192",
+          "16",
+          "3",
+          "3",
+          "-",
+          "-",
+          "raw-be",
+          "8192",
+          "--ilv",
+          "1"
+        ],
+        "candidate": [
+          "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-block-staging.elf",
+          "encode-planar",
+          "4096",
+          "192",
+          "16",
+          "3",
+          "3",
+          "-",
+          "-",
+          "raw-be",
+          "8192",
+          "--ilv",
+          "1"
+        ]
+      },
+      "warmups": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 166.424767,
+            "peakRssBytes": 21430272,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 156.136959,
+            "peakRssBytes": 12226560,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 155.743127,
+            "peakRssBytes": 11763712,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 173.383382,
+            "peakRssBytes": 21434368,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 162.287931,
+            "peakRssBytes": 21377024,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 158.860419,
+            "peakRssBytes": 11988992,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 155.03499,
+            "peakRssBytes": 12201984,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 167.959669,
+            "peakRssBytes": 21405696,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 171.082804,
+            "peakRssBytes": 21405696,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 155.272748,
+            "peakRssBytes": 11722752,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 158.797588,
+            "peakRssBytes": 12206080,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 163.812796,
+            "peakRssBytes": 21385216,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 164.626014,
+            "peakRssBytes": 21405696,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 156.474598,
+            "peakRssBytes": 12251136,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        },
+        {
+          "index": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 158.200277,
+            "peakRssBytes": 11964416,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 168.196721,
+            "peakRssBytes": 21196800,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        },
+        {
+          "index": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 163.343232,
+            "peakRssBytes": 21430272,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 162.406612,
+            "peakRssBytes": 11927552,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        },
+        {
+          "index": 7,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 166.646729,
+            "peakRssBytes": 12201984,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9437184,
+              "input_high_water": 8192,
+              "output_high_water": 2641,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 0
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 170.633315,
+            "peakRssBytes": 21430272,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 660996,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 2641
+            },
+            "wireSha256": "2deb5b11d1903d1ef26bc41a8ddf4a7496af25f5af0ddceec6ef9a49a89f61aa"
+          }
+        }
+      ],
+      "independentReconstruction": {
+        "samples": 2359296,
+        "maxError": 3,
+        "sha256U16LE": "fdd353ee2fb6f1a1ddec597d79811eba8fe62340d61d711bd714e28004605cb0"
+      },
+      "summary": {
+        "baseline": {
+          "wallMs": {
+            "median": 166.2928415,
+            "min": 162.287931,
+            "max": 171.082804,
+            "mad": 2.7148275000000126
+          },
+          "rawMiBPerSecond": 27.060695814738363,
+          "hostConversionBufferBytes": {
+            "median": 18874368.0,
+            "min": 18874368,
+            "max": 18874368,
+            "mad": 0.0
+          },
+          "peakRssBytes": {
+            "median": 21405696.0,
+            "min": 21196800,
+            "max": 21430272,
+            "mad": 22528.0
+          }
+        },
+        "candidate": {
+          "wallMs": {
+            "median": 158.4989325,
+            "min": 155.03499,
+            "max": 166.646729,
+            "mad": 2.6252594999999985
+          },
+          "rawMiBPerSecond": 28.391358408675718,
+          "hostConversionBufferBytes": {
+            "median": 9437184.0,
+            "min": 9437184,
+            "max": 9437184,
+            "mad": 0.0
+          },
+          "peakRssBytes": {
+            "median": 12095488.0,
+            "min": 11722752,
+            "max": 12251136,
+            "mad": 120832.0
+          }
+        }
+      },
+      "medianPairedWallPercentReduction": 4.006511711598054
+    },
+    {
+      "name": "wide-ilv2",
+      "ilv": 2,
+      "near": 3,
+      "format": "raw-be",
+      "width": 4096,
+      "height": 192,
+      "source": "deterministic 3-plane x/y/component ramp and edge pattern",
+      "rawBytes": 4718592,
+      "rawSha256": "98b6d3e88959c1a1f4dc2a567181c0649f5ec8b353a09882175b4cd0f1215a71",
+      "commands": {
+        "baseline": [
+          "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-baseline.elf",
+          "encode-planar",
+          "4096",
+          "192",
+          "16",
+          "3",
+          "3",
+          "-",
+          "-",
+          "raw-be",
+          "8192",
+          "--ilv",
+          "2"
+        ],
+        "candidate": [
+          "/mnt/d/Program Files/GPT_project/moonjls-round2-native-18c1ccf/.evidence/round2/moonjls-block-staging.elf",
+          "encode-planar",
+          "4096",
+          "192",
+          "16",
+          "3",
+          "3",
+          "-",
+          "-",
+          "raw-be",
+          "8192",
+          "--ilv",
+          "2"
+        ]
+      },
+      "warmups": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 233.299475,
+            "peakRssBytes": 21426176,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 232.249402,
+            "peakRssBytes": 12210176,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 234.507648,
+            "peakRssBytes": 12226560,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 235.816975,
+            "peakRssBytes": 21434368,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 240.533241,
+            "peakRssBytes": 21381120,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 234.519823,
+            "peakRssBytes": 12226560,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 237.996915,
+            "peakRssBytes": 12271616,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 235.345443,
+            "peakRssBytes": 21430272,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 264.672186,
+            "peakRssBytes": 21434368,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 258.953395,
+            "peakRssBytes": 12259328,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 247.393312,
+            "peakRssBytes": 12210176,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 255.637804,
+            "peakRssBytes": 21381120,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 260.185644,
+            "peakRssBytes": 21458944,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 248.750275,
+            "peakRssBytes": 12259328,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        },
+        {
+          "index": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 225.810571,
+            "peakRssBytes": 11694080,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 235.2855,
+            "peakRssBytes": 21430272,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        },
+        {
+          "index": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 234.835041,
+            "peakRssBytes": 21483520,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 227.277698,
+            "peakRssBytes": 12251136,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        },
+        {
+          "index": 7,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "exitCode": 0,
+            "wallMs": 235.443444,
+            "peakRssBytes": 12185600,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 9486336,
+              "input_high_water": 8192,
+              "output_high_water": 7778,
+              "host_planar_buffer_bytes": 9437184,
+              "host_reorder_staging_bytes": 49152
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          },
+          "baseline": {
+            "exitCode": 0,
+            "wallMs": 241.050753,
+            "peakRssBytes": 21467136,
+            "telemetry": {
+              "input_bytes": 4718592,
+              "output_bytes": 659757,
+              "core_payload_bytes": 106616,
+              "host_conversion_buffer_bytes": 18874368,
+              "input_high_water": 8192,
+              "output_high_water": 7778
+            },
+            "wireSha256": "44d4f598033ac0a791683bf0abbfde85bb4b7560734a40f9736db8244b9f628b"
+          }
+        }
+      ],
+      "independentReconstruction": {
+        "samples": 2359296,
+        "maxError": 3,
+        "sha256U16LE": "03f5c8b19badf5eba7bdf963fb4bc43fd71838a83265f45f8b4ba8f64cf6c9f1"
+      },
+      "summary": {
+        "baseline": {
+          "wallMs": {
+            "median": 240.79199699999998,
+            "min": 234.835041,
+            "max": 264.672186,
+            "mad": 5.731726499999979
+          },
+          "rawMiBPerSecond": 18.68832874873329,
+          "hostConversionBufferBytes": {
+            "median": 18874368.0,
+            "min": 18874368,
+            "max": 18874368,
+            "mad": 0.0
+          },
+          "peakRssBytes": {
+            "median": 21432320.0,
+            "min": 21381120,
+            "max": 21483520,
+            "mad": 30720.0
+          }
+        },
+        "candidate": {
+          "wallMs": {
+            "median": 236.7201795,
+            "min": 225.810571,
+            "max": 258.953395,
+            "mad": 10.057807000000011
+          },
+          "rawMiBPerSecond": 19.009786193576286,
+          "hostConversionBufferBytes": {
+            "median": 9486336.0,
+            "min": 9486336,
+            "max": 9486336,
+            "mad": 0.0
+          },
+          "peakRssBytes": {
+            "median": 12238848.0,
+            "min": 11694080,
+            "max": 12271616,
+            "mad": 24576.0
+          }
+        }
+      },
+      "medianPairedWallPercentReduction": 2.8590928939718987
+    }
+  ]
+}

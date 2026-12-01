@@ -36,21 +36,6 @@ def measurements(command, raw, timeout):
     return proc.stdout, stderr, total
 
 
-def resource_child(argv):
-    import resource
-
-    timeout, *command = argv
-    raw = sys.stdin.buffer.read()
-    started = perf_counter_ns()
-    proc = subprocess.run(command, input=raw, capture_output=True, timeout=int(timeout))
-    wall_ns = perf_counter_ns() - started
-    rss_kib = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
-    sys.stdout.buffer.write(proc.stdout)
-    sys.stderr.buffer.write(proc.stderr)
-    sys.stderr.buffer.write(f"\nMOONJLS_BENCH_RESOURCE {wall_ns} {rss_kib}\n".encode())
-    return proc.returncode
-
-
 def invocation(binary, case, chunk):
     return [
         str(binary), "encode-planar", str(case["width"]), str(case["height"]),
@@ -106,11 +91,11 @@ def check_reference(oracle, np, stream, planar, near):
     return {"samples": int(exact.size), "maxError": max_error, "sha256U16LE": digest(exact.astype("<u2").tobytes())}
 
 
-def run_case(binary, case, raw, chunk, timeout, rss_enabled):
+def run_case(binary, case, raw, chunk, timeout, rss_launcher):
     command = invocation(binary, case, chunk)
-    if rss_enabled:
-        command = [sys.executable, __file__, "--resource-child", str(timeout), *command]
-    wire, stderr, total = measurements(command, raw, timeout + 15 if rss_enabled else timeout)
+    if rss_launcher:
+        command = [str(rss_launcher), *command]
+    wire, stderr, total = measurements(command, raw, timeout)
     fields = dict(re.findall(r"\b([a-z_]+)=(\d+)\b", stderr))
     required = ["input_bytes", "output_bytes", "core_payload_bytes",
                 "host_conversion_buffer_bytes", "input_high_water", "output_high_water"]
@@ -121,8 +106,8 @@ def run_case(binary, case, raw, chunk, timeout, rss_enabled):
     if counts["input_bytes"] != len(raw) or counts["output_bytes"] != len(wire):
         raise ValueError(f"CLI telemetry byte counts differ from measured samples: {stderr}")
     rss = re.search(r"^MOONJLS_BENCH_RESOURCE (\d+) (\d+)$", stderr, re.MULTILINE)
-    if rss_enabled and not rss:
-        raise ValueError(f"Isolated child did not report elapsed time and peak RSS: {stderr}")
+    if rss_launcher and not rss:
+        raise ValueError(f"RSS launcher did not report elapsed time and peak RSS: {stderr}")
     return wire, {
         "exitCode": 0, "wallMs": int(rss[1]) / 1_000_000 if rss else total,
         "peakRssBytes": int(rss[2]) * 1024 if rss else None,
@@ -152,7 +137,9 @@ def main():
     parser.add_argument("--warmup", type=int, default=2)
     parser.add_argument("--pairs", type=int, default=5)
     parser.add_argument("--timeout", type=int, default=120)
-    parser.add_argument("--skip-rss", action="store_true", help="Use direct timing without Linux peak RSS")
+    resource = parser.add_mutually_exclusive_group(required=True)
+    resource.add_argument("--rss-launcher", type=Path, help="Executable built from native-rss.c")
+    resource.add_argument("--skip-rss", action="store_true", help="Use direct timing without Linux peak RSS")
     args = parser.parse_args()
     if not 0 <= args.warmup <= 10 or not 1 <= args.pairs <= 20 or not 1 <= args.chunk <= 1_048_576:
         parser.error("require warmup 0..10, pairs 1..20, and CLI chunk 1..1048576")
@@ -160,7 +147,7 @@ def main():
         parser.error("source identifiers must be full commit SHA values")
     if args.deps:
         sys.path.insert(0, str(args.deps.resolve()))
-    if not args.skip_rss and sys.platform != "linux":
+    if args.rss_launcher and sys.platform != "linux":
         parser.error("peak RSS implementation uses Linux KiB; on other platforms add --skip-rss")
     sys.dont_write_bytecode = True
     repo = args.repository.resolve(strict=True)
@@ -175,7 +162,8 @@ def main():
         "candidate": args.candidate.resolve(strict=True),
     }
     fingerprints = {side: digest(path.read_bytes()) for side, path in binaries.items()}
-    rss_enabled = not args.skip_rss
+    rss_launcher = args.rss_launcher.resolve(strict=True) if args.rss_launcher else None
+    launcher_hash = digest(rss_launcher.read_bytes()) if rss_launcher else None
     report = {
         "status": "running", "platform": platform.platform(), "python": platform.python_version(),
         "oracle": {"wheel": imagecodecs.__version__, "charls": imagecodecs.jpegls_version()},
@@ -183,9 +171,11 @@ def main():
         "sources": {"baseline": args.baseline_source, "candidate": args.candidate_source},
         "binaries": {side: {"path": str(path), "sha256": fingerprints[side]} for side, path in binaries.items()},
         "protocol": {
-            "timing": "Fresh process per trial, same stdin/stdout pipe, whole CLI wall time. "
-                      "Preparation, checks, and independent reconstruction outside timing.",
-            "rss": "Linux getrusage(RUSAGE_CHILDREN) from a fresh helper with one CLI child, KiB × 1024" if rss_enabled else None,
+            "timing": "Fresh target per trial, same stdin/stdout pipe, whole CLI wall time including "
+                      "target startup and transport. Preparation and independent reconstruction outside timing.",
+            "rss": "Linux wait4 peak RSS of the target child, including startup, KiB × 1024"
+                   if rss_launcher else None,
+            "rssLauncher": {"path": str(rss_launcher), "sha256": launcher_hash} if rss_launcher else None,
             "logicalPayload": "CLI counters describe allocated buffers, separate from process RSS",
             "chunkBytes": args.chunk, "warmupsPerSide": args.warmup, "pairs": args.pairs,
             "formalSampleCount": args.warmup >= 2 and args.pairs >= 5,
@@ -208,7 +198,7 @@ def main():
                 order = ("baseline", "candidate") if run_index % 2 == 0 else ("candidate", "baseline")
                 observations = {"index": run_index, "order": order}
                 for side in order:
-                    wire, result = run_case(binaries[side], case, raw, args.chunk, args.timeout, rss_enabled)
+                    wire, result = run_case(binaries[side], case, raw, args.chunk, args.timeout, rss_launcher)
                     observations[side] = result
                     if expected_wire is None:
                         expected_wire = wire
@@ -224,7 +214,7 @@ def main():
                     "wallMs": summary([item["wallMs"] for item in side_runs]),
                     "rawMiBPerSecond": len(raw) * 1000 / 1048576 / median(item["wallMs"] for item in side_runs),
                     "hostConversionBufferBytes": summary([item["telemetry"]["host_conversion_buffer_bytes"] for item in side_runs]),
-                    "peakRssBytes": summary([item["peakRssBytes"] for item in side_runs]) if rss_enabled else None,
+                    "peakRssBytes": summary([item["peakRssBytes"] for item in side_runs]) if rss_launcher else None,
                 }
             record["medianPairedWallPercentReduction"] = median(
                 100 * (1 - pair["candidate"]["wallMs"] / pair["baseline"]["wallMs"]) for pair in record["pairs"]
@@ -232,6 +222,8 @@ def main():
             persisted(output, report)
         if any(digest(path.read_bytes()) != fingerprints[side] for side, path in binaries.items()):
             raise ValueError("binary changed during paired measurement")
+        if rss_launcher and digest(rss_launcher.read_bytes()) != launcher_hash:
+            raise ValueError("RSS launcher changed during paired measurement")
         report["status"] = "passed"
     except BaseException as exc:
         report.update(status="failed", error=f"{type(exc).__name__}: {exc}")
@@ -242,6 +234,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--resource-child"]:
-        raise SystemExit(resource_child(sys.argv[2:]))
     main()
