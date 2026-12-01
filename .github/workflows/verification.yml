@@ -156,6 +156,7 @@ jobs:
           .tools/oracle-venv/bin/python -m pip install --only-binary=:all: -r scripts/oracle-requirements.txt
           .tools/oracle-venv/bin/python scripts/validate.py --near-matrix --native-exe "$NATIVE_BINARY" | tee .evidence/ci/near-matrix.log
           .tools/oracle-venv/bin/python scripts/verify_native_positional_planar.py "$NATIVE_BINARY" --with-oracle | tee .evidence/ci/native-positional.json
+          .tools/oracle-venv/bin/python scripts/verify_native_planar_spool.py "$NATIVE_BINARY" --with-oracle | tee .evidence/ci/native-planar-spool.json
           python3 -m unittest discover -s examples/raster-stream -p 'test_exchange.py' | tee .evidence/ci/raster-stream-host.log
       - name: Upload verification records
         if: always()

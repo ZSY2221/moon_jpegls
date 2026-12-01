@@ -155,7 +155,9 @@ async fn encode_positioned_planar(
   pt : Int32,
   big : Bool,
   chunk : Int32,
-) -> Unit {
+  spool? : PlanarSpoolStats,
+) -> String {
+  let started = if spool is Some(_) { @async.now() } else { 0L }
   let frame = encoder.frame_info()
   let { width, height, bits, .. } = frame
   let source = PositionalRawReader::new(file, frame, chunk, big)
@@ -215,8 +217,13 @@ async fn encode_positioned_planar(
     let raw_bytes = source.buffer.length().to_int64()
     let staged_bytes = staging.length().to_int64() * 4L
     let conversion_bytes = raw_bytes + staged_bytes
-    log_line(
-      "encoded width=\{width} height=\{height} bits=\{bits} maxval=\{encoder.preset().maxval} near=\{near} pt=\{pt} ilv=\{ilv} components=\{components} scans=1 input_bytes=\{source.byte_count} output_bytes=\{written} core_payload_bytes=\{encoder.workspace_bytes()} host_conversion_buffer_bytes=\{conversion_bytes} host_planar_buffer_bytes=0 host_reorder_staging_bytes=\{staged_bytes} host_raw_read_buffer_bytes=\{raw_bytes} input_high_water=\{source.high_water} output_high_water=\{out_peak} input_mode=positional_regular host_raw_window_rows=\{source.window_rows} input_read_calls=\{source.read_calls} host_output_buffer_bytes=\{output_buffer_bytes}",
-    )
+    let (input_mode, spool_fields) = match spool {
+      None => ("positional_regular", "")
+      Some(stats) => {
+        let encoded_ms = (@async.now() - started).max(0L)
+        ("spooled_planar", " spool_disk_bytes=\{stats.bytes} spool_read_calls=\{stats.read_calls} spool_high_water=\{stats.high_water} spool_payload_peak_bytes=\{stats.payload_peak} spool_ms=\{stats.elapsed_ms} encode_ms=\{encoded_ms}")
+      }
+    }
+    "encoded width=\{width} height=\{height} bits=\{bits} maxval=\{encoder.preset().maxval} near=\{near} pt=\{pt} ilv=\{ilv} components=\{components} scans=1 input_bytes=\{source.byte_count} output_bytes=\{written} core_payload_bytes=\{encoder.workspace_bytes()} host_conversion_buffer_bytes=\{conversion_bytes} host_planar_buffer_bytes=0 host_reorder_staging_bytes=\{staged_bytes} host_raw_read_buffer_bytes=\{raw_bytes} input_high_water=\{source.high_water} output_high_water=\{out_peak} input_mode=\{input_mode} host_raw_window_rows=\{source.window_rows} input_read_calls=\{source.read_calls} host_output_buffer_bytes=\{output_buffer_bytes}\{spool_fields}"
   })
 }
