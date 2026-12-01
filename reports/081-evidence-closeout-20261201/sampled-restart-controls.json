@@ -1,0 +1,936 @@
+{
+  "status": "completed",
+  "testedProductSourceSha": "62e75284df727b7688f7bf7f6d0d25847673164d",
+  "packageVersion": "0.8.1",
+  "toolchain": {
+    "hp": {
+      "name": "nlocod.exe",
+      "version": "HP JPEG-LS Reference Decoder 1.00N",
+      "executableSha256": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+      "sourceArchiveSha256": "085285f0552ef0b6ebcf29bc5a6d3bc0d6bda0408e9f2f1c138be2e55200814f",
+      "sourceArchiveContainsSource": false,
+      "archiveEntries": [
+        "locoe.exe",
+        "locod.exe",
+        "nlocoe.exe",
+        "nlocod.exe",
+        "loco16e.exe",
+        "loco16d.exe",
+        "nloco16e.exe",
+        "nloco16d.exe",
+        "README.TXT"
+      ]
+    },
+    "independentPython": {
+      "version": "3.12.10",
+      "modelSha256": "48fcaf2a6205860e5c28cd48c7755a90f58c8d1423214008feec10a3d5b8091d"
+    },
+    "node": "v24.20.0",
+    "native": {
+      "executableSha256": "85ae26ae0eab87627567231825a6ecdd9e72ce8564e5dc72d7eda9491e8e396e"
+    },
+    "sdkCores": {
+      "core.mjs": "92a8541f693fd55f4e5cc33af2cb942aa3d2fb4b8a1c54f9e7adfd603ce1e12d",
+      "core.wasm": "15ecfbf168dcf4481d31c3d7f7bd25f7e15c583a224c9f8fbbf2c4e28f13137a"
+    }
+  },
+  "inputFixtureSha256": "1d2de3dd8e63c0e27cb8e1491f5f7dd2c7ccbbac838d78a35cd0ae16daa39a29",
+  "results": [
+    {
+      "id": "even-rst",
+      "parameters": {
+        "width": 9,
+        "height": 4,
+        "bits": 8,
+        "components": [
+          {
+            "id": 3,
+            "hSampling": 1,
+            "vSampling": 2
+          },
+          {
+            "id": 9,
+            "hSampling": 1,
+            "vSampling": 1
+          }
+        ],
+        "near": 1,
+        "reset": 4,
+        "interleave": 1,
+        "componentIdsNormalized": [
+          1,
+          2
+        ],
+        "restartInterval": 1,
+        "mcus": 2,
+        "codedPaddingRows": 0
+      },
+      "sourcePlanes": [
+        [
+          0,
+          0,
+          0,
+          19,
+          19,
+          36,
+          53,
+          53,
+          253,
+          0,
+          1,
+          10,
+          19,
+          19,
+          30,
+          50,
+          53,
+          253,
+          0,
+          0,
+          0,
+          33,
+          33,
+          42,
+          15,
+          15,
+          251,
+          2,
+          2,
+          4,
+          25,
+          25,
+          54,
+          42,
+          42,
+          250
+        ],
+        [
+          0,
+          0,
+          0,
+          91,
+          91,
+          105,
+          105,
+          108,
+          250,
+          0,
+          0,
+          0,
+          90,
+          95,
+          104,
+          105,
+          106,
+          251
+        ]
+      ],
+      "stream": {
+        "bytes": 90,
+        "sha256": "805728d48bbc1387227025e893e371f6701e5524ee0d7a38f7ed9fe2b9eafed1",
+        "hex": "ffd8fff7000e080004000902011200021100fff8000d0100ff0006000c001c0004ffdd00040001ffda000a0201000200010100e0700083c00d8b4f570001e531400006ffd0e003810050000534701875c02ff90000006680ffd9",
+        "beforeNormalizationSha256": "42c637694bd4b329b9935b70428df286cbc568a0bf098ad03c6e8e4c19c840cd",
+        "markers": {
+          "SOI": 0,
+          "SOF55": 2,
+          "LSE1": 18,
+          "DRI": 33,
+          "SOS": 39,
+          "entropy": 51,
+          "restarts": [
+            {
+              "name": "RST0",
+              "offset": 67
+            }
+          ],
+          "EOI": 88
+        },
+        "entropyAndRestartSha256": "038d8da38e7e35d401cc440b5fd5b716a3c100b3e70c9e2e69ce5f31e7c890b4",
+        "normalizationPreservedEntropy": true,
+        "preservedOriginalVectorEntropy": true,
+        "originalEntropyByteRange": [
+          51,
+          88
+        ],
+        "changes": [
+          "Resolve SOF55 Y, set Y=4, end the stream before RST1 and append EOI",
+          "Relabel SOF55/SOS component IDs in order from 3,9 to 1,2",
+          "Replace zero LSE defaults by MAXVAL=255 and T1/T2/T3=6/12/28"
+        ]
+      },
+      "reference": {
+        "status": "passed",
+        "sizes": [
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            2
+          ]
+        ],
+        "planes": [
+          [
+            0,
+            0,
+            0,
+            18,
+            18,
+            36,
+            54,
+            52,
+            253,
+            0,
+            0,
+            9,
+            18,
+            18,
+            30,
+            51,
+            54,
+            253,
+            0,
+            0,
+            0,
+            33,
+            33,
+            42,
+            16,
+            16,
+            250,
+            3,
+            3,
+            3,
+            24,
+            24,
+            54,
+            43,
+            43,
+            250
+          ],
+          [
+            0,
+            0,
+            0,
+            90,
+            92,
+            106,
+            106,
+            109,
+            251,
+            0,
+            0,
+            0,
+            90,
+            96,
+            103,
+            105,
+            107,
+            250
+          ]
+        ],
+        "maxError": 1,
+        "method": "Independently decode both retained restart intervals and match the pinned planes"
+      },
+      "hp": {
+        "argv": [
+          "nlocod.exe",
+          "even-rst.jls",
+          "even-rst-1.pgm",
+          "even-rst-2.pgm"
+        ],
+        "exit": 0,
+        "versionBanner": "JPEG-LS Reference Decoder - V.1.00N *** FOR TESTING AND EVALUATION ONLY ***",
+        "status": "samples_mismatch",
+        "geometryStatus": "passed",
+        "realSamplesStatus": "samples_mismatch",
+        "firstMismatch": {
+          "componentId": 1,
+          "x": 3,
+          "y": 2,
+          "expected": 33,
+          "observed": 0
+        },
+        "planes": [
+          {
+            "componentId": 1,
+            "width": 9,
+            "height": 4,
+            "expectedWidth": 9,
+            "expectedHeight": 4,
+            "payloadBytes": 36,
+            "expectedPayloadBytes": 36,
+            "geometryMatches": true,
+            "sha256": "601a5f152bec8742d8026255c50b2443383726a4ee4bc8f01d576b53d62cb5b8",
+            "payloadSha256": "75b8e2e65587c8c17169fd420ef13a87b4e7bbcf0c1c5da66813ee249a53fe48",
+            "firstMismatch": {
+              "componentId": 1,
+              "x": 3,
+              "y": 2,
+              "expected": 33,
+              "observed": 0
+            }
+          },
+          {
+            "componentId": 2,
+            "width": 9,
+            "height": 2,
+            "expectedWidth": 9,
+            "expectedHeight": 2,
+            "payloadBytes": 18,
+            "expectedPayloadBytes": 18,
+            "geometryMatches": true,
+            "sha256": "8257f122ea8e2bef1d014731cb1905cf5b4ee3b07e02a2f614e892a3979e30c2",
+            "payloadSha256": "86453b833b52fd915918e4671bfe14b0f325b6f71b5797120332656bcb0fb7ef",
+            "firstMismatch": {
+              "componentId": 2,
+              "x": 3,
+              "y": 1,
+              "expected": 90,
+              "observed": 75
+            }
+          }
+        ],
+        "stdout": "Input  file: even-rst.jls\nOutput files:  even-rst-1.pgm  even-rst-2.pgm \nNear-lossless mode: eps = 1  beta = 258  qbeta = 86\nImage: cols= 9 9 rows= 4 2 alpha=256 comp=2 mode=1 (line intlv)\nParameters: Ta=6 Tb=12 Tc=28 RESET=4 limit=24\n*** WARNING: 14 extra bytes between end of scan and next marker.\n***          Added to marker segment count.\nMarker segment bytes: 67\nTotal bits  in: 720  Symbols out: 54  13.333 bps\nTime = 0.000 secs : 1 KSymbols/sec",
+        "stderr": "bitiflush: Warning: discarding nonzero bits; reg=800029a0 bits=-5 discard=5"
+      },
+      "moonJls": {
+        "native": {
+          "status": "passed",
+          "argv": [
+            "moonjls",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            7
+          ],
+          "exit": 0,
+          "stdoutSha256": "60db05302ef5c05e78905e628a543fb4728e92df9280630eb013f4187ba840ec",
+          "stderr": "decoded width=9 height=4 bits=8 maxval=255 near=1 t1=6 t2=12 t3=28 reset=4 components=2 scans=1 rows=6 input_bytes=90 output_bytes=54 first_row_at=57 core_payload_bytes=7051 host_conversion_buffer_bytes=0 input_high_water=7 output_high_water=7",
+          "sizes": [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "samples": 54,
+          "consumed": 90
+        },
+        "js": {
+          "status": "passed",
+          "consumed": 90,
+          "samples": 54,
+          "eoiOffset": 88
+        },
+        "wasm-gc": {
+          "status": "passed",
+          "consumed": 90,
+          "samples": 54,
+          "eoiOffset": 88
+        }
+      }
+    },
+    {
+      "id": "even-no-rst",
+      "parameters": {
+        "width": 9,
+        "height": 4,
+        "bits": 8,
+        "components": [
+          {
+            "id": 3,
+            "hSampling": 1,
+            "vSampling": 2
+          },
+          {
+            "id": 9,
+            "hSampling": 1,
+            "vSampling": 1
+          }
+        ],
+        "near": 1,
+        "reset": 4,
+        "interleave": 1,
+        "componentIdsNormalized": [
+          1,
+          2
+        ],
+        "restartInterval": 0,
+        "mcus": 2,
+        "codedPaddingRows": 0
+      },
+      "sourcePlanes": [
+        [
+          0,
+          0,
+          0,
+          19,
+          19,
+          36,
+          53,
+          53,
+          253,
+          0,
+          1,
+          10,
+          19,
+          19,
+          30,
+          50,
+          53,
+          253,
+          0,
+          0,
+          0,
+          33,
+          33,
+          42,
+          15,
+          15,
+          251,
+          2,
+          2,
+          4,
+          25,
+          25,
+          54,
+          42,
+          42,
+          250
+        ],
+        [
+          0,
+          0,
+          0,
+          91,
+          91,
+          105,
+          105,
+          108,
+          250,
+          0,
+          0,
+          0,
+          90,
+          95,
+          104,
+          105,
+          106,
+          251
+        ]
+      ],
+      "stream": {
+        "bytes": 76,
+        "sha256": "e0cf2a4d6042bb0ebfc3f80804c924a011a96717fb90b8c9096a3ebfc056c899",
+        "hex": "ffd8fff7000e080004000902011200021100fff8000d0100ff0006000c001c0004ffda000a0201000200010100e0700083c00d8b4f570001e531400006c05080078004468180c3ad8b5affd9",
+        "beforeNormalizationSha256": "ad44198b522cbeda0f94b2fcc50623b5ca61aacc0b8f6f01229ba3f8d9ff563f",
+        "markers": {
+          "SOI": 0,
+          "SOF55": 2,
+          "LSE1": 18,
+          "SOS": 33,
+          "entropy": 45,
+          "restarts": [],
+          "EOI": 74
+        },
+        "entropyAndRestartSha256": "6756ce91152c0ed26aa53e52e981c69b5608a6e8a609421131056769a97b0690",
+        "normalizationPreservedEntropy": true,
+        "preservedOriginalVectorEntropy": false,
+        "originalEntropyByteRange": null,
+        "changes": [
+          "Encode one independent known-height scan with DRI and RST absent",
+          "Relabel SOF55/SOS component IDs in order from 3,9 to 1,2",
+          "Replace zero LSE defaults by MAXVAL=255 and T1/T2/T3=6/12/28"
+        ]
+      },
+      "reference": {
+        "status": "passed",
+        "sizes": [
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            2
+          ]
+        ],
+        "planes": [
+          [
+            0,
+            0,
+            0,
+            18,
+            18,
+            36,
+            54,
+            52,
+            253,
+            0,
+            0,
+            9,
+            18,
+            18,
+            30,
+            51,
+            54,
+            253,
+            0,
+            0,
+            0,
+            33,
+            33,
+            42,
+            15,
+            15,
+            250,
+            3,
+            3,
+            3,
+            24,
+            24,
+            54,
+            42,
+            42,
+            250
+          ],
+          [
+            0,
+            0,
+            0,
+            90,
+            92,
+            106,
+            106,
+            109,
+            251,
+            0,
+            0,
+            0,
+            90,
+            95,
+            103,
+            106,
+            106,
+            251
+          ]
+        ],
+        "maxError": 1,
+        "method": "Independent Python encode and decode"
+      },
+      "hp": {
+        "argv": [
+          "nlocod.exe",
+          "even-no-rst.jls",
+          "even-no-rst-1.pgm",
+          "even-no-rst-2.pgm"
+        ],
+        "exit": 0,
+        "versionBanner": "JPEG-LS Reference Decoder - V.1.00N *** FOR TESTING AND EVALUATION ONLY ***",
+        "status": "passed",
+        "geometryStatus": "passed",
+        "realSamplesStatus": "passed",
+        "firstMismatch": null,
+        "planes": [
+          {
+            "componentId": 1,
+            "width": 9,
+            "height": 4,
+            "expectedWidth": 9,
+            "expectedHeight": 4,
+            "payloadBytes": 36,
+            "expectedPayloadBytes": 36,
+            "geometryMatches": true,
+            "sha256": "b4f83405139cb276e3358a254a529bd888fee5da88c68e9f197c9c4fcfa0568e",
+            "payloadSha256": "4a8b460aeb9cc3531bd8e7f6b9af73fead16a15f2ddb415fdb6f33b6f8ac01aa",
+            "firstMismatch": null
+          },
+          {
+            "componentId": 2,
+            "width": 9,
+            "height": 2,
+            "expectedWidth": 9,
+            "expectedHeight": 2,
+            "payloadBytes": 18,
+            "expectedPayloadBytes": 18,
+            "geometryMatches": true,
+            "sha256": "733e5cbffb5083cdd9df5ac33e96ead623d33a0c0257b39e1b329dbb46041912",
+            "payloadSha256": "fcc0571a281957919d09b9349d8a6ecbeffe3e54d698ab84b164a27d11c8beda",
+            "firstMismatch": null
+          }
+        ],
+        "stdout": "Input  file: even-no-rst.jls\nOutput files:  even-no-rst-1.pgm  even-no-rst-2.pgm \nNear-lossless mode: eps = 1  beta = 258  qbeta = 86\nImage: cols= 9 9 rows= 4 2 alpha=256 comp=2 mode=1 (line intlv)\nParameters: Ta=6 Tb=12 Tc=28 RESET=4 limit=24\nMarker segment bytes: 47\nTotal bits  in: 608  Symbols out: 54  11.259 bps\nTime = 0.000 secs : 1 KSymbols/sec",
+        "stderr": ""
+      },
+      "moonJls": {
+        "native": {
+          "status": "passed",
+          "argv": [
+            "moonjls",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            7
+          ],
+          "exit": 0,
+          "stdoutSha256": "0a56dacd1f701402d820620aed462fc221883bf44bdead4617a3227ded2a7015",
+          "stderr": "decoded width=9 height=4 bits=8 maxval=255 near=1 t1=6 t2=12 t3=28 reset=4 components=2 scans=1 rows=6 input_bytes=76 output_bytes=54 first_row_at=51 core_payload_bytes=7051 host_conversion_buffer_bytes=0 input_high_water=7 output_high_water=7",
+          "sizes": [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "samples": 54,
+          "consumed": 76
+        },
+        "js": {
+          "status": "passed",
+          "consumed": 76,
+          "samples": 54,
+          "eoiOffset": 74
+        },
+        "wasm-gc": {
+          "status": "passed",
+          "consumed": 76,
+          "samples": 54,
+          "eoiOffset": 74
+        }
+      }
+    },
+    {
+      "id": "odd-no-rst",
+      "parameters": {
+        "width": 9,
+        "height": 5,
+        "bits": 8,
+        "components": [
+          {
+            "id": 3,
+            "hSampling": 1,
+            "vSampling": 2
+          },
+          {
+            "id": 9,
+            "hSampling": 1,
+            "vSampling": 1
+          }
+        ],
+        "near": 1,
+        "reset": 4,
+        "interleave": 1,
+        "componentIdsNormalized": [
+          1,
+          2
+        ],
+        "restartInterval": 0,
+        "mcus": 3,
+        "codedPaddingRows": 1
+      },
+      "sourcePlanes": [
+        [
+          0,
+          0,
+          0,
+          19,
+          19,
+          36,
+          53,
+          53,
+          253,
+          0,
+          1,
+          10,
+          19,
+          19,
+          30,
+          50,
+          53,
+          253,
+          0,
+          0,
+          0,
+          33,
+          33,
+          42,
+          15,
+          15,
+          251,
+          2,
+          2,
+          4,
+          25,
+          25,
+          54,
+          42,
+          42,
+          250,
+          0,
+          0,
+          0,
+          28,
+          28,
+          70,
+          81,
+          81,
+          212
+        ],
+        [
+          0,
+          0,
+          0,
+          91,
+          91,
+          105,
+          105,
+          108,
+          250,
+          0,
+          0,
+          0,
+          90,
+          95,
+          104,
+          105,
+          106,
+          251,
+          0,
+          0,
+          0,
+          18,
+          45,
+          45,
+          45,
+          70,
+          230
+        ]
+      ],
+      "stream": {
+        "bytes": 91,
+        "sha256": "05d17bb85fb46932116f30cd12fd90d6e1b09051fda86780d2f93e9dbf2eb78d",
+        "hex": "ffd8fff7000e080005000902011200021100fff8000d0100ff0006000c001c0004ffda000a0201000200010100e0700083c00d8b4f570001e531400006c05080078004468180c3ad8b5af1431e000eb2ad80000057009e0128ffd9",
+        "beforeNormalizationSha256": "62047ac130c2bfd832e1452fbb512678f78c13192ac575e1b129398a5569d797",
+        "markers": {
+          "SOI": 0,
+          "SOF55": 2,
+          "LSE1": 18,
+          "SOS": 33,
+          "entropy": 45,
+          "restarts": [],
+          "EOI": 89
+        },
+        "entropyAndRestartSha256": "e9ae9e3ab1b9473fe891549f115869ec215645af20911c6fb3fa376d9dea1a27",
+        "normalizationPreservedEntropy": true,
+        "preservedOriginalVectorEntropy": false,
+        "originalEntropyByteRange": null,
+        "changes": [
+          "Encode one independent known-height scan with DRI and RST absent",
+          "Relabel SOF55/SOS component IDs in order from 3,9 to 1,2",
+          "Replace zero LSE defaults by MAXVAL=255 and T1/T2/T3=6/12/28"
+        ]
+      },
+      "reference": {
+        "status": "passed",
+        "sizes": [
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        "planes": [
+          [
+            0,
+            0,
+            0,
+            18,
+            18,
+            36,
+            54,
+            52,
+            253,
+            0,
+            0,
+            9,
+            18,
+            18,
+            30,
+            51,
+            54,
+            253,
+            0,
+            0,
+            0,
+            33,
+            33,
+            42,
+            15,
+            15,
+            250,
+            3,
+            3,
+            3,
+            24,
+            24,
+            54,
+            42,
+            42,
+            250,
+            0,
+            0,
+            0,
+            27,
+            27,
+            69,
+            82,
+            82,
+            211
+          ],
+          [
+            0,
+            0,
+            0,
+            90,
+            92,
+            106,
+            106,
+            109,
+            251,
+            0,
+            0,
+            0,
+            90,
+            95,
+            103,
+            106,
+            106,
+            251,
+            0,
+            0,
+            0,
+            18,
+            44,
+            46,
+            46,
+            70,
+            231
+          ]
+        ],
+        "maxError": 1,
+        "method": "Independent Python encode and decode"
+      },
+      "hp": {
+        "argv": [
+          "nlocod.exe",
+          "odd-no-rst.jls",
+          "odd-no-rst-1.pgm",
+          "odd-no-rst-2.pgm"
+        ],
+        "exit": 0,
+        "versionBanner": "JPEG-LS Reference Decoder - V.1.00N *** FOR TESTING AND EVALUATION ONLY ***",
+        "status": "samples_mismatch",
+        "geometryStatus": "mismatch",
+        "realSamplesStatus": "passed",
+        "firstMismatch": null,
+        "planes": [
+          {
+            "componentId": 1,
+            "width": 9,
+            "height": 5,
+            "expectedWidth": 9,
+            "expectedHeight": 5,
+            "payloadBytes": 54,
+            "expectedPayloadBytes": 45,
+            "geometryMatches": false,
+            "sha256": "d8697b77d3641cd21d9d467a95541a7144554412a1f1389e59b5fdc5683712c3",
+            "payloadSha256": "7df3d9a06921d70cea62f5d25051f8682e98de33a84c3fedd45f5e43555477d3",
+            "firstMismatch": null
+          },
+          {
+            "componentId": 2,
+            "width": 9,
+            "height": 2,
+            "expectedWidth": 9,
+            "expectedHeight": 3,
+            "payloadBytes": 27,
+            "expectedPayloadBytes": 27,
+            "geometryMatches": false,
+            "sha256": "3590a15c563e7e9827fb1de99f11f4e37f019a6cfe7795a6dbd803f964f634b4",
+            "payloadSha256": "80abfd31c15cb4897666c7f2d34c0513a3d3a1482ce1afa2efe357d5a1efe87b",
+            "firstMismatch": null
+          }
+        ],
+        "stdout": "Input  file: odd-no-rst.jls\nOutput files:  odd-no-rst-1.pgm  odd-no-rst-2.pgm \nNear-lossless mode: eps = 1  beta = 258  qbeta = 86\nImage: cols= 9 9 rows= 5 2 alpha=256 comp=2 mode=1 (line intlv)\nParameters: Ta=6 Tb=12 Tc=28 RESET=4 limit=24\nMarker segment bytes: 47\nTotal bits  in: 728  Symbols out: 81  8.988 bps\nTime = 0.000 secs : 1 KSymbols/sec",
+        "stderr": ""
+      },
+      "moonJls": {
+        "native": {
+          "status": "passed",
+          "argv": [
+            "moonjls",
+            "decode",
+            "-",
+            "-",
+            "raw-le",
+            7
+          ],
+          "exit": 0,
+          "stdoutSha256": "4cde4d18803a0ad7476367d3b5efb582fabe12fb9a07676d28d01964ab2c5234",
+          "stderr": "decoded width=9 height=5 bits=8 maxval=255 near=1 t1=6 t2=12 t3=28 reset=4 components=2 scans=1 rows=8 input_bytes=91 output_bytes=72 first_row_at=51 core_payload_bytes=7051 host_conversion_buffer_bytes=0 input_high_water=7 output_high_water=7",
+          "sizes": [
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          "samples": 72,
+          "consumed": 91
+        },
+        "js": {
+          "status": "passed",
+          "consumed": 91,
+          "samples": 72,
+          "eoiOffset": 89
+        },
+        "wasm-gc": {
+          "status": "passed",
+          "consumed": 91,
+          "samples": 72,
+          "eoiOffset": 89
+        }
+      }
+    }
+  ],
+  "attribution": {
+    "category": "reference_implementation_limitation",
+    "productDefectConfirmed": false,
+    "fullStreamReferenceStatus": "samples_mismatch",
+    "subfindings": [
+      "The HP executable's pre-SOS marker scanner skips DRI",
+      "The HP executable's odd-height PGM headers use truncated component geometry, and padding remains in payloads"
+    ],
+    "binaryEvidence": {
+      "preSosMarkerDispatch": "0x401608-0x40169e, SOS and LSE branches; DRI loops into scanner at 0x405860",
+      "componentHeightDivision": "0x4019e4-0x4019f6, multiply then signed divide with truncation"
+    },
+    "additionalControl": "not_run"
+  }
+}
