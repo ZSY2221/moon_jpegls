@@ -44,7 +44,9 @@ def trial(launcher, binary, path, output, height, ilv):
             "hostConversionBytes": int(args["host_conversion_buffer_bytes"]),
             "planarBytes": int(args["host_planar_buffer_bytes"]),
             "stagedBytes": int(args["host_reorder_staging_bytes"]),
-            "rawRowBytes": int(args.get("host_raw_read_buffer_bytes", 0)),
+            "rawReadBufferBytes": int(args.get("host_raw_read_buffer_bytes", 0)),
+            "windowRows": int(args.get("host_raw_window_rows", 1)),
+            "readCalls": int(args["input_read_calls"]) if "input_read_calls" in args else None,
             "inputHighWaterBytes": int(args["input_high_water"]),
             "outputHighWaterBytes": int(args["output_high_water"]),
             "inputMode": args.get("input_mode", "legacy_planar_buffer"),
@@ -55,7 +57,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("baseline", "candidate", "launcher"):
         parser.add_argument(name, type=lambda value: Path(value).resolve(strict=True))
+    parser.add_argument("--rounds", type=int, choices=(2, 4), default=4, help="alternating pairs per case")
     args = parser.parse_args()
+    orders = ORDERS[:args.rounds]
     start = datetime.now(timezone.utc).isoformat()
     binaries = {version: getattr(args, version) for version in ORDERS[0]}
     cases = []
@@ -69,17 +73,28 @@ def main():
             input_sha = digest(path)
             for ilv in (1, 2):
                 samples = {version: [] for version in binaries}
-                for order in ORDERS:
+                for order in orders:
                     for version in order:
                         observed = trial(args.launcher, binaries[version], path, output, height, ilv)
                         assert observed["inputBytes"] == size
                         samples[version].append(observed)
                 observed = [item for version in samples.values() for item in version]
                 assert len({sample["outputSha256"] for sample in observed}) == 1
+                assert len({sample["corePayloadBytes"] for sample in observed}) == 1
                 assert all(sample["outputBytes"] == output.stat().st_size for sample in observed)
-                payload = WIDTH * 2 + WIDTH * 4 * (1 if ilv == 1 else COMPONENTS)
-                assert all(sample["hostConversionBytes"] == payload and sample["planarBytes"] == 0
-                           and sample["inputMode"] == "positional_regular" for sample in samples["candidate"])
+                staging = WIDTH * 4 * (1 if ilv == 1 else COMPONENTS)
+                for sample in samples["candidate"]:
+                    assert sample["stagedBytes"] == staging
+                    assert sample["planarBytes"] == 0 and sample["inputMode"] == "positional_regular"
+                    row_bytes = WIDTH * 2
+                    raw_bytes = row_bytes
+                    if sample["readCalls"] is not None:
+                        rows = min(CHUNK, 16384) // row_bytes
+                        assert sample["windowRows"] == rows
+                        assert sample["readCalls"] == COMPONENTS * ((height + rows - 1) // rows)
+                        raw_bytes *= rows * COMPONENTS
+                    assert sample["rawReadBufferBytes"] == raw_bytes
+                    assert sample["hostConversionBytes"] == staging + raw_bytes
                 cases.append({"height": height, "ilv": ilv, "inputSeed": seed, "inputSha256": input_sha,
                               "samples": samples,
                               "median": {version: {key: median(sample[key] for sample in values)
@@ -93,7 +108,7 @@ def main():
                       "sha256": {**{version: digest(binary) for version, binary in binaries.items()},
                                  "launcher": digest(args.launcher), "launcherSource": digest(source)},
                       "width": WIDTH, "bits": 16, "components": COMPONENTS, "chunk": CHUNK,
-                      "stdin": "DEVNULL", "output": "regular file via stdout", "order": ORDERS,
+                      "stdin": "DEVNULL", "output": "regular file via stdout", "order": orders,
                       "cases": cases}, indent=2))
 
 

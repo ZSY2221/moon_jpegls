@@ -1,29 +1,32 @@
 ///|
-/// Read one raw component row at a time from an already opened regular file.
-/// The file view uses independent position-based I/O through the MoonBit runtime.
+/// Supply component rows from bounded positioned reads of an open regular file.
 struct PositionalRawReader {
   file : @fs.File
   size : Int64
   mtime : @fs.Timestamp
   buffer : FixedArray[Byte]
   chunk : Int32
+  width : Int32
+  height : Int32
+  row_bytes : Int32
+  window_rows : Int32
   wide : Bool
   big : Bool
   mut byte_count : Int64
   mut high_water : Int32
+  mut read_calls : Int64
 }
 
 ///|
 async fn PositionalRawReader::new(
   file : @fs.File,
-  total_samples : Int64,
-  row_width : Int32,
+  frame : @jls.FrameInfo,
   chunk : Int32,
-  wide : Bool,
   big : Bool,
 ) -> PositionalRawReader {
+  let wide = frame.bits > 8
   let storage = if wide { 2 } else { 1 }
-  let expected = total_samples * storage.to_int64()
+  let expected = frame.total_samples() * storage.to_int64()
   let size = file.size()
   if size < expected {
     guard !wide || size % 2L == 0L else { raise Input("incomplete 16-bit sample") }
@@ -33,36 +36,44 @@ async fn PositionalRawReader::new(
     guard !wide || size != expected + 1L else { raise Input("incomplete 16-bit sample") }
     raise Input("extra samples after raw planes")
   }
+  let row_bytes = frame.width * storage
+  // Each plane gets a private window when a request can cover multiple rows.
+  // Small chunks and wide rows share the existing one-row scratch instead.
+  let window_rows = (chunk.min(16384) / row_bytes).max(1)
+  let slots = if window_rows == 1 { 1 } else { frame.components.length() }
   {
     file,
     size,
     mtime: file.mtime(),
-    buffer: FixedArray::make(row_width * storage, b'\x00'),
+    buffer: FixedArray::make(row_bytes * window_rows * slots, b'\x00'),
     chunk,
+    width: frame.width,
+    height: frame.height,
+    row_bytes,
+    window_rows,
     wide,
     big,
     byte_count: 0L,
     high_water: 0,
+    read_calls: 0L,
   }
 }
 
 ///|
-async fn PositionalRawReader::samples_at(
+async fn PositionalRawReader::refill(
   self : PositionalRawReader,
-  sample_offset : Int64,
-  target : FixedArray[Int32],
-  count : Int32,
-  start~ : Int32 = 0,
-  stride~ : Int32 = 1,
+  plane_start : Int64,
+  row : Int32,
+  buffer_start : Int32,
 ) -> Unit {
-  let storage = if self.wide { 2 } else { 1 }
-  let view = self.file.at(sample_offset * storage.to_int64())
-  let buffer = self.buffer
-  let needed = count * storage
+  let view = self.file.at(plane_start + row.to_int64() * self.row_bytes.to_int64())
+  let needed = self.window_rows.min(self.height - row) * self.row_bytes
   let mut filled = 0
   while filled < needed {
-    let stop = filled + self.chunk.min(needed - filled)
-    let read = view.read_into(buffer.mut_view(start=filled, end=stop))
+    let start = buffer_start + filled
+    let stop = start + self.chunk.min(needed - filled)
+    self.read_calls += 1L
+    let read = view.read_into(self.buffer.mut_view(start~, end=stop))
     if read == 0 {
       guard !self.wide || filled % 2 == 0 else { raise Input("incomplete 16-bit sample") }
       raise Input("truncated raw planes")
@@ -71,15 +82,35 @@ async fn PositionalRawReader::samples_at(
     self.byte_count += read.to_int64()
     self.high_water = self.high_water.max(read)
   }
+}
+
+///|
+async fn PositionalRawReader::samples_at(
+  self : PositionalRawReader,
+  plane_start : Int64,
+  row : Int32,
+  plane : Int32,
+  target : FixedArray[Int32],
+  start~ : Int32 = 0,
+  stride~ : Int32 = 1,
+) -> Unit {
+  let row_in_window = row % self.window_rows
+  let slot = if self.window_rows == 1 { 0 } else { plane }
+  let buffer_start = slot * self.window_rows * self.row_bytes
+  if row_in_window == 0 {
+    self.refill(plane_start, row, buffer_start)
+  }
+  let row_start = buffer_start + row_in_window * self.row_bytes
+  let buffer = self.buffer
   if !self.wide {
-    for x in 0..<count {
-      target[start + x * stride] = buffer[x].to_int()
+    for x in 0..<self.width {
+      target[start + x * stride] = buffer[row_start + x].to_int()
     }
   } else {
     let high = if self.big { 0 } else { 1 }
     let low = 1 - high
-    for x in 0..<count {
-      let at = x * 2
+    for x in 0..<self.width {
+      let at = row_start + x * 2
       target[start + x * stride] = (buffer[at + high].to_int() << 8) |
         buffer[at + low].to_int()
     }
@@ -127,30 +158,28 @@ async fn encode_positioned_planar(
 ) -> Unit {
   let frame = encoder.frame_info()
   let { width, height, bits, .. } = frame
-  let row_width = width.to_int64()
-  let plane_samples = row_width * height.to_int64()
+  let source = PositionalRawReader::new(file, frame, chunk, big)
+  let plane_bytes = source.row_bytes.to_int64() * height.to_int64()
   let components = order.length()
   let offsets = order.map(cid => {
-    frame.find_component(cid).unwrap().to_int64() * plane_samples
+    frame.find_component(cid).unwrap().to_int64() * plane_bytes
   })
-  let source = PositionalRawReader::new(file, frame.total_samples(), width, chunk, bits > 8, big)
   with_writer(output, writer => {
     let staging = FixedArray::make(if ilv == 1 { width } else { width * components }, 0)
     let out_buf = FixedArray::make(chunk, b'\x00')
     let mut written = 0L
     let mut out_peak = 0
     for y in 0..<height {
-      let row_offset = y.to_int64() * row_width
       if ilv == 1 {
-        for offset in offsets {
-          source.samples_at(offset + row_offset, staging, width)
+        for slot in 0..<components {
+          source.samples_at(offsets[slot], y, slot, staging)
           let (bytes, peak) = encode_input(encoder, writer, staging, out_buf, false)
           written += bytes
           out_peak = out_peak.max(peak)
         }
       } else {
         for slot in 0..<components {
-          source.samples_at(offsets[slot] + row_offset, staging, width, start=slot, stride=components)
+          source.samples_at(offsets[slot], y, slot, staging, start=slot, stride=components)
         }
         let (bytes, peak) = encode_input(encoder, writer, staging, out_buf, false)
         written += bytes
@@ -165,7 +194,7 @@ async fn encode_positioned_planar(
     let staged_bytes = staging.length().to_int64() * 4L
     let conversion_bytes = raw_bytes + staged_bytes
     log_line(
-      "encoded width=\{width} height=\{height} bits=\{bits} maxval=\{encoder.preset().maxval} near=\{near} pt=\{pt} ilv=\{ilv} components=\{components} scans=1 input_bytes=\{source.byte_count} output_bytes=\{written} core_payload_bytes=\{encoder.workspace_bytes()} host_conversion_buffer_bytes=\{conversion_bytes} host_planar_buffer_bytes=0 host_reorder_staging_bytes=\{staged_bytes} host_raw_read_buffer_bytes=\{raw_bytes} input_high_water=\{source.high_water} output_high_water=\{out_peak} input_mode=positional_regular",
+      "encoded width=\{width} height=\{height} bits=\{bits} maxval=\{encoder.preset().maxval} near=\{near} pt=\{pt} ilv=\{ilv} components=\{components} scans=1 input_bytes=\{source.byte_count} output_bytes=\{written} core_payload_bytes=\{encoder.workspace_bytes()} host_conversion_buffer_bytes=\{conversion_bytes} host_planar_buffer_bytes=0 host_reorder_staging_bytes=\{staged_bytes} host_raw_read_buffer_bytes=\{raw_bytes} input_high_water=\{source.high_water} output_high_water=\{out_peak} input_mode=positional_regular host_raw_window_rows=\{source.window_rows} input_read_calls=\{source.read_calls}",
     )
   })
 }

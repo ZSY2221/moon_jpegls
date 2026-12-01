@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "method": "Test-only libc pread wrapper via LD_PRELOAD. Isolated from wall/RSS samples.",
+  "geometry": {
+    "width": 512,
+    "height": 8192,
+    "components": 3,
+    "bits": 16,
+    "chunk": 65536,
+    "seed": 20269393
+  },
+  "binarySha256": {
+    "baseline": "9f01dabbd2573ef0e9eda3c394bef25e3f04459aa123ab26007a3063ce545837",
+    "candidate": "6cde32f5bfb2b4ae500a9054d8be4613d8308ca0b8008d98ab94d900dda21bd0"
+  },
+  "observed": {
+    "baseline": [
+      {
+        "ilv": 1,
+        "calls": 24576,
+        "bytes": 25165824
+      },
+      {
+        "ilv": 2,
+        "calls": 24576,
+        "bytes": 25165824
+      }
+    ],
+    "candidate": [
+      {
+        "ilv": 1,
+        "calls": 1536,
+        "bytes": 25165824
+      },
+      {
+        "ilv": 2,
+        "calls": 1536,
+        "bytes": 25165824
+      }
+    ]
+  }
+}

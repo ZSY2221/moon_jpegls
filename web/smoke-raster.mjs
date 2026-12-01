@@ -128,13 +128,13 @@ try {
     await resourceSummary.focus();
     await page.keyboard.press('Enter');
     assert.ok(await e('native-resource-help').isVisible());
-    assert.match(await name('native-resource-help'), /H=V=1 regular files by row.*Stdin and FIFOs retain the full planar input.*bounded disk staging/);
-    assert.equal(await e('native-resource-evidence').getAttribute('href'), `${fixedSource}/reports/host-streaming-20261201/native-planar-height-rss.json`);
+    assert.match(await name('native-resource-help'), /bounded read-ahead for H=V=1 regular files.*Stdin and FIFOs retain the full planar input.*bounded disk staging/);
+    assert.equal(await e('native-resource-evidence').getAttribute('href'), 'https://github.com/ZSY2221/moon_jpegls/blob/b3496c3c9b8adbf0f504e53475b827576790bcad/reports/native-read-ahead-20261201/README.md');
     if (width === 390) {
       await e('language').selectOption('zh');
       assert.match(await name('budget-hint'), /单文件上限 4 MiB/);
       assert.match(await name('large-raster-guide'), /大文件栅格交换/);
-      assert.match(await name('native-resource-help'), /逐行读取.*保留整份.*磁盘暂存/);
+      assert.match(await name('native-resource-help'), /有界预读.*保留整份.*磁盘暂存/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await e('language').selectOption('en');
     }
