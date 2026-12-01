@@ -16,7 +16,7 @@ const errors = [];
 page.on('pageerror', (error) => errors.push(error.message));
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const hex = (value) => Buffer.from(value, 'hex');
-const receipt = { browser: browser.version(), raster: [], compatibility: [] };
+const receipt = { browser: browser.version(), raster: [], lily: [], compatibility: [] };
 const assetRequests = new Set();
 page.on('response', (response) => {
   const url = new URL(response.url());
@@ -108,6 +108,62 @@ try {
       unit: item.unit, physical: report.rasterExchange.physical, sha256: sidecar.codestream.sha256 });
   }
 
+  for (const [width, backend] of [[1440, 'wasm-gc'], [390, 'js']]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
+    await page.goto(workbench.href);
+    await page.waitForFunction(() => document.querySelector('#header-revision').textContent !== '—');
+    await e('sample-lily-budget').focus();
+    await page.keyboard.press('Enter');
+    await ready();
+    assert.equal(await name('source-name'), 'lily-budget.pgm');
+    assert.match(await name('source-spec'), /144×111 · 0–4095/);
+    const runButton = await e('run').boundingBox();
+    assert.ok(runButton.y + runButton.height <= (width === 390 ? 844 : 960));
+    await openAdvanced();
+    await e('backend').selectOption(backend);
+    await e('point-transform').fill('1');
+    await e('point-transform').dispatchEvent('change');
+    assert.equal(await e('budget-enabled').isDisabled(), true);
+    assert.match(await name('budget-unavailable'), /Pt to 0/);
+    await e('point-transform').fill('0');
+    await e('point-transform').dispatchEvent('change');
+    assert.equal(await e('budget-enabled').isEnabled(), true);
+    await run();
+    assert.equal(await name('budget-result-epsilon'), '0.74999999999999 count');
+    assert.equal(await name('budget-result-near'), '2');
+    assert.equal(await name('budget-result-bound'), '0.5 count');
+    assert.equal(await name('budget-result-measured'), '0.5 count');
+    assert.match(await name('budget-result-source'), /^user_declared/);
+    assert.ok(await e('physical-budget').isHidden(), 'Lily must not carry the NASA link');
+    await e('raster-archive').locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await e('raster-archive').getAttribute('open'), '');
+    const stem = `lily-${width}`;
+    const coded = await download('download', stem + '.jls');
+    const sidecar = await download('export-sidecar', stem + '.raster.json');
+    const reportBytes = await download('export-report', stem + '.verification.json');
+    const original = await download('export-original', stem + '.pgm');
+    const report = JSON.parse(reportBytes);
+    assert.equal(report.samples.verified, 15984);
+    assert.equal(report.samples.maxError, 2);
+    assert.equal(report.reference.status, 'not_run');
+    assert.equal(report.assetBinding.status, 'version_pinned');
+    assert.match(await name('archive-status'), new RegExp(report.runId));
+    assert.match(await name('restore-command'), /--jls 'lily-budget.jls' --sidecar 'lily-budget.raster.json'/);
+    assert.match(await name('restore-command'), /--original 'lily-budget.pgm'/);
+    const manifestList = await e('archive-files').locator('li').allTextContents();
+    for (const [index, data] of [coded, sidecar, reportBytes].entries()) {
+      assert.ok(manifestList[index].includes(hash(data)));
+      assert.ok(manifestList[index].includes(`${data.length.toLocaleString('en')} B`));
+    }
+    assert.equal(hash(original), '271fa8824d3777d346dd9b40c1d70827314fb7d36c63593f6c467d18b0678dfe');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    if (output) await page.screenshot({ path: join(output, stem + '.png'), fullPage: true });
+    receipt.lily.push({ width, backend, runId: report.runId, verified: report.samples.verified,
+      physical: report.rasterExchange.physical, sha256: { jls: hash(coded), sidecar: hash(sidecar), report: hash(reportBytes), original: hash(original) } });
+  }
+  await page.setViewportSize({ width: 1440, height: 960 });
+
   // Hold the first archive digest while cancelling a real codec job.
   // Header and row reads use Blob slices, so the gate only affects finalization.
   await page.evaluate(() => {
@@ -128,6 +184,8 @@ try {
   await run('failed');
   assert.match(await name('status'), /SHA-256/);
   assert.equal(await e('export-sidecar').isHidden(), true);
+  assert.equal(await e('archive-status').isHidden(), true);
+  assert.equal(await e('raster-archive').isHidden(), true);
   await setInput('file', 'budget-cancel.pgm', custom);
   await ready();
   await e('run').click();
