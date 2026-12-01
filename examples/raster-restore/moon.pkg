@@ -1,4 +1,5 @@
 import {
+  "ZSY2221/moon_jpegls/core" @jls,
   "ZSY2221/moon_jpegls/raster" @raster,
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/stdio",

@@ -573,10 +573,14 @@ function renderTableStatus(job) {
   if (opaque) setText('opaque-summary', translate('opaqueSummary', job.rowsDelivered, opaque.entryBytes, opaque.firstBytes));
 }
 
+function renderDeferredStage(job) {
+  const stage = job?.stats?.deferredHeightStage;
+  setHidden('deferred-stage', !stage || Boolean(job.status));
+  if (stage) setText('deferred-stage', translate(stage));
+}
+
 function renderProgress(job) {
-  const deferredStage = job?.stats?.deferredHeightStage;
-  setHidden('deferred-stage', !deferredStage || Boolean(job.status));
-  if (deferredStage) setText('deferred-stage', translate(deferredStage));
+  renderDeferredStage(job);
   renderTableStatus(job);
   const { frame, stats } = job ?? {};
   const rows = stats?.rows ?? 0;
@@ -740,7 +744,9 @@ function recordStats(job, stats, frame, structure) {
   requireActive(job);
   if (structure) job.structure = structure;
   setFrame(job, frame);
+  const previousStage = job.stats?.deferredHeightStage;
   job.stats = stats;
+  if (stats.deferredHeightStage !== previousStage) renderDeferredStage(job);
   const totalRows = job.totalRows ?? 0;
   if (totalRows > 0 && stats.rows === totalRows && !job.rowsArrived) {
     job.rowsArrived = true;

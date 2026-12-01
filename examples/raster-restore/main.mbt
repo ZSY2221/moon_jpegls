@@ -68,6 +68,9 @@ async fn main {
       let message = match error {
         InvalidInput(message) | @raster.InvalidBudget(message) => message
         @raster.InvalidDecimal(field) => "invalid decimal: \{field}"
+        @jls.InvalidData(message) | @jls.InvalidArgument(message) |
+        @jls.ResourceLimit(message) | @jls.UnsupportedFeature(message) =>
+          "\{error.to_string()}: \{message}"
         _ => error.to_string()
       }
       @stdio.stderr.text.write("\{message}\n"[:])
