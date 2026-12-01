@@ -14,4 +14,6 @@ For deferred height, the workbench reports the state it actually observed in the
 
 [CLI and SDK API](API.md) · [Independent restore example](../examples/raster-restore/README.md) · [Verification report](VERIFICATION_REPORT.md)
 
+[0.8.1 Pages 实跑、独立恢复与三后端在线消费](../reports/080-audit-20261201/README.md)
+
 [实测文件、截图和三后端公开消费](../reports/raster-exchange-20261201/README.md)
