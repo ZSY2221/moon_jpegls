@@ -2,6 +2,8 @@
 
 本专项基于已交付的 M3-B，在 `codex/t87-pt-20261126` 独立验证无映射表的非零 Pt、适用的交错和采样组合，以及精确宽输出。
 
+2026-12-01 的 Native `encode-scans` 增加了下文历史表中缺少的 ILV=2 加 ILV=0 混合扫描编码入口，覆盖独立参考码流和宽值恢复。[当前 API](API.md#native-mixed-scan-configuration) · [本轮验收](../reports/host-streaming-20261201/README.md)
+
 ## 条款与样本域
 
 - T.87 §4.3.2 规定 SOF55 的 `P=2–16` 是原始样本精度。编码器在预测前取 `q=floor(x/2^Pt)`，预测行、梯度、游程和误差都使用编码域整数。由 T.87 §7 与 Annex F 第 15 步，交付样本时将编码域重建值乘回 `2^Pt`。分量预测行保留编码域值，补充行仍参与熵状态。
@@ -22,7 +24,7 @@ MoonBit `Decoder::row` 和整图 API 返回精确的 `Int32` 重建值。解码�
 - 工作台的 32 位平面下载按 SOF 分量顺序输出小端整数。报告包含各分量的真实几何及以样本为单位的 `sampleOffset`，乘以 `sampleBytes` 可得字节偏移。预览点读保留整数，显示映射单独计算。Chrome 实测并下载 **65540**（字节 `04 00 01 00`）。[浏览器截图](../reports/t87-pt-20261126/point-transform-u32.png)
 - 固定窄 raw 和默认 SDK 窄输出继续按原有宽度工作，超限时返回 `UnsupportedFeature`。PGM/PPM 的 MAXVAL 上限为 65535。[Netpbm PGM 格式](https://netpbm.sourceforge.net/doc/pgm.html)
 
-## 宽输出与采样候选验收
+## 2026-11-26 · 宽输出与采样候选历史验收
 
 冻结产品提交 [`7835c6147b869f3f4db565c1a2b726f48d088a6a`](https://github.com/ZSY2221/moon_jpegls/commit/7835c6147b869f3f4db565c1a2b726f48d088a6a)。上一候选的 12 条向量在本提交复跑，三后端共 108 次编码和 108 次解码通过。[本次逐条结果](../reports/t87-pt-20261126/wide-fixed-point-transform.json)
 

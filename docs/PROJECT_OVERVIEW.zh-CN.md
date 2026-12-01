@@ -1,0 +1,74 @@
+# MoonJLS 项目总览
+
+MoonJLS 是用纯 MoonBit 实现的 JPEG-LS 编解码引擎，用于高精度无符号整数图像的无损或有界近无损交换。同一份核心编译为 Native、JS 和 Wasm GC，由命令行、SDK、Worker 和浏览器工作台调用。标准目标是 ITU-T T.87 / ISO/IEC 14495-1 JPEG-LS Part 1 的编解码和数据格式能力。M0–M5 已在公开应用限额内完成项目验收。[支持范围](SCOPE.md) · [原始要求与验收](PROJECT_REQUIREMENTS.zh-CN.md)
+
+## 最初要解决的问题
+
+月面高程图的一个整数样本对应一个测量值。转成 8 位预览后，地形还看得见，原来的样本无法从预览恢复。最初申报围绕三个实际场景，先做 8、12、16 位单分量、单扫描的灰度编解码。
+
+1. **保存科研数据。** 把 16 位月面高程 PGM 压成 JLS，解码后逐样本核对。近无损处理根据整数误差或用户声明的物理误差预算验收。
+2. **批量处理大图。** 命令行分块读图并写给下游。下游暂停时等待下一次消费，解码在确认结尾后报告完成。
+3. **给 MoonBit 图像应用加上压缩。** 通过 MoonImage `Gray16` 适配示例读写带步长的图像。16 位容器中的 12 位原始值可按 12 位编码。[高位深接口](HIGH_PRECISION_INTERFACES.md) · [MoonBit 和 Gray16 消费示例](../examples/consumer/README.md)
+
+## 现在能做什么
+
+| 入口 | 当前能力 | 证据 |
+| --- | --- | --- |
+| MoonBit 编解码核心 | `P=2–16`、有效 MAXVAL、合法 NEAR、自定义 LSE1、多扫描、三种 ILV、H/V 采样与边缘 MCU、无映射 Pt。支持 LSE2/LSE3 映射、C.3 和 C.4、DRI/RST、DNL 和 LSE4。 | [标准范围](SCOPE.md) · [三后端符合性结果](CONFORMANCE_RESULTS.md) |
+| Native CLI | 灰度 PGM、PPM、分量 PGM 和 RAW 输入。可逐行输出重建，检查实际扫描结构和严格尾部。常规 planar 文件支持定位读取，还可按扫描配置输入各分量。 | [CLI API](API.md) · [定位读取实测](../reports/host-streaming-20261201/native-positional.json) |
+| JS 与 Wasm GC SDK / Worker | 流式输入、逐行或批量交付、ACK 背压、取消与立即重启。整图便利接口返回完整样本。C.4 表流可交给 Worker，各会话使用相应的表快照。 | [SDK 指南](../sdk/README.md) · [Worker 真实 codec 和 Chrome 验证](../reports/080-audit-20261201/README.md) |
+| 浏览器工作台 | 对原始整数样本做完整比较，提供原图、重建、误差图和抽样点读。可运行物理预算演示并下载同次运行的 JLS、sidecar 和报告。 | [公开工作台](https://zsy2221.github.io/moon_jpegls/web/) · [两分钟评审指南](REVIEWER_GUIDE.md) |
+| 独立交换与恢复 | 小文件使用已有栅格交换和仓库外恢复。大文件由 Native 消费者和 Python 宿主逐行检查样本、分块计算哈希并暂存输出。64 MiB 合成原始栅格已实跑。 | [栅格交换](RASTER_EXCHANGE.md) · [大文件复现](../examples/raster-stream/README.md) |
+
+普通整图可用无损 `NEAR=0`。对单分量、无映射且 Pt=0 的无符号整数栅格，可按精确十进制比例计算保守的 NEAR。LOLA 固定流的 1,036,800 个样本已完成同流 CharLS 比对。工作台的 Lily 演示使用声明单位 `count`，恢复验收比较 15,984 个样本，最大整数误差 2，物理误差界限 0.5。省略原图的恢复记录 `originalComparison.status = not_run`。[LOLA 数据与出处](../tests/fixtures/LUNAR_DATA.md) · [Lily 公开核验](../reports/080-audit-20261201/README.md)
+
+## 从文件到可核对的结果
+
+| 原场景 | 输入与输出 | 已有验收 |
+| --- | --- | --- |
+| 保存科研数据 | 16 位原始 PGM → JLS → 重建 PGM 或规范 U16LE。物理预算交换同时交付 sidecar 和验证报告。 | 已固定身份的 NASA 输入用归档标度，其余输入使用用户声明的标度。NASA LOLA、Lily 的固定结果见上述收据。 |
+| 批量处理大图 | 常规 RAW 平面文件 → Native `encode-planar` → JLS 文件或标准输出。解码逐行写 RAW/PGM，输出也可接管道。 | 12 项码流与冻结 0.8.1 逐字节相同，4 项适用流由 CharLS 同流逐样本验证，并通过输入增长、截断、改写和输出中断回归。[定向结果](../reports/host-streaming-20261201/native-positional.json) |
+| 在 MoonBit 应用中使用 | 六个 12 位整数或带步长的 Gray16 字节 → MoonBit API → JLS → 整数样本或紧凑 Gray16。 | Native、JS、Wasm GC 跑通消费示例。固定版本的在线消费在仓库外另行执行。[示例](../examples/consumer/README.md) · [公开安装](MOONCAKES_RELEASE.md) |
+
+在仓库根目录可用一张 3×2 灰度样例核对 Native 入口。
+
+```sh
+printf 'P5\n3 2\n255\n\000\177\377\001\052\020' |
+  moon run --target native cmd/moonjls -- encode-pgm 0 - sample.jls 7
+moon run --target native cmd/moonjls -- inspect sample.jls --json
+moon run --target native cmd/moonjls -- decode sample.jls sample-rebuilt.pgm pgm
+```
+
+已有分量文件时，`moonjls encode-scans CONFIG.json OUTPUT [CHUNK]` 读取 `moonjls.encode-scans/1` 配置。`components` 给出 ID、采样因子、文件和端序，`scans` 声明分量顺序、ILV、NEAR、Pt、预置、重启与映射关联。可选 `deferHeight` 与 `tableStream` 提供 DNL 和 C.4 表上下文。核心校验编码几何和扫描参数。9×7 混合扫描的码流逐字节匹配独立参考，宽值用例保留 65540。[完整配置和命令](API.md#native-mixed-scan-configuration) · [混合扫描收据](../reports/host-streaming-20261201/native-scan-config.json)
+
+科学工作台打开「Lily · 物理预算」即可运行 90–120 秒演示。选定同次运行的 JLS、sidecar、验证报告及原图后，在仓库外用 Native 消费者恢复。工程集成或评审者可据原图和哈希重新验收。[演示步骤](REVIEWER_GUIDE.md) · [独立恢复命令](../examples/raster-restore/README.md)
+
+## 哪些证据对应哪些结论
+
+官方 Annex E 的 12 个用例均使用 Pt=0。固定样例的三后端编码与官方码流一致，历史 HP 1.00 重建逐样本一致。CI 的十个适用用例即时调用 CharLS，E.2-7/8 使用官方码流和归档 HP 哈希。采样 DNL/RST 整流另由经 E.2-7/8 校准的独立 Python 模型核对。已记录的 HP 1.00N 整流结果仍为 `samples_mismatch`。[Annex E](CONFORMANCE_RESULTS.md) · [完整流新验证](../reports/host-streaming-20261201/SAMPLED_RESTART.md) · [HP 对照与归因](../reports/081-evidence-closeout-20261201/README.md)
+
+## 数据何时保留、何时释放
+
+- 核心按扫描保留预测行、统计上下文和需要的表。已知高度可即时交付暂定行。DNL 可能先保存不超过 32 MiB 的首扫描供回放，并在 EOF 或其他严格终止检查完成后确认结果。
+- JS/Wasm GC 桥接和 Worker 以输入块、输出事件和 ACK 管理传输。浏览器预览有固定网格上限。完整 Blob 下载、整图 SDK 和 Gray16 便利适配使用各自的整图存储。
+- Native 常规文件路径按声明平面偏移定位读取。宽度为 W、活动扫描分量数为 Nₛ、每个输入样本占 b 字节时，ILV=1 的两块宿主转换载荷合计 `(4+b)W`，ILV=2 合计 `4WNₛ+bW`。stdin/FIFO 使用顺序兼容分支，仍可保留完整 planar 数据。编解码工作区、输出块、运行时开销和进程 RSS 分开计量。
+- 宽 512、三分量 U16 的固定宽度测试在高 1,024、4,096、8,192 时分别观察到约 2.43–2.46 MiB 的新路径峰值 RSS。最高档编码中位耗时约为旧路径的 1.8–1.9 倍。逻辑缓冲合计在三档均为 3,072 B 或 7,168 B。[Native 的高度对照和 RSS](../reports/host-streaming-20261201/native-planar-height-rss.json)
+- 大文件交换把规范输入和输出暂存在磁盘，逐行比较并逐块哈希。编码时最后交付 sidecar，恢复时最后交付报告。文件、像素、磁盘暂存和分块各有上限。小文件浏览器交换继续使用 4 MiB 限额。[资源模型](ARCHITECTURE.md) · [64 MiB 收据](../reports/host-streaming-20261201/raster-stream.json)
+
+物理误差交换限定于已声明的无符号单分量栅格，Pt=0 且无映射及特殊 NoData。支持范围对宽输出、映射、无效数据、Part 2、DICOM 与可选 SPIFF 分别说明。[应用上限](SCOPE.md) · [验证报告](VERIFICATION_REPORT.md)
+
+## 获取与集成
+
+本说明书对应 `ZSY2221/moon_jpegls@0.9.0`。在外部 MoonBit 工程可以运行下面的安装命令。验收索引链接包源码、包哈希、GitHub 交付提交、Pages 构建及全新在线消费证据。[0.9.0 验收索引](../reports/host-streaming-20261201/README.md) · [Mooncakes 发布](MOONCAKES_RELEASE.md)
+
+```sh
+moon add ZSY2221/moon_jpegls@0.9.0
+```
+
+后续仍可评估不可定位 planar 输入的有界重排。若要扩大到不同物理样本语义或其他容器，需要单独定义对应接口和验收向量。[工程路线](ROADMAP.md) · [要求矩阵](PROJECT_REQUIREMENTS.zh-CN.md)
+
+## 实现、参考与协作
+
+MoonJLS 依据 T.87 实现标准算法。项目自己的工作是纯 MoonBit 编解码状态机，以及围绕它的分块驱动、行交付、背压、错误终态、跨后端桥接和可复验交换。HP、CharLS、官方 Annex E 和独立向量按各自适用范围承担验证。运行时不链接 CharLS。源码采用 BSD-3-Clause，外部实现和样例的出处由仓库注明。[源码地图](MOONBIT_IMPLEMENTATION_MAP.md) · [许可证](../LICENSE) · [第三方说明](../THIRD_PARTY_NOTICES)
+
+ZSY2221 负责场景和标准范围决策、仓库治理及正式发布授权。Codex 与 Antigravity 参与分阶段实现、验证与交付，具体分工和受测证据见公开记录。[AI 辅助开发记录](../submission/2026-11/07_AI_DEVELOPMENT_DISCLOSURE.md) · [工程交接](CODEX_M3B_HANDOFF.md)

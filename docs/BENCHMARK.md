@@ -1,5 +1,9 @@
 # Benchmarks
 
+## 2026-12-01 · Native regular planar files in 0.9.0
+
+The focused comparison uses a 512-pixel row, three 16-bit planes, 65,536 B chunks and heights of 1,024, 4,096 and 8,192. The 48 alternating runs use the same source and output hashes for both binaries. At the highest height the old Native path used about 50.4 MiB of peak RSS and the regular-file row path about 2.4 MiB. Median encoding time rose to 1.84× for ILV=1 and 1.93× for ILV=2. The positioned path's logical host conversion payload is 3,072 B and 7,168 B respectively at all three heights. These measurements use an exec launcher with file redirection and include process startup. [Raw samples, binaries and launcher identity](../reports/host-streaming-20261201/native-planar-height-rss.json)
+
 ## 2026-12-01 · Version 0.7.x
 
 These results use the 0.7.0 core and SDK from `6f12a5704a92a202bcf8236e80066c3439cf72c7` (delivered in `18c1ccf73425ebd754be6c3445289940374ba825`). The Native planar candidate `2169b46a31373e773b0ef099218601c15f609243` changes the CLI input staging only. [Source, environment, commands and fixture hashes](../reports/round2-20261201/manifest.json)

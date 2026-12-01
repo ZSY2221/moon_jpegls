@@ -68,7 +68,41 @@ To allow DNL to revise a positive SOF55 height, use `allowHeightRedefinition: tr
 - Multi-component non-interleaved (`ILV=0`): `encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--maxval N] [preset flags]` (streams with `host_conversion_buffer_bytes=0`), `encode-pgms NEAR OUTPUT [--chunk N] [preset flags] IN1 [IN2 ...]`, `encode-ppm NEAR INPUT OUTPUT` (P6 RGB with explicit host planar conversion), `decode INPUT OUTPUT [raw-le|raw-be|pgm|ppm] [CHUNK]`, `decode-pgms [--chunk N] INPUT OUT1 [OUT2 ...]`, `inspect|verify INPUT [CHUNK] [--json]` (emits full `components`, `scans`, `markers`, and `eoiOffset`).
 
 - Encoders accept `--pt N` for a common SOS point transform. `encode-planar` also accepts `--scan-pt LIST` in scan order, or one shared value for an interleaved scan. Netpbm input MAXVAL describes original sample storage. For nonzero Pt the coding MAXVAL defaults to the full SOF precision. Native decode accepts `raw32-le` and `raw32-be` for four-byte unsigned samples in codec row delivery order. Inspect with `moonjls inspect INPUT --json` to obtain the scan sequence and plane geometry. The existing one- or two-byte raw formats reject unrepresentable values. Netpbm output selects a header MAXVAL within the format limit.
-- Interleaved encoding accepts `--ilv 1` or `--ilv 2` on `encode-planar`, `encode-pgms`, and `encode-ppm`. PGM and PPM input use row buffers. `encode-planar` retains the complete planar input. For more than 65,536 samples, ILV=1 submits component rows directly and ILV=2 uses one reusable interleaved row. The conversion log gives separate source and staging capacities.
+- Interleaved encoding accepts `--ilv 1` or `--ilv 2` on `encode-planar`, `encode-pgms`, and `encode-ppm`. For regular `encode-planar` files, the Native runtime reads by byte offset, one component row at a time. ILV=1 retains one integer component row and ILV=2 retains one interleaved integer row. The raw read scratch holds one component row. The regular-file path verifies the input length and reports `input_mode=positional_regular` and zero `host_planar_buffer_bytes`. Stdin and other nonregular inputs use the existing sequential path with one complete planar input. Interleaved PGM and PPM paths also use row buffers.
+
+### Native mixed-scan configuration
+
+`moonjls encode-scans CONFIG.json OUTPUT [CHUNK]` takes the `moonjls.encode-scans/1` schema. For example, prepare three files containing six 8-bit samples each and run the command with this `scans.json` from the same directory. The frame has one sample-interleaved scan followed by an independent point-transformed scan.
+
+```json
+{
+  "schema": "moonjls.encode-scans/1",
+  "width": 3,
+  "height": 2,
+  "bits": 8,
+  "components": [
+    { "id": 3, "path": "c3.raw" },
+    { "id": 7, "path": "c7.raw" },
+    { "id": 11, "path": "c11.raw" }
+  ],
+  "scans": [
+    { "componentIds": [3, 7], "interleave": 2, "restartInterval": 1 },
+    { "componentIds": [11], "interleave": 0, "pointTransform": 2 }
+  ]
+}
+```
+
+```sh
+moonjls encode-scans scans.json mixed.jls 4096
+moonjls inspect mixed.jls --json
+moonjls decode mixed.jls mixed.u32le raw32-le 4096
+```
+
+`components` gives SOF order. Each input is a separate regular file with tight rows and exactly the sample count for its component geometry. Optional `hSampling` and `vSampling` default to `1`. `format` defaults to `raw-le` and also accepts `raw-be`. Precision determines the sample storage width. Paths resolve against the working directory.
+
+`scans` gives SOS order. Each component appears once, and `componentIds` gives the active scan order. `near`, `pointTransform` and `restartInterval` default to zero. `preset` accepts `maxval`, `t1`, `t2`, `t3`, and `reset` using the core's zero-field defaults. `mappings.selectors` lists the table ID for each SOS component and `mappings.definitions` can install per-scan entries using `{ "id": 7, "entryBytes": 1, "path": "table.bin" }`. Top-level `deferHeight: true` emits DNL, and `tableStream` names an external C.4 table stream. Core validation applies to sampling, scan order, preset and mapping combinations. Unknown or duplicate JSON fields are rejected. Configuration size is capped at 1 MiB. An output file must be new. A later I/O failure can leave a partial file or stdout prefix and returns a nonzero exit.
+
+### Streaming core calls
 
 | Operation | Input and results |
 | --- | --- |
@@ -124,6 +158,6 @@ Worker decode batching is optional: `maxBatchBytes` is an integer in `0..1048576
 
 ## Physical raster exchange
 
-The public MoonBit package ZSY2221/moon_jpegls/raster exposes Budget::new, physical_error, physical_value and recover_u16le. Give the budget decimal text to preserve exact boundary decisions across Native, JS and Wasm GC. The SDK's loaded core has createPhysicalBudget(maxval, scale, offset, epsilon), which returns near and exact physical values as strings. The dedicated CLI entry is moonjls physical-budget MAXVAL SCALE OFFSET EPSILON. It prints JSON with maxval, near and the exact physical error bound.
+The public MoonBit package ZSY2221/moon_jpegls/raster exposes Budget::new, physical_error, physical_value and recover_u16le. Give the budget decimal text to preserve exact boundary decisions across Native, JS and Wasm GC. The SDK's loaded core has createPhysicalBudget(maxval, scale, offset, epsilon), which returns near and exact physical values as strings. The dedicated CLI entry is moonjls physical-budget MAXVAL SCALE OFFSET EPSILON. It prints JSON with maxval, near and the exact physical error bound. For a larger known-height raster, the [independent streaming producer and recovery commands](../examples/raster-stream/README.md) use the public Budget and codec APIs with configurable file, pixel and temporary-disk limits.
 
 Decoder stream statistics can include deferredHeightStage when a first scan requires height resolution. It reports only phases observed by the current driver. It becomes null after the last observed stage finishes. Known-height decoding keeps its ordinary row behavior. See [Raster exchange](RASTER_EXCHANGE.md) for the bounded sidecar format and the independent restore example.

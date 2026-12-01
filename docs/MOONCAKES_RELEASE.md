@@ -1,6 +1,10 @@
 # Mooncakes 与复审前交付
 
-## 公开发布 0.8.1 · 2026-12-01
+## 0.9.0 · 2026-12-01
+
+`ZSY2221/moon_jpegls@0.9.0` 增加 Native 常规 planar 文件定位读取和混合扫描配置。独立大栅格示例使用已公开的 MoonBit API，保留 0.8.1 作为可复跑的精确依赖。本版验证、发布身份和仓库外消费记录见验收索引与交付 PR。[0.9.0 验收索引](../reports/host-streaming-20261201/README.md) · [匿名包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.9.0) · [公开 ZIP](https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.9.0.zip)
+
+## 历史发布 0.8.1 · 2026-12-01
 
 `ZSY2221/moon_jpegls@0.8.1` 已公开。受测和打包源码为 `dda7d97e8be5c4fe59cd37f24ea5bf07c46cea7c`，GitHub 交付提交为 `62e75284df727b7688f7bf7f6d0d25847673164d`。公开 ZIP 为 779,470 B，SHA-256 为 `688a7b293243947c01d6b18ab96c4278f9217e877fca79e376331ba00f061dc5`。[PR #14](https://github.com/ZSY2221/moon_jpegls/pull/14) · [匿名包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.8.1) · [公开 ZIP](https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.8.1.zip)
 
