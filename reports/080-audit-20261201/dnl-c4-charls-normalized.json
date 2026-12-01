@@ -26,3 +26,102 @@
           2
         ],
         "sha256": "3d9ab2dc6a02396c0c4ee2ef3244da2ba3ea508d653911cd89090508e37f9383",
+        "changes": [
+          "fill SOF height",
+          "clear SOS mapping selector",
+          "remove DNL"
+        ],
+        "unchangedEntropySha256": "e432b1f5b2f47fce02ce35261e48de05babbbad91b894a14c6009174f17b77ea"
+      },
+      "independentTableLookup": [
+        201,
+        234,
+        212,
+        223
+      ]
+    },
+    {
+      "id": "local-4x1",
+      "direct": {
+        "status": "reference_unsupported",
+        "code": 24,
+        "message": "errorCode: 24, message: Invalid JPEG-LS stream: missing End Of Image (EOI) marker"
+      },
+      "originalSha256": "2e3ada16eafa6fd7675dbffada4fc228cedac5fd50383974b9e0dd751ae73df3",
+      "normalized": {
+        "status": "passed",
+        "frame": {
+          "width": 4,
+          "height": 1,
+          "bits": 2,
+          "near": 0
+        },
+        "indices": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "sha256": "3d9ab2dc6a02396c0c4ee2ef3244da2ba3ea508d653911cd89090508e37f9383",
+        "changes": [
+          "fill SOF height",
+          "clear SOS mapping selector",
+          "remove DNL",
+          "remove LSE2"
+        ],
+        "unchangedEntropySha256": "e432b1f5b2f47fce02ce35261e48de05babbbad91b894a14c6009174f17b77ea"
+      },
+      "independentTableLookup": [
+        10,
+        40,
+        20,
+        30
+      ]
+    },
+    {
+      "id": "worker-4x2",
+      "direct": {
+        "status": "reference_unsupported",
+        "code": 24,
+        "message": "errorCode: 24, message: Invalid JPEG-LS stream: missing End Of Image (EOI) marker"
+      },
+      "originalSha256": "50c3541029eefbdfa26809bb8e37b9d31627b3afce1d7e5638b8c99101c74771",
+      "normalized": {
+        "status": "passed",
+        "frame": {
+          "width": 4,
+          "height": 2,
+          "bits": 2,
+          "near": 0
+        },
+        "indices": [
+          0,
+          3,
+          1,
+          2,
+          1,
+          1,
+          0,
+          3
+        ],
+        "sha256": "8c90e0af5883875f07ad3fb77fe99f287b77373703a2112c202dac9b484c368e",
+        "changes": [
+          "fill SOF height",
+          "clear SOS mapping selector",
+          "remove DNL"
+        ],
+        "unchangedEntropySha256": "0ada863dd8fe4b26edca545fb39aff6b0115d276d329586ce1a0c3a2c59b8353"
+      },
+      "independentTableLookup": [
+        201,
+        234,
+        212,
+        223,
+        212,
+        212,
+        201,
+        234
+      ]
+    }
+  ]
+}
