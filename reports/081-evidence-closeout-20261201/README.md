@@ -31,7 +31,7 @@ $hpArchive = 'C:/reference/jlsrefV100.zip'
 $report = 'reports/081-evidence-closeout-20261201'
 
 node sdk/build.mjs
-wsl -d $distro --exec env CC=clang /root/.moon/bin/moon build cmd/moonjls --target native --release --target-dir .tools/hp-compare-native --deny-warn
+wsl -d $distro --exec env CC=gcc /root/.moon/bin/moon build cmd/moonjls --target native --release --target-dir .tools/hp-compare-native --deny-warn
 python "$report/verify-sampled-restart-controls.py" --hp $hp --hp-archive $hpArchive --native .tools/hp-compare-native/native/release/build/cmd/moonjls/moonjls.exe --wsl $distro --output .evidence/sampled-restart-controls.json
 
 $hpWsl = (wsl -d $distro --exec wslpath -a -u $hp).Trim()
