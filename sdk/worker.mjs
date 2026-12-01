@@ -54,6 +54,7 @@ async function run(message) {
   let lastProgress = 0;
   let lastBatchFlush = 0;
   let deliveredRow = false;
+  let deferredHeightStage = null;
   let batch = null;
   let inFlightOutputBytes = 0;
   let outputPeakBytes = 0;
@@ -94,6 +95,11 @@ async function run(message) {
     tableContext, deferHeight, allowHeightRedefinition, signal: abort.signal,
     read: (maxElements) => request('needInput', { maxElements }),
     onProgress: (stats, info, preset, structure) => {
+      const nextDeferredStage = stats.deferredHeightStage ?? null;
+      if (nextDeferredStage !== deferredHeightStage) {
+        deferredHeightStage = nextDeferredStage;
+        return request('progress', { stats: outputStats(stats), frame: info, preset, structure: structure ?? null });
+      }
       if (deliveredRow) {
         deliveredRow = false;
         return;

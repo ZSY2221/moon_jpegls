@@ -16,6 +16,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 
 打开[本机工作台](http://127.0.0.1:8000/web/)，加载 8 位或 16 位显微图像，选择 ILV 和 NEAR 后运行。扫描检查器展示实际编码次序和分量尺寸，误差计算使用原始整数样本。可下载 JPEG-LS 码流与运行报告。[浏览器检查](web/README.md)
 
+处理带物理误差预算的 PGM 时，在高级设置启用预算，输入比例、偏移、单位和允许的最大误差。工作台计算保守的整数 NEAR，可下载 JLS、栅格元数据和验证报告。独立消费示例可以用这些文件恢复无符号整数样本。[栅格交换](docs/RASTER_EXCHANGE.md) · [文件恢复](examples/raster-restore/README.md)
+
 Native CLI 可从管道压缩一张小图并检查结果。
 
 ~~~sh

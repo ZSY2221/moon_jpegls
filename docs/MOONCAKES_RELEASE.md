@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 公开发布 0.7.1 · 2026-12-01
+
+ZSY2221/moon_jpegls@0.7.1 已公开。Native、JS、Wasm GC 在仓库外通过公共注册表安装并通过组合用例。归档 713,119 B，SHA-256 为 7d0c79a6b611a15b9934dc0af8048a881bb19c6484b584332f4dba4a0b047589。源代码、基准、Pages 资产复核和包收据分开绑定。[PR #12](https://github.com/ZSY2221/moon_jpegls/pull/12) · [交付收据](../reports/round2-20261201/delivery.json) · [匿名包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.7.1)
+
 ## 0.7.0 Part 1 项目验收（2026-11-30）
 
 `ZSY2221/moon_jpegls@0.7.0` 已公开发布。归档 709,709 B，SHA-256 为 `62057a73439e94fcb740613a724562109acdd5bdcedda7de238c70d1a643f0ea`。受测产品与打包源码均为 `6f12a5704a92a202bcf8236e80066c3439cf72c7`。公共注册表全新安装后，Native、JS、Wasm GC 各通过 65,536×1 的 LSE4 与 DNL 组合编解码。PR 的交付提交包含后续证据。[公共版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.7.0) · [发布收据](../reports/part1-20261130/mooncakes-publication.json) · [PR #11](https://github.com/ZSY2221/moon_jpegls/pull/11)

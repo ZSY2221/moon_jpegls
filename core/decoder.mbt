@@ -12,6 +12,14 @@ priv enum DecodePhase {
 }
 
 ///|
+/// Current geometry-resolution work. A single step may pass through a stage.
+pub(all) enum DeferredHeightStage {
+  AwaitingHeight
+  CachingFirstScan
+  ReplayingFirstScan
+}
+
+///|
 pub struct Decoder {
   priv header : HeaderParser
   priv bits : BitReader
@@ -396,6 +404,21 @@ pub fn Decoder::workspace_bytes(self : Decoder) -> Int32 {
     overhead += self.deferred_peak.to_int64() + deferred_block_size.to_int64()
   }
   overhead.min(2_147_483_647L).to_int()
+}
+
+///|
+/// Observe the current stage without stepping the decoder or retaining its buffers.
+pub fn Decoder::deferred_height_stage(self : Decoder) -> DeferredHeightStage? {
+  if self.terminal is Some(_) {
+    return None
+  }
+  match self.deferred {
+    Some(held) if held.replay => Some(ReplayingFirstScan)
+    Some(_) => Some(CachingFirstScan)
+    None if self.header.bits > 0 && self.header.height == 0 && self.header.extended_height == 0L =>
+      Some(AwaitingHeight)
+    None => None
+  }
 }
 
 ///|

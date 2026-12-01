@@ -130,9 +130,17 @@
             <select id="decode-sample-format">
               <option value="u16" data-label="standardSamples">PGM, PPM, or 16-bit planes</option>
               <option value="u32" data-label="wideSamples">32-bit little-endian planes</option>
+              <option value="opaque" data-label="opaqueSamples">Opaque mapping entries</option>
             </select>
           </label>
 
+          <div class="setting" id="decode-table-setting" hidden>
+            <label><span class="field-label" data-label="externalTable">C.4 mapping table stream</span>
+              <input id="decode-table" type="file" accept=".jls,.jlt,.bin">
+            </label>
+            <button id="clear-table" class="button" type="button" data-label="clearTable">Clear table file</button>
+            <span id="decode-table-status" class="microcopy" aria-live="polite"></span>
+          </div>
           <label class="setting sink">
             <span class="field-label" data-label="sink">Output</span>
             <select id="sink">
@@ -146,6 +154,18 @@
         <details id="advanced" class="advanced">
           <summary data-label="advanced">Advanced controls</summary>
           <div class="advanced-inner">
+            <fieldset id="raster-budget-controls" class="preset-settings">
+              <legend data-label="budgetTitle">Physical error budget</legend>
+              <label><input id="budget-enabled" type="checkbox"> <span data-label="budgetEnable">Choose NEAR from the physical error budget</span></label>
+              <div id="budget-fields" class="preset-grid" hidden>
+                <label><span data-label="budgetScale">Scale</span><input id="budget-scale" type="text" inputmode="decimal" maxlength="48" value="1"></label>
+                <label><span data-label="budgetOffset">Offset</span><input id="budget-offset" type="text" inputmode="decimal" maxlength="48" value="0"></label>
+                <label><span data-label="budgetUnit">Unit</span><input id="budget-unit" type="text" maxlength="40" value="count"></label>
+                <label><span data-label="budgetEpsilon">Error budget</span><input id="budget-epsilon" type="text" inputmode="decimal" maxlength="48" value="0"></label>
+              </div>
+              <p class="microcopy" id="budget-hint" data-label="budgetHint">Single-component PGM, Pt=0, buffered output. Each file is limited to 4 MiB. Use inputs without special NoData values.</p>
+              <p class="microcopy" id="budget-provenance" hidden></p>
+            </fieldset>
             <fieldset class="preset-settings">
               <legend data-label="presetInputs">LSE preset overrides</legend>
               <div class="preset-grid">
@@ -176,6 +196,7 @@
           <button id="pause" type="button" disabled data-label="pause">Pause</button>
           <button id="cancel" type="button" disabled data-label="cancel">Cancel</button>
         </div>
+        <button type="button" id="export-sidecar" class="button" hidden data-label="budgetSidecar">Download raster sidecar</button>
         <button type="button" id="export-report" class="button" hidden data-label="exportReport">Download verification report</button>
         <p class="microcopy" id="report-error" aria-live="polite" hidden></p>
         <a id="download" class="button download-cta" hidden>
@@ -383,6 +404,8 @@
             <div class="kpi-label-row">
               <span class="kpi-label" data-label="error">Max absolute error</span>
               <span id="error-bound" class="kpi-bound"></span>
+              <span id="opaque-summary" class="microcopy" hidden></span>
+              <span id="deferred-stage" class="microcopy" aria-live="polite" hidden></span>
               <span id="physical-budget" class="microcopy" hidden>
                 <span id="physical-budget-value"></span>
                 <a href="https://svs.gsfc.nasa.gov/4720/#displacement">NASA LOLA</a>

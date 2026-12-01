@@ -4,10 +4,10 @@ import { codecMeasurements, createVerificationReport, reconstructionErrorBound }
 const hashLimit = 4 * 1024 * 1024;
 let buildInfo;
 
-async function blobSha256(blob) {
-  if (!blob || blob.size > hashLimit || !globalThis.crypto?.subtle) return null;
+export async function boundedSha256(data) {
+  if (!data || (data.size ?? data.byteLength) > hashLimit || !globalThis.crypto?.subtle) return null;
   try {
-    const digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+    const digest = await crypto.subtle.digest('SHA-256', (data instanceof Blob ? await data.arrayBuffer() : data));
     return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
   } catch {
     return null;
@@ -16,7 +16,7 @@ async function blobSha256(blob) {
 
 export async function lunarIdentity(file) {
   if (file.size !== lunarFixture.pgmBytes) return null;
-  return lunarMetadataFor({ sha256: await blobSha256(file), bytes: file.size, format: 'pgm' });
+  return lunarMetadataFor({ sha256: await boundedSha256(file), bytes: file.size, format: 'pgm' });
 }
 
 export function deployedBuild() {
@@ -38,8 +38,8 @@ export function finishWorkbenchReport(job, status, error = null) {
 
 export async function workbenchReport(job) {
   const [inputSha, outputSha, build] = await Promise.all([
-    job.pgm?.lunar?.pgmSha256 ?? blobSha256(job.file),
-    blobSha256(job.artifact),
+    job.rasterExport?.originalSha256 ?? job.pgm?.lunar?.pgmSha256 ?? boundedSha256(job.file),
+    job.rasterExport?.codestreamSha256 ?? boundedSha256(job.artifact),
     deployedBuild(),
   ]);
   const inputFormat = job.inputFormat ?? (job.decodeOnly ? 'jls' : 'pgm');
@@ -100,6 +100,18 @@ export async function workbenchReport(job) {
     limits: { maxWidth: 65535, maxHeight: 65535, maxPixels: 100_000_000, maxMetadataBytes: 1_048_576,
       inputChunkSize: job.settings.inputChunkSize, outputChunkSize: job.settings.outputChunkSize },
   });
+  if (job.tableFile) {
+    report.externalTable = {
+      name: job.tableFile.name, bytes: job.tableFile.size,
+      sha256: await boundedSha256(job.tableFile),
+      loaded: job.tableState === 'tableLoaded',
+    };
+  }
+  if (job.opaque) report.output.opaqueEntries = job.opaque;
+  if (job.rasterExport) {
+    report.rasterExchange = job.rasterExport.report;
+    report.rasterExchange.hostCaptureBytes = job.rasterCaptureBytes;
+  }
   if (job.componentStats?.length > 1) {
     report.samples.components = job.componentStats.map(({ absoluteError, ...component }) => ({
       ...component,

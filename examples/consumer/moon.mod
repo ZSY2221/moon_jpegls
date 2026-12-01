@@ -4,6 +4,6 @@ preferred_target = "wasm-gc"
 supported_targets = "+native+wasm-gc+js"
 
 import {
-  "ZSY2221/moon_jpegls@0.1.0",
+  "ZSY2221/moon_jpegls@0.8.0",
   "moonbitstack/moonimage@0.2.1",
 }

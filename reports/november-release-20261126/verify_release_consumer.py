@@ -91,7 +91,7 @@ def archive_contents(data, version):
         assert f'version = "{version}"' in manifest
         assert 'license = "BSD-3-Clause"' in manifest
         assert 'import' not in manifest
-        signed_paths = required | {name for name in names if name.startswith("core/")}
+        signed_paths = required | {name for name in names if name.startswith(("core/", "raster/"))}
         return {"bytes": len(data), "sha256": digest(data), "entries": len(names), "manifest": manifest,
                 "fileSha256": {name: digest(archive.read(name)) for name in sorted(signed_paths)}}
 
@@ -106,8 +106,12 @@ def run(args, temporary, report):
     app_manifest = app / "moon.mod"
     app_manifest.write_text('name = "independent/moonjls_release_probe"\nversion = "0.1.0"\n',
                             newline="\n", encoding="utf-8")
-    (app / "moon.pkg").write_text(f'import {{ "{MODULE}/core" @jls }}\npkgtype(kind: "executable")\n',
-                                 newline="\n", encoding="utf-8")
+    imports = [f'"{MODULE}/core" @jls']
+    if args.raster:
+        imports.append(f'"{MODULE}/raster" @raster')
+    (app / "moon.pkg").write_text(
+        "import {\n  " + ",\n  ".join(imports) + '\n}\npkgtype(kind: "executable")\n',
+        encoding="utf-8")
     shutil.copyfile(args.consumer, app / "main.mbt")
     assert not (app / ".mooncakes").exists()
     report["consumerSourceSha256"] = digest((app / "main.mbt").read_bytes())
@@ -125,18 +129,24 @@ def run(args, temporary, report):
             value = value.replace(path, "<isolated>")
         return value
 
-    def command(label, argv, cwd=app):
+    def command(label, argv, cwd=app, expected_error=None):
         completed = subprocess.run([str(item) for item in argv], cwd=cwd, env=env, capture_output=True,
                                    text=True, encoding="utf-8", errors="replace", timeout=150)
         report["commands"].append({"step": label, "command": [redact(str(item)) for item in argv],
                                    "exitCode": completed.returncode, "stdout": redact(completed.stdout),
                                    "stderr": redact(completed.stderr)})
+        if expected_error:
+            assert completed.returncode != 0 and expected_error in completed.stderr, (
+                f"{label} did not reject as expected: {redact(completed.stderr)}")
+            return completed.stderr
         if completed.returncode != 0:
             raise RuntimeError(f"{label} exited {completed.returncode}: {redact(completed.stderr)}")
         return completed.stdout
 
     archive = args.archive.read_bytes()
     validated = archive_contents(archive, args.version)
+    if args.raster:
+        assert "raster/moon.pkg" in validated["fileSha256"]
     report["candidateArchive"] = validated
     coordinate = f"{MODULE}@{args.version}"
     if args.mode == "public":
@@ -191,11 +201,84 @@ def run(args, temporary, report):
     assert results["native"] == results["js"] == results["wasm-gc"]
     assert len(results["native"].splitlines()) == args.expect_lines
 
+    if args.restore_artifacts:
+        restore_suite(args, app, report, command, wsl, posix_app, posix_home)
+
+def restore_suite(args, app, report, command, wsl, posix_app, posix_home):
+    example = Path(__file__).resolve().parents[2] / "examples" / "raster-restore"
+    host = app / "restore_cli"
+    host.mkdir()
+    for name in ("main.mbt", "moon.pkg", "restore.py"):
+        shutil.copyfile(example / name, host / name)
+    core_env = ["env", "-u", "MOON_WORK", "-u", "MOONCAKES_REGISTRY", "-u", "MOON_REGISTRY_CACHE",
+                f"MOON_HOME={posix_home}", f"MOON_TOOLCHAIN_ROOT={args.wsl_moon.rsplit('/bin/', 1)[0]}",
+                "MOON_REGISTRY_API=1", "MOON_DEP_CACHE=off"]
+    linux = [wsl[0], *wsl[1:3], "--cd", posix_app, "--exec"]
+    command("build-external-restore", [*linux, *core_env, args.wsl_moon, "build", "restore_cli",
+                                       "--target", "native", "--release", "--frozen", "--deny-warn", "-j", "2"])
+    native = "_build/native/release/build/restore_cli/restore_cli.exe"
+    assert (app / native).is_file()
+    inputs = app / "rasters"
+    inputs.mkdir()
+    outcomes = report["realFileRestore"] = {}
+
+    def restore(label, wire, sidecar, original=None, expected_error=None, raw_sidecar=None):
+        target = inputs / label
+        target.mkdir()
+        (target / "input.jls").write_bytes(wire)
+        sidecar_bytes = raw_sidecar if raw_sidecar is not None else json.dumps(sidecar).encode("utf-8")
+        (target / "input.raster.json").write_bytes(sidecar_bytes)
+        relative = f"rasters/{label}"
+        argv = [*linux, "/usr/bin/python3", "restore_cli/restore.py", "--consumer", native,
+                "--jls", f"{relative}/input.jls", "--sidecar", f"{relative}/input.raster.json",
+                "--out", f"{relative}/restored.raw", "--report", f"{relative}/verification.json"]
+        if original:
+            shutil.copyfile(original, target / "original.pgm")
+            argv += ["--original", f"{relative}/original.pgm"]
+        command(f"restore-{label}", argv, expected_error=expected_error)
+        if expected_error:
+            assert not (target / "restored.raw").exists() and not (target / "verification.json").exists()
+            outcomes[label] = {"status": "rejected_as_expected", "message": expected_error}
+        else:
+            result = json.loads((target / "verification.json").read_bytes())
+            assert digest((target / "restored.raw").read_bytes()) == sidecar["reconstruction"]["sha256"]
+            assert result["originalComparison"]["status"] == ("passed" if original else "not_run")
+            outcomes[label] = result
+
+    for name in ("nasa-lossless", "nasa-near", "custom-lossless", "custom-near"):
+        source = args.nasa_pgm if name.startswith("nasa") else args.custom_pgm
+        wire = (args.restore_artifacts / f"{name}.jls").read_bytes()
+        raw_sidecar = (args.restore_artifacts / f"{name}.raster.json").read_bytes()
+        sidecar = json.loads(raw_sidecar)
+        restore(name, wire, sidecar, source, raw_sidecar=raw_sidecar)
+
+    restore("without-original", wire, sidecar)
+    altered = json.loads(json.dumps(sidecar))
+    altered["codestream"]["sha256"] = "0" * 64
+    restore("wrong-hash", wire, altered, expected_error="JPEG-LS SHA-256 disagrees")
+    altered = json.loads(json.dumps(sidecar))
+    raster = altered["raster"]
+    raster["width"], raster["height"] = raster["height"], raster["width"]
+    restore("wrong-shape", wire, altered, expected_error="frame disagrees")
+    altered = json.loads(json.dumps(sidecar))
+    altered["raster"]["byteOrder"] = "big"
+    restore("wrong-representation", wire, altered, expected_error="unsupported output representation")
+    for name, malformed, expected_error in (
+        ("truncated", wire[:-1], "Truncated"), ("trailing", wire + b"\x00", "trailing bytes")
+    ):
+        altered = json.loads(json.dumps(sidecar))
+        altered["codestream"] = {"bytes": len(malformed), "sha256": digest(malformed)}
+        restore(name, malformed, altered, expected_error=expected_error)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", required=True, choices=("offline", "public"))
     parser.add_argument("--version", default="0.1.0")
+    parser.add_argument("--raster", action="store_true", help="Import and verify the public raster package")
+    parser.add_argument("--restore-artifacts", type=Path, help="Directory with four workbench-download sets")
+    parser.add_argument("--nasa-pgm", type=Path)
+    parser.add_argument("--custom-pgm", type=Path)
     parser.add_argument("--moon", default="moon")
     parser.add_argument("--wsl-distro", default="OpenAtom-Validation-2204-20261120")
     parser.add_argument("--wsl-moon", default="/root/.moon/bin/moon")
@@ -204,6 +287,8 @@ def main():
     parser.add_argument("--expect-lines", default=7, type=int)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    if args.restore_artifacts and not (args.raster and args.nasa_pgm and args.custom_pgm):
+        parser.error("--restore-artifacts requires --raster, --nasa-pgm and --custom-pgm")
     report = {"module": MODULE, "version": args.version, "mode": args.mode, "commands": []}
     try:
         with TemporaryDirectory(prefix="clean-moonjls-external-", ignore_cleanup_errors=True) as path:

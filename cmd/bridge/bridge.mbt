@@ -842,6 +842,17 @@ pub fn decoder_workspace(port : DecodePort) -> Int32 {
 }
 
 ///|
+#export_name("decoder_deferred_height_stage")
+pub fn decoder_deferred_height_stage(port : DecodePort) -> Int32 {
+  match port.codec.deferred_height_stage() {
+    None => 0
+    Some(AwaitingHeight) => 1
+    Some(CachingFirstScan) => 2
+    Some(ReplayingFirstScan) => 3
+  }
+}
+
+///|
 #export_name("decoder_cancel")
 pub fn decoder_cancel(port : DecodePort) -> Unit {
   port.codec.cancel()

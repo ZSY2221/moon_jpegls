@@ -1,0 +1,15 @@
+import {
+  "ZSY2221/moon_jpegls/raster" @raster,
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+}
+pkgtype(kind: "executable")
+supported_targets = "native"
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async/fs",
+    "moonbitlang/core/async/stdio",
+  ],
+)
