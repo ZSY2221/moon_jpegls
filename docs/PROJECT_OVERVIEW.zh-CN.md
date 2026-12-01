@@ -53,16 +53,17 @@ moon run --target native cmd/moonjls -- decode sample.jls sample-rebuilt.pgm pgm
 - JS/Wasm GC 桥接和 Worker 以输入块、输出事件和 ACK 管理传输。浏览器预览有固定网格上限。完整 Blob 下载、整图 SDK 和 Gray16 便利适配使用各自的整图存储。
 - Native 常规文件路径按声明平面偏移定位读取。每个分量的原始预读窗口上限为 16 KiB，实际还受 `CHUNK` 和整行大小约束。窗口容不下两行时，沿用一个分量行的原始缓冲。整数暂存为 ILV=1 的一条分量行或 ILV=2 的一条交错行。固定宽度下，容量与图像高度无关。stdin/FIFO 仍保留完整 planar 输入。[0.9.1 容量公式与实测](../reports/native-read-ahead-20261201/README.md)
 - 0.9.0 的单行定位读取保留了约 2.4 MiB 的峰值 RSS。0.9.1 在同一固定宽度的三档测试中将逻辑转换容量提高至 50/54 KiB，观测峰值 RSS 为 2,464–2,540 KiB，最高档的中位耗时较 0.9.0 缩短约 41% 和 45%。[0.9.0 历史 RSS](../reports/host-streaming-20261201/native-planar-height-rss.json) · [0.9.1 对照](../reports/native-read-ahead-20261201/ab.json)
+- 0.9.2 在多行定位窗口使用至多 64 KiB 的独立输出缓冲。首个图像行及窗口边界刷新，输入校验完成后才写出 EOI，最终刷新结束后报告成功。相同 WSL2 最高档的写入次数降到 514，ILV=1/2 中位耗时比公开 0.9.1 缩短约 74% 和 31%。[0.9.2 容量、背压与实测](../reports/native-output-batch-20261201/README.md)
 - 大文件交换把规范输入和输出暂存在磁盘，逐行比较并逐块哈希。编码时最后交付 sidecar，恢复时最后交付报告。文件、像素、磁盘暂存和分块各有上限。小文件浏览器交换继续使用 4 MiB 限额。[资源模型](ARCHITECTURE.md) · [64 MiB 收据](../reports/host-streaming-20261201/raster-stream.json)
 
 物理误差交换限定于已声明的无符号单分量栅格，Pt=0 且无映射及特殊 NoData。支持范围对宽输出、映射、无效数据、Part 2、DICOM 与可选 SPIFF 分别说明。[应用上限](SCOPE.md) · [验证报告](VERIFICATION_REPORT.md)
 
 ## 获取与集成
 
-本说明书对应 `ZSY2221/moon_jpegls@0.9.1`。在外部 MoonBit 工程可以运行下面的安装命令。发布记录链接包源码、包哈希、GitHub 交付提交、Pages 构建及全新在线消费证据。[0.9.1 定向验证](../reports/native-read-ahead-20261201/README.md) · [Mooncakes 发布](MOONCAKES_RELEASE.md)
+本说明书对应 `ZSY2221/moon_jpegls@0.9.2`。在外部 MoonBit 工程可以运行下面的安装命令。发布记录链接包源码、包哈希、GitHub 交付提交、Pages 构建及全新在线消费证据。[0.9.2 定向验证](../reports/native-output-batch-20261201/README.md) · [Mooncakes 发布](MOONCAKES_RELEASE.md)
 
 ```sh
-moon add ZSY2221/moon_jpegls@0.9.1
+moon add ZSY2221/moon_jpegls@0.9.2
 ```
 
 后续仍可评估不可定位 planar 输入的有界重排。若要扩大到不同物理样本语义或其他容器，需要单独定义对应接口和验收向量。[工程路线](ROADMAP.md) · [要求矩阵](PROJECT_REQUIREMENTS.zh-CN.md)

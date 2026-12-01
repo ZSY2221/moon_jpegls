@@ -129,7 +129,7 @@ try {
     await page.keyboard.press('Enter');
     assert.ok(await e('native-resource-help').isVisible());
     assert.match(await name('native-resource-help'), /bounded read-ahead for H=V=1 regular files.*Stdin and FIFOs retain the full planar input.*bounded disk staging/);
-    assert.equal(await e('native-resource-evidence').getAttribute('href'), 'https://github.com/ZSY2221/moon_jpegls/blob/b3496c3c9b8adbf0f504e53475b827576790bcad/reports/native-read-ahead-20261201/README.md');
+    assert.equal(await e('native-resource-evidence').getAttribute('href'), 'https://github.com/ZSY2221/moon_jpegls/blob/1da7467fd86337cc11b0f153ecc7396bbc0e2290/reports/native-output-batch-20261201/README.md');
     if (width === 390) {
       await e('language').selectOption('zh');
       assert.match(await name('budget-hint'), /单文件上限 4 MiB/);

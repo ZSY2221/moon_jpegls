@@ -95,6 +95,9 @@ def check_case(candidate, baseline, folder, case):
         assert raw_bytes == row_bytes * window_rows * slots
         if window_rows > 1:
             assert int(report["input_read_calls"]) == COMPONENTS * ((height + window_rows - 1) // window_rows)
+        if "host_output_buffer_bytes" in report:
+            output_buffer = min(chunk, 65536) if window_rows > 1 and chunk >= 1024 else 0
+            assert int(report["host_output_buffer_bytes"]) == output_buffer
     else:
         assert raw_bytes == row_bytes
     assert staged_bytes == width * (1 if ilv == 1 else COMPONENTS) * 4
@@ -106,6 +109,8 @@ def check_case(candidate, baseline, folder, case):
     return {"width": width, "height": height, "bits": bits, "format": layout, "chunk": chunk,
             "ilv": ilv, "near": near, "flags": flags, "inputBytes": len(raw), "maxError": max_error,
             "rawReadBufferBytes": raw_bytes, "sampleStagingBytes": staged_bytes, "conversionBytes": conversion_bytes,
+            "outputBufferBytes": (int(report["host_output_buffer_bytes"])
+                                  if "host_output_buffer_bytes" in report else None),
             "streamSha256": digest(regular.stdout), "baseline": "matched" if baseline else "not_run"}
 
 
@@ -242,6 +247,52 @@ def check_charls(candidate, folder, dependencies):
             "method": "Direct same-wire lossless decode in frame component order", "cases": outcomes}
 
 
+def check_buffered_output(candidate, folder):
+    if not sys.platform.startswith("linux"):
+        return {"status": "not_run", "reason": "Linux pipe and file-size limits"}
+    apply_limit = """
+import os, resource, signal, sys
+limit = int(sys.argv[1])
+signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+resource.setrlimit(resource.RLIMIT_FSIZE, (limit, limit))
+os.execv(sys.argv[2], sys.argv[2:])
+"""
+    results = []
+    for layout in (1, 2):
+        pipe = (128, 129, 8, "raw-le", 65536, layout, 0, [])
+        pipe_source = folder / "batched-pipe.raw"
+        pipe_source.write_bytes(random.Random(941).randbytes(pipe[0] * pipe[1] * COMPONENTS))
+        named_output = folder / f"batched-{layout}.jls"
+        named = run(command(candidate, pipe, pipe_source, named_output))
+        assert metrics(named)["host_output_buffer_bytes"] == "65536"
+        expected = named_output.read_bytes()
+        assert len(expected) > 4096
+        piped = subprocess.run(command(candidate, pipe, pipe_source), capture_output=True,
+                               pipesize=4096, timeout=20, check=False)
+        assert metrics(piped)["output_bytes"] == str(len(expected))
+        assert piped.stdout == expected
+
+        flush = (31, 9, 8, "raw-le", 4096, layout, 0, [])
+        flush_source = folder / "batched-final-flush.raw"
+        flush_source.write_bytes(input_planes(flush[0], flush[1], flush[2], flush[3])[1])
+        complete = run(command(candidate, flush, flush_source))
+        assert metrics(complete)["host_output_buffer_bytes"] == "4096" and len(complete.stdout) < 4096
+        assert complete.stdout.endswith(b"\xff\xd9")
+        limit = len(complete.stdout) - 1
+
+        limited_path = folder / f"limited-{layout}.jls"
+        limited = subprocess.run([sys.executable, "-c", apply_limit, str(limit),
+                                  *command(candidate, flush, flush_source, limited_path)],
+                                 capture_output=True, timeout=20)
+        assert limited.returncode != 0 and b"encoded " not in limited.stderr
+        assert b"WriterError.TransportError" in limited.stderr, limited.stderr
+        assert limited_path.read_bytes() == complete.stdout[:limit]
+        results.append({"ilv": layout, "pipeCapacityBytes": 4096, "pipeWireSha256": digest(expected),
+                        "pipeWireBytes": len(expected), "limitedOutputBytes": limit,
+                        "finalFlushExit": limited.returncode, "successTerminal": False})
+    return {"status": "passed", "cases": results}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
@@ -265,10 +316,13 @@ def main():
         pipes = check_pipe_behavior(candidate, folder)
         reference = (check_charls(candidate, folder, args.deps) if args.deps or args.with_oracle
                      else {"status": "not_run", "reason": "Pinned Python oracle not requested"})
+        batching = (check_buffered_output(candidate, folder)
+                    if any(item["outputBufferBytes"] is not None for item in outcomes)
+                    else {"status": "not_run", "reason": "Candidate has no positioned output buffer"})
     print(json.dumps({"status": "passed", "candidateSha256": digest(candidate.read_bytes()),
                       "baselineSha256": digest(baseline.read_bytes()) if baseline else None,
                       "regularVsSequential": outcomes, "preflight": failure, "pipeBehavior": pipes,
-                      "independentReference": reference}, indent=2))
+                      "independentReference": reference, "outputBatching": batching}, indent=2))
 
 
 if __name__ == "__main__":

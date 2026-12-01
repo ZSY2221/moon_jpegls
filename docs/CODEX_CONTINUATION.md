@@ -1,5 +1,11 @@
 # MoonJLS 续跑记录
 
+## 0.9.2 Native 输出写入
+
+`codex/moonjls-planar-output-batch-20261201` 从 `c844fd0311c1e444bc157a9bd57d901ed0f83003` 接续。实现提交 `1da7467fd86337cc11b0f153ecc7396bbc0e2290` 已通过 24 次 A/B、14 项冻结码流对照、4 KiB 管道和最终刷新故障回归。本地实验已退出，进度和初次失败记录在 `.evidence/planar-output-batch-20261201/`。源码、发布与公开验收身份见交付 PR。[结果和复跑命令](../reports/native-output-batch-20261201/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-planar-output-batch-20261201)
+
+## 0.9.1 Native 预读历史
+
 更新于 2026-12-01（Asia/Singapore）。`codex/moonjls-planar-read-ahead-20261201` 从 `e7805fcfa319099abead60913b94a559ec35a049` 接续。Native 预读提交 `b3496c3c9b8adbf0f504e53475b827576790bcad` 已通过定向功能与性能验收。独立 `pread` 探针、24 次 A/B 和 14 项冻结码流对照各有收据。本地定向实验已退出，结果记录在 `.evidence/planar-read-ahead-20261201/`。发布状态及冻结 SHA 由本轮 PR 记录。[0.9.1 结果和复跑命令](../reports/native-read-ahead-20261201/README.md) · [0.9.1 交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-planar-read-ahead-20261201)
 
 ## 0.9.0 续跑历史

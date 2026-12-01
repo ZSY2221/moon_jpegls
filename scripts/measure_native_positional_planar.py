@@ -49,6 +49,7 @@ def trial(launcher, binary, path, output, height, ilv):
             "readCalls": int(args["input_read_calls"]) if "input_read_calls" in args else None,
             "inputHighWaterBytes": int(args["input_high_water"]),
             "outputHighWaterBytes": int(args["output_high_water"]),
+            "outputBufferBytes": int(args.get("host_output_buffer_bytes", 0)),
             "inputMode": args.get("input_mode", "legacy_planar_buffer"),
             "outputSha256": digest(output)}
 
@@ -95,6 +96,7 @@ def main():
                         raw_bytes *= rows * COMPONENTS
                     assert sample["rawReadBufferBytes"] == raw_bytes
                     assert sample["hostConversionBytes"] == staging + raw_bytes
+                    assert sample["outputBufferBytes"] in (0, min(CHUNK, 65536))
                 cases.append({"height": height, "ilv": ilv, "inputSeed": seed, "inputSha256": input_sha,
                               "samples": samples,
                               "median": {version: {key: median(sample[key] for sample in values)
