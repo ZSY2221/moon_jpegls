@@ -112,6 +112,7 @@ try {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
     await page.goto(workbench.href);
     await page.waitForFunction(() => document.querySelector('#header-revision').textContent !== '—');
+    assert.equal(await name('header-revision'), `${receipt.build.packageVersion} · ${receipt.build.source.revision.slice(0, 8)}`);
     await e('sample-lily-budget').focus();
     await page.keyboard.press('Enter');
     await ready();
@@ -120,6 +121,25 @@ try {
     const runButton = await e('run').boundingBox();
     assert.ok(runButton.y + runButton.height <= (width === 390 ? 844 : 960));
     await openAdvanced();
+    assert.match(await name('budget-hint'), /up to 4 MiB per file/);
+    const fixedSource = 'https://github.com/ZSY2221/moon_jpegls/blob/91e5e87d73ba8388510de574247125d49bc07eb1';
+    assert.equal(await e('large-raster-guide').getAttribute('href'), `${fixedSource}/examples/raster-stream/README.md`);
+    const resourceSummary = e('resource-details').locator('summary');
+    await resourceSummary.focus();
+    await page.keyboard.press('Enter');
+    assert.ok(await e('native-resource-help').isVisible());
+    assert.match(await name('native-resource-help'), /H=V=1 regular files by row.*Stdin and FIFOs retain the full planar input.*bounded disk staging/);
+    assert.equal(await e('native-resource-evidence').getAttribute('href'), `${fixedSource}/reports/host-streaming-20261201/native-planar-height-rss.json`);
+    if (width === 390) {
+      await e('language').selectOption('zh');
+      assert.match(await name('budget-hint'), /单文件上限 4 MiB/);
+      assert.match(await name('large-raster-guide'), /大文件栅格交换/);
+      assert.match(await name('native-resource-help'), /逐行读取.*保留整份.*磁盘暂存/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await e('language').selectOption('en');
+    }
+    await resourceSummary.focus();
+    await page.keyboard.press('Enter');
     await e('backend').selectOption(backend);
     await e('point-transform').fill('1');
     await e('point-transform').dispatchEvent('change');
