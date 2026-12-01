@@ -190,7 +190,7 @@ async function cancelRestart(kind, oldStream, oldNear = 0) {
   assert.equal(download.suggestedFilename(), nextName.replace(/\.pgm$/, '.jls'));
   const downloaded = await readFile(await download.path());
   const reconstructed = await page.evaluate(async (bytes) => {
-    const { loadCore, decodeImage } = await import(new URL('../sdk/index.mjs', location.href).href);
+    const { loadCore, decodeImage } = await import(new URL('../sdk/index.mjs', document.querySelector('script[type="module"]').src).href);
     const core = await loadCore({ backend: 'js' });
     return [...(await decodeImage(core, Uint8Array.from(bytes))).samples];
   }, [...downloaded]);
@@ -202,7 +202,7 @@ async function cancelRestart(kind, oldStream, oldNear = 0) {
 async function gatedEnding() {
   await page.goto(workbench.href);
   const stream = Buffer.from(await page.evaluate(async () => {
-    const { loadCore, encodeImage } = await import(new URL('../sdk/index.mjs', location.href).href);
+    const { loadCore, encodeImage } = await import(new URL('../sdk/index.mjs', document.querySelector('script[type="module"]').src).href);
     const core = await loadCore({ backend: 'wasm-gc' });
     return [...(await encodeImage(core, { width: 1, height: 4, near: 0, bits: 16 }, new Uint16Array(4))).bytes];
   }));
@@ -370,7 +370,7 @@ async function narrowSettingsSummary(jlsStream) {
 async function expandedNear() {
   await page.goto(workbench.href);
   const rejected = await page.evaluate(async () => {
-    const { loadCore } = await import(new URL('../sdk/index.mjs', location.href).href);
+    const { loadCore } = await import(new URL('../sdk/index.mjs', document.querySelector('script[type="module"]').src).href);
     const invalid = [[8, 128], [12, 256], [16, 256], [16, -1], [16, 1.5], [16, '4']];
     return Promise.all(['js', 'wasm-gc'].map(async (backend) => {
       const core = await loadCore({ backend });
@@ -418,7 +418,7 @@ async function expandedNear() {
     await click('download');
     encoded = await readFile(await (await pending).path());
     const reconstructed = await page.evaluate(async (bytes) => {
-      const { loadCore, decodeImage } = await import(new URL('../sdk/index.mjs', location.href).href);
+      const { loadCore, decodeImage } = await import(new URL('../sdk/index.mjs', document.querySelector('script[type="module"]').src).href);
       const core = await loadCore({ backend: 'js' });
       return [...(await decodeImage(core, Uint8Array.from(bytes))).samples];
     }, [...encoded]);
@@ -436,7 +436,7 @@ async function expandedNear() {
     assert.equal(await text('inspect-reconstructed'), reconstructed[index].toLocaleString('en'));
     assert.equal(await text('inspect-error'), String(maxError));
     const heatmap = await page.evaluate(async ({ x, y, error, near }) => {
-      const { errorColor } = await import(new URL('../web/preview.mjs', location.href).href);
+      const { errorColor } = await import(new URL('../web/preview.mjs', document.querySelector('script[type="module"]').src).href);
       const { data } = document.getElementById('difference').getContext('2d').getImageData(x, y, 1, 1);
       return { rendered: [...data], expected: [...errorColor(error, near), 255] };
     }, { x, y, error: maxError, near });
@@ -504,8 +504,9 @@ async function verifyM2Workbench() {
   const decode = JSON.parse(await getDownload('export-report'));
   assert.deepEqual(decode.frame.preset, preset);
   assert.equal(decode.stages.compare, 'not_run');
-  const manifest = await (await page.request.get(new URL('conformance-manifest.json', workbench).href)).json();
-  const build = await (await page.request.get(new URL('build-info.json', workbench).href)).json();
+  const appURL = new URL(await page.locator('script[type="module"]').getAttribute('src'), workbench);
+  const manifest = await (await page.request.get(new URL('conformance-manifest.json', appURL).href)).json();
+  const build = await (await page.request.get(new URL('build-info.json', appURL).href)).json();
   await page.locator('.scientific-nav a[href="#compatibility-view"]').click();
   assert.equal(await page.locator('#compatibility-view').evaluate((details) => details.open), true);
   assert.match(build.source.revision, /^[a-f0-9]{40}$/);
@@ -806,7 +807,7 @@ async function verifyEmbeddedMappingWorkbench() {
 async function verifyTableSpecificationBrowser() {
   const wire = [...Buffer.from('ffd8fff80009020701c9d4dfeaffd9', 'hex')];
   const results = await page.evaluate(async (input) => {
-    const { loadCore, loadTableStream } = await import(new URL('../sdk/index.mjs', location.href).href);
+    const { loadCore, loadTableStream } = await import(new URL('../sdk/index.mjs', document.querySelector('script[type="module"]').src).href);
     const results = [];
     for (const backend of ['js', 'wasm-gc']) {
       const core = await loadCore({ backend });
@@ -835,7 +836,7 @@ async function verifyOpaqueMappingWorker() {
     'ffd8fff7000b020004000301011100fff80011020503ffffffff000000ff000000ffffda0008010105000000db95f0ffd9', 'hex',
   )];
   const results = await page.evaluate(async (input) => {
-    const { startWorker } = await import(new URL('../sdk/worker-client.mjs', location.href).href);
+    const { startWorker } = await import(new URL('../sdk/worker-client.mjs', document.querySelector('script[type="module"]').src).href);
     const out = [];
     for (const backend of ['js', 'wasm-gc']) {
       const rows = [];
@@ -1172,8 +1173,8 @@ try {
   await narrowSettingsSummary(byteStream);
 
   const flow = await page.evaluate(async () => {
-    const { loadCore, encodeImage } = await import(new URL('../sdk/index.mjs', location.href).href);
-    const { startWorker } = await import(new URL('../sdk/worker-client.mjs', location.href).href);
+    const { loadCore, encodeImage } = await import(new URL('../sdk/index.mjs', document.querySelector('script[type="module"]').src).href);
+    const { startWorker } = await import(new URL('../sdk/worker-client.mjs', document.querySelector('script[type="module"]').src).href);
     const core = await loadCore({ backend: 'wasm-gc' });
     const expected = Uint16Array.of(0, 32767, 65535, 32768, 42, 7, 32, 0);
     const { bytes } = await encodeImage(core, { width: 4, height: 2, bits: 16, near: 0 }, expected);
@@ -1234,13 +1235,23 @@ try {
   assert.deepEqual(consoleErrors, []);
   if (receiptPath) {
     const responses = Object.fromEntries(await Promise.all([...loaded].map(async ([path, receipt]) => [path, await receipt])));
+    const appURL = new URL(await page.locator('script[type="module"]').getAttribute('src'), workbench);
+    const build = await (await page.request.get(new URL('build-info.json', appURL).href)).json();
+    const prefix = build.buildId ? `/builds/${build.buildId}` : '';
     for (const path of ['/web/app.mjs', '/web/style.css', '/web/preview.mjs', '/web/ppm.mjs', '/web/scan-inspector.mjs', '/web/labels.mjs',
-      '/sdk/worker-client.mjs', '/sdk/index.mjs', '/sdk/worker.mjs', '/sdk/generated/core.mjs', '/sdk/generated/core.wasm',
-      '/web/samples/lily-8.ppm', '/web/samples/lily-16.ppm', '/web/samples/lily-sampled.jls']) {
-      assert.ok(responses[path]?.sha256, `No browser body hash for ${path}`);
+      '/web/run-report.mjs', '/web/raster-export.mjs', '/sdk/worker-client.mjs', '/sdk/index.mjs', '/sdk/worker.mjs',
+      '/sdk/generated/core.mjs', '/sdk/generated/core.wasm', '/web/samples/lily-8.ppm', '/web/samples/lily-16.ppm', '/web/samples/lily-sampled.jls']) {
+      assert.ok(responses[prefix + path]?.sha256, `No browser body hash for ${prefix + path}`);
+    }
+    if (build.buildId) {
+      for (const [path, observed] of Object.entries(responses)) {
+        if (!path.startsWith(prefix + '/')) continue;
+        const expected = build.assets[path.slice(prefix.length + 1)];
+        if (expected) assert.deepEqual(observed, expected, path);
+      }
     }
     await mkdir(dirname(receiptPath), { recursive: true });
-    await writeFile(receiptPath, `${JSON.stringify({ browser: browser.version(), node: process.version, responses }, null, 2)}\n`);
+    await writeFile(receiptPath, `${JSON.stringify({ browser: browser.version(), node: process.version, buildId: build.buildId ?? null, responses }, null, 2)}\n`);
   }
   console.log(JSON.stringify({ status: 'passed', browser: browser.version(), node: process.version }));
 } finally {

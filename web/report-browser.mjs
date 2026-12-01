@@ -42,7 +42,8 @@ async function exported(name) {
   assert.ok(report.unexecuted.includes('independent_reference'));
   assert.match(report.source.revision, /^[a-f0-9]{40}$/);
   assert.equal(typeof report.source.dirty, 'boolean');
-  const artifact = await page.request.get(`${origin}/sdk/generated/${report.artifact.name}`);
+  const prefix = report.assetBinding?.buildId ? `/builds/${report.assetBinding.buildId}` : '';
+  const artifact = await page.request.get(`${origin}${prefix}/sdk/generated/${report.artifact.name}`);
   assert.ok(artifact.ok());
   assert.equal(report.artifact.sha256, hash(await artifact.body()));
   reports[name] = report;

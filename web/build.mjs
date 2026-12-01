@@ -1,30 +1,65 @@
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIdentity } from '../sdk/report-node.mjs';
 
-const dist = new URL('./dist/', import.meta.url);
+const root = new URL('../', import.meta.url);
 const entries = {
   web: ['index.html', 'style.css', 'app.mjs', 'labels.mjs', 'pgm.mjs', 'ppm.mjs', 'scan-inspector.mjs', 'preview.mjs', 'transport.mjs', 'run-report.mjs', 'compatibility.mjs', 'raster-export.mjs',
     'samples/lily-8.ppm', 'samples/lily-16.ppm', 'samples/lily-sampled.jls'],
   sdk: ['index.mjs', 'worker-client.mjs', 'worker.mjs', 'lunar.mjs', 'raster-exchange.mjs', 'verification-report.mjs', 'generated/core.mjs', 'generated/core.wasm'],
 };
 
-for (const [folder, names] of Object.entries(entries)) {
-  for (const filename of names) {
-    const destination = new URL(`${folder}/${filename}`, dist);
-    await mkdir(new URL('./', destination), { recursive: true });
-    await copyFile(new URL(`../${folder}/${filename}`, import.meta.url), destination);
-  }
+const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+async function writeAsset(destination, name, bytes) {
+  const asset = new URL(name, destination);
+  await mkdir(new URL('./', asset), { recursive: true });
+  await writeFile(asset, bytes);
 }
 
-await copyFile(new URL('../tests/conformance/manifest.json', import.meta.url), new URL('web/conformance-manifest.json', dist));
+export async function buildWorkbench(dist, sourceRoot = root) {
+  const paths = Object.entries(entries).flatMap(([folder, names]) =>
+    names.map((name) => `${folder}/${name}`));
+  const files = new Map(await Promise.all(paths.map(async (name) =>
+    [name, await readFile(new URL(name, sourceRoot))])));
+  files.set('web/conformance-manifest.json', await readFile(new URL('tests/conformance/manifest.json', sourceRoot)));
+  const assets = Object.fromEntries([...files].map(([name, bytes]) =>
+    [name, { bytes: bytes.length, sha256: digest(bytes) }]));
+  const { source } = await buildIdentity('js');
+  const moduleManifest = await readFile(new URL('moon.mod', sourceRoot), 'utf8');
+  const packageVersion = moduleManifest.match(/^version\s*=\s*"([^"]+)"/m)?.[1] ?? null;
+  const buildId = digest(JSON.stringify({ source, assets, packageVersion }));
+  const pinned = new URL(`builds/${buildId}/`, dist);
+  const build = {
+    buildId, source, assets, packageVersion,
+    artifacts: {
+      js: { name: 'core.mjs', sha256: assets['sdk/generated/core.mjs'].sha256 },
+      'wasm-gc': { name: 'core.wasm', sha256: assets['sdk/generated/core.wasm'].sha256 },
+    },
+  };
+  const manifest = JSON.stringify(build) + '\n';
 
-const [js, wasm] = await Promise.all([
-  buildIdentity('js', fileURLToPath(new URL('sdk/generated/core.mjs', dist))),
-  buildIdentity('wasm-gc', fileURLToPath(new URL('sdk/generated/core.wasm', dist))),
-]);
-await writeFile(new URL('web/build-info.json', dist), JSON.stringify({
-  source: js.source, artifacts: { js: js.artifact, 'wasm-gc': wasm.artifact },
-}) + '\n');
-await writeFile(new URL('index.html', dist), '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=web/"><title>MoonJLS</title><a href="web/">Open MoonJLS</a></html>\n');
-console.log(`Static workbench prepared in ${dist.href}`);
+  await Promise.all([...files].map(([name, bytes]) => writeAsset(pinned, name, bytes)));
+  await writeAsset(pinned, 'web/build-info.json', manifest);
+
+  // Stable aliases support the public asset links and older verification tools.
+  // The workbench shell and its relative module/Worker imports use the pinned tree.
+  await Promise.all([...files].filter(([name]) => name !== 'web/index.html')
+    .map(([name, bytes]) => writeAsset(dist, name, bytes)));
+  await writeAsset(dist, 'web/build-info.json', manifest);
+  const shell = files.get('web/index.html').toString('utf8').replace(
+    /((?:href|src)=")\.\/(style\.css|app\.mjs|build-info\.json|conformance-manifest\.json)"/g,
+    (_, attribute, name) => `${attribute}../builds/${buildId}/web/${name}"`,
+  );
+  await writeAsset(dist, 'web/index.html', shell);
+  await writeAsset(dist, 'index.html', '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=web/"><title>MoonJLS</title><a href="web/">Open MoonJLS</a></html>\n');
+  return build;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const dist = new URL('./dist/', import.meta.url);
+  const build = await buildWorkbench(dist);
+  console.log(`Static workbench prepared in ${dist.href} (build ${build.buildId})`);
+}

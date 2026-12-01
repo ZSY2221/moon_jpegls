@@ -25,22 +25,25 @@ try {
   const info = await page.goto(infoUrl.href);
   assert.ok(info.ok(), `Could not load ${infoUrl.href}`);
   receipt.build = await info.json();
+  const assetsBase = receipt.build.buildId ? new URL(`builds/${receipt.build.buildId}/`, base) : base;
   const assetPaths = [
     'sdk/index.mjs', 'sdk/worker-client.mjs', 'sdk/worker.mjs',
     'sdk/generated/core.mjs', 'sdk/generated/core.wasm',
   ];
   receipt.assetSha256 = Object.fromEntries(await Promise.all(assetPaths.map(async (path) => {
-    const response = await page.request.get(new URL(path, base).href);
+    const response = await page.request.get(new URL(path, assetsBase).href);
     assert.ok(response.ok(), `Could not load ${path}`);
-    return [path, createHash('sha256').update(await response.body()).digest('hex')];
+    const digest = createHash('sha256').update(await response.body()).digest('hex');
+    if (receipt.build.assets) assert.equal(digest, receipt.build.assets[path].sha256, path);
+    return [path, digest];
   })));
-  const clientUrl = new URL('sdk/worker-client.mjs', base).href;
+  const clientUrl = new URL('sdk/worker-client.mjs', assetsBase).href;
   for (const backend of ['js', 'wasm-gc']) {
     for (const chunk of [1, 7, 4096]) {
       receipt.runs.push(await page.evaluate(verifyDnlTableWorker, { backend, chunk, clientUrl, tableHex, workerHex }));
     }
   }
-  const workerPath = new URL('sdk/worker.mjs', base).pathname;
+  const workerPath = new URL('sdk/worker.mjs', assetsBase).pathname;
   assert.equal(workers.length, 3 * receipt.runs.length, 'expected separate Chrome Workers for cancellation, restart and sink failure');
   assert.ok(workers.every(url => new URL(url).pathname === workerPath));
   receipt.workerInstances = workers.length;
