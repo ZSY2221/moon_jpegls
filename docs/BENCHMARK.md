@@ -1,5 +1,9 @@
 # Benchmarks
 
+## 2026-12-01 · Native read-ahead in 0.9.1
+
+Against the frozen 0.9.0 positioned reader, 24 paired runs at three heights matched all codestream hashes. At 512×8,192 with three U16 planes, ILV=1 took 3.47 → 2.03 s and ILV=2 took 2.89 → 1.60 s. A separate probe observed 24,576 → 1,536 positioned reads for each ILV. The new 50/54 KiB logical conversion capacities are height-independent, and observed candidate peak RSS was 2,464–2,540 KiB on this WSL2 setup. [Method, all samples and regressions](../reports/native-read-ahead-20261201/README.md)
+
 ## 2026-12-01 · Native regular planar files in 0.9.0
 
 The focused comparison uses a 512-pixel row, three 16-bit planes, 65,536 B chunks and heights of 1,024, 4,096 and 8,192. The 48 alternating runs use the same source and output hashes for both binaries. At the highest height the old Native path used about 50.4 MiB of peak RSS and the regular-file row path about 2.4 MiB. Median encoding time rose to 1.84× for ILV=1 and 1.93× for ILV=2. The positioned path's logical host conversion payload is 3,072 B and 7,168 B respectively at all three heights. These measurements use an exec launcher with file redirection and include process startup. [Raw samples, binaries and launcher identity](../reports/host-streaming-20261201/native-planar-height-rss.json)

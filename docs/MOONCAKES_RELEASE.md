@@ -1,6 +1,10 @@
 # Mooncakes 与复审前交付
 
-## 0.9.0 · 2026-12-01
+## 0.9.1 · 2026-12-01
+
+`ZSY2221/moon_jpegls@0.9.1` 将 Native 常规 planar 文件读取合并到有界分量窗口。码流兼容性、三档高度实测和仓库外消费入口见本版记录。[0.9.1 实测](../reports/native-read-ahead-20261201/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-planar-read-ahead-20261201) · [匿名包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.9.1) · [公开 ZIP](https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.9.1.zip)
+
+## 历史发布 0.9.0 · 2026-12-01
 
 `ZSY2221/moon_jpegls@0.9.0` 增加 Native 常规 planar 文件定位读取和混合扫描配置。独立大栅格示例使用已公开的 MoonBit API，保留 0.8.1 作为可复跑的精确依赖。本版验证、发布身份和仓库外消费记录见验收索引与交付 PR。[0.9.0 验收索引](../reports/host-streaming-20261201/README.md) · [匿名包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.9.0) · [公开 ZIP](https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.9.0.zip)
 

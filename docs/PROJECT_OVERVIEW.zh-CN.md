@@ -51,18 +51,18 @@ moon run --target native cmd/moonjls -- decode sample.jls sample-rebuilt.pgm pgm
 
 - 核心按扫描保留预测行、统计上下文和需要的表。已知高度可即时交付暂定行。DNL 可能先保存不超过 32 MiB 的首扫描供回放，并在 EOF 或其他严格终止检查完成后确认结果。
 - JS/Wasm GC 桥接和 Worker 以输入块、输出事件和 ACK 管理传输。浏览器预览有固定网格上限。完整 Blob 下载、整图 SDK 和 Gray16 便利适配使用各自的整图存储。
-- Native 常规文件路径按声明平面偏移定位读取。宽度为 W、活动扫描分量数为 Nₛ、每个输入样本占 b 字节时，ILV=1 的两块宿主转换载荷合计 `(4+b)W`，ILV=2 合计 `4WNₛ+bW`。stdin/FIFO 使用顺序兼容分支，仍可保留完整 planar 数据。编解码工作区、输出块、运行时开销和进程 RSS 分开计量。
-- 宽 512、三分量 U16 的固定宽度测试在高 1,024、4,096、8,192 时分别观察到约 2.43–2.46 MiB 的新路径峰值 RSS。最高档编码中位耗时约为旧路径的 1.8–1.9 倍。逻辑缓冲合计在三档均为 3,072 B 或 7,168 B。[Native 的高度对照和 RSS](../reports/host-streaming-20261201/native-planar-height-rss.json)
+- Native 常规文件路径按声明平面偏移定位读取。每个分量的原始预读窗口上限为 16 KiB，实际还受 `CHUNK` 和整行大小约束。窗口容不下两行时，沿用一个分量行的原始缓冲。整数暂存为 ILV=1 的一条分量行或 ILV=2 的一条交错行。固定宽度下，容量与图像高度无关。stdin/FIFO 仍保留完整 planar 输入。[0.9.1 容量公式与实测](../reports/native-read-ahead-20261201/README.md)
+- 0.9.0 的单行定位读取保留了约 2.4 MiB 的峰值 RSS。0.9.1 在同一固定宽度的三档测试中将逻辑转换容量提高至 50/54 KiB，观测峰值 RSS 为 2,464–2,540 KiB，最高档的中位耗时较 0.9.0 缩短约 41% 和 45%。[0.9.0 历史 RSS](../reports/host-streaming-20261201/native-planar-height-rss.json) · [0.9.1 对照](../reports/native-read-ahead-20261201/ab.json)
 - 大文件交换把规范输入和输出暂存在磁盘，逐行比较并逐块哈希。编码时最后交付 sidecar，恢复时最后交付报告。文件、像素、磁盘暂存和分块各有上限。小文件浏览器交换继续使用 4 MiB 限额。[资源模型](ARCHITECTURE.md) · [64 MiB 收据](../reports/host-streaming-20261201/raster-stream.json)
 
 物理误差交换限定于已声明的无符号单分量栅格，Pt=0 且无映射及特殊 NoData。支持范围对宽输出、映射、无效数据、Part 2、DICOM 与可选 SPIFF 分别说明。[应用上限](SCOPE.md) · [验证报告](VERIFICATION_REPORT.md)
 
 ## 获取与集成
 
-本说明书对应 `ZSY2221/moon_jpegls@0.9.0`。在外部 MoonBit 工程可以运行下面的安装命令。验收索引链接包源码、包哈希、GitHub 交付提交、Pages 构建及全新在线消费证据。[0.9.0 验收索引](../reports/host-streaming-20261201/README.md) · [Mooncakes 发布](MOONCAKES_RELEASE.md)
+本说明书对应 `ZSY2221/moon_jpegls@0.9.1`。在外部 MoonBit 工程可以运行下面的安装命令。发布记录链接包源码、包哈希、GitHub 交付提交、Pages 构建及全新在线消费证据。[0.9.1 定向验证](../reports/native-read-ahead-20261201/README.md) · [Mooncakes 发布](MOONCAKES_RELEASE.md)
 
 ```sh
-moon add ZSY2221/moon_jpegls@0.9.0
+moon add ZSY2221/moon_jpegls@0.9.1
 ```
 
 后续仍可评估不可定位 planar 输入的有界重排。若要扩大到不同物理样本语义或其他容器，需要单独定义对应接口和验收向量。[工程路线](ROADMAP.md) · [要求矩阵](PROJECT_REQUIREMENTS.zh-CN.md)

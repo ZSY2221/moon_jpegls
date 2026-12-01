@@ -2,7 +2,7 @@
 
 2026-12-01（Asia/Singapore）。MoonJLS 在公开的应用限额内完成 T.87 Part 1 项目验收。三后端复跑 Annex E 12/12，并补充验证内嵌与外部映射、C.3/C.4、DRI/RST、DNL、LSE4 和标记语法。官方 Annex E 均使用 Pt=0，非零 Pt 单列。ZSY2221 决定项目范围与提交，逐阶段协作和复核记录见交接。[受测源码与证据](docs/CODEX_M3B_HANDOFF.md)
 
-0.9.0 加入 Native 常规 planar 文件按行读取、`encode-scans` 和独立大栅格交换，同时补齐采样 DNL/RST 整流的独立参考。原申报三种使用场景、本轮实测和当前限制见逐项对照。[项目技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [原始要求与验收](docs/PROJECT_REQUIREMENTS.zh-CN.md) · [当前验收](reports/host-streaming-20261201/README.md)
+0.9.1 将 Native 常规 planar 文件的定位读取合并到有界分量窗口。在指定 WSL2 负载的最高档，ILV=1/2 分别缩短约 41% 和 45% 的中位编码耗时。0.9.0 的 `encode-scans`、独立大栅格交换和采样 DNL/RST 证据按各自测试身份保留。[0.9.1 定向结果](reports/native-read-ahead-20261201/README.md) · [项目技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [原始要求与验收](docs/PROJECT_REQUIREMENTS.zh-CN.md)
 
 - [当前支持范围](docs/SCOPE.md)和[兼容路线](docs/ROADMAP.md)记录最终 Part 1 目标、现有能力和阶段退出条件。
 - [逐条官方结果](docs/CONFORMANCE_RESULTS.md)和[机器可读清单](tests/conformance/manifest.json)区分实际执行与参考能力限制。
