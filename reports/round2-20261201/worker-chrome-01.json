@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "commandArgs": [
+    "--baseline",
+    ".",
+    "--fixtures",
+    "../moon_jpegls/.evidence/rc2/worker-fixtures",
+    "--output",
+    ".evidence/round2/worker-chrome-01.json",
+    "--warmup",
+    "2",
+    "--repeats",
+    "5",
+    "--chunks",
+    "4096",
+    "--backends",
+    "js,wasm-gc",
+    "--nears",
+    "0,3"
+  ],
+  "environment": {
+    "browser": "158.0.8127.38",
+    "node": "v24.20.0",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "AMD Ryzen 9 8945HX with Radeon Graphics        ",
+    "logicalCpus": 32
+  },
+  "profile": false,
+  "warmup": 2,
+  "repeats": 5,
+  "timeoutMs": 180000,
+  "backends": [
+    "js",
+    "wasm-gc"
+  ],
+  "nears": [
+    0,
+    3
+  ],
+  "chunks": [
+    4096
+  ],
+  "fixtures": {
+    "manifestSha256": "09a289b4c214b108cab9420df59e009bacf587d7825b28600457a33d95ea1c19",
+    "oracle": {
+      "wheel": "2026.11.11",
+      "jpegls": "charls 2.4.5"
+    },
+    "records": [
+      {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 0,
+        "sourceSamples": {
+          "path": "resource-512x4096.raw",
+          "bytes": 4194304,
+          "sha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89"
+        },
+        "encoded": {
+          "path": "resource-512x4096.jls",
+          "bytes": 1249961,
+          "sha256": "3b13b43e944157a11a2fe3561011ee6780a207eb654e890ffa8b50d8b855ecab"
+        },
+        "reconstructedSamples": {
+          "path": "resource-512x4096-near0.reconstructed.raw",
+          "bytes": 4194304,
+          "sha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89"
+        },
+        "maxError": 0
+      },
+      {
+        "width": 512,
+        "height": 4096,
+        "bits": 16,
+        "near": 3,
+        "sourceSamples": {
+          "path": "resource-512x4096.raw",
+          "bytes": 4194304,
+          "sha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89"
+        },
+        "encoded": {
+          "path": "resource-512x4096-near3.jls",
+          "bytes": 594831,
+          "sha256": "33944793d7e3acb372917283471954f5210a4d0a95d1254ef1303046175ce5b9"
+        },
+        "reconstructedSamples": {
+          "path": "resource-512x4096-near3.reconstructed.raw",
+          "bytes": 4194304,
+          "sha256": "527faa32cb1e7218413c37e63abe87ee9a9281c4aca28a3b0414e11df9b53766"
+        },
+        "maxError": 3
+      }
+    ]
+  },
+  "assetRecords": {
+    "baseline": {
+      "worker.mjs": {
+        "bytes": 8324,
+        "sha256": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9",
+        "type": "text/javascript",
+        "originalSha256": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9",
+        "instrumented": false
+      },
+      "worker-client.mjs": {
+        "bytes": 5631,
+        "sha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568",
+        "type": "text/javascript",
+        "originalSha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568",
+        "instrumented": false
+      },
+      "index.mjs": {
+        "bytes": 50930,
+        "sha256": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98",
+        "type": "text/javascript",
+        "originalSha256": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98",
+        "instrumented": false
+      },
+      "generated/core.mjs": {
+        "bytes": 417278,
+        "sha256": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+        "type": "text/javascript",
+        "originalSha256": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+        "instrumented": false
+      },
+      "generated/core.wasm": {
+        "bytes": 80757,
+        "sha256": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1",
+        "type": "application/wasm",
+        "originalSha256": "71dd824e5b8cb0954119dd750278ff643e359c7385d133da7bcb0eadfcb1d9f1",
+        "instrumented": false
+      }
+    }
+  },
+  "harness": {
+    "driver": "fd0e1977e48b0bd2ab5f927f16ac302eab2ce1dae30c1392782a506a6467e5b5",
+    "runner": "aa6f4e3228b0b6c6b1424bac0db3a1c809b118df8cd4229c94802aa6d7f3dff3"
+  },
+  "timing": "Wall time from just before Worker creation through done after final acknowledgement. New Worker per sample. Fixture buffers and main module setup are outside timing. Timed samples include bounded source copying, MessagePort transport, output comparison and lightweight message counters. Profile adds per-step/callback timers. Worker waits include host source/sink and transport time and may overlap other recorded timing.",
+  "signature": "d23976efff4dd031fb52329da1078e9915e838c4bfea38e61f039d3e71bae5ad",
+  "savedAt": "2026-12-01T04:49:37.457Z",
+  "trials": [],
+  "failures": [
+    {
+      "variant": "baseline",
+      "backend": "js",
+      "near": 0,
+      "chunk": 4096,
+      "phase": "failed",
+      "index": 1,
+      "intendedPhase": "warmup",
+      "error": "Error: page.evaluate: Error: Unexpected message scanComplete\n    at workerTrial (http://127.0.0.1:61609/driver.mjs:131:13)\n    at async <anonymous>:381:23",
+      "at": "2026-12-01T04:49:37.456Z"
+    }
+  ],
+  "summary": [],
+  "actualBrowserResponses": {
+    "/": {
+      "status": 200,
+      "deliveredSha256": "e8b5463041774ef406d2e7cce8c06182b8fb8022089b5d01fdac21695e2df774",
+      "browserBodySha256": "e8b5463041774ef406d2e7cce8c06182b8fb8022089b5d01fdac21695e2df774"
+    },
+    "/driver.mjs": {
+      "status": 200,
+      "deliveredSha256": "fd0e1977e48b0bd2ab5f927f16ac302eab2ce1dae30c1392782a506a6467e5b5",
+      "browserBodySha256": "fd0e1977e48b0bd2ab5f927f16ac302eab2ce1dae30c1392782a506a6467e5b5"
+    },
+    "/baseline/sdk/worker-client.mjs": {
+      "status": 200,
+      "deliveredSha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568",
+      "browserBodySha256": "6e2bde11bee880793f88e33fc28d71b291d949becbb58f083760ecda073aa568"
+    },
+    "/baseline/sdk/index.mjs": {
+      "status": 200,
+      "deliveredSha256": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98",
+      "browserBodySha256": "6ba7655dab60ebcfe2c07b07ba33efb7e8f8cb7a603d8d19fba3432befad9e98"
+    },
+    "/fixtures/0.jls": {
+      "status": 200,
+      "deliveredSha256": "3b13b43e944157a11a2fe3561011ee6780a207eb654e890ffa8b50d8b855ecab",
+      "browserBodySha256": "3b13b43e944157a11a2fe3561011ee6780a207eb654e890ffa8b50d8b855ecab"
+    },
+    "/baseline/sdk/worker.mjs": {
+      "status": 200,
+      "deliveredSha256": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9",
+      "browserBodySha256": "b48c5916d2825e1bea69f24188b8bcdcd89af525d0adafbd0d79928734d7f8e9"
+    },
+    "/fixtures/0.raw": {
+      "status": 200,
+      "deliveredSha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89",
+      "browserBodySha256": "8d2957a342ebe35cb6d12678efc04f254deeedc2e0efb852bbb236ab8718dc89"
+    },
+    "/baseline/sdk/generated/core.mjs": {
+      "status": 200,
+      "deliveredSha256": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba",
+      "browserBodySha256": "d8ef41bdbe269b8401f62efcaece6f26e671b8efb680a682d956e07e156893ba"
+    }
+  },
+  "serverDelivered": {
+    "/": {
+      "document <- ": 1
+    },
+    "/driver.mjs": {
+      "script <- ": 1
+    },
+    "/baseline/sdk/worker-client.mjs": {
+      "script <- /driver.mjs": 1
+    },
+    "/baseline/sdk/index.mjs": {
+      "script <- /baseline/sdk/worker-client.mjs": 1,
+      "worker <- /baseline/sdk/worker.mjs": 1
+    },
+    "/fixtures/0.jls": {
+      "empty <- /": 1
+    },
+    "/fixtures/0.raw": {
+      "empty <- /": 1
+    },
+    "/baseline/sdk/worker.mjs": {
+      "worker <- /": 1
+    },
+    "/baseline/sdk/generated/core.mjs": {
+      "script <- /baseline/sdk/index.mjs": 1
+    }
+  }
+}

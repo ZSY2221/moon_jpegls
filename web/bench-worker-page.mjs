@@ -20,8 +20,8 @@ export async function workerTrial({ variant, near, backend, chunk, width, height
   const { startWorker } = await import(`/${variant}/sdk/worker-client.mjs`);
   const { encoded, expected } = await fixture(near);
   if (expected.byteLength !== width * height * 2) throw new Error('Wrong reconstruction fixture length');
-  const received = { needInput: 0, row: 0, progress: 0, done: 0, error: 0 };
-  const sent = { start: 0, input: 0, rowAck: 0, progressAck: 0, cancel: 0 };
+  const received = { needInput: 0, row: 0, progress: 0, scanComplete: 0, done: 0, error: 0 };
+  const sent = { start: 0, input: 0, rowAck: 0, progressAck: 0, scanAck: 0, cancel: 0 };
   let pendingSeq;
   let pendingType;
   let peakPending = 0;
@@ -36,7 +36,7 @@ export async function workerTrial({ variant, near, backend, chunk, width, height
           return;
         }
         received[data.type]++;
-        if (data.type === 'needInput' || data.type === 'progress' || data.type === 'row') {
+        if (data.type === 'needInput' || data.type === 'progress' || data.type === 'row' || data.type === 'scanComplete') {
           if (pendingSeq !== undefined) {
             peakPending = 2;
             protocolError ??= 'More than one pending Worker request';
@@ -50,10 +50,12 @@ export async function workerTrial({ variant, near, backend, chunk, width, height
     postMessage(data, transfers) {
       if (data.type === 'ack' || data.type === 'input') {
         const matches = data.type === 'input' ? pendingType === 'needInput'
-          : pendingType === 'progress' || pendingType === 'row';
+          : pendingType === 'progress' || pendingType === 'row' || pendingType === 'scanComplete';
         if (!matches || pendingSeq !== data.seq) protocolError ??= 'Worker reply has no matching request';
-        const field = data.type === 'input' ? 'input' : pendingType === 'row' ? 'rowAck' : 'progressAck';
-        sent[field]++;
+        const field = data.type === 'input' ? 'input' : {
+          row: 'rowAck', progress: 'progressAck', scanComplete: 'scanAck',
+        }[pendingType];
+        if (field) sent[field]++;
         pendingSeq = undefined;
         pendingType = undefined;
       } else if (data.type === 'start' || data.type === 'cancel') sent[data.type]++;
@@ -97,6 +99,13 @@ export async function workerTrial({ variant, near, backend, chunk, width, height
         return part;
       },
       onEvent(event) {
+        if (event.type === 'scanComplete') {
+          if (rows !== height || event.scan.scanIndex !== 0 || event.scan.near !== near
+            || event.scan.interleave !== 0 || event.scan.componentIds.length !== 1) {
+            throw new Error('Unexpected scan completion record');
+          }
+          return;
+        }
         if (event.type !== 'row') return;
         const began = profile ? performance.now() : 0;
         if (rows === 0) {
@@ -123,6 +132,8 @@ export async function workerTrial({ variant, near, backend, chunk, width, height
     }
     if (protocolError || pendingSeq !== undefined || received.done !== 1 || received.error !== 0 || sent.start !== 1
       || received.row !== height || rows !== height || sent.rowAck !== height || sent.progressAck !== received.progress
+      || received.scanComplete !== 1 || sent.scanAck !== 1
+      || result.stats.inputQueueBytes !== 0 || result.stats.outputQueueBytes !== 0
       || offset !== encoded.length || eofReads !== 1 || sourceReads !== received.needInput || sourceReads !== sent.input
       || result.stats.inputConsumed !== encoded.length || result.stats.outputProduced !== width * height
       || result.stats.rows !== height || result.stats.firstRowInputConsumed !== firstRowBytes

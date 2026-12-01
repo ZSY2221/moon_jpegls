@@ -1,0 +1,885 @@
+{
+  "status": "passed",
+  "variants": [
+    {
+      "case": "plain-1-2-8",
+      "ilv": 1,
+      "components": 2,
+      "bits": 8,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "d85ea1545d6b03f59eb94b9294aa75e6785d624ab2739d2d94545de3ccfbb2c3",
+      "wireSha256": "264c2824b8abf5cda87457585d4040c3b7f1f44cc3e1957a4ee24132d3c1984b",
+      "reconstructionSha256": "a54ca908d7842772d5f990101dc16ce0e60e2cedb3229892a179d573da2b0e6e",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "reference_unsupported",
+          "message": "charls_jpegls_decoder_decode_to_buffer returned 'The JPEG-LS stream is encoded with a parameter value that is not supported by the CharLS decoder'"
+        }
+      ],
+      "samples": 286
+    },
+    {
+      "case": "plain-1-2-12",
+      "ilv": 1,
+      "components": 2,
+      "bits": 12,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "de25619d8d2277f2ae55677f4f7fb86491ce4b1a26abb5c67179433d2bbf5f55",
+      "wireSha256": "3963dca49888ea6fd31f0923691135352beff2d959ba4ac359d11bff5fe3e01f",
+      "reconstructionSha256": "73411b842485bd0542ee2ac072b06f2e8ed22243954719df85ca85a6240d19c0",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "reference_unsupported",
+          "message": "charls_jpegls_decoder_decode_to_buffer returned 'The JPEG-LS stream is encoded with a parameter value that is not supported by the CharLS decoder'"
+        },
+        {
+          "status": "passed",
+          "reference": "exact lossless source"
+        }
+      ],
+      "samples": 286
+    },
+    {
+      "case": "plain-1-2-16",
+      "ilv": 1,
+      "components": 2,
+      "bits": 16,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "df957f6f7e3df11920e37f262d3b74e1d8dc1b568acf89d7e13d93c923972abf",
+      "wireSha256": "d4ca791acbfa286e4de70f978405835b573a32365cc3afbbfdc28f75a2623f47",
+      "reconstructionSha256": "591b44c1fb71a6d81bbf6d67fa48da0007674d32c0b548eba5f706783139a1ff",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "reference_unsupported",
+          "message": "charls_jpegls_decoder_decode_to_buffer returned 'The JPEG-LS stream is encoded with a parameter value that is not supported by the CharLS decoder'"
+        }
+      ],
+      "samples": 286
+    },
+    {
+      "case": "plain-1-3-8",
+      "ilv": 1,
+      "components": 3,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "27c29ae15a584803788182d4fc632c8e712aa6c4dd5f778cc8dbff4d6f518276",
+      "wireSha256": "b0bf18c24ac273900904c8d5678848797ba3525351e99ff75f06edd468942146",
+      "reconstructionSha256": "85ac832582180601aa36743cb8b7e80ea99971d22f3a4b3c7b2a3330b5055cff",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 429
+    },
+    {
+      "case": "plain-1-3-12",
+      "ilv": 1,
+      "components": 3,
+      "bits": 12,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "47fa8072a5414cdc3d6bbd824af3c6d8eb7abbaea220795e8c44ad1617712953",
+      "wireSha256": "719d7e9240c5ba029ed51137fd6fc1052c6a0acc78c4f3d9a71a514972c12e47",
+      "reconstructionSha256": "3135a677900524cb0956c5d001a47cec5dca730a90dd46c58b34e04dc4783184",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 429
+    },
+    {
+      "case": "plain-1-3-16",
+      "ilv": 1,
+      "components": 3,
+      "bits": 16,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "259a0717ce8486d544b3683e8845fbf058c852edc045b4c828760439e1993bb5",
+      "wireSha256": "e6b2569ecc1075683a0d515bc74fbe5592906e12d41b9f8993b18c24dc733e9c",
+      "reconstructionSha256": "f00a63715c03d73e904ad80b5f16cb28ee3598c25f31a4c3ca994761bc64c571",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 429
+    },
+    {
+      "case": "plain-1-4-8",
+      "ilv": 1,
+      "components": 4,
+      "bits": 8,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "91ec43020ac0728f91b4cca778513647012fb13eca72411a9ca527b290c733a4",
+      "wireSha256": "f38e406d3372bf630b703ada0bb5bb632d7c0edb2e7264c69098cfc413aa77c1",
+      "reconstructionSha256": "2bcd6ec6fc72a64f92da09a349c3bbfe60c17363523631d88c71de4cb82020dc",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 572
+    },
+    {
+      "case": "plain-1-4-12",
+      "ilv": 1,
+      "components": 4,
+      "bits": 12,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "b67e15022ce95a26f098859acb55e2ed3c2e7fc9779298b806fa41b44d618b3e",
+      "wireSha256": "77fa32d210fa1f1edbd8fa95f5c2c4b958a38abdd3a25ec695cd1ba1c198f66a",
+      "reconstructionSha256": "3bd25151c176d906d7dbdd21f0be66747b8235b04c92d3cbeb0db6ff31c98923",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 572
+    },
+    {
+      "case": "plain-1-4-16",
+      "ilv": 1,
+      "components": 4,
+      "bits": 16,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "5f11588d90f103e5c02edef9aae172db08bddc617852d460ca8cbd45e62d0bbd",
+      "wireSha256": "3c6412ea4c1b62e89113d1caef1b423b8ee6d04f772eee885bc350078a4fb082",
+      "reconstructionSha256": "9d0cf1eba6214a0dd648937f0eb795aff82bcef223e2aae1fd8efc50f858b705",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 572
+    },
+    {
+      "case": "restart-1",
+      "ilv": 1,
+      "components": 3,
+      "bits": 8,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "27c29ae15a584803788182d4fc632c8e712aa6c4dd5f778cc8dbff4d6f518276",
+      "wireSha256": "38e6b7ec3389e988b24de3065970043fe55045825da6fcc903ec4545ae931c32",
+      "reconstructionSha256": "6ddb381e5c9ebaeab76f4ef54363e9c3f54f096ba0fdac9bad598c0537341d7a",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 429
+    },
+    {
+      "case": "pt-1",
+      "ilv": 1,
+      "components": 3,
+      "bits": 12,
+      "near": 3,
+      "pointTransform": 2,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "47fa8072a5414cdc3d6bbd824af3c6d8eb7abbaea220795e8c44ad1617712953",
+      "wireSha256": "27a522db2f39d925a7f4ca3cd54fa60939c89deda0dcf3931d213eae7af629e7",
+      "reconstructionSha256": "453c2dc99eda65e986564ccfb1f359c165be741e2e1fa3a117b4f35a5faf0943",
+      "maxError": 15,
+      "reference": "reference_unsupported: see the separate Pt fixed-vector check",
+      "referenceChecks": [],
+      "samples": 429
+    },
+    {
+      "case": "restart-dnl-1",
+      "ilv": 1,
+      "components": 3,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "27c29ae15a584803788182d4fc632c8e712aa6c4dd5f778cc8dbff4d6f518276",
+      "wireSha256": "d560ecded5c6b284085e4d18a20cd266acd9ea7b7effc3658d8ead88f02e1c28",
+      "reconstructionSha256": "85ac832582180601aa36743cb8b7e80ea99971d22f3a4b3c7b2a3330b5055cff",
+      "maxError": 0,
+      "reference": "reference_unsupported: see the separate DNL/RST standards vectors",
+      "referenceChecks": [],
+      "samples": 429
+    },
+    {
+      "case": "plain-2-2-8",
+      "ilv": 2,
+      "components": 2,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "d85ea1545d6b03f59eb94b9294aa75e6785d624ab2739d2d94545de3ccfbb2c3",
+      "wireSha256": "f93a6dad62453dfe7244b1d8e56d6ec6ffea9ea67c80df97b8ea67081b4f00ec",
+      "reconstructionSha256": "350852edd96edb958d06889246fdf31dfedd14a5cea685fd0f98f4501b1a02cf",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "reference_unsupported",
+          "message": "charls_jpegls_decoder_decode_to_buffer returned 'The JPEG-LS stream is encoded with a parameter value that is not supported by the CharLS decoder'"
+        },
+        {
+          "status": "passed",
+          "reference": "exact lossless source"
+        }
+      ],
+      "samples": 286
+    },
+    {
+      "case": "plain-2-2-12",
+      "ilv": 2,
+      "components": 2,
+      "bits": 12,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "ba0b9c90cdd439280782aeef7b40f87f942bd8ece034d718f06aece6d3917d98",
+      "wireSha256": "d9a8b04833579f5ced7423725ada3d6aa6905ce5f9284211682fd728eae3624a",
+      "reconstructionSha256": "f5d950aee823353cfde36a8d76140e315a7163f2f73853e0ed77767ae1beb6ac",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "reference_unsupported",
+          "message": "charls_jpegls_decoder_decode_to_buffer returned 'The JPEG-LS stream is encoded with a parameter value that is not supported by the CharLS decoder'"
+        }
+      ],
+      "samples": 286
+    },
+    {
+      "case": "plain-2-2-16",
+      "ilv": 2,
+      "components": 2,
+      "bits": 16,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "6027a593820a334f989449e2978feddf1e6e29163ee431f6cb464376d4a3967a",
+      "wireSha256": "c3dbfbb6df2fa886a3d1efb189e72b1596428bd4d70d39415fd751d6ecdbbc43",
+      "reconstructionSha256": "60bed5d55a56c1badc6336374a2b32954e5508d8f63fffd9ff4ce18492bd0361",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "reference_unsupported",
+          "message": "charls_jpegls_decoder_decode_to_buffer returned 'The JPEG-LS stream is encoded with a parameter value that is not supported by the CharLS decoder'"
+        },
+        {
+          "status": "passed",
+          "reference": "exact lossless source"
+        }
+      ],
+      "samples": 286
+    },
+    {
+      "case": "plain-2-3-8",
+      "ilv": 2,
+      "components": 3,
+      "bits": 8,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "27c29ae15a584803788182d4fc632c8e712aa6c4dd5f778cc8dbff4d6f518276",
+      "wireSha256": "9846ae3bafb7c26153163daaf9e20aabe4aaa43460de3e608a61969bf22d1e30",
+      "reconstructionSha256": "645378b18646a0ee6753fc1e669387cf6eb772988f0fd3b599a1fa1d11d66bed",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 429
+    },
+    {
+      "case": "plain-2-3-12",
+      "ilv": 2,
+      "components": 3,
+      "bits": 12,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "3af58fee786a339193dd3f3fcd034a8b1252f55e6be9ca12f09cc0c4726a6a38",
+      "wireSha256": "d4ac0b61fbf80af3d1adef68fb14422407765be2d9eee3bdceb69929d289cd0a",
+      "reconstructionSha256": "04c25690d4341e85f5c17317c16a94fae758be70ecb13420a3587f1f9b880c0b",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 429
+    },
+    {
+      "case": "plain-2-3-16",
+      "ilv": 2,
+      "components": 3,
+      "bits": 16,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "f727b396da8742b299803dbb1069a91b16931271dc6995424561eeb42e5424e0",
+      "wireSha256": "fe0fd818ac527bc3ce1fcf86ef3f5ac8a7831ddca1be4e1dfa9f289627a55606",
+      "reconstructionSha256": "dfef0a5b20d0608230f242bfb37430346ab91de5e6d58de5405d4a4c2c6f3c25",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 429
+    },
+    {
+      "case": "plain-2-4-8",
+      "ilv": 2,
+      "components": 4,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "91ec43020ac0728f91b4cca778513647012fb13eca72411a9ca527b290c733a4",
+      "wireSha256": "632dbd341b8e217e2a336e40cbe3d25192e236a4c3f782a1997279bfaba26989",
+      "reconstructionSha256": "f45d477f757dd0d3e643715e25e9320a61bfefc66443ec5d150a8da1cdf1743d",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 572
+    },
+    {
+      "case": "plain-2-4-12",
+      "ilv": 2,
+      "components": 4,
+      "bits": 12,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "a9e1505a981ce3df1d4c2d774dc6bc36445f180becb3fb8ac2694e9e1352459e",
+      "wireSha256": "0c2f296afcc64aace446ae5485b68e8147f27060e2e89a2f583599d3722e4e3a",
+      "reconstructionSha256": "9a74c8178b94de5ecf4adf9b8eeb8d2880f2c4aa27361783a5c45b6cd0998954",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 572
+    },
+    {
+      "case": "plain-2-4-16",
+      "ilv": 2,
+      "components": 4,
+      "bits": 16,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "f0ff84ff3394da3415075303b6ef9a2e06479320cc6cd1d12f756960f0f149fb",
+      "wireSha256": "6b39c72887e374d50966653cabae451c4cb432f2687431670dab7d6ac3f53e90",
+      "reconstructionSha256": "6dab1d3b357165b86acf80ffb861baee95d9b5ba64cf1c1d5ea8d97d65d01897",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 572
+    },
+    {
+      "case": "restart-2",
+      "ilv": 2,
+      "components": 3,
+      "bits": 8,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "27c29ae15a584803788182d4fc632c8e712aa6c4dd5f778cc8dbff4d6f518276",
+      "wireSha256": "43ce52275074fe4014825f18fb6960f3d4f56484a8ff9ac33b76377ccdaef778",
+      "reconstructionSha256": "fd9620585a4ce59eb594c297cf9ae05c82e89d58afed590ae5e012aa0e19ff62",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 429
+    },
+    {
+      "case": "pt-2",
+      "ilv": 2,
+      "components": 3,
+      "bits": 12,
+      "near": 3,
+      "pointTransform": 2,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "3af58fee786a339193dd3f3fcd034a8b1252f55e6be9ca12f09cc0c4726a6a38",
+      "wireSha256": "da65b55105c323cffcab542d0814a2dc3c0b0d2ae2b658cb864f7585c47695bc",
+      "reconstructionSha256": "48dee5db8760c42838f66740e74f8d019cc963fedfce6232dc52c3f16e16c488",
+      "maxError": 15,
+      "reference": "reference_unsupported: see the separate Pt fixed-vector check",
+      "referenceChecks": [],
+      "samples": 429
+    },
+    {
+      "case": "restart-dnl-2",
+      "ilv": 2,
+      "components": 3,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "27c29ae15a584803788182d4fc632c8e712aa6c4dd5f778cc8dbff4d6f518276",
+      "wireSha256": "0bcd08b1dce61c73ad758bd46e82216a9ad0e467c79ccd03584b54de84ef3e24",
+      "reconstructionSha256": "85ac832582180601aa36743cb8b7e80ea99971d22f3a4b3c7b2a3330b5055cff",
+      "maxError": 0,
+      "reference": "reference_unsupported: see the separate DNL/RST standards vectors",
+      "referenceChecks": [],
+      "samples": 429
+    },
+    {
+      "case": "external-map-1",
+      "ilv": 1,
+      "components": 2,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "6dbee2f6eecee53d22b745bcd5b64b2fe79d8cca5bf61a69a7bbee44ce681139",
+      "wireSha256": "b71dc54b6a0b470cbb88351320a0deed21b63b4e8b9d1c534d959e739adff064",
+      "reconstructionSha256": "662d24df714f835a08574e9cf5db289b09e8b637dc452801597516a282afbe6c",
+      "maxError": null,
+      "reference": "independent exact opaque lookup of original indices",
+      "referenceChecks": [],
+      "samples": 286
+    },
+    {
+      "case": "embedded-map-1",
+      "ilv": 1,
+      "components": 2,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "6dbee2f6eecee53d22b745bcd5b64b2fe79d8cca5bf61a69a7bbee44ce681139",
+      "wireSha256": "5aa61acc39b2954c774c5e3f152b8b723201f4d7f65d23d959a3d54eb03ccc84",
+      "reconstructionSha256": "662d24df714f835a08574e9cf5db289b09e8b637dc452801597516a282afbe6c",
+      "maxError": null,
+      "reference": "independent exact opaque lookup of original indices",
+      "referenceChecks": [],
+      "samples": 286
+    },
+    {
+      "case": "external-map-2",
+      "ilv": 2,
+      "components": 2,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "6dbee2f6eecee53d22b745bcd5b64b2fe79d8cca5bf61a69a7bbee44ce681139",
+      "wireSha256": "55dcc53f5c850edbe99e50fcffb4745b2db89f3ae7095ca5c0cb6c51ee784c72",
+      "reconstructionSha256": "662d24df714f835a08574e9cf5db289b09e8b637dc452801597516a282afbe6c",
+      "maxError": null,
+      "reference": "independent exact opaque lookup of original indices",
+      "referenceChecks": [],
+      "samples": 286
+    },
+    {
+      "case": "embedded-map-2",
+      "ilv": 2,
+      "components": 2,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        1,
+        7,
+        4096
+      ],
+      "width": 13,
+      "height": 11,
+      "inputSha256": "6dbee2f6eecee53d22b745bcd5b64b2fe79d8cca5bf61a69a7bbee44ce681139",
+      "wireSha256": "b8d50b4f47b6cafc488c2e9c7d2a764c62cdf755e0ffc5bf90270b72965437c2",
+      "reconstructionSha256": "662d24df714f835a08574e9cf5db289b09e8b637dc452801597516a282afbe6c",
+      "maxError": null,
+      "reference": "independent exact opaque lookup of original indices",
+      "referenceChecks": [],
+      "samples": 286
+    },
+    {
+      "case": "block-limit-exact-1",
+      "ilv": 1,
+      "components": 4,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        4096,
+        8192
+      ],
+      "width": 256,
+      "height": 64,
+      "inputSha256": "8b217e17fafd4c46db2150bb631b4debcc6d36699521b847561790716d4cf461",
+      "wireSha256": "62c5b68be0d59308d0c8ee362215de2f9f149ec96ff3dffb3facf47de9ae4699",
+      "reconstructionSha256": "49e5171fe31bb20cba6fca582005a0f58e25912bb937801d884dc5b51f2eb455",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 65536
+    },
+    {
+      "case": "block-limit-above-1",
+      "ilv": 1,
+      "components": 4,
+      "bits": 12,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        4096,
+        8192
+      ],
+      "width": 256,
+      "height": 65,
+      "inputSha256": "95a65e564893e03bdf9ee4e32e5deb9c68d175dffca5edd4bddc3b61cd5efdd8",
+      "wireSha256": "43093fbeb91914c780c047740e89acfcc12c6654099dbd72df3e3e6768793d54",
+      "reconstructionSha256": "29510918cb992dc9d55c11159be4bbb03852075f06a105eaca6d6d99ca4901ed",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 66560
+    },
+    {
+      "case": "large-pt-1",
+      "ilv": 1,
+      "components": 3,
+      "bits": 16,
+      "near": 3,
+      "pointTransform": 2,
+      "chunks": [
+        4096,
+        8192
+      ],
+      "width": 257,
+      "height": 87,
+      "inputSha256": "7608263c19e0e42fb1baa47f4abb6b0fdc873849bb5f342e495e3b2e6547bd5c",
+      "wireSha256": "d123e7a596902a3ecde53558da9647477f5c3f46a1bc20efe402d79750f8caea",
+      "reconstructionSha256": "1b0b46bde1dda9a130042df5c29f8077c8f4e71b49aad73aead7e8d72875804a",
+      "maxError": 15,
+      "reference": "reference_unsupported: see the separate Pt fixed-vector check",
+      "referenceChecks": [],
+      "samples": 67077
+    },
+    {
+      "case": "block-limit-exact-2",
+      "ilv": 2,
+      "components": 4,
+      "bits": 8,
+      "near": 0,
+      "pointTransform": 0,
+      "chunks": [
+        4096,
+        8192
+      ],
+      "width": 256,
+      "height": 64,
+      "inputSha256": "8b217e17fafd4c46db2150bb631b4debcc6d36699521b847561790716d4cf461",
+      "wireSha256": "4f78e9721189aa70f2fce82d71cbff2dbf86969cfa8d12ac89e0e599e2b9e2fd",
+      "reconstructionSha256": "49e5171fe31bb20cba6fca582005a0f58e25912bb937801d884dc5b51f2eb455",
+      "maxError": 0,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 65536
+    },
+    {
+      "case": "block-limit-above-2",
+      "ilv": 2,
+      "components": 4,
+      "bits": 12,
+      "near": 3,
+      "pointTransform": 0,
+      "chunks": [
+        4096,
+        8192
+      ],
+      "width": 256,
+      "height": 65,
+      "inputSha256": "689f76e0ee22a33a5fb23679c1a861caa070f4ccac62f137d09761647e213ac6",
+      "wireSha256": "148bf0163da65131088225989a71fb476ba73b073496bc5520c2358d910db17a",
+      "reconstructionSha256": "df4f09d6df8d390bd8d0bb105dbc2c0c8d7ca41d2c50de70cde43aba55d3df6c",
+      "maxError": 3,
+      "reference": "direct",
+      "referenceChecks": [
+        {
+          "status": "passed",
+          "reference": "CharLS 2.4.5 direct same-stream"
+        }
+      ],
+      "samples": 66560
+    },
+    {
+      "case": "large-pt-2",
+      "ilv": 2,
+      "components": 3,
+      "bits": 16,
+      "near": 3,
+      "pointTransform": 2,
+      "chunks": [
+        4096,
+        8192
+      ],
+      "width": 257,
+      "height": 87,
+      "inputSha256": "a789f3774bd72e96d942cb18cdac67dbb296b5be76802c29e20455653d8c1cec",
+      "wireSha256": "f785eac98ee70d01a5c7e6ec54e06ec60454468b4f8b4c3780637767e1b9efee",
+      "reconstructionSha256": "f7f7a841f609d22b616c1b3d1dfa0b68c0d7c7698f7303c6b6d281bbf340eaf4",
+      "maxError": 15,
+      "reference": "reference_unsupported: see the separate Pt fixed-vector check",
+      "referenceChecks": [],
+      "samples": 67077
+    }
+  ],
+  "shortAndExtraRawInput": "passed",
+  "outputFailure": "passed on /dev/full",
+  "artifactSha256": [
+    "8be4fbfd8f2f5989cb80487932892804ce654eee9ae211b001021b237b8def15",
+    "84645a410511483b50dcd0240b24ea2f031f7b249d0b1923d7af9f12f0f65bf3"
+  ]
+}

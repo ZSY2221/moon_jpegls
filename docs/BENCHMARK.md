@@ -1,5 +1,44 @@
 # Benchmarks
 
+## 2026-12-01 · Version 0.7.x
+
+These results use the 0.7.0 core and SDK from `6f12a5704a92a202bcf8236e80066c3439cf72c7` (delivered in `18c1ccf73425ebd754be6c3445289940374ba825`). The Native planar candidate `2169b46a31373e773b0ef099218601c15f609243` changes the CLI input staging only. [Source, environment, commands and fixture hashes](../reports/round2-20261201/manifest.json)
+
+### Complete-result API
+
+On Windows Node 24.20.0, JS, Wasm GC and the pinned CharLS Wasm 0.10.0 driver use the same unsigned 16-bit representation and the same CharLS codestream for decode. CharLS encoder and decoder instances are reused. Medians exclude two warmups and include five timed calls with result assembly. Each MoonJLS encode is decoded by CharLS, and decoded samples match the reference exactly on the common stream. The 12 rows cover NASA LOLA, Lily, smooth, edges, texture and noise at NEAR 0 and 3. Module load and checks are recorded outside the timed calls. [All timings](../reports/round2-20261201/effect-01.json)
+
+### Checked streaming
+
+The Node SDK benchmark generates or reads bounded chunks and checks or hashes each output. At 512×4096, each backend and operation has five timed runs, with separate isolated RSS samples at three heights and a paused-sink check. Supplementary direct decode verifies RST, DNL, LSE4, sampled data, and opaque C.3/C.4 against pinned fixed expectations. The extended-width fixture is also checked with live CharLS. [Node streaming samples](../reports/round2-20261201/node-resource.json) · [Feature cases](../reports/round2-20261201/streaming-extra-01.json)
+
+Chrome Worker decode starts timing before Worker creation and verifies every output sample and the acknowledgements through final completion. It uses two warmups and five fresh Worker trials at each NEAR and backend. The first run exposed a missing `scanComplete` acknowledgement in the benchmark instrumentation. The corrected driver verifies the sequence, terminal queues, delivered assets and 4,096 rows per trial. Chrome Worker and Node SDK timings describe distinct entry points with different ownership and overhead. [Chrome trials](../reports/round2-20261201/worker-chrome-02.json) · [Initial probe failure](../reports/round2-20261201/worker-chrome-01.json)
+
+| Chrome Worker, 512×4096 | NEAR | First row median | Completion median |
+| --- | ---: | ---: | ---: |
+| JS | 0 | 16.4 ms | 352.2 ms |
+| Wasm GC | 0 | 7.9 ms | 273.1 ms |
+| JS | 3 | 16.6 ms | 346.7 ms |
+| Wasm GC | 3 | 7.9 ms | 275.3 ms |
+
+### Native planar encode
+
+Native release binaries built with clang 14 under WSL received the same raw bytes through stdin, emitted JLS through stdout, and alternated A/B then B/A. This measures the entire CLI including process startup and transport. Each cell below uses eight measured pairs and two warmup pairs. Changes in wall time are medians of within-pair percentage changes. RSS is the median fresh CLI child high-water from Linux `getrusage`. [Frozen thresholds](../reports/round2-20261201/plan-ab-02.json) · [Raw samples](../reports/round2-20261201/ab-02.json)
+
+| Input (16-bit, 3 components) | ILV | Host conversion payload A → B | Child peak RSS A → B | Paired wall change |
+| --- | ---: | ---: | ---: | ---: |
+| 512×4096, NEAR 0 | 1 | 48 → 24 MiB | 50.44 → 27.46 MiB | −3.44% |
+| 512×4096, NEAR 0 | 2 | 48 → 24.006 MiB | 50.44 → 27.47 MiB | −1.24% |
+| 4096×192, NEAR 3 | 1 | 18 → 9 MiB | 20.44 → 19.96 MiB | −1.17% |
+| 4096×192, NEAR 3 | 2 | 18 → 9.047 MiB | 20.43 → 19.95 MiB | −3.53% |
+| 144×111 Lily, NEAR 0 | 1 | 383,616 → 383,616 B | 15.23 → 15.45 MiB | +1.56 ms (median paired difference) |
+| 144×111 Lily, NEAR 0 | 2 | 383,616 → 383,616 B | 15.46 → 15.44 MiB | +0.26 ms (median paired difference) |
+
+The first implementation always staged by row. Its Lily ILV=1 paired median increased by 9.84 ms, exceeding the frozen 5 ms tolerance for the small fixture. The second candidate keeps bounded block conversion for at most 65,536 samples. Larger ILV=1 images submit slices from the existing planes, and larger ILV=2 images use one reusable pixel-interleaved row. Both larger paths retain the original planar allocation and validate input EOF before emitting output. The Native CLI timing ratios apply to these process-level tests and the reported machine. [First attempt](../reports/round2-20261201/ab-01.json) · [Separate bounded-pipe first-output observations](../reports/round2-20261201/)
+
+Each timed pair has identical JLS bytes and each timed fixture was reconstructed independently by CharLS 2.4.5. An additional 34 cases check interleaving, legal IDs, 8/12/16-bit input, block-boundary behavior, Pt, external and embedded opaque mapping, RST, DNL, short and extra raw input, and write failure. CharLS reports unsupported parameters for the six tested 2-component streams. For those the receipt distinguishes exact lossless source comparison, loss bounds and frozen-byte compatibility. Pt and DNL checks preserve their separate reference scope. [Native correctness receipts](../reports/round2-20261201/native-block-correctness-01.json)
+## Historical measurements · 2026-11-23
+
 Measurements were recorded on 2026-11-23 on an AMD Ryzen 9 8945HX with 32 logical CPUs and 16,341,377,024 bytes of host RAM. The release MoonBit SDK was `moon 0.1.20261119` (`738607b`), compiler `v0.10.22+124d61d05`. JS and Wasm GC ran under Windows Node 24.20.0. The Native CLI was built using clang 14 and ran in Ubuntu 22.04 WSL2 on kernel `6.18.33.2-microsoft-standard-WSL2`, glibc 2.35. The [Node and Windows reference samples](../reports/benchmark.json) and [WSL Native samples](../reports/native-wsl.json) contain raw timings and artifact sizes.
 
 ## Resource behavior

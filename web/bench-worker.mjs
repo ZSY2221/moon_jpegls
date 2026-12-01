@@ -76,7 +76,7 @@ function profiled(name, original) {
     source = insert(source, '    let chunk;', '    const outputStart = performance.now();\n    let chunk;');
     source = insert(source, '    return { status: this.#status, consumed, produced:', '    workerProfile.materializationMs += performance.now() - outputStart;\n    workerProfile.materializedBytes += chunk?.byteLength ?? 0;\n    return { status: this.#status, consumed, produced:');
   } else {
-    const waits = 'const waitMs = { needInput: 0, progress: 0, row: 0, bytes: 0 };';
+    const waits = 'const waitMs = { needInput: 0, progress: 0, row: 0, bytes: 0, scanComplete: 0 };';
     source = insert(source, 'let active = false;', `${waits}\nlet active = false;`);
     source = insert(source, '    pending = { seq, resolve, reject };', '    const beforeSend = performance.now();\n    pending = { seq, resolve(value) { waitMs[type] += performance.now() - beforeSend; resolve(value); }, reject };');
     source = insert(source, "finish('done', { ...result, backend: core.backend, loadMs: core.loadMs });", "finish('done', { ...result, backend: core.backend, loadMs: core.loadMs, profile: { ...globalThis.moonjlsWorkerProfile, waitMs } });");
