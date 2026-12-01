@@ -85,6 +85,7 @@ priv struct DeferredScan {
   mut marker : HeightMarker?
   mut prefix_length : Int32
   mut prefix_offset : Int64
+  mut rejected_marker : Int32
   mut replay_block : Int32
   mut replay_offset : Int32
   mut replay : Bool
@@ -104,6 +105,7 @@ fn DeferredScan::new(frame : Frame, params : Parameters, info : ScanInfo) -> Def
     marker: None,
     prefix_length: 0,
     prefix_offset: -1L,
+    rejected_marker: 0,
     replay_block: 0,
     replay_offset: 0,
     replay: false,
@@ -157,6 +159,7 @@ fn DeferredScan::accept(
       } else if self.frame.height > 0 {
         self.ordinary_end = true
       } else {
+        self.rejected_marker = byte
         raise InvalidData("first scan is not followed by DNL or late LSE4")
       }
     }

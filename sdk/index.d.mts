@@ -109,7 +109,9 @@ export interface StreamStructure {
 export interface ErrorLocation {
   readonly scanIndex: number;
   readonly componentId: number;
+  /** Observed marker code, or 0 when no code was read. */
   readonly marker: number;
+  /** Zero-based offset of the marker prefix or error position. */
   readonly offset: number;
 }
 

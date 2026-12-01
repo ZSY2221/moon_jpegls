@@ -146,6 +146,7 @@ fn HeaderParser::begin_inter_scan(
   self.phase = MarkerCode
   self.marker_offset = marker_offset
   self.marker = 0
+  self.last_component_id = -1
   self.length = 0
   self.index = 0
 }
@@ -549,28 +550,36 @@ fn HeaderParser::accept(
 ) -> (Frame, Parameters, ScanInfo)? raise CodecError {
   match self.phase {
     StartPrefix => {
-      guard byte == 0xFF else { raise InvalidData("missing SOI prefix") }
       self.marker_offset = stream_pos - 1L
+      guard byte == 0xFF else { raise InvalidData("missing SOI prefix") }
       self.phase = StartCode
     }
     StartCode => {
       if byte == 0xFF {
+        self.marker_offset = stream_pos - 1L
         return None
       }
+      self.marker = byte
+      self.marker_offset = stream_pos - 2L
       guard byte == 0xD8 else { raise InvalidData("missing SOI") }
-      self.soi_offset = stream_pos - 2L
+      self.soi_offset = self.marker_offset
       self.record_marker(0xD8, self.soi_offset, 2, -1, 0)
       self.phase = MarkerPrefix
     }
     MarkerPrefix => {
+      self.marker = 0
+      self.last_component_id = -1
+      self.marker_offset = stream_pos - 1L
       guard byte == 0xFF else { raise InvalidData("missing marker prefix") }
       self.phase = MarkerCode
     }
     MarkerCode => {
       if byte == 0xFF {
+        self.marker_offset = stream_pos - 1L
         return None
       }
       self.marker_offset = stream_pos - 2L
+      self.marker = byte
       if byte != 0xF8 {
         self.continuation_tid = 0
       }
@@ -599,7 +608,6 @@ fn HeaderParser::accept(
           _ => raise InvalidData("unexpected marker before scan")
         }
       }
-      self.marker = byte
       self.phase = LengthHigh
     }
     LengthHigh => {

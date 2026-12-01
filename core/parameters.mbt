@@ -114,7 +114,9 @@ pub(all) struct MarkerRecord {
 pub(all) struct ErrorLocation {
   scan_index : Int32
   component_id : Int32
+  // Observed marker code, or 0 when no code was read.
   marker : Int32
+  // Zero-based offset of the marker prefix or error position.
   offset : Int64
 }
 
