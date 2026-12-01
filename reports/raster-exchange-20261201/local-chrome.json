@@ -1,0 +1,126 @@
+{
+  "browser": "158.0.8127.38",
+  "raster": [
+    {
+      "id": "custom-lossless",
+      "backend": "js",
+      "near": 0,
+      "verified": 15984,
+      "unit": "count",
+      "physical": {
+        "quantity": "codec_added_error",
+        "unit": "count",
+        "scale": "-0.25",
+        "offset": "12.5",
+        "epsilon": "0",
+        "source": "user_declared",
+        "errorBound": "0",
+        "maxError": "0"
+      },
+      "sha256": "e0b846e950b5e9ab78bc0dcddd03a04022134fd037b8159b15a612403a33facd"
+    },
+    {
+      "id": "custom-near",
+      "backend": "wasm-gc",
+      "near": 2,
+      "verified": 15984,
+      "unit": "count",
+      "physical": {
+        "quantity": "codec_added_error",
+        "unit": "count",
+        "scale": "-0.25",
+        "offset": "12.5",
+        "epsilon": "0.74999999999999",
+        "source": "user_declared",
+        "errorBound": "0.5",
+        "maxError": "0.5"
+      },
+      "sha256": "92c38437f9d2544f3a7d9b466ff4cc2bcd0aeccb3b65682d344d0cf1b9a8c214"
+    },
+    {
+      "id": "nasa-lossless",
+      "backend": "js",
+      "near": 0,
+      "verified": 1036800,
+      "unit": "m",
+      "physical": {
+        "quantity": "codec_added_error",
+        "unit": "m",
+        "scale": "0.5",
+        "offset": "-10000",
+        "epsilon": "0",
+        "source": "nasa_fixture",
+        "errorBound": "0",
+        "maxError": "0"
+      },
+      "sha256": "38129e32c3a27c237628dcbf9b942e6ab35f52878c5e5a30d00e385bef89ab6c"
+    },
+    {
+      "id": "nasa-near",
+      "backend": "wasm-gc",
+      "near": 3,
+      "verified": 1036800,
+      "unit": "m",
+      "physical": {
+        "quantity": "codec_added_error",
+        "unit": "m",
+        "scale": "0.5",
+        "offset": "-10000",
+        "epsilon": "1.5",
+        "source": "nasa_fixture",
+        "errorBound": "1.5",
+        "maxError": "1.5"
+      },
+      "sha256": "b612d131423892919ac2f059bca12c7afd81bbed8c29198879d71d901192bfb9"
+    }
+  ],
+  "compatibility": [
+    {
+      "backend": "js",
+      "missingTable": "UnsupportedFeature · mapping selector needs an external table",
+      "restoredBytes": 36,
+      "sha256": "0006dbbea770ca3850d39cbb06aa663f37f86a2f83d90a3df9423cbf7d3d3ece"
+    },
+    {
+      "backend": "wasm-gc",
+      "missingTable": "UnsupportedFeature · mapping selector needs an external table",
+      "restoredBytes": 36,
+      "sha256": "0006dbbea770ca3850d39cbb06aa663f37f86a2f83d90a3df9423cbf7d3d3ece"
+    }
+  ],
+  "build": {
+    "source": {
+      "revision": "93632e505cecc88c9e19d74918bade73203a0339",
+      "dirty": false
+    },
+    "artifacts": {
+      "js": {
+        "name": "core.mjs",
+        "sha256": "7ff57a2445bb00bb5988a660bd26cc360689c035843f04c8ed9128512f9cfeb5"
+      },
+      "wasm-gc": {
+        "name": "core.wasm",
+        "sha256": "87c4358675936dfaca1b04ac6b9638cf45b6684e40ba126007edfc73f3839fac"
+      }
+    }
+  },
+  "lifecycle": {
+    "outputFailure": "passed",
+    "cancelAndImmediateRestart": "passed"
+  },
+  "deferred": {
+    "stages": [
+      "Waiting for height",
+      "Caching the first scan before row delivery",
+      "Replaying the first scan with resolved height"
+    ],
+    "sha256": "398bba2d554af873457f6a49a57319468e66c000007a0774e21f0b2a48822dd9",
+    "width": 4,
+    "height": 1
+  },
+  "assets": [
+    "/sdk/generated/core.mjs",
+    "/sdk/generated/core.wasm"
+  ],
+  "status": "passed"
+}

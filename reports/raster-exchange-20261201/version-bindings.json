@@ -1,0 +1,50 @@
+{
+  "tested_source_sha": "93632e505cecc88c9e19d74918bade73203a0339",
+  "package_source_sha": "93632e505cecc88c9e19d74918bade73203a0339",
+  "delivery": "See the merge commit and final main workflow for PR #13. This evidence commit only adds reports and release documentation.",
+  "pr": "https://github.com/ZSY2221/moon_jpegls/pull/13",
+  "productVerification": "https://github.com/ZSY2221/moon_jpegls/actions/runs/46585294977",
+  "package": {
+    "metadataUrl": "https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.8.0",
+    "metadataStatus": 200,
+    "metadata": {
+      "module": "ZSY2221/moon_jpegls",
+      "visibility": "PUBLIC",
+      "version": "0.8.0",
+      "deps": {},
+      "checksum": "c41ef11b7cd82850ff2e147d0c26b8263030ff9a3e39b957261da130525d372e",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    "downloadUrl": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.8.0.zip",
+    "downloadStatus": 200,
+    "archiveSha256": "c41ef11b7cd82850ff2e147d0c26b8263030ff9a3e39b957261da130525d372e"
+  },
+  "publication": {
+    "exitCode": 0,
+    "sourceSha": "93632e505cecc88c9e19d74918bade73203a0339",
+    "packageSha256": "c41ef11b7cd82850ff2e147d0c26b8263030ff9a3e39b957261da130525d372e",
+    "atUtc": "2026-12-01T05:50:33.3055856Z"
+  },
+  "packageArchiveBytes": 744260,
+  "browser": {
+    "source": {
+      "revision": "93632e505cecc88c9e19d74918bade73203a0339",
+      "dirty": false
+    },
+    "artifacts": {
+      "js": {
+        "name": "core.mjs",
+        "sha256": "7ff57a2445bb00bb5988a660bd26cc360689c035843f04c8ed9128512f9cfeb5"
+      },
+      "wasm-gc": {
+        "name": "core.wasm",
+        "sha256": "87c4358675936dfaca1b04ac6b9638cf45b6684e40ba126007edfc73f3839fac"
+      }
+    }
+  },
+  "references": {
+    "workbench": "not_run",
+    "separateLiveCharLS": "charls-live.json"
+  }
+}

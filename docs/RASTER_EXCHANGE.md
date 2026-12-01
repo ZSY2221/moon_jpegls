@@ -13,3 +13,5 @@ C.3 abbreviated images have a separate workbench path. Attach their C.4 table st
 For deferred height, the workbench reports the state it actually observed in the decoder. Short chunks can show waiting for height, caching a first scan and replaying after height resolution. A step that finishes several stages need not produce intermediate progress events. Resolved rows remain provisional through strict termination. The decoder's documented DNL cache limits still apply.
 
 [CLI and SDK API](API.md) · [Independent restore example](../examples/raster-restore/README.md) · [Verification report](VERIFICATION_REPORT.md)
+
+[实测文件、截图和三后端公开消费](../reports/raster-exchange-20261201/README.md)
