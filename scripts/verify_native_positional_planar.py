@@ -206,9 +206,8 @@ def open_fifo_writer(path, process):
 
 
 def check_charls(candidate, folder, dependencies):
-    if dependencies is None:
-        return {"status": "not_run", "reason": "Pinned Python oracle path not given"}
-    sys.path.insert(0, str(dependencies.resolve(strict=True)))
+    if dependencies is not None:
+        sys.path.insert(0, str(dependencies.resolve(strict=True)))
     import imagecodecs
     import numpy
     import oracle
@@ -238,10 +237,12 @@ def main():
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--deps", type=Path, help="Pinned NumPy and imagecodecs installation")
+    parser.add_argument("--with-oracle", action="store_true", help="Use oracle wheels installed in this interpreter")
     args = parser.parse_args()
     candidate = args.candidate.resolve(strict=True)
     baseline = args.baseline.resolve(strict=True) if args.baseline else None
     shapes = [(9, 5, 8, "raw-le", 1, 0, []), (11, 7, 16, "raw-le", 7, 0, []),
+              (13, 5, 16, "raw-be", 4096, 3, ["--restart", "2"]),
               (11, 7, 12, "raw-be", 7, 1, ["--pt", "1", "--restart", "2", "--dnl"]),
               (257, 87, 16, "raw-be", 4096, 0, []), (257, 174, 16, "raw-be", 4096, 0, [])]
     cases = [(width, height, bits, layout, chunk, ilv, near, flags)
@@ -251,7 +252,8 @@ def main():
         outcomes = [check_case(candidate, baseline, folder, case) for case in cases]
         failure = check_bad_sources(candidate, baseline, folder)
         pipes = check_pipe_behavior(candidate, folder)
-        reference = check_charls(candidate, folder, args.deps)
+        reference = (check_charls(candidate, folder, args.deps) if args.deps or args.with_oracle
+                     else {"status": "not_run", "reason": "Pinned Python oracle not requested"})
     print(json.dumps({"status": "passed", "candidateSha256": digest(candidate.read_bytes()),
                       "baselineSha256": digest(baseline.read_bytes()) if baseline else None,
                       "regularVsSequential": outcomes, "preflight": failure, "pipeBehavior": pipes,

@@ -38,6 +38,26 @@
       "baseline": "matched"
     },
     {
+      "width": 13,
+      "height": 5,
+      "bits": 16,
+      "format": "raw-be",
+      "chunk": 4096,
+      "ilv": 1,
+      "near": 3,
+      "flags": [
+        "--restart",
+        "2"
+      ],
+      "inputBytes": 390,
+      "maxError": 3,
+      "rawRowBytes": 26,
+      "sampleStagingBytes": 52,
+      "conversionBytes": 78,
+      "streamSha256": "97e08ee64503f35e13d4b1813b9c253a7e8bedcef6bdfc0d647f07fa592df17b",
+      "baseline": "matched"
+    },
+    {
       "width": 11,
       "height": 7,
       "bits": 12,
@@ -126,6 +146,26 @@
       "sampleStagingBytes": 132,
       "conversionBytes": 154,
       "streamSha256": "65e6d69b3a76b561273b9dd333c35fccd39e5128275ec4479f65a42fd6f15ca1",
+      "baseline": "matched"
+    },
+    {
+      "width": 13,
+      "height": 5,
+      "bits": 16,
+      "format": "raw-be",
+      "chunk": 4096,
+      "ilv": 2,
+      "near": 3,
+      "flags": [
+        "--restart",
+        "2"
+      ],
+      "inputBytes": 390,
+      "maxError": 3,
+      "rawRowBytes": 26,
+      "sampleStagingBytes": 156,
+      "conversionBytes": 182,
+      "streamSha256": "d47e913c6ab3d3062e4cadcfa6f40d4ba2b7963bb62969c0305e046cd1bb3ee8",
       "baseline": "matched"
     },
     {
