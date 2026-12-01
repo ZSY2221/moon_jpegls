@@ -83,7 +83,7 @@ export function componentDimensions(frame) {
 function normalizeMultiEncode(frame, metadataLimit) {
   let mappingBudget = metadataLimit < 0 ? 1_048_576 : metadataLimit;
   const rawComps = frame.components ?? [1];
-  const components = rawComps.map((entry, idx) => {
+  const components = Array.from(rawComps, (entry, idx) => {
     const obj = typeof entry === 'number' ? { id: entry } : entry;
     if (!obj || typeof obj !== 'object') {
       throw new CodecError('InvalidArgument', `components[${idx}] must be an object or component ID`);
@@ -103,7 +103,7 @@ function normalizeMultiEncode(frame, metadataLimit) {
   if (!Array.isArray(rawScans)) {
     throw new CodecError('InvalidArgument', 'frame.scans must be an array');
   }
-  const scans = rawScans.map((scan, idx) => {
+  const scans = Array.from(rawScans, (scan, idx) => {
     const obj = typeof scan === 'number' ? { componentId: scan } : scan;
     if (!obj || typeof obj !== 'object') {
       throw new CodecError('InvalidArgument', `scans[${idx}] must be an object`);
@@ -115,7 +115,7 @@ function normalizeMultiEncode(frame, metadataLimit) {
     if (!Array.isArray(rawIds) || rawIds.length === 0) {
       throw new CodecError('InvalidArgument', `scans[${idx}] must specify componentIds or componentId`);
     }
-    const componentIds = rawIds.map((cid, cIdx) => integer(cid, `scans[${idx}].componentIds[${cIdx}]`, 0, 255));
+    const componentIds = Array.from(rawIds, (cid, cIdx) => integer(cid, `scans[${idx}].componentIds[${cIdx}]`, 0, 255));
     const defaultIlv = componentIds.length > 1 ? (frameIlv > 0 ? frameIlv : 1) : 0;
     const interleave = integer(obj.interleave ?? defaultIlv, `scans[${idx}].interleave`, 0, 2);
     const pointTransform = integer(obj.pointTransform ?? framePt, `scans[${idx}].pointTransform`, 0, 15);
@@ -900,8 +900,8 @@ function interruptible(invoke, signal) {
   });
 }
 
-async function stream(core, options, encoding) {
-  const start = performance.now();
+async function stream(core, options, encoding, prepareRead) {
+  let start = performance.now();
   const session = encoding ? core.createEncoder(options.frame, options) : core.createDecoder(options);
   const { inputChunkSize } = capacities(options);
   const stats = {
@@ -922,6 +922,13 @@ async function stream(core, options, encoding) {
   };
   let lastScanCompleted = -1;
   try {
+    let read = (size) => options.read(size);
+    if (prepareRead) {
+      const packingStart = performance.now();
+      read = prepareRead(session);
+      // The stream timer excludes host conversion.
+      start += performance.now() - packingStart;
+    }
     for (;;) {
       checkedAbort(options.signal, session);
       const next = session.step();
@@ -977,7 +984,7 @@ async function stream(core, options, encoding) {
         };
       }
       if (next.status === 'NeedInput') {
-        const chunk = await wait(() => options.read(inputChunkSize));
+        const chunk = await wait(() => read(inputChunkSize));
         checkedAbort(options.signal, session);
         session.stage(chunk);
         recordBuffers();
@@ -1003,12 +1010,11 @@ function readArray(array) {
   };
 }
 
-export async function encodeImage(core, frame, samples, options = {}) {
-  if (!(samples instanceof Uint16Array)) throw new CodecError('InvalidArgument', 'Expected Uint16Array samples');
+async function collectEncoded(core, options, prepareRead) {
   const chunks = [];
-  const result = await encodeStream(core, {
-    ...options, frame, read: readArray(samples), onBytes: (chunk) => chunks.push(chunk),
-  });
+  const result = await stream(core, {
+    ...options, onBytes: (chunk) => chunks.push(chunk),
+  }, true, prepareRead);
   const bytes = new Uint8Array(result.stats.outputProduced);
   let offset = 0;
   for (const chunk of chunks) {
@@ -1018,77 +1024,77 @@ export async function encodeImage(core, frame, samples, options = {}) {
   return { ...result, bytes };
 }
 
-export async function encodePlanarImage(core, frame, input, options = {}) {
-  let samples;
-  let hostConversionBufferBytes = 0;
-  const comps = frame.components?.length ?? 1;
-  const normalizedComps = (frame.components ?? [{ id: 1 }]).map((c) => (
-    typeof c === 'number'
-      ? { id: c, hSampling: 1, vSampling: 1 }
-      : { id: c.id, hSampling: c.hSampling ?? 1, vSampling: c.vSampling ?? 1 }
-  ));
-  const dims = componentDimensions({ ...frame, components: normalizedComps });
-  if (input instanceof Uint16Array) {
-    samples = input;
-  } else if (Array.isArray(input) && input.length === comps
-    && input.every((p, idx) => p instanceof Uint16Array && p.length === dims.widths[idx] * dims.heights[idx])) {
-    const compIds = normalizedComps.map((c) => c.id);
-    const frameIlv = frame.interleave ?? 0;
-    const scanSpecs = frame.scans ?? (frameIlv > 0
-      ? [{ componentIds: compIds, interleave: frameIlv }]
-      : compIds.map((id) => ({ componentIds: [id], interleave: 0 })));
-    samples = new Uint16Array(dims.total);
-    hostConversionBufferBytes = samples.byteLength;
-    let outOffset = 0;
-    for (const rawScan of scanSpecs) {
-      const scan = typeof rawScan === 'number' ? { componentIds: [rawScan], interleave: 0 } : rawScan;
-      const ids = scan.componentIds ?? [scan.componentId];
-      const ilv = scan.interleave ?? (ids.length > 1 ? (frameIlv > 0 ? frameIlv : 1) : 0);
-      const idxs = ids.map((cid) => {
-        const ci = compIds.indexOf(cid);
-        if (ci < 0) throw new CodecError('InvalidArgument', `Scan references undeclared component ${cid}`);
-        return ci;
-      });
-      if (ilv === 0) {
-        for (const ci of idxs) {
-          samples.set(input[ci], outOffset);
-          outOffset += input[ci].length;
-        }
-      } else if (ilv === 1) {
-        const mcuRows = ceilDiv(frame.height, dims.maxV);
-        for (let m = 0; m < mcuRows; m++) {
-          for (const ci of idxs) {
-            const cw = dims.widths[ci];
-            const ch = dims.heights[ci];
-            const vs = normalizedComps[ci].vSampling;
-            for (let v = 0; v < vs; v++) {
-              const y = m * vs + v;
-              if (y < ch) {
-                const start = y * cw;
-                samples.set(input[ci].subarray(start, start + cw), outOffset);
-                outOffset += cw;
-              }
-            }
+export async function encodeImage(core, frame, samples, options = {}) {
+  if (!(samples instanceof Uint16Array)) throw new CodecError('InvalidArgument', 'Expected Uint16Array samples');
+  return collectEncoded(core, { ...options, frame, read: readArray(samples) });
+}
+
+function packPlanes(frame, scans, input, dims) {
+  const samples = new Uint16Array(dims.total);
+  let outOffset = 0;
+  for (const scan of scans) {
+    const indices = scan.componentIndices ?? [scan.componentIndex];
+    if (scan.interleave === 0) {
+      const plane = input[indices[0]];
+      samples.set(plane, outOffset);
+      outOffset += plane.length;
+    } else if (scan.interleave === 1) {
+      const mcuRows = ceilDiv(frame.height, dims.maxV);
+      for (let m = 0; m < mcuRows; m++) {
+        for (const ci of indices) {
+          const width = dims.widths[ci];
+          const verticalSampling = frame.components[ci].vSampling;
+          const firstRow = m * verticalSampling;
+          const rowEnd = Math.min(firstRow + verticalSampling, dims.heights[ci]);
+          for (let y = firstRow; y < rowEnd; y++) {
+            const start = y * width;
+            samples.set(input[ci].subarray(start, start + width), outOffset);
+            outOffset += width;
           }
         }
-      } else if (ilv === 2) {
-        const width = dims.widths[idxs[0]];
-        const height = dims.heights[idxs[0]];
-        if (!idxs.every((ci) => dims.widths[ci] === width && dims.heights[ci] === height)) {
-          throw new CodecError('InvalidArgument', 'Sample-interleaved scan components must have equal dimensions');
-        }
-        for (let sample = 0; sample < width * height; sample++) {
-          for (const ci of idxs) samples[outOffset++] = input[ci][sample];
-        }
-      } else {
-        throw new CodecError('InvalidArgument', 'Invalid scan interleave mode');
+      }
+    } else {
+      const first = indices[0];
+      const planeSize = dims.widths[first] * dims.heights[first];
+      for (let sample = 0; sample < planeSize; sample++) {
+        for (const ci of indices) samples[outOffset++] = input[ci][sample];
       }
     }
-  } else {
+  }
+  return samples;
+}
+
+export async function encodePlanarImage(core, frame, input, options = {}) {
+  if (frame === null || typeof frame !== 'object' || Array.isArray(frame)) {
+    throw new CodecError('InvalidArgument', 'Expected a frame object');
+  }
+  const interleave = integer(frame.interleave ?? 0, 'interleave', 0, 2);
+  if (interleave > 0 && frame.components === undefined && frame.scans === undefined) {
+    throw new CodecError('InvalidArgument', 'Interleaved scans require multiple components');
+  }
+  if (!(input instanceof Uint16Array) && !Array.isArray(input)) {
     throw new CodecError('InvalidArgument', 'Expected planar Uint16Array or array of per-component Uint16Array planes');
   }
-  const res = await encodeImage(core, frame, samples, options);
-  return { ...res, hostConversionBufferBytes };
+  let hostConversionBufferBytes = 0;
+  const result = await collectEncoded(core, { ...options, frame }, (session) => {
+    // The encoder validates the frame and normalizes every scan before packing.
+    const info = session.frameInfo;
+    const dims = componentDimensions(info);
+    if (input instanceof Uint16Array) {
+      if (input.length !== dims.total) {
+        throw new CodecError('InvalidArgument', `Expected ${dims.total} samples, received ${input.length}`);
+      }
+      return readArray(input);
+    }
+    if (input.length !== info.components.length || !dims.widths.every((width, i) =>
+      input[i] instanceof Uint16Array && input[i].length === width * dims.heights[i])) {
+      throw new CodecError('InvalidArgument', 'Expected one Uint16Array plane of the declared size per component');
+    }
+    const samples = packPlanes(info, session.scans, input, dims);
+    hostConversionBufferBytes = samples.byteLength;
+    return readArray(samples);
+  });
+  return { ...result, hostConversionBufferBytes };
 }
 
 export async function decodeImage(core, bytes, options = {}) {
