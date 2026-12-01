@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { isMainThread, parentPort, workerData, Worker as NodeWorker } from 'node:worker_threads';
 import test from 'node:test';
+import { dnlTableFixtures, verifyDnlTableWorker } from './dnl_table_worker_probe.mjs';
 
 if (!isMainThread) {
   const inbox = [];
@@ -25,7 +26,7 @@ if (!isMainThread) {
   for (const data of inbox) self.onmessage({ data });
 } else {
   const root = process.env.MOONJLS_WORKER_SOURCE_ROOT || fileURLToPath(new URL('../', import.meta.url));
-  const { loadCore, encodeImage, encodePlanarImage, decodePlanarImage, decodeStream, inspectStream } = await import(pathToFileURL(path.join(root, 'sdk/index.mjs')).href);
+  const { loadCore, encodeImage, encodePlanarImage, decodePlanarImage, decodeStream, inspectStream, loadTableStream } = await import(pathToFileURL(path.join(root, 'sdk/index.mjs')).href);
   class WebWorkerAdapter {
     constructor(url) {
       this.thread = new NodeWorker(new URL(import.meta.url), { workerData: { workerUrl: url.href } });
@@ -512,6 +513,100 @@ if (!isMainThread) {
       await assert.rejects(startWorker({
         mode: 'decode', backend, inputChunkSize: 1, read: readBytes(new Uint8Array(coded)),
       }).result, { code: 'UnsupportedFeature' });
+    });
+
+    test(`real ${backend} DNL/C.4 shares one snapshot through image replacement and cancelled input`, { timeout: 10000 }, async () => {
+      const core = await loadCore({ backend });
+      const external = Buffer.from(dnlTableFixtures.externalHex, 'hex');
+      const replacement = Buffer.from(dnlTableFixtures.localHex, 'hex');
+      const states = [];
+      for (const inputChunkSize of [1, 7, 4096]) {
+        const tableContext = loadTableStream(core, Buffer.from(dnlTableFixtures.tableHex, 'hex'), { inputChunkSize });
+        const options = { inputChunkSize, tableContext };
+        const expectSnapshot = () => {
+          assert.deepEqual(tableContext.getTable(7).entries, Uint8Array.of(201, 212, 223, 234));
+        };
+        const checkImage = async (wire, expected) => {
+          const result = await decodePlanarImage(core, wire, options);
+          assert.deepEqual([...result.samples], expected);
+          assert.equal(result.stats.inputConsumed, wire.length);
+          assert.equal(result.frameInfo.height, 1);
+          assert.equal(result.structure.eoiOffset, wire.length - 2);
+          assert.ok(result.structure.scans[0].completed);
+          assert.deepEqual(result.structure.scans[0].mappingSelectors, [7]);
+          assert.ok(result.structure.markers.some(marker => marker.code === 0xdc && marker.offset === wire.length - 8));
+          return { samples: [...result.samples], consumed: result.stats.inputConsumed };
+        };
+        const expectedExternal = [201, 234, 212, 223];
+        const expectedReplacement = [10, 40, 20, 30];
+        const [base, local] = await Promise.all([
+          checkImage(external, expectedExternal),
+          checkImage(replacement, expectedReplacement),
+        ]);
+        expectSnapshot();
+
+        const waitingForDnl = Promise.withResolvers();
+        const releaseDnl = Promise.withResolvers();
+        const lateReadReturned = Promise.withResolvers();
+        const controller = new AbortController();
+        const dnl = external.length - 8;
+        let offset = 0;
+        let reads = 0;
+        let oldRows = 0;
+        const old = decodeStream(core, {
+          ...options, signal: controller.signal,
+          async read(size) {
+            reads++;
+            if (offset === external.length) return null;
+            if (offset < dnl) {
+              const start = offset;
+              offset = Math.min(offset + size, dnl);
+              return external.subarray(start, offset);
+            }
+            const start = offset;
+            if (start === dnl) {
+              waitingForDnl.resolve();
+              await releaseDnl.promise;
+              lateReadReturned.resolve();
+            }
+            offset = Math.min(offset + size, external.length);
+            return external.subarray(start, offset);
+          },
+          onRow() { oldRows++; },
+        });
+        try {
+          await Promise.race([waitingForDnl.promise, old.then(() => assert.fail('Expected a pending read at the DNL marker'))]);
+          assert.equal(offset, dnl);
+          assert.equal(oldRows, 0);
+          const pendingReads = reads;
+          const concurrentLocal = await checkImage(replacement, expectedReplacement);
+          expectSnapshot();
+          const cancellation = assert.rejects(old, { code: 'Cancelled' });
+          controller.abort();
+          const restarted = checkImage(external, expectedExternal);
+          await cancellation;
+          releaseDnl.resolve();
+          await lateReadReturned.promise;
+          const restartedExternal = await restarted;
+          assert.equal(reads, pendingReads);
+          assert.equal(oldRows, 0);
+          expectSnapshot();
+          states.push({ inputChunkSize, base, local, concurrentLocal, restartedExternal, pendingReads, lateRows: oldRows });
+        } finally {
+          controller.abort();
+          releaseDnl.resolve();
+        }
+      }
+      console.log('DNL_C4_SNAPSHOT_TRACE', JSON.stringify({ backend, tableContext: 'shared object in one loaded core', states }));
+    });
+
+    test(`real ${backend} Worker DNL/C.4 holds the first row ACK through pause, cancel and restart`, { timeout: 30000 }, async () => {
+      const clientUrl = pathToFileURL(path.join(root, 'sdk/worker-client.mjs')).href;
+      const { tableHex, workerHex } = dnlTableFixtures;
+      for (const chunk of [1, 7, 4096]) {
+        const trace = await verifyDnlTableWorker({ backend, clientUrl, chunk, tableHex, workerHex });
+        console.log('DNL_C4_NODE_WORKER_TRACE', JSON.stringify(trace));
+      }
     });
 
     test(`real ${backend} Worker delivers restarted rows with split markers and acknowledgements`, { timeout: 10000 }, async () => {

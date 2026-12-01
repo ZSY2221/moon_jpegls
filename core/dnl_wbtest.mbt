@@ -97,10 +97,61 @@ test "deferred height rejects invalid or incomplete resolution" {
   assert_true((Ok(decode(interrupted)) catch { e => Err(e) }) is Err(Truncated))
   let too_large = dnl_stuffed_prefix + b"\xff\xdc\x00\x06\xff\xff\xff\xff\xff\xd9"
   assert_true((Ok(decode(too_large)) catch { e => Err(e) }) is Err(ResourceLimit(_)))
+}
+
+///|
+test "DNL replay enforces its byte limit and releases a terminal cache" {
+  let wire = dnl_one_scan
+  let entropy_start = 25
+  let buffered_bytes = wire.length() - entropy_start - 2
+  for chunk in [1, 7, 4096] {
+    for limit in [buffered_bytes - 1, buffered_bytes, buffered_bytes + 1] {
+      let decoder = Decoder::new(Limits::default())
+      let head = decoder.step(wire, 0, entropy_start, false)
+      assert_eq(head.status, NeedInput)
+      assert_eq(head.consumed, entropy_start)
+      let staged = decoder.deferred.unwrap()
+      decoder.deferred = Some({ ..staged, limit, })
+      let mut position = entropy_start
+      let mut rows = 0
+      while true {
+        let size = chunk.min(wire.length() - position)
+        let result = decoder.step(wire, position, size, size == 0)
+        position += result.consumed
+        match result.status {
+          NeedInput => assert_true(size > 0)
+          RowReady => {
+            rows += 1
+            assert_eq(Array::from_iter(decoder.row().iter()), [0, 3, 1, 2])
+          }
+          Done => {
+            assert_true(limit >= buffered_bytes)
+            assert_eq(position, wire.length())
+            assert_eq(rows, 1)
+            break
+          }
+          Failed(ResourceLimit(_)) => {
+            assert_true(limit < buffered_bytes)
+            assert_eq(rows, 0)
+            assert_eq(position, wire.length() - 2)
+            let retry = decoder.step(wire, position, 2, true)
+            assert_eq(retry.consumed, 0)
+            assert_eq(retry.status, result.status)
+            break
+          }
+          _ => fail("unexpected deferred replay status")
+        }
+      }
+      assert_eq(decoder.deferred_scan_peak_bytes(), buffered_bytes.min(limit))
+      assert_true(decoder.deferred is None)
+    }
+  }
   let decoder = Decoder::new(Limits::default())
-  assert_eq(decoder.step(dnl_stuffed_prefix, 0, dnl_stuffed_prefix.length(), false).status, NeedInput)
-  decoder.deferred.unwrap().bytes = deferred_scan_limit
-  assert_true(decoder.step(b"\xff", 0, 1, false).status is Failed(ResourceLimit(_)))
+  assert_eq(decoder.step(wire, 0, wire.length(), false).status, RowReady)
+  assert_true(decoder.deferred is Some(held) && held.replay)
+  decoder.cancel()
+  assert_true(decoder.deferred is None)
+  assert_eq(decoder.step(b"", 0, 0, true).status, Failed(Cancelled))
 }
 
 ///|

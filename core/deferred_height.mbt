@@ -78,6 +78,7 @@ priv struct DeferredScan {
   frame : Frame
   params : Parameters
   info : ScanInfo
+  limit : Int32
   blocks : Array[Bytes]
   staging : FixedArray[Byte]
   mut staged : Int32
@@ -98,6 +99,7 @@ fn DeferredScan::new(frame : Frame, params : Parameters, info : ScanInfo) -> Def
     frame,
     params,
     info,
+    limit: deferred_scan_limit,
     blocks: [],
     staging: FixedArray::make(deferred_block_size, b'\x00'),
     staged: 0,
@@ -127,7 +129,7 @@ fn DeferredScan::accept(
   byte : Int32,
   offset : Int64,
 ) -> HeightMarker? raise CodecError {
-  guard self.bytes < deferred_scan_limit else {
+  guard self.bytes < self.limit else {
     raise ResourceLimit("deferred first scan replay buffer")
   }
   self.staging[self.staged] = byte.to_byte()
