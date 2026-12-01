@@ -1,0 +1,723 @@
+{
+  "status": "passed",
+  "exitCode": 0,
+  "sourceRevision": "84389411ab5a49db7790f95fd279b728065c4586",
+  "sourceDirty": true,
+  "node": "v24.20.0",
+  "python": "Python 3.12.10",
+  "reference": "Independently implemented T.87 Annexes A/B/C/F in Python; E.2-7/8 calibrated against official bytes and frozen HP 1.00 sample hashes",
+  "referenceSha256": "48fcaf2a6205860e5c28cd48c7755a90f58c8d1423214008feec10a3d5b8091d",
+  "runnerSha256": "bec4b84be92910db3537b43336e1c50b470cf14411b213b3ca57b03bac658b67",
+  "artifacts": {
+    "js": "92a8541f693fd55f4e5cc33af2cb942aa3d2fb4b8a1c54f9e7adfd603ce1e12d",
+    "wasm-gc": "15ecfbf168dcf4481d31c3d7f7bd25f7e15c583a224c9f8fbbf2c4e28f13137a",
+    "native": "9f01dabbd2573ef0e9eda3c394bef25e3f04459aa123ab26007a3063ce545837"
+  },
+  "anchors": [
+    {
+      "id": "E.2-7",
+      "file": "T8SSE0.JLS",
+      "bytes": 51781,
+      "encodedSha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+      "reconstructionSha256": "463686f0c05412f411c0c55d0a5b9e265cf2beae7a8e47e15b99a712ded1f8ec",
+      "samples": 98304,
+      "pt": 0,
+      "hpReceiptSha256": "a0bbe83fdef589eadc2e1f735c0944b3b17348d516ec15e53f796a84b9a2bb88"
+    },
+    {
+      "id": "E.2-8",
+      "file": "T8SSE3.JLS",
+      "bytes": 32231,
+      "encodedSha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+      "reconstructionSha256": "e120bca2aed453a57201b8fc00cbede3f2c485fa1882ac3effd676796c71c0af",
+      "samples": 98304,
+      "pt": 0,
+      "hpReceiptSha256": "a0bbe83fdef589eadc2e1f735c0944b3b17348d516ec15e53f796a84b9a2bb88"
+    }
+  ],
+  "summary": {
+    "cases": 16,
+    "js": {
+      "encode": 48,
+      "decode": 48,
+      "alternatePadding": 24
+    },
+    "wasm-gc": {
+      "encode": 48,
+      "decode": 48,
+      "alternatePadding": 24
+    },
+    "native": {
+      "encode": 48,
+      "decode": 48,
+      "alternatePadding": 24
+    }
+  },
+  "configuredMarkers": [
+    {
+      "table": "embedded LSE2",
+      "samples": 36,
+      "dnl": true,
+      "restartCounts": [
+        2,
+        0
+      ],
+      "sha256": "150ce52892a0ecfde6f556dfca886d910d747a38689ae2c48011198b518a55c7"
+    },
+    {
+      "table": "external C.4",
+      "samples": 36,
+      "dnl": true,
+      "restartCounts": [
+        2,
+        0
+      ],
+      "sha256": "e66626c969a1f0d94e2d78be0d52f534b6c8ffc2a976ab0a0a4df71c4c04e3fb"
+    }
+  ],
+  "configuredSinkFailure": {
+    "prefixBytes": 133,
+    "exitCode": 1,
+    "successTerminal": false
+  },
+  "command": [
+    "node",
+    "scripts/verify_sampled_point_transform.mjs",
+    "--fixtures",
+    "<official Annex E fixtures>",
+    "--native-exe",
+    "<Native build>",
+    "--native-wsl",
+    "OpenAtom-Validation-2204-20261120"
+  ],
+  "configurationCases": [
+    {
+      "id": "p12-sampled-hybrid",
+      "frame": {
+        "bits": 12,
+        "width": 9,
+        "height": 7,
+        "components": [
+          {
+            "id": 1,
+            "hSampling": 2,
+            "vSampling": 2
+          },
+          {
+            "id": 2,
+            "hSampling": 1,
+            "vSampling": 1
+          },
+          {
+            "id": 3,
+            "hSampling": 1,
+            "vSampling": 1
+          }
+        ]
+      },
+      "scans": [
+        {
+          "ids": [
+            2,
+            3
+          ],
+          "ilv": 2,
+          "pt": 4,
+          "near": 3
+        },
+        {
+          "ids": [
+            1
+          ],
+          "ilv": 0,
+          "pt": 2,
+          "near": 0
+        }
+      ],
+      "seed": 19,
+      "dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "validRows": 15,
+      "validSamples": 103,
+      "paddingByScan": [
+        0,
+        0
+      ],
+      "error": [
+        {
+          "coded": 0,
+          "near": 0,
+          "original": 3,
+          "originalBound": 3
+        },
+        {
+          "coded": 3,
+          "near": 3,
+          "original": 57,
+          "originalBound": 63
+        },
+        {
+          "coded": 3,
+          "near": 3,
+          "original": 47,
+          "originalBound": 63
+        }
+      ],
+      "sampleBytes": 2,
+      "originalSamplesSha256": "6789b5499d6392bc18433f28c9df81f5e96b39723131b8b2139f647ad766bebd",
+      "referenceSha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+      "reconstructedSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a",
+      "backends": {
+        "js": {
+          "decode": [
+            {
+              "chunk": 1,
+              "reconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 7,
+              "reconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 4096,
+              "reconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            }
+          ],
+          "encode": [
+            {
+              "chunk": 1,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 7,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 4096,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            }
+          ],
+          "alternatePadding": []
+        },
+        "wasm-gc": {
+          "decode": [
+            {
+              "chunk": 1,
+              "reconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 7,
+              "reconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 4096,
+              "reconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            }
+          ],
+          "encode": [
+            {
+              "chunk": 1,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 7,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 4096,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            }
+          ],
+          "alternatePadding": []
+        },
+        "native": {
+          "decode": [
+            {
+              "chunk": 1,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw-le",
+                "1"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "4ade3c670302026eb43c2645f174253f1107ddacbd20def048195f38f20b71aa"
+            },
+            {
+              "chunk": 7,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw-le",
+                "7"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "4ade3c670302026eb43c2645f174253f1107ddacbd20def048195f38f20b71aa"
+            },
+            {
+              "chunk": 4096,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw-le",
+                "4096"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "4ade3c670302026eb43c2645f174253f1107ddacbd20def048195f38f20b71aa"
+            }
+          ],
+          "encode": [
+            {
+              "chunk": 1,
+              "command": [
+                "moonjls",
+                "encode-scans",
+                "<config.json>",
+                "-",
+                "1"
+              ],
+              "exitCode": 0,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 7,
+              "command": [
+                "moonjls",
+                "encode-scans",
+                "<config.json>",
+                "-",
+                "7"
+              ],
+              "exitCode": 0,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            },
+            {
+              "chunk": 4096,
+              "command": [
+                "moonjls",
+                "encode-scans",
+                "<config.json>",
+                "-",
+                "4096"
+              ],
+              "exitCode": 0,
+              "bytes": 176,
+              "sha256": "ed9ea0a27a325c33107962c2ead8d039be634067848428a943253959e0d22d88",
+              "exactReferenceBytes": true,
+              "independentReconstructionSha256": "8aba692118d88cf9a4b03e780fde50489e80a1af78aca1683e75004a7fba8f1a"
+            }
+          ],
+          "alternatePadding": [],
+          "invalidConfigAndIo": [
+            "omitted component",
+            "duplicate component",
+            "unknown component",
+            "unknown mapping ID",
+            "Pt with mapping",
+            "per-sample parameters",
+            "ILV2 component order",
+            "ILV2 unequal dimensions",
+            "duplicate JSON field",
+            "truncated raw plane",
+            "extra raw byte",
+            "missing input file",
+            "existing output",
+            "truncated codestream",
+            "trailing codestream bytes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p16-ilv1-wide-reconstruction",
+      "frame": {
+        "bits": 16,
+        "width": 5,
+        "height": 5,
+        "components": [
+          {
+            "id": 1,
+            "hSampling": 2,
+            "vSampling": 4
+          },
+          {
+            "id": 2,
+            "hSampling": 1,
+            "vSampling": 3
+          },
+          {
+            "id": 3,
+            "hSampling": 2,
+            "vSampling": 1
+          }
+        ]
+      },
+      "scans": [
+        {
+          "ids": [
+            1,
+            2,
+            3
+          ],
+          "ilv": 1,
+          "pt": 2,
+          "near": 2
+        }
+      ],
+      "seed": 49,
+      "dimensions": [
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "validRows": 11,
+      "validSamples": 47,
+      "paddingByScan": [
+        5
+      ],
+      "error": [
+        {
+          "coded": 2,
+          "near": 2,
+          "original": 11,
+          "originalBound": 11
+        },
+        {
+          "coded": 2,
+          "near": 2,
+          "original": 9,
+          "originalBound": 11
+        },
+        {
+          "coded": 2,
+          "near": 2,
+          "original": 11,
+          "originalBound": 11
+        }
+      ],
+      "sampleBytes": 4,
+      "originalSamplesSha256": "3374fe7d213f4f32c3dd83bf0e45fb5b090358bc7c0f63e3797c3dbfe35c18b1",
+      "referenceSha256": "a0b0eda36e6e2b1b695d5ff00a22975b262dc7611a0f9f22b825a34ed9621d2d",
+      "reconstructedSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb",
+      "backends": {
+        "js": {
+          "decode": [
+            {
+              "chunk": 1,
+              "reconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 7,
+              "reconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 4096,
+              "reconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            }
+          ],
+          "encode": [
+            {
+              "chunk": 1,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 7,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 4096,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            }
+          ],
+          "alternatePadding": [
+            {
+              "chunk": 1,
+              "beforeEoi": 11,
+              "reconstructionSha256": "62f0f5bb8d30868f3e703ee44cb80d5ed7f5dabb172dd0a9dda9aeac79227ae6"
+            },
+            {
+              "chunk": 7,
+              "beforeEoi": null,
+              "reconstructionSha256": "62f0f5bb8d30868f3e703ee44cb80d5ed7f5dabb172dd0a9dda9aeac79227ae6"
+            },
+            {
+              "chunk": 4096,
+              "beforeEoi": null,
+              "reconstructionSha256": "62f0f5bb8d30868f3e703ee44cb80d5ed7f5dabb172dd0a9dda9aeac79227ae6"
+            }
+          ]
+        },
+        "wasm-gc": {
+          "decode": [
+            {
+              "chunk": 1,
+              "reconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 7,
+              "reconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 4096,
+              "reconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            }
+          ],
+          "encode": [
+            {
+              "chunk": 1,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 7,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 4096,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            }
+          ],
+          "alternatePadding": [
+            {
+              "chunk": 1,
+              "beforeEoi": 11,
+              "reconstructionSha256": "62f0f5bb8d30868f3e703ee44cb80d5ed7f5dabb172dd0a9dda9aeac79227ae6"
+            },
+            {
+              "chunk": 7,
+              "beforeEoi": null,
+              "reconstructionSha256": "62f0f5bb8d30868f3e703ee44cb80d5ed7f5dabb172dd0a9dda9aeac79227ae6"
+            },
+            {
+              "chunk": 4096,
+              "beforeEoi": null,
+              "reconstructionSha256": "62f0f5bb8d30868f3e703ee44cb80d5ed7f5dabb172dd0a9dda9aeac79227ae6"
+            }
+          ]
+        },
+        "native": {
+          "decode": [
+            {
+              "chunk": 1,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw32-le",
+                "1"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "e4074e4227de7b84c1066a7657f2937a51c667b1a8c78fb666e54a99417ed760"
+            },
+            {
+              "chunk": 7,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw32-le",
+                "7"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "e4074e4227de7b84c1066a7657f2937a51c667b1a8c78fb666e54a99417ed760"
+            },
+            {
+              "chunk": 4096,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw32-le",
+                "4096"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "e4074e4227de7b84c1066a7657f2937a51c667b1a8c78fb666e54a99417ed760"
+            }
+          ],
+          "encode": [
+            {
+              "chunk": 1,
+              "command": [
+                "moonjls",
+                "encode-scans",
+                "<config.json>",
+                "-",
+                "1"
+              ],
+              "exitCode": 0,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 7,
+              "command": [
+                "moonjls",
+                "encode-scans",
+                "<config.json>",
+                "-",
+                "7"
+              ],
+              "exitCode": 0,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            },
+            {
+              "chunk": 4096,
+              "command": [
+                "moonjls",
+                "encode-scans",
+                "<config.json>",
+                "-",
+                "4096"
+              ],
+              "exitCode": 0,
+              "bytes": 147,
+              "sha256": "5d643432ba4640b7750724ea1c274ad5c6cc6aba9871a44c2e7595c3c0ed66a2",
+              "exactReferenceBytes": false,
+              "independentReconstructionSha256": "88cf99c149cc30237dd6a118fdb275e2466167bc644156e0eb306f2b6c92eddb"
+            }
+          ],
+          "alternatePadding": [
+            {
+              "chunk": 1,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw32-le",
+                "1"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "16731802a9d36c4a0d77e20725677de5c065c7b4190ea424c800928d6095bb3c"
+            },
+            {
+              "chunk": 7,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw32-le",
+                "7"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "16731802a9d36c4a0d77e20725677de5c065c7b4190ea424c800928d6095bb3c"
+            },
+            {
+              "chunk": 4096,
+              "command": [
+                "moonjls",
+                "decode",
+                "-",
+                "-",
+                "raw32-le",
+                "4096"
+              ],
+              "exitCode": 0,
+              "rowSamplesSha256": "16731802a9d36c4a0d77e20725677de5c065c7b4190ea424c800928d6095bb3c"
+            }
+          ]
+        }
+      },
+      "alternatePadding": {
+        "streamSha256": "658fc889cf1c19633e265a69734560fcb8fd3287a67dc4ba30c9d8e0a48d467c",
+        "reconstructedSha256": "62f0f5bb8d30868f3e703ee44cb80d5ed7f5dabb172dd0a9dda9aeac79227ae6"
+      },
+      "wideWitness": {
+        "componentId": 1,
+        "x": 0,
+        "y": 0,
+        "reconstructed": 65540
+      },
+      "narrowRejected": {
+        "js": true,
+        "wasm-gc": true,
+        "native": {
+          "exitCode": 1
+        }
+      }
+    }
+  ],
+  "sourceFiles": {
+    "cmd/moonjls/main.mbt": "86b0ef00bab52ce1e996253fdc090dfb34584794d53ad3a257388b03bfc51d36",
+    "cmd/moonjls/scan_config.mbt": "58170fa0897595323e3a92d72a8f8f8097749cb8c1063a275455517f7f282a2a",
+    "cmd/moonjls/moon.pkg": "55c55d76835ba23fbd7deddf5a9e26cda2299c387d0082279524593212e7f7a0"
+  },
+  "initialRunnerDiagnostic": "First mixed CLI probe: parser rejected duplicate width with exit 1 and Duplicate key \"width\" at line 1, column 55. The test expected /DuplicateKey/i, so corrected the diagnostic matcher to /Duplicate key/i."
+}

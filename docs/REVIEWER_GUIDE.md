@@ -2,7 +2,7 @@
 
 MoonJLS 面向科研栅格、高程数据等整数图像的 JPEG-LS 无损和有界近无损交换。一个 MoonBit 内核驱动 Native CLI、JS 与 Wasm GC SDK。流式解码允许下游在收到完整帧之前逐行接收重建。[源码地图](MOONBIT_IMPLEMENTATION_MAP.md)
 
-当前公开版本为 Mooncakes 0.8.1。验收索引固定了包源码、合并提交和 Pages 构建，提供 Lily 桌面与 390 px 实跑、仓库外恢复和组合验证的证据入口。[0.8.1 公开验收](../reports/080-audit-20261201/README.md)
+0.9.0 的验收索引链接 Native 按行读取、混合扫描、64 MiB 合成栅格恢复，以及保留原标记的采样重启参考。发布记录对应受测与打包源码、main、CI、Pages 及注册表。Lily 桌面与 390 px 实跑仍可在 0.8.1 的固定记录中复核。[0.9.0 验收](../reports/host-streaming-20261201/README.md) · [当前项目说明书](PROJECT_OVERVIEW.zh-CN.md) · [Lily 固定记录](../reports/080-audit-20261201/README.md)
 
 ## 一次运行
 

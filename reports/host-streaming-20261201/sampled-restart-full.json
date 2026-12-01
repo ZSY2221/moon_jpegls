@@ -1,0 +1,1475 @@
+{
+  "status": "passed",
+  "reference": "Independent scalar Python full SOF55/DRI/RST/DNL/EOI parser and Annex A/B/D model",
+  "hpFullStreamCompatibility": "samples_mismatch",
+  "archivedHpControl": {
+    "id": "even-rst",
+    "sha256": "805728d48bbc1387227025e893e371f6701e5524ee0d7a38f7ed9fe2b9eafed1",
+    "firstMismatch": {
+      "componentId": 1,
+      "x": 3,
+      "y": 2,
+      "expected": 33,
+      "observed": 0
+    },
+    "headerChanges": [
+      "Resolve SOF55 Y, set Y=4, end the stream before RST1 and append EOI",
+      "Relabel SOF55/SOS component IDs in order from 3,9 to 1,2",
+      "Replace zero LSE defaults by MAXVAL=255 and T1/T2/T3=6/12/28"
+    ],
+    "receipt": "reports/081-evidence-closeout-20261201/sampled-restart-controls.json",
+    "decoderExecutedInThisRun": false
+  },
+  "sourceIdentityNote": "Artifacts supplied to this probe are identified by exact SHA-256 below.",
+  "inputChunks": [
+    1,
+    7,
+    4096
+  ],
+  "officialCalibration": {
+    "status": "passed",
+    "archivedHpReceiptSha256": "a0bbe83fdef589eadc2e1f735c0944b3b17348d516ec15e53f796a84b9a2bb88",
+    "cases": [
+      {
+        "id": "E.2-7",
+        "file": "T8SSE0.JLS",
+        "sha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+        "samples": 98304,
+        "archivedHpReconstructionSha256": "463686f0c05412f411c0c55d0a5b9e265cf2beae7a8e47e15b99a712ded1f8ec",
+        "independentEncodingExact": true,
+        "firstMismatch": null
+      },
+      {
+        "id": "E.2-8",
+        "file": "T8SSE3.JLS",
+        "sha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+        "samples": 98304,
+        "archivedHpReconstructionSha256": "e120bca2aed453a57201b8fc00cbede3f2c485fa1882ac3effd676796c71c0af",
+        "independentEncodingExact": true,
+        "firstMismatch": null
+      }
+    ]
+  },
+  "fixtureSha256": "1d2de3dd8e63c0e27cb8e1491f5f7dd2c7ccbbac838d78a35cd0ae16daa39a29",
+  "referenceSourceSha256": {
+    "sampled_restart_reference.py": "8b6f2c4e7e6630899d78dfba6520ab828b5c011b4412366d3bd7196c066564a7",
+    "sampled_point_transform_reference.py": "48fcaf2a6205860e5c28cd48c7755a90f58c8d1423214008feec10a3d5b8091d"
+  },
+  "python": "3.12.10",
+  "node": "v24.20.0",
+  "nativeSha256": "85ae26ae0eab87627567231825a6ecdd9e72ce8564e5dc72d7eda9491e8e396e",
+  "sdkCoreSha256": {
+    "core.mjs": "92a8541f693fd55f4e5cc33af2cb942aa3d2fb4b8a1c54f9e7adfd603ce1e12d",
+    "core.wasm": "15ecfbf168dcf4481d31c3d7f7bd25f7e15c583a224c9f8fbbf2c4e28f13137a"
+  },
+  "cases": [
+    {
+      "id": "frozen-dnl-dri1",
+      "bytes": 117,
+      "sha256": "be4501ba1561d6980990a96890efeabe2544785de51e0201c1db34ecc2bbc3a5",
+      "hex": "ffd8fff7000e080000000902031200091100fff8000d0100000000000000000004ffdd00040001ffda000a0203000900010100e0700083c00d8b4f570001e531400006ffd0e003810050000534701875c02ff90000006680ffd1e00e0000009a1c000000d4daadcb2652780500ffdc00040005ffd9",
+      "source": null,
+      "scan": {
+        "ids": [
+          3,
+          9
+        ],
+        "near": 1,
+        "ilv": 1,
+        "pt": 0,
+        "lse": [
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        "restartInterval": 1,
+        "headerOffset": 39
+      },
+      "sizes": [
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "sofHeight": 0,
+      "dnl": {
+        "offset": 109,
+        "lines": 5
+      },
+      "restarts": [
+        {
+          "code": 208,
+          "offset": 67
+        },
+        {
+          "code": 209,
+          "offset": 88
+        }
+      ],
+      "eoiOffset": 115,
+      "consumed": 117,
+      "mcus": 3,
+      "codedPaddingRows": 1,
+      "realRows": 8,
+      "samples": 72,
+      "referencePlanarSha256": "e915bbdb090856bb9706c3d5d71e913a87e37cda77adbbbdae8e8c9d4bcd31bc",
+      "independentIntervals": [
+        {
+          "firstMcu": 0,
+          "mcuCount": 1,
+          "entropyOffset": 51,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 8,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              3,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 0
+          },
+          "entropyBytes": 16,
+          "zeroFillBits": 0
+        },
+        {
+          "firstMcu": 1,
+          "mcuCount": 1,
+          "entropyOffset": 69,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 10,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              1,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 0
+          },
+          "entropyBytes": 19,
+          "zeroFillBits": 7
+        },
+        {
+          "firstMcu": 2,
+          "mcuCount": 1,
+          "entropyOffset": 90,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 6,
+            "interruptionContextsChanged": 2,
+            "runIndices": [
+              3,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 0
+          },
+          "entropyBytes": 19,
+          "zeroFillBits": 7
+        }
+      ],
+      "backends": {
+        "js": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          }
+        ],
+        "wasm-gc": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          }
+        ],
+        "native": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "frozen-dnl-dri2",
+      "bytes": 117,
+      "sha256": "e64c13adb3453476bc620a008ca320271dfc2a379381fc62baa8280b94dc5d84",
+      "hex": "ffd8fff7000e080000000902031200091100fff8000d0100000000000000000004ffdd00040002ffda000a0203000900010100e0700083c00d8b4f570001e531400006c05080078004468180c3ad8b5affd0e00e0000009a1c000000d42ec400c40036400000187cb7c29e0140ffdc00040005ffd9",
+      "source": null,
+      "scan": {
+        "ids": [
+          3,
+          9
+        ],
+        "near": 1,
+        "ilv": 1,
+        "pt": 0,
+        "lse": [
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        "restartInterval": 2,
+        "headerOffset": 39
+      },
+      "sizes": [
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "sofHeight": 0,
+      "dnl": {
+        "offset": 109,
+        "lines": 5
+      },
+      "restarts": [
+        {
+          "code": 208,
+          "offset": 80
+        }
+      ],
+      "eoiOffset": 115,
+      "consumed": 117,
+      "mcus": 3,
+      "codedPaddingRows": 1,
+      "realRows": 8,
+      "samples": 72,
+      "referencePlanarSha256": "21971592c10b2ea5d4c388cf7195f25a9d8d2b707b6f63a48d7766476c85702e",
+      "independentIntervals": [
+        {
+          "firstMcu": 0,
+          "mcuCount": 2,
+          "entropyOffset": 51,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 25,
+            "interruptionContextsChanged": 2,
+            "runIndices": [
+              3,
+              3
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 0
+          },
+          "entropyBytes": 29,
+          "zeroFillBits": 0
+        },
+        {
+          "firstMcu": 2,
+          "mcuCount": 1,
+          "entropyOffset": 82,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 9,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              1,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 0
+          },
+          "entropyBytes": 27,
+          "zeroFillBits": 5
+        }
+      ],
+      "backends": {
+        "js": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          }
+        ],
+        "wasm-gc": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          }
+        ],
+        "native": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 117,
+            "rows": 8,
+            "samples": 72,
+            "firstMismatch": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "previous-hp-difference-even-rst",
+      "bytes": 90,
+      "sha256": "805728d48bbc1387227025e893e371f6701e5524ee0d7a38f7ed9fe2b9eafed1",
+      "hex": "ffd8fff7000e080004000902011200021100fff8000d0100ff0006000c001c0004ffdd00040001ffda000a0201000200010100e0700083c00d8b4f570001e531400006ffd0e003810050000534701875c02ff90000006680ffd9",
+      "source": null,
+      "scan": {
+        "ids": [
+          1,
+          2
+        ],
+        "near": 1,
+        "ilv": 1,
+        "pt": 0,
+        "lse": [
+          255,
+          6,
+          12,
+          28,
+          4
+        ],
+        "restartInterval": 1,
+        "headerOffset": 39
+      },
+      "sizes": [
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "sofHeight": 4,
+      "dnl": null,
+      "restarts": [
+        {
+          "code": 208,
+          "offset": 67
+        }
+      ],
+      "eoiOffset": 88,
+      "consumed": 90,
+      "mcus": 2,
+      "codedPaddingRows": 0,
+      "realRows": 6,
+      "samples": 54,
+      "referencePlanarSha256": "17e7c3ff1f5b1e8dc2d28d7d8f81f4ff79feb64672ed869465a0e2bffb99b91e",
+      "independentIntervals": [
+        {
+          "firstMcu": 0,
+          "mcuCount": 1,
+          "entropyOffset": 51,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 8,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              3,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 0
+          },
+          "entropyBytes": 16,
+          "zeroFillBits": 0
+        },
+        {
+          "firstMcu": 1,
+          "mcuCount": 1,
+          "entropyOffset": 69,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 10,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              1,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 0
+          },
+          "entropyBytes": 19,
+          "zeroFillBits": 7
+        }
+      ],
+      "backends": {
+        "js": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          }
+        ],
+        "wasm-gc": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          }
+        ],
+        "native": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 90,
+            "rows": 6,
+            "samples": 54,
+            "firstMismatch": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "dnl-rst-rollover",
+      "bytes": 260,
+      "sha256": "3029e3884db0f6865cd0422601fb1f723d962d75d12bd331ee9fe7eb66775ffe",
+      "hex": "ffd8fff7000e080000000902031200091100ffdd00040001fff8000d0100ff0006000c001c0004ffda000a0203000900010100710070001180060000fa5680afe0ffd071003800023000000b100bd2b40ae02c4803d00fffd138200380000860000016203baaa0ae131200f403c0ffd21c040b000010c000002bc053a5715fc0ffd31c040f000004300000101ce95cae171200b403c0ffd40e0080b00000118000010b1d54af0b89005a01e0ffd5070010160000023003090e95a65fc0ffd60700101e0000009718010f0e95a3170d8900f403c0ffd70380020160000009918010f07552185c362403d00fffd001c0004360000009918031b5555fe0ffdc00040013ffd9",
+      "source": {
+        "frame": {
+          "width": 9,
+          "height": 19,
+          "bits": 8,
+          "components": [
+            {
+              "id": 3,
+              "hSampling": 1,
+              "vSampling": 2
+            },
+            {
+              "id": 9,
+              "hSampling": 1,
+              "vSampling": 1
+            }
+          ]
+        },
+        "scan": {
+          "near": 1,
+          "reset": 4,
+          "restartInterval": 1
+        },
+        "planes": [
+          [
+            2,
+            2,
+            0,
+            28,
+            28,
+            5,
+            19,
+            200,
+            251,
+            0,
+            0,
+            0,
+            30,
+            30,
+            7,
+            21,
+            219,
+            250,
+            4,
+            4,
+            0,
+            30,
+            30,
+            5,
+            19,
+            202,
+            251,
+            0,
+            0,
+            0,
+            32,
+            32,
+            7,
+            21,
+            217,
+            250,
+            6,
+            6,
+            0,
+            32,
+            32,
+            5,
+            19,
+            204,
+            251,
+            0,
+            0,
+            0,
+            34,
+            34,
+            7,
+            21,
+            215,
+            250,
+            8,
+            8,
+            0,
+            34,
+            34,
+            5,
+            19,
+            206,
+            251,
+            0,
+            0,
+            0,
+            36,
+            36,
+            7,
+            21,
+            213,
+            250,
+            10,
+            10,
+            0,
+            36,
+            36,
+            5,
+            19,
+            208,
+            251,
+            0,
+            0,
+            0,
+            38,
+            38,
+            7,
+            21,
+            211,
+            250,
+            12,
+            12,
+            0,
+            38,
+            38,
+            5,
+            19,
+            210,
+            251,
+            0,
+            0,
+            0,
+            40,
+            40,
+            7,
+            21,
+            209,
+            250,
+            14,
+            14,
+            0,
+            40,
+            40,
+            5,
+            19,
+            212,
+            251,
+            0,
+            0,
+            0,
+            42,
+            42,
+            7,
+            21,
+            207,
+            250,
+            16,
+            16,
+            0,
+            42,
+            42,
+            5,
+            19,
+            214,
+            251,
+            0,
+            0,
+            0,
+            44,
+            44,
+            7,
+            21,
+            205,
+            250,
+            18,
+            18,
+            0,
+            44,
+            44,
+            5,
+            19,
+            216,
+            251,
+            0,
+            0,
+            0,
+            46,
+            46,
+            7,
+            21,
+            203,
+            250,
+            20,
+            20,
+            0,
+            46,
+            46,
+            5,
+            19,
+            218,
+            251
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39,
+            39,
+            42,
+            103,
+            103,
+            200,
+            0,
+            0,
+            0,
+            40,
+            40,
+            43,
+            103,
+            103,
+            200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            42,
+            42,
+            45,
+            103,
+            103,
+            200,
+            0,
+            0,
+            0,
+            43,
+            43,
+            46,
+            103,
+            103,
+            200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            45,
+            45,
+            48,
+            103,
+            103,
+            200,
+            0,
+            0,
+            0,
+            46,
+            46,
+            49,
+            103,
+            103,
+            200,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "scan": {
+        "ids": [
+          3,
+          9
+        ],
+        "near": 1,
+        "ilv": 1,
+        "pt": 0,
+        "lse": [
+          255,
+          6,
+          12,
+          28,
+          4
+        ],
+        "restartInterval": 1,
+        "headerOffset": 39
+      },
+      "sizes": [
+        [
+          9,
+          19
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "sofHeight": 0,
+      "dnl": {
+        "offset": 252,
+        "lines": 19
+      },
+      "restarts": [
+        {
+          "code": 208,
+          "offset": 65
+        },
+        {
+          "code": 209,
+          "offset": 87
+        },
+        {
+          "code": 210,
+          "offset": 110
+        },
+        {
+          "code": 211,
+          "offset": 128
+        },
+        {
+          "code": 212,
+          "offset": 150
+        },
+        {
+          "code": 213,
+          "offset": 172
+        },
+        {
+          "code": 214,
+          "offset": 189
+        },
+        {
+          "code": 215,
+          "offset": 212
+        },
+        {
+          "code": 208,
+          "offset": 235
+        }
+      ],
+      "eoiOffset": 258,
+      "consumed": 260,
+      "mcus": 10,
+      "codedPaddingRows": 1,
+      "realRows": 29,
+      "samples": 261,
+      "referencePlanarSha256": "8886c5446bc4931e1a3eac0e7e3e57135b01a4fac265e651cc4b2fac2dd9f596",
+      "independentIntervals": [
+        {
+          "firstMcu": 0,
+          "mcuCount": 1,
+          "entropyOffset": 51,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 13,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              6
+            ],
+            "nonzeroPredictorRows": 1,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 14,
+          "zeroFillBits": 5
+        },
+        {
+          "firstMcu": 1,
+          "mcuCount": 1,
+          "entropyOffset": 67,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 13,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 20,
+          "zeroFillBits": 0
+        },
+        {
+          "firstMcu": 2,
+          "mcuCount": 1,
+          "entropyOffset": 89,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 12,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 21,
+          "zeroFillBits": 6
+        },
+        {
+          "firstMcu": 3,
+          "mcuCount": 1,
+          "entropyOffset": 112,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 12,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              6
+            ],
+            "nonzeroPredictorRows": 1,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 16,
+          "zeroFillBits": 6
+        },
+        {
+          "firstMcu": 4,
+          "mcuCount": 1,
+          "entropyOffset": 130,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 12,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 20,
+          "zeroFillBits": 6
+        },
+        {
+          "firstMcu": 5,
+          "mcuCount": 1,
+          "entropyOffset": 152,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 11,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 20,
+          "zeroFillBits": 5
+        },
+        {
+          "firstMcu": 6,
+          "mcuCount": 1,
+          "entropyOffset": 174,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 12,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              6
+            ],
+            "nonzeroPredictorRows": 1,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 15,
+          "zeroFillBits": 6
+        },
+        {
+          "firstMcu": 7,
+          "mcuCount": 1,
+          "entropyOffset": 191,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 12,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 21,
+          "zeroFillBits": 6
+        },
+        {
+          "firstMcu": 8,
+          "mcuCount": 1,
+          "entropyOffset": 214,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 12,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              2
+            ],
+            "nonzeroPredictorRows": 2,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 21,
+          "zeroFillBits": 0
+        },
+        {
+          "firstMcu": 9,
+          "mcuCount": 1,
+          "entropyOffset": 237,
+          "initialState": {
+            "regularContexts": 0,
+            "interruptionContextsChanged": 0,
+            "runIndices": [
+              0,
+              0
+            ],
+            "nonzeroPredictorRows": 0,
+            "nonzeroPredictorCorners": 0
+          },
+          "finalState": {
+            "regularContexts": 11,
+            "interruptionContextsChanged": 1,
+            "runIndices": [
+              0,
+              6
+            ],
+            "nonzeroPredictorRows": 1,
+            "nonzeroPredictorCorners": 1
+          },
+          "entropyBytes": 15,
+          "zeroFillBits": 5
+        }
+      ],
+      "backends": {
+        "js": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null,
+            "exactIndependentCodestream": true
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null,
+            "exactIndependentCodestream": true
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null,
+            "exactIndependentCodestream": true
+          }
+        ],
+        "wasm-gc": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null,
+            "exactIndependentCodestream": true
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null,
+            "exactIndependentCodestream": true
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null,
+            "exactIndependentCodestream": true
+          }
+        ],
+        "native": [
+          {
+            "status": "passed",
+            "chunk": 1,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 7,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null
+          },
+          {
+            "status": "passed",
+            "chunk": 4096,
+            "consumed": 260,
+            "rows": 29,
+            "samples": 261,
+            "firstMismatch": null
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "wrong-rst-rollover",
+      "wire": "ffd8fff7000e080000000902031200091100ffdd00040001fff8000d0100ff0006000c001c0004ffda000a0203000900010100710070001180060000fa5680afe0ffd071003800023000000b100bd2b40ae02c4803d00fffd138200380000860000016203baaa0ae131200f403c0ffd21c040b000010c000002bc053a5715fc0ffd31c040f000004300000101ce95cae171200b403c0ffd40e0080b00000118000010b1d54af0b89005a01e0ffd5070010160000023003090e95a65fc0ffd60700101e0000009718010f0e95a3170d8900f403c0ffd70380020160000009918010f07552185c362403d00fffd101c0004360000009918031b5555fe0ffdc00040013ffd9",
+      "reference": {
+        "status": "rejected",
+        "reason": "RST sequence"
+      },
+      "expectedProductLocation": {
+        "marker": 209,
+        "offset": 235
+      },
+      "native": {
+        "status": "rejected",
+        "exit": 1,
+        "diagnostic": "ZSY2221/moon_jpegls/core.CodecError.InvalidData: missing or out-of-sequence restart marker"
+      },
+      "js": {
+        "id": "wrong-rst-rollover",
+        "status": "rejected",
+        "code": "InvalidData",
+        "location": {
+          "scanIndex": 0,
+          "componentId": 9,
+          "marker": 209,
+          "offset": 235
+        }
+      },
+      "wasm-gc": {
+        "id": "wrong-rst-rollover",
+        "status": "rejected",
+        "code": "InvalidData",
+        "location": {
+          "scanIndex": 0,
+          "componentId": 9,
+          "marker": 209,
+          "offset": 235
+        }
+      }
+    },
+    {
+      "id": "dnl-mcu-count",
+      "wire": "ffd8fff7000e080000000902031200091100ffdd00040001fff8000d0100ff0006000c001c0004ffda000a0203000900010100710070001180060000fa5680afe0ffd071003800023000000b100bd2b40ae02c4803d00fffd138200380000860000016203baaa0ae131200f403c0ffd21c040b000010c000002bc053a5715fc0ffd31c040f000004300000101ce95cae171200b403c0ffd40e0080b00000118000010b1d54af0b89005a01e0ffd5070010160000023003090e95a65fc0ffd60700101e0000009718010f0e95a3170d8900f403c0ffd70380020160000009918010f07552185c362403d00fffd001c0004360000009918031b5555fe0ffdc00040011ffd9",
+      "reference": {
+        "status": "rejected",
+        "reason": "restart count"
+      },
+      "expectedProductLocation": {
+        "marker": 208,
+        "offset": 235
+      },
+      "native": {
+        "status": "rejected",
+        "exit": 1,
+        "diagnostic": "ZSY2221/moon_jpegls/core.CodecError.InvalidData: restart marker after final interval"
+      },
+      "js": {
+        "id": "dnl-mcu-count",
+        "status": "rejected",
+        "code": "InvalidData",
+        "location": {
+          "scanIndex": 0,
+          "componentId": 9,
+          "marker": 208,
+          "offset": 235
+        }
+      },
+      "wasm-gc": {
+        "id": "dnl-mcu-count",
+        "status": "rejected",
+        "code": "InvalidData",
+        "location": {
+          "scanIndex": 0,
+          "componentId": 9,
+          "marker": 208,
+          "offset": 235
+        }
+      }
+    }
+  ]
+}

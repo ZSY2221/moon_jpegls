@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { decodeStream, encodePlanarImage, loadCore } from '../sdk/index.mjs';
+import { decodePlanarImage, decodeStream, encodePlanarImage, loadCore, loadTableStream } from '../sdk/index.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const referencePath = new URL('./sampled_point_transform_reference.py', import.meta.url);
@@ -70,13 +70,13 @@ function caseMatrix() {
     name: 'p12-sampled-hybrid',
     frame: { bits: 12, width: 9, height: 7, components: components([[2, 2], [1, 1], [1, 1]]) },
     scans: [{ ids: [2, 3], ilv: 2, pt: 4, near: 3 }, { ids: [1], ilv: 0, pt: 2, near: 0 }],
-    seed: 19, nativeEncode: false,
+    seed: 19, nativeConfig: true,
   });
   cases.push({
     name: 'p16-ilv1-wide-reconstruction',
     frame: { bits: 16, width: 5, height: 5, components: components([[2, 4], [1, 3], [2, 1]]) },
     scans: [{ ids: [1, 2, 3], ilv: 1, pt: 2, near: 2 }],
-    seed: 49, nativeEncode: true, wide: true,
+    seed: 49, nativeConfig: true, wide: true,
   });
   return cases;
 }
@@ -151,7 +151,16 @@ function sdkFrame({ frame, scans }) {
 
 function nativeInvocation(file, distro) {
   const binary = resolve(file);
-  if (!distro) return { binary, path: (path) => path, run: (args, input) => invoke(binary, args, input) };
+  function invocation(exe, prefix, path) {
+    return {
+      binary, path,
+      run: (args, input) => invoke(exe, [...prefix, ...args], input),
+      open: (args) => spawn(exe, [...prefix, ...args], {
+        stdio: ['ignore', 'pipe', 'pipe'], signal: AbortSignal.timeout(20_000),
+      }),
+    };
+  }
+  if (!distro) return invocation(binary, [], (path) => path);
   const prefix = ['--distribution', distro, '--exec'];
   function path(input) {
     const result = invoke('wsl.exe', [...prefix, 'wslpath', '-a', '-u', input]);
@@ -159,7 +168,7 @@ function nativeInvocation(file, distro) {
     return result.output.toString().trim();
   }
   const posix = path(binary);
-  return { binary, path, run: (args, input) => invoke('wsl.exe', [...prefix, posix, ...args], input) };
+  return invocation('wsl.exe', [...prefix, posix], path);
 }
 
 function flattenDelivery(planes, plan) {
@@ -204,7 +213,182 @@ async function sdkDecoded(core, caseSpec, bytes, plan, chunk, stageEoi = false) 
   assert.deepEqual(positions, plan, caseSpec.name + ' row lifecycle');
   assert.equal(result.stats.rows, plan.length);
   if (stageEoi) assert.equal(beforeEoi, plan.length, 'all valid rows before EOI');
-  return { planes, rows, beforeEoi };
+  return { planes, rows, beforeEoi, structure: result.structure };
+}
+
+async function nativeScanConfig(native, caseSpec, source, temp) {
+  const stem = caseSpec.name;
+  const componentBytes = caseSpec.frame.bits <= 8 ? 1 : 2;
+  const components = await Promise.all(caseSpec.frame.components.map(async (component, index) => {
+    const big = index % 2 === 1;
+    const path = join(temp, `${stem}-${index}.raw`);
+    await writeFile(path, integerBytes(source[index], componentBytes, big));
+    return { ...component, path: native.path(path), format: big ? 'raw-be' : 'raw-le' };
+  }));
+  const scans = caseSpec.scans.map(({ ids, ilv, near, pt, lse }) => {
+    const scan = { componentIds: ids, interleave: ilv, near, pointTransform: pt };
+    if (lse) {
+      const [maxval, t1, t2, t3, reset] = lse;
+      scan.preset = { maxval, t1, t2, t3, reset };
+    }
+    return scan;
+  });
+  const file = join(temp, stem + '.config.json');
+  const cfg = { schema: 'moonjls.encode-scans/1', ...caseSpec.frame, components, scans };
+  await writeFile(file, JSON.stringify(cfg));
+  return { cfg, file, path: native.path(file), firstPlane: join(temp, stem + '-0.raw') };
+}
+
+async function rejectNativeConfigurations(native, config, temp, wire) {
+  const failures = [
+    ['omitted component', (c) => c.scans.pop(), /component/i],
+    ['duplicate component', (c) => c.scans[1].componentIds = [2], /duplicate scan/i],
+    ['unknown component', (c) => c.scans[1].componentIds = [99], /undeclared component/i],
+    ['unknown mapping ID', (c) => Object.assign(c.scans[1], { pointTransform: 0, mappings: { selectors: [99] } }), /mapping selector requires a table/i],
+    ['Pt with mapping', (c) => c.scans[0].mappings = { selectors: [7, 0] }, /point transform requires zero/i],
+    ['per-sample parameters', (c) => c.scans[0].near = [1, 3], /config field near/i],
+    ['ILV2 component order', (c) => c.scans[0].componentIds.reverse(), /follow frame order/i],
+    ['ILV2 unequal dimensions', (c) => c.scans[0].componentIds = [1, 3], /identical dimensions/i],
+  ];
+  const rejected = [];
+  function deny(label, args, diagnostic, data) {
+    const run = native.run(args, data);
+    assert.equal(run.exitCode, 1, label + ': ' + run.stderr);
+    assert.match(run.stderr, diagnostic, label);
+    assert.doesNotMatch(run.stderr, /encoded-scans width=/);
+    rejected.push(label);
+  }
+  try {
+    for (const [name, change, diagnostic] of failures) {
+      const invalid = structuredClone(config.cfg);
+      change(invalid);
+      await writeFile(config.file, JSON.stringify(invalid));
+      deny(name, ['encode-scans', config.path, '-', '7'], diagnostic);
+    }
+    const duplicate = JSON.stringify(config.cfg).replace('"width":', '"width":9,"width":');
+    await writeFile(config.file, duplicate);
+    deny('duplicate JSON field', ['encode-scans', config.path, '-', '7'], /Duplicate key/i);
+  } finally {
+    await writeFile(config.file, JSON.stringify(config.cfg));
+  }
+
+  const input = await readFile(config.firstPlane);
+  try {
+    for (const [name, bytes] of [
+      ['truncated raw plane', input.subarray(0, -1)],
+      ['extra raw byte', Buffer.concat([input, Buffer.of(0)])],
+    ]) {
+      await writeFile(config.firstPlane, bytes);
+      deny(name, ['encode-scans', config.path, '-', '7'], /length differs/);
+    }
+  } finally {
+    await writeFile(config.firstPlane, input);
+  }
+  deny('missing input file', ['encode-scans', native.path(join(temp, 'missing.json')), '-', '7'], /No such file|not found|cannot find/i);
+  const output = join(temp, 'existing.jls');
+  await writeFile(output, 'preserve this');
+  deny('existing output', ['encode-scans', config.path, native.path(output), '7'], /exists|EEXIST|CreateNew/i);
+  assert.equal(await readFile(output, 'utf8'), 'preserve this');
+  deny('truncated codestream', ['verify', '-', '7'], /Truncated|InvalidData/i, wire.subarray(0, -1));
+  deny('trailing codestream bytes', ['verify', '-', '7'], /trailing/i, Buffer.concat([wire, Buffer.of(0)]));
+  return rejected;
+}
+
+async function checkNativeConfigMarkers(native, core, temp) {
+  const caseSpec = {
+    name: 'configured-dnl-rst-mapping',
+    frame: { width: 4, height: 3, bits: 8, components: [3, 7, 11].map((id) => ({ id, hSampling: 1, vSampling: 1 })) },
+    scans: [{ ids: [3, 7], ilv: 2, pt: 0, near: 0, lse: [3, 0, 0, 0, 0] }, { ids: [11], ilv: 0, pt: 2, near: 0 }],
+  };
+  const entries = Uint8Array.of(201, 212, 223, 234);
+  const source = [
+    [0, 3, 1, 2, 1, 1, 0, 3, 2, 0, 2, 1],
+    [3, 0, 2, 1, 0, 1, 0, 0, 3, 2, 1, 2],
+    [2, 15, 27, 41, 65, 55, 48, 33, 125, 123, 127, 255],
+  ];
+  const initial = await nativeScanConfig(native, caseSpec, source, temp);
+  const definition = join(temp, 'configured-lse2.raw');
+  const table = join(temp, 'configured-c4.jls');
+  const tableBytes = Buffer.from('ffd8fff80009020701c9d4dfeaffd9', 'hex');
+  await writeFile(definition, entries);
+  await writeFile(table, tableBytes);
+  const results = [];
+  for (const external of [false, true]) {
+    const config = structuredClone(initial.cfg);
+    const frame = sdkFrame(caseSpec);
+    config.deferHeight = true;
+    config.scans[0].restartInterval = frame.scans[0].restartInterval = 1;
+    const selectors = [7, 0];
+    config.scans[0].mappings = { selectors };
+    frame.scans[0].mappings = { selectors };
+    const options = { deferHeight: true, inputChunkSize: 7, outputChunkSize: 7 };
+    if (external) {
+      config.tableStream = native.path(table);
+      options.tableContext = loadTableStream(core, tableBytes);
+    } else {
+      config.scans[0].mappings.definitions = [{ id: 7, entryBytes: 1, path: native.path(definition) }];
+      frame.scans[0].mappings.definitions = [{ id: 7, entries }];
+    }
+    await writeFile(initial.file, JSON.stringify(config));
+    const nativeWire = native.run(['encode-scans', initial.path, '-', '7']);
+    assert.equal(nativeWire.exitCode, 0, nativeWire.stderr);
+    const sdkWire = await encodePlanarImage(core, frame, source.map((plane) => Uint16Array.from(plane)), options);
+    assert.deepEqual(nativeWire.output, Buffer.from(sdkWire.bytes));
+    const rebuilt = await decodePlanarImage(core, nativeWire.output, options);
+    const expected = [source[0].map((i) => entries[i]), source[1], source[2].map((sample) => sample & ~3)];
+    assert.deepEqual(rebuilt.planes.map((plane) => [...plane]), expected);
+    assert.deepEqual(rebuilt.structure.scans.map((scan) => scan.restartCount ?? 0), [2, 0]);
+    assert.ok(rebuilt.structure.markers.some((marker) => marker.code === 0xdc));
+    const flags = external ? ['--table-stream', native.path(table)] : [];
+    const nativeRaw = native.run(['decode', '-', '-', 'raw32-le', '7', ...flags], nativeWire.output);
+    assert.equal(nativeRaw.exitCode, 0, nativeRaw.stderr);
+    assert.deepEqual(nativeRaw.output, integerBytes(flattenDelivery(expected, deliveryPlan(caseSpec, dimensions(caseSpec.frame))), 4));
+    results.push({ table: external ? 'external C.4' : 'embedded LSE2', samples: 36, dnl: true, restartCounts: [2, 0], sha256: hash(nativeWire.output) });
+  }
+  return results;
+}
+
+async function checkNativeConfigSink(native, temp) {
+  const width = 384;
+  const height = 384;
+  const components = [];
+  let seed = 17;
+  for (const id of [3, 7, 11]) {
+    const samples = Buffer.alloc(width * height);
+    for (let index = 0; index < samples.length; index++) {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      samples[index] = seed >>> 24;
+    }
+    const raw = join(temp, `interrupted-sink-${id}.raw`);
+    await writeFile(raw, samples);
+    components.push({ id, path: native.path(raw) });
+  }
+  const config = join(temp, 'interrupted-sink.json');
+  await writeFile(config, JSON.stringify({
+    schema: 'moonjls.encode-scans/1', width, height, bits: 8, components,
+    scans: [{ componentIds: [3, 7], interleave: 2 }, { componentIds: [11], interleave: 0 }],
+  }));
+  const process = native.open(['encode-scans', native.path(config), '-', '7']);
+  const diagnostics = [];
+  const fragments = [];
+  let prefixBytes = 0;
+  process.stdout.on('data', (data) => {
+    fragments.push(data);
+    prefixBytes += data.length;
+    if (prefixBytes >= 128) process.stdout.destroy();
+  });
+  process.stderr.on('data', (data) => diagnostics.push(data));
+  const exitCode = await new Promise((resolve, reject) => {
+    process.once('error', reject);
+    process.once('close', resolve);
+  });
+  assert.ok(prefixBytes >= 128, 'mixed scan reached the sink before failure');
+  assert.deepEqual(Buffer.concat(fragments).subarray(0, 2), Buffer.of(0xff, 0xd8));
+  const stderr = Buffer.concat(diagnostics).toString();
+  assert.equal(exitCode, 1, stderr);
+  assert.match(stderr, /TransportError|broken pipe/i);
+  assert.doesNotMatch(stderr, /encoded-scans width=/);
+  return { prefixBytes, exitCode, successTerminal: false };
 }
 
 function assertNativeDecode(native, caseSpec, stream, expected, plan, chunk) {
@@ -302,7 +486,8 @@ async function validateCase(python, native, backends, caseSpec, expected, temp, 
     const receipt = { decode: [], encode: [], alternatePadding: [] };
     actual.backends.native = receipt;
     let inputs = [];
-    if (caseSpec.nativeEncode) {
+    const config = caseSpec.nativeConfig ? await nativeScanConfig(native, caseSpec, expected.source, temp) : null;
+    if (caseSpec.nativeEncode && !config) {
       const base = native.path(temp);
       inputs = await Promise.all(sizes.map(async ([width, height], c) => {
         const name = caseSpec.name + '-' + c + '.pgm';
@@ -312,13 +497,29 @@ async function validateCase(python, native, backends, caseSpec, expected, temp, 
         await writeFile(join(temp, name), bytes);
         return base.replace(/[/\\]+$/, '') + '/' + name;
       }));
-    } else {
+    } else if (!config) {
       receipt.encodeStatus = 'not_applicable';
       receipt.encodeScope = 'Native CLI does not expose mixed ILV or per-scan Pt for sampled PGM inputs';
     }
     for (const chunk of chunks) {
       receipt.decode.push(assertNativeDecode(native, caseSpec, stream, cv[0].samples, plan, chunk));
       if (alternate) receipt.alternatePadding.push(assertNativeDecode(native, caseSpec, alternate, cv[1].samples, plan, chunk));
+      if (config) {
+        const encoded = native.run(['encode-scans', config.path, '-', String(chunk)]);
+        assert.equal(encoded.exitCode, 0, caseSpec.name + ': ' + encoded.stderr);
+        const record = { chunk, command: ['moonjls', 'encode-scans', '<config.json>', '-', String(chunk)],
+          exitCode: encoded.exitCode };
+        registerCandidate(record, encoded.output, stream);
+        receipt.encode.push(record);
+        const inspected = native.run(['inspect', '-', String(chunk), '--json'], encoded.output);
+        assert.equal(inspected.exitCode, 0, inspected.stderr);
+        const sdk = (await sdkDecoded(backends[0][1], caseSpec, encoded.output, plan, chunk)).structure;
+        const keys = ['componentIds', 'interleave', 'near', 'pointTransform', 'preset'];
+        const fields = (scans) => scans.map((scan) => keys.map((key) => scan[key]));
+        assert.deepEqual(fields(JSON.parse(inspected.output).scans), fields(sdk.scans), caseSpec.name + ' SDK/native scan metadata');
+        assertNativeDecode(native, caseSpec, encoded.output, cv[0].samples, plan, chunk);
+        continue;
+      }
       if (!inputs.length) continue;
       const scan = caseSpec.scans[0];
       const flags = ['--pt', String(scan.pt), '--ilv', String(scan.ilv), '--chunk', String(chunk), '--sampling',
@@ -330,6 +531,9 @@ async function validateCase(python, native, backends, caseSpec, expected, temp, 
       const record = { chunk, command: ['moonjls', ...args, ...inputs.map((_, c) => '<plane' + c + '.pgm>')], exitCode: encoded.exitCode };
       registerCandidate(record, encoded.output, stream);
       receipt.encode.push(record);
+    }
+    if (config && caseSpec.name === 'p12-sampled-hybrid') {
+      receipt.invalidConfigAndIo = await rejectNativeConfigurations(native, config, temp, stream);
     }
   }
 
@@ -389,6 +593,7 @@ const { values } = parseArgs({ options: {
   'native-wsl': { type: 'string' },
   'fixtures': { type: 'string' },
   'python': { type: 'string' },
+  'case': { type: 'string', multiple: true },
   'reference-only': { type: 'boolean' },
 } });
 assert.ok(values['native-exe'] || values['reference-only'], 'specify --native-exe or --reference-only');
@@ -396,7 +601,9 @@ assert.ok(!values['native-wsl'] || values['native-exe'], '--native-wsl requires 
 const python = values.python ?? (process.platform === 'win32' ? 'python' : 'python3');
 const fixtures = resolve(values.fixtures ?? join(root, '.tools/annex-e'));
 const anchors = await calibration(python, fixtures);
-const cases = caseMatrix();
+const allCases = caseMatrix();
+for (const name of values.case ?? []) assert.ok(allCases.some((item) => item.name === name), 'Unknown sampled Pt case ' + name);
+const cases = values.case ? allCases.filter((item) => values.case.includes(item.name)) : allCases;
 const built = pythonReference(python, { mode: 'build', cases });
 const native = !values['reference-only'] && nativeInvocation(values['native-exe'], values['native-wsl']);
 const backends = values['reference-only'] ? [] : await Promise.all(['js', 'wasm-gc'].map(async (backend) => [backend, await loadCore({ backend })]));
@@ -419,6 +626,9 @@ try {
   ].map(async ([backend, file]) => [backend, hash(await readFile(file))])) : [];
   const source = invoke('git', ['rev-parse', 'HEAD']);
   const status = invoke('git', ['status', '--porcelain', '--', 'core', 'cmd', 'sdk', 'scripts', 'web', '.github']);
+  const checkConfigured = native && cases.some((item) => item.name === 'p12-sampled-hybrid');
+  const configuredMarkers = checkConfigured ? await checkNativeConfigMarkers(native, backends[0][1], temp) : [];
+  const configuredSinkFailure = checkConfigured ? await checkNativeConfigSink(native, temp) : null;
   console.log(JSON.stringify({
     status: native ? 'passed' : 'reference_only', exitCode: 0,
     sourceRevision: source.exitCode === 0 ? source.output.toString().trim() : null,
@@ -427,7 +637,7 @@ try {
     command: ['node', 'scripts/verify_sampled_point_transform.mjs', ...process.argv.slice(2)],
     reference: 'Independently implemented T.87 Annexes A/B/C/F in Python; E.2-7/8 calibrated against official bytes and frozen HP 1.00 sample hashes',
     referenceSha256: hash(await readFile(referencePath)), runnerSha256: hash(await readFile(new URL(import.meta.url))),
-    artifacts: Object.fromEntries(artifacts), anchors, summary, cases: rows,
+    artifacts: Object.fromEntries(artifacts), anchors, summary, cases: rows, configuredMarkers, configuredSinkFailure,
   }, null, 2));
 } finally {
   await rm(temp, { recursive: true, force: true });

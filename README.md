@@ -1,6 +1,6 @@
 # MoonJLS
 
-[简体中文](README.zh-CN.md) · [Two-minute review](docs/REVIEWER_GUIDE.md) · [Conformance results](docs/CONFORMANCE_RESULTS.md) · [Workbench](https://zsy2221.github.io/moon_jpegls/web/) · [0.8.1 release evidence](reports/080-audit-20261201/README.md)
+[简体中文](README.zh-CN.md) · [Two-minute review](docs/REVIEWER_GUIDE.md) · [Project overview](docs/PROJECT_OVERVIEW.zh-CN.md) · [0.9.0 verification](reports/host-streaming-20261201/README.md) · [Workbench](https://zsy2221.github.io/moon_jpegls/web/)
 
 MoonJLS preserves high-precision integer images through lossless or bounded near-lossless JPEG-LS exchange. The same MoonBit codec runs as a Native CLI and drives the JavaScript and Wasm GC SDKs. It keeps prediction rows in core memory and lets a pipe or Worker deliver reconstructed rows while the input is still arriving.
 
@@ -27,6 +27,8 @@ moon run --target native cmd/moonjls -- inspect sample.jls --json
 ~~~
 
 For sampled images, encode from separate component PGMs with explicit H/V factors and decode to separate PGMs. [CLI and SDK API](docs/API.md) · [Streaming pipe example](examples/stream_pipeline.sh) · [MoonBit consumer](examples/consumer/README.md)
+
+Native 0.9.0 reads regular planar input files by row for ILV=1/2. Use `encode-scans` to declare mixed scans with separate raw component files. The independent raster exchange tool adds exact-budget compression and verified recovery for longer known-height PGM or U16 files. [Mixed-scan configuration](docs/API.md#native-mixed-scan-configuration) · [Large raster exchange](examples/raster-stream/README.md)
 
 ## Verified scope
 

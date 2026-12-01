@@ -1,6 +1,6 @@
 # MoonJLS
 
-[English](README.md) · [两分钟评审指南](docs/REVIEWER_GUIDE.md) · [符合性结果](docs/CONFORMANCE_RESULTS.md) · [工作台](https://zsy2221.github.io/moon_jpegls/web/) · [0.8.1 公开验收](reports/080-audit-20261201/README.md)
+[English](README.md) · [两分钟评审指南](docs/REVIEWER_GUIDE.md) · [项目技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [0.9.0 验收](reports/host-streaming-20261201/README.md) · [工作台](https://zsy2221.github.io/moon_jpegls/web/)
 
 MoonJLS 用于高精度整数图像的无损或有界近无损 JPEG-LS 交换。一个 MoonBit 核心同时驱动 Native CLI、JS 与 Wasm GC SDK。核心保留预测行，命令行管道和 Worker 可以在输入仍到达时交付重建行。
 
@@ -27,6 +27,8 @@ moon run --target native cmd/moonjls -- inspect sample.jls --json
 ~~~
 
 有 H/V 采样的图像可从独立分量 PGM 编码，并解码到各自尺寸的 PGM。[CLI 与 SDK 接口](docs/API.md) · [流式管道示例](examples/stream_pipeline.sh) · [MoonBit 消费示例](examples/consumer/README.md)
+
+Native 0.9.0 的 ILV=1/2 可按行读取可定位的常规 planar 文件。`encode-scans` 可声明同一帧的混合扫描和原始分量文件。独立大文件工具用精确物理误差预算压缩并验收已知高度的 PGM 或 U16 RAW。[混合扫描配置](docs/API.md#native-mixed-scan-configuration) · [大文件栅格交换](examples/raster-stream/README.md)
 
 ## 已验收范围
 
