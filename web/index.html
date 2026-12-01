@@ -167,7 +167,10 @@
                 <label><span data-label="budgetUnit">Unit</span><input id="budget-unit" type="text" maxlength="40" value="count"></label>
                 <label><span data-label="budgetEpsilon">Error budget</span><input id="budget-epsilon" type="text" inputmode="decimal" maxlength="48" value="0"></label>
               </div>
-              <p class="microcopy" id="budget-hint" data-label="budgetHint">Unsigned single-component PGM, Pt=0, without mapping or special NoData. Buffered output, up to 4 MiB per file.</p>
+              <p class="microcopy" id="budget-hint">
+                <span data-label="budgetHint">Unsigned single-component PGM, Pt=0, without mapping or special NoData. Buffered output, up to 4 MiB per file.</span>
+                <a id="large-raster-guide" href="https://github.com/ZSY2221/moon_jpegls/blob/91e5e87d73ba8388510de574247125d49bc07eb1/examples/raster-stream/README.md" data-label="largeRasterGuide">Native CLI for larger rasters</a>
+              </p>
               <p class="microcopy" id="budget-unavailable" hidden></p>
               <p class="microcopy" id="budget-provenance" hidden></p>
             </fieldset>
@@ -519,7 +522,9 @@
                 <span data-label="pipeClose">Sink write &amp; close</span>
               </div>
             </div>
-            <p class="microcopy" data-label="resourceHelp">Byte counts describe logical payloads. Bounded verification discards output after processing.</p>
+            <p class="microcopy" data-label="resourceHelp">Browser measurements report logical payloads. Bounded verification discards the processed output.</p>
+            <p id="native-resource-help" class="microcopy" data-label="nativeResourceHelp">Native ILV=1/2 planar encoding reads H=V=1 regular files by row. Stdin and FIFOs retain the full planar input. Native large-raster exchange uses row buffers and bounded disk staging.</p>
+            <a id="native-resource-evidence" href="https://github.com/ZSY2221/moon_jpegls/blob/91e5e87d73ba8388510de574247125d49bc07eb1/reports/host-streaming-20261201/native-planar-height-rss.json" data-label="nativeResourceEvidence">Native planar memory measurements</a>
           </div>
         </details>
 
@@ -578,8 +583,8 @@
               · <a href="./build-info.json" data-label="buildMetadata">Build metadata</a>
               · <a id="build-scope" href="https://github.com/ZSY2221/moon_jpegls/blob/main/docs/SCOPE.md" data-label="scopeLink">Support scope</a>
             </p>
-            <p class="microcopy" data-label="scopeText">T.87 Part 1 subset. 2–16-bit ILV=0/1/2, H/V sampling, unmapped Pt and embedded one-byte mapping.</p>
-            <p class="microcopy" data-label="mappingDomainNote">The workbench displays scalar table values. Native and SDK streaming can deliver opaque multi-byte entries. NEAR applies to the coding-domain indices.</p>
+            <p class="microcopy" data-label="scopeText">The workbench covers 2–16-bit JPEG-LS Part 1 with ILV=0/1/2 and unmapped Pt. Decode also handles H/V sampling, deferred height (DNL), and abbreviated images with an attached C.4 table stream.</p>
+            <p class="microcopy" data-label="mappingDomainNote">The workbench previews scalar mapping values and can export opaque multi-byte rows. NEAR applies to the coding-domain indices.</p>
             <p id="compatibility-scope-note" class="microcopy" data-label="compatibilityBoundaryNote">In-page runs reflect current workbench execution; table rows below read archived independent reference verification (tests/conformance/manifest.json).</p>
             <p id="compatibility-standard" class="microcopy"></p>
             <a href="./conformance-manifest.json" data-label="compatibilityManifest">Machine-readable conformance manifest</a>
