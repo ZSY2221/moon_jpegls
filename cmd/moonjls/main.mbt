@@ -1365,15 +1365,17 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           restart_intervals=[restart_interval],
           defer_height~,
         )
-        let total = frame_info.total_samples()
-        guard total <= 2_147_483_647L else {
-          raise @jls.ResourceLimit("planar conversion buffer exceeds array index limit")
-        }
-        let planar = FixedArray::make(total.to_int(), 0)
-        with_reader(input, reader => {
+        let big = format is RawBig
+        with_planar_input(input, file => {
+          encode_positioned_planar(encoder, file, output, order, ilv, nears[0], transforms[0], big, chunk)
+        }, reader => {
+          let total = frame_info.total_samples()
+          guard total <= 2_147_483_647L else {
+            raise @jls.ResourceLimit("planar conversion buffer exceeds array index limit")
+          }
+          let planar = FixedArray::make(total.to_int(), 0)
           let src = Source::new(reader, chunk)
           let wide = bits > 8
-          let big = format is RawBig
           let got = src.samples(planar, wide, big)
           guard got == planar.length() else { raise Input("truncated raw planes") }
           guard src.samples(FixedArray::make(1, 0), wide, big) == 0 && !src.fill() else {
