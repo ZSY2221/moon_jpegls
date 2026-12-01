@@ -65,7 +65,7 @@ try {
   await click('run');
   await phase('complete');
   await page.locator('#physical-budget').waitFor({ state: 'visible' });
-  assert.equal(await text('physical-budget-value'), 'Codec-added elevation error ≤ 1.5 m · observed 1.5 m');
+  assert.equal(await text('lunar-budget-value'), 'Codec-added elevation error ≤ 1.5 m · observed 1.5 m');
   await page.locator('#reconstruction').press('Enter');
   const integerPixel = await text('pixel');
   const physicalPixel = await text('pixel-physical');

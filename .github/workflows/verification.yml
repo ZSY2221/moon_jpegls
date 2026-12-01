@@ -69,6 +69,7 @@ jobs:
           moon test core --target js --deny-warn
           moon test core --target wasm-gc --deny-warn
           CC=clang moon test core --target native --deny-warn
+          CC=clang moon test raster --target native --deny-warn
           CC=clang moon build cmd/moonjls --target native --release --deny-warn
           node sdk/build.mjs
           node web/build.mjs
@@ -107,6 +108,9 @@ jobs:
           node scripts/verify_deferred_height.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/deferred-height.json
           node scripts/verify_extended_dimensions.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/extended-dimensions.json
           node scripts/verify_part1_interactions.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/part1-interactions.json
+          node scripts/verify_dnl_restart_sampling.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/dnl-restart-sampling.json
+          node scripts/verify_dnl_table_reference.mjs | tee .evidence/ci/dnl-c4-reference.json
+          node scripts/verify_dnl_capacity.mjs | tee .evidence/ci/dnl-capacity.json
       - name: Verify the separate point transform vectors
         run: |
           node scripts/verify_point_transform.mjs --native-exe "$NATIVE_BINARY" | tee .evidence/ci/point-transform.json
@@ -139,6 +143,8 @@ jobs:
             "$MOONJLS_WEB_URL/web/build-info.json" > .evidence/ci/web-build-info.json
           npm --prefix web run smoke | tee .evidence/ci/chrome-smoke.log
           node web/smoke-raster.mjs | tee .evidence/ci/chrome-raster-smoke.log
+          MOONJLS_DEPLOYMENT_RECEIPT=.evidence/ci/chrome-deployment.json node web/smoke-deployment.mjs
+          MOONJLS_DNL_CHROME_RECEIPT=.evidence/ci/dnl-c4-chrome.json node web/verify-dnl-table-worker.mjs
       - name: Run the existing three-backend NEAR matrix
         run: |
           python3 -m venv .tools/oracle-venv

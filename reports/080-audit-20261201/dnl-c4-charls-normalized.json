@@ -1,0 +1,28 @@
+{
+  "reference": "@team-charls/charls-wasm@0.10.0",
+  "standard": "ITU-T T.87 C.2.2, C.2.4.1.2, C.2.6, C.3 and C.4",
+  "tableSha256": "5dcfab9401aa8af07fe48a552751e276fe8a37219ce34bb0a8bd8ac47a6c16c5",
+  "runs": [
+    {
+      "id": "external-4x1",
+      "direct": {
+        "status": "reference_unsupported",
+        "code": 24,
+        "message": "errorCode: 24, message: Invalid JPEG-LS stream: missing End Of Image (EOI) marker"
+      },
+      "originalSha256": "e300a6094c4d03b78e2a87c038a9a3dba666638034e281218ecfad4267d040d7",
+      "normalized": {
+        "status": "passed",
+        "frame": {
+          "width": 4,
+          "height": 1,
+          "bits": 2,
+          "near": 0
+        },
+        "indices": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "sha256": "3d9ab2dc6a02396c0c4ee2ef3244da2ba3ea508d653911cd89090508e37f9383",
