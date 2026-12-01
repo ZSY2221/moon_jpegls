@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "binarySha256": "3b89c8ea240377c76d2304385a9fe2356dda8a64c4bfbf7cd56526e221e20c79",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "resources": {
+    "width": 1024,
+    "components": 3,
+    "chunk": 65536,
+    "launcherSha256": "3d9a5f3a02209064ed4dde99bd9139e10e67ce616781559acba067e8c89fdfe4",
+    "method": "Corrected child wait4 launcher, regular file output via redirected stdout, producer uses a pipe and 64 KiB blocks.",
+    "cases": [
+      {
+        "height": 1024,
+        "sourceBytes": 6291456,
+        "sourceSha256": "196b718cf14ef4e17515a5cd7c46cf32a41e0ffc425c52aaf7ea1985b2a40af4",
+        "wireSha256": "e469e714b9c7ed4da4d93790b5324272b9876226a371e9dccfa094c65ed36870",
+        "wallNs": 322473577,
+        "rssKiB": 2996,
+        "metrics": {
+          "spool_disk_bytes": 6291456,
+          "spool_payload_peak_bytes": 131072,
+          "spool_high_water": 65536,
+          "spool_read_calls": 97,
+          "spool_ms": 27,
+          "encode_ms": 275,
+          "host_conversion_buffer_bytes": 61440,
+          "host_output_buffer_bytes": 65536,
+          "core_payload_bytes": 32720,
+          "input_read_calls": 384,
+          "output_bytes": 6491292
+        }
+      },
+      {
+        "height": 4096,
+        "sourceBytes": 25165824,
+        "sourceSha256": "e5f6780605dd501f42b6195d1c60654e76589fd8ea9a00976abd027c9e11b0e8",
+        "wireSha256": "2da3ff3991ecc63e0499357d9c59607a2e7ee12d61197fdf4e799abf6e357ae8",
+        "wallNs": 1229943936,
+        "rssKiB": 2772,
+        "metrics": {
+          "spool_disk_bytes": 25165824,
+          "spool_payload_peak_bytes": 131072,
+          "spool_high_water": 65536,
+          "spool_read_calls": 385,
+          "spool_ms": 96,
+          "encode_ms": 1112,
+          "host_conversion_buffer_bytes": 61440,
+          "host_output_buffer_bytes": 65536,
+          "core_payload_bytes": 32720,
+          "input_read_calls": 1536,
+          "output_bytes": 25964084
+        }
+      },
+      {
+        "height": 12288,
+        "sourceBytes": 75497472,
+        "sourceSha256": "3e15f9b808833a353799a87038df64af9664f057eedd59eef6840c8215dc9f41",
+        "wireSha256": "4e5015abcfaa5cf0976b34265ce7a81985fb87fbc6be77722aea7758eb775c1c",
+        "wallNs": 3702934316,
+        "rssKiB": 3008,
+        "metrics": {
+          "spool_disk_bytes": 75497472,
+          "spool_payload_peak_bytes": 131072,
+          "spool_high_water": 65536,
+          "spool_read_calls": 1153,
+          "spool_ms": 294,
+          "encode_ms": 3389,
+          "host_conversion_buffer_bytes": 61440,
+          "host_output_buffer_bytes": 65536,
+          "core_payload_bytes": 32720,
+          "input_read_calls": 4608,
+          "output_bytes": 77889952
+        }
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 ## 2026-12-01 离机开发
 
 - 工作树 `moonjls-audit-20261201/moon_jpegls`，分支 `codex/moonjls-overnight-20261201`，基线 `21abb48212781b725f210668db27c4883ea5226c`，发布包 0.9.2。G0 已接收原 0.9.1 收据，三个后端和公开 ZIP 的 Native 验证均为 `passed`。没有重启原验收或重复发布。[0.9.1 收据](https://github.com/ZSY2221/moon_jpegls/pull/18) · [0.9.2 基线](https://github.com/ZSY2221/moon_jpegls/pull/19)
-- G1 的 stdin/FIFO 显式暂存已通过本地小矩阵、CharLS、慢速链路、超时、取消和写失败测试。大档 RSS 尚未执行，最近 Windows 可用内存为 2,073,492 KiB。先做轻量 G2 实施，空闲内存恢复后回到大档验收。G1 仅本地候选。[G1 原始收据及使用方法](../reports/overnight-20261201/G1.md)
+- G1 的 stdin/FIFO 显式暂存已通过本地小矩阵、CharLS、慢速链路、超时、取消和写失败测试。资源验收覆盖 6、24、72 MiB，三档峰值 RSS 为 2,996、2,772、3,008 KiB，暂存 RAM 载荷均为 131,072 B。G1 是本地候选，尚未合入或发布。[G1 原始收据及使用方法](../reports/overnight-20261201/G1.md)
 - 72 MiB 验收命令在 WSL 仓库根目录为 `python3 scripts/verify_native_planar_spool.py .tools/moonjls-overnight/native/release/build/cmd/moonjls/moonjls.exe --measure-only --launcher .evidence/host-streaming-20261201/native-rss-probe`。阶段包默认目录为 `.evidence/moon-jls-night-reviews/`。新任务日志在 `.evidence/moonjls-overnight-20261201/`。
 - 预授权队列顺序为 G2 多分量精确预算和独立恢复、真实工作台演示、突然中断恢复、浏览器文件 sink 物理交换，以及实际复用路径的证据驱动改进。当前未启动这些阶段的重型验收。
 
