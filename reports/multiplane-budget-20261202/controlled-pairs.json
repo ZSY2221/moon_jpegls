@@ -1,0 +1,533 @@
+{
+  "status": "passed",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "method": "alternating AB/BA, same filesystem and Native binary, wait4 child RSS",
+  "sourceSha256": {
+    "baseline": "d64e3090fa37883a0c0567754a24c64d02c8c80c2d4ce0ac6ca80a375ac17b92",
+    "candidate": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+  },
+  "consumerSha256": "c372ea7304dae1fae925b1835f2b11647d7fbe6266ba9d2166f15ac27c76a251",
+  "launcherSha256": "3d9a5f3a02209064ed4dde99bd9139e10e67ce616781559acba067e8c89fdfe4",
+  "cases": [
+    {
+      "case": "mixed",
+      "codestreamSha256": "32f94eadd7374ccf0853c04da5641dbe1607a4522f236694be045a6222aece99",
+      "sidecarSha256": "47ffe62d36adce6e6664ffb3a5da5672b29edc46356df7bc18f58ee688d2b304",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "42a612cadba1225d6b2fce694644f919e9fd069fb5655deba46ae9e4920736aa"
+      },
+      "reportSha256": "81c4b6d784946ce211a2b60a1269154ccdd8525f356cfb58507802c62d75c324",
+      "stdoutSha256": "a45e550c509e1a0b84c09c6ce1b6eea1ee333b38e08a39aa2142e0e43de46faf",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 192611420,
+          "firstVerifiedRowNs": 82265161,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18792,
+          "cpuNs": 116521361
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "wallNs": 113626389,
+          "firstVerifiedRowNs": 43852447,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18668,
+          "cpuNs": 52315849
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "wallNs": 109619387,
+          "firstVerifiedRowNs": 44652325,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18572,
+          "cpuNs": 51703425
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "wallNs": 115756302,
+          "firstVerifiedRowNs": 43165805,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18448,
+          "cpuNs": 66752095
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "wallNs": 101761026,
+          "firstVerifiedRowNs": 42347499,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18972,
+          "cpuNs": 66685990
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "wallNs": 93042920,
+          "firstVerifiedRowNs": 37227144,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18768,
+          "cpuNs": 45021982
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "wallNs": 93672209,
+          "firstVerifiedRowNs": 31446005,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18704,
+          "cpuNs": 38368185
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "wallNs": 109482498,
+          "firstVerifiedRowNs": 43878733,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18732,
+          "cpuNs": 71755109
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "wallNs": 134807125,
+          "firstVerifiedRowNs": 64519472,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18356,
+          "cpuNs": 95635864
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "wallNs": 73161734,
+          "firstVerifiedRowNs": 27019576,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18924,
+          "cpuNs": 33762410
+        },
+        {
+          "pair": 6,
+          "variant": "candidate",
+          "wallNs": 78575438,
+          "firstVerifiedRowNs": 29643445,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18844,
+          "cpuNs": 36387698
+        },
+        {
+          "pair": 6,
+          "variant": "baseline",
+          "wallNs": 119404364,
+          "firstVerifiedRowNs": 47334735,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18936,
+          "cpuNs": 77143866
+        },
+        {
+          "pair": 7,
+          "variant": "baseline",
+          "wallNs": 105442795,
+          "firstVerifiedRowNs": 39930787,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18924,
+          "cpuNs": 60055820
+        },
+        {
+          "pair": 7,
+          "variant": "candidate",
+          "wallNs": 68558125,
+          "firstVerifiedRowNs": 25970108,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18636,
+          "cpuNs": 31880218
+        },
+        {
+          "pair": 8,
+          "variant": "candidate",
+          "wallNs": 73165225,
+          "firstVerifiedRowNs": 29905126,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18596,
+          "cpuNs": 34913053
+        },
+        {
+          "pair": 8,
+          "variant": "baseline",
+          "wallNs": 112543398,
+          "firstVerifiedRowNs": 40214320,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18828,
+          "cpuNs": 67804500
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 114149850.0,
+          "firstVerifiedRowNs": 43522269.0,
+          "budgetProcesses": 15.0,
+          "hostRssKiB": 18810.0,
+          "cpuNs": 69779804.5
+        },
+        "candidate": {
+          "wallNs": 85809179.0,
+          "firstVerifiedRowNs": 30675565.5,
+          "budgetProcesses": 4.0,
+          "hostRssKiB": 18686.0,
+          "cpuNs": 37377941.5
+        }
+      }
+    },
+    {
+      "case": "independent",
+      "codestreamSha256": "9e1775bca2b218e93c26e4e0d6943e1cca230c814fb1b2e452822c9730bc628e",
+      "sidecarSha256": "9ff4b8f7470aaa942fc555766a13091484f637462d45cb2396b408a70f3b6e6c",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "f32972e2ad9582de7c48382b6d8ebcc521db9f78e98cd9a65b0973db963feedd"
+      },
+      "reportSha256": "5dfaf061c46243acb369e064e1b0071dfd1c7b98e47ed3f7a0705035a3806d8c",
+      "stdoutSha256": "c3c3c876e5ef8c6ba8dcff0ca533c6c17a2cbd17d6040a05bfbacded47f81657",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 122892538,
+          "firstVerifiedRowNs": 43804081,
+          "budgetProcesses": 15,
+          "hostRssKiB": 19268,
+          "cpuNs": 77329775
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "wallNs": 95453386,
+          "firstVerifiedRowNs": 25109824,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18800,
+          "cpuNs": 31616515
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "wallNs": 74631457,
+          "firstVerifiedRowNs": 26401621,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18560,
+          "cpuNs": 32538382
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "wallNs": 101094962,
+          "firstVerifiedRowNs": 40833332,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18984,
+          "cpuNs": 65682281
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "wallNs": 100821639,
+          "firstVerifiedRowNs": 38209145,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18772,
+          "cpuNs": 63013337
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "wallNs": 75527198,
+          "firstVerifiedRowNs": 25228850,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18712,
+          "cpuNs": 31483439
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "wallNs": 71645871,
+          "firstVerifiedRowNs": 24475443,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18748,
+          "cpuNs": 30466241
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "wallNs": 96423909,
+          "firstVerifiedRowNs": 38390440,
+          "budgetProcesses": 15,
+          "hostRssKiB": 19160,
+          "cpuNs": 59604017
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "wallNs": 94071300,
+          "firstVerifiedRowNs": 35342404,
+          "budgetProcesses": 15,
+          "hostRssKiB": 19152,
+          "cpuNs": 56234232
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "wallNs": 85995560,
+          "firstVerifiedRowNs": 30762610,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18888,
+          "cpuNs": 37319679
+        },
+        {
+          "pair": 6,
+          "variant": "candidate",
+          "wallNs": 70169057,
+          "firstVerifiedRowNs": 24764582,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18624,
+          "cpuNs": 32327165
+        },
+        {
+          "pair": 6,
+          "variant": "baseline",
+          "wallNs": 119160954,
+          "firstVerifiedRowNs": 48531722,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18832,
+          "cpuNs": 75395023
+        },
+        {
+          "pair": 7,
+          "variant": "baseline",
+          "wallNs": 109600648,
+          "firstVerifiedRowNs": 46200408,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18868,
+          "cpuNs": 71771400
+        },
+        {
+          "pair": 7,
+          "variant": "candidate",
+          "wallNs": 87428938,
+          "firstVerifiedRowNs": 33490950,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18812,
+          "cpuNs": 41685848
+        },
+        {
+          "pair": 8,
+          "variant": "candidate",
+          "wallNs": 90358525,
+          "firstVerifiedRowNs": 27891734,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18812,
+          "cpuNs": 34802478
+        },
+        {
+          "pair": 8,
+          "variant": "baseline",
+          "wallNs": 99241811,
+          "firstVerifiedRowNs": 39037850,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18900,
+          "cpuNs": 61875838
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 100958300.5,
+          "firstVerifiedRowNs": 39935591.0,
+          "budgetProcesses": 15.0,
+          "hostRssKiB": 18942.0,
+          "cpuNs": 64347809.0
+        },
+        "candidate": {
+          "wallNs": 80761379.0,
+          "firstVerifiedRowNs": 25815235.5,
+          "budgetProcesses": 3.0,
+          "hostRssKiB": 18774.0,
+          "cpuNs": 32432773.5
+        }
+      }
+    },
+    {
+      "case": "sample",
+      "codestreamSha256": "64758c2b7e639f2a97824dd7243ec8ec1fade10e2cb11efa11ee9c18090b2b63",
+      "sidecarSha256": "bbf7c593f732e727cb6c37c35e7d6019204853fe4e8ec9499761db747e31cbeb",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "9b7c5a6269c881d59e094854ed23ef6d2fae70fcaef44c700d6ef997a3aa5042"
+      },
+      "reportSha256": "b2e6e51e0b407b8fdd28e74c49b00f9147c686793d2e4e75a623fc20d03e74a7",
+      "stdoutSha256": "63f378efa9425ad26262f87a4143250f4eaf33f8a9e9c87f678beaa6a4e992fc",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 100980889,
+          "firstVerifiedRowNs": 38937792,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18724,
+          "cpuNs": 62755710
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "wallNs": 83255708,
+          "firstVerifiedRowNs": 33448593,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18692,
+          "cpuNs": 39610451
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "wallNs": 71962398,
+          "firstVerifiedRowNs": 27719288,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18528,
+          "cpuNs": 33775192
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "wallNs": 97990705,
+          "firstVerifiedRowNs": 40039008,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18568,
+          "cpuNs": 61940068
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "wallNs": 111396582,
+          "firstVerifiedRowNs": 44790567,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18636,
+          "cpuNs": 69492459
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "wallNs": 75793490,
+          "firstVerifiedRowNs": 29231836,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18608,
+          "cpuNs": 35822685
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "wallNs": 73526588,
+          "firstVerifiedRowNs": 29235724,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18480,
+          "cpuNs": 35027971
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "wallNs": 100089040,
+          "firstVerifiedRowNs": 44249563,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18496,
+          "cpuNs": 63344007
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "wallNs": 88409864,
+          "firstVerifiedRowNs": 35337369,
+          "budgetProcesses": 15,
+          "hostRssKiB": 19012,
+          "cpuNs": 54088977
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "wallNs": 72166597,
+          "firstVerifiedRowNs": 28321766,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18608,
+          "cpuNs": 33591460
+        },
+        {
+          "pair": 6,
+          "variant": "candidate",
+          "wallNs": 69598896,
+          "firstVerifiedRowNs": 27149794,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18644,
+          "cpuNs": 33695864
+        },
+        {
+          "pair": 6,
+          "variant": "baseline",
+          "wallNs": 94470995,
+          "firstVerifiedRowNs": 36913660,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18688,
+          "cpuNs": 58293682
+        },
+        {
+          "pair": 7,
+          "variant": "baseline",
+          "wallNs": 103060560,
+          "firstVerifiedRowNs": 35765505,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18412,
+          "cpuNs": 62086593
+        },
+        {
+          "pair": 7,
+          "variant": "candidate",
+          "wallNs": 78026052,
+          "firstVerifiedRowNs": 31761983,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18676,
+          "cpuNs": 37315333
+        },
+        {
+          "pair": 8,
+          "variant": "candidate",
+          "wallNs": 70698313,
+          "firstVerifiedRowNs": 27168849,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18912,
+          "cpuNs": 33212284
+        },
+        {
+          "pair": 8,
+          "variant": "baseline",
+          "wallNs": 95129806,
+          "firstVerifiedRowNs": 36557064,
+          "budgetProcesses": 15,
+          "hostRssKiB": 19036,
+          "cpuNs": 58415341
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 99039872.5,
+          "firstVerifiedRowNs": 37925726.0,
+          "budgetProcesses": 15.0,
+          "hostRssKiB": 18662.0,
+          "cpuNs": 62013330.5
+        },
+        "candidate": {
+          "wallNs": 72846592.5,
+          "firstVerifiedRowNs": 28776801.0,
+          "budgetProcesses": 5.0,
+          "hostRssKiB": 18626.0,
+          "cpuNs": 34401581.5
+        }
+      }
+    }
+  ]
+}

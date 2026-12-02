@@ -63,9 +63,33 @@ def component_metadata(id, record, profile):
             "samples": profile.samples, "calibration": physical}
 
 
+def component_budgets(args, profile, components):
+    limits = {}
+    errors = {}
+    for id, record in components.items():
+        near, bound, _ = budget(args, profile, record["calibration"])
+        limits[id] = near
+        errors[id] = {near: bound}
+
+    def verify(id, near, observed):
+        physical = components[id]["calibration"]
+        exact = errors[id]
+        for value in (near, observed):
+            if value is not None and value not in exact:
+                _, _, exact[value] = budget(args, profile, physical, value)
+        comparison = {"status": "not_run", "verifiedSamples": 0, "maxSampleError": None, "maxPhysicalError": None}
+        if observed is not None:
+            comparison.update(status="passed", verifiedSamples=profile.samples, maxSampleError=observed,
+                              maxPhysicalError=exact[observed])
+        return {"nearLimit": limits[id], "actualNear": near, "physicalErrorBound": exact[near],
+                "originalComparison": comparison, "reference": {"status": "not_run"}}
+
+    return limits, verify
+
+
 def choose_scans(args, profile, ids, components, scans, *, request):
     require(type(scans) is list and 1 <= len(scans) <= len(ids), "invalid scan count")
-    limits = {id: budget(args, profile, record["calibration"])[0] for id, record in components.items()}
+    limits, verify_budget = component_budgets(args, profile, components)
     remaining = set(ids)
     chosen = []
     # Keep scan order from the request. Core validates JPEG-LS scan order constraints.
@@ -89,7 +113,7 @@ def choose_scans(args, profile, ids, components, scans, *, request):
                 int_field(preset, key, 1, 65535)
             chosen.append({**actual, "preset": preset})
     require(not remaining, "scan sequence omits a frame component")
-    return chosen, limits
+    return chosen, verify_budget
 
 
 def stage_original(args, path, source, profile, disk):
@@ -167,18 +191,6 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals):
     return actual, planes, {"bytes": size, "sha256": digest.hexdigest()}, errors
 
 
-def component_verification(args, profile, record, near, limit, error):
-    physical = record["calibration"]
-    _, _, bound = budget(args, profile, physical, near)
-    comparison = {"status": "not_run", "verifiedSamples": 0, "maxSampleError": None, "maxPhysicalError": None}
-    if error is not None:
-        _, _, measured = budget(args, profile, physical, error)
-        comparison.update(status="passed", verifiedSamples=profile.samples, maxSampleError=error,
-                          maxPhysicalError=measured)
-    return {"nearLimit": limit, "actualNear": near, "physicalErrorBound": bound,
-            "originalComparison": comparison, "reference": {"status": "not_run"}}
-
-
 def encode(args):
     document, request_sha = read_document(args.request, args, REQUEST)
     require(set(document) == {"schema", "width", "height", "bits", "maxval", "sofOrder", "components", "scans"},
@@ -188,7 +200,7 @@ def encode(args):
     sources = document["components"]
     require(type(sources) is dict and set(sources) == set(map(str, ids)), "component records must match SOF IDs")
     components = {id: component_metadata(id, sources[str(id)], profile) for id in ids}
-    scans, limits = choose_scans(args, profile, ids, components, document["scans"], request=True)
+    scans, verify_budget = choose_scans(args, profile, ids, components, document["scans"], request=True)
     disk = StageBudget(args)
     with exchange_outputs(args, args.jls, args.sidecar) as ((staged_jls, staged_sidecar), inputs):
         inputs["requestSha256"] = request_sha
@@ -218,7 +230,7 @@ def encode(args):
         near_by_id = {id: scan["near"] for scan in actual for id in scan["componentIds"]}
         for id, record in components.items():
             record["reconstruction"] = plane_hashes[id]
-            record.update(component_verification(args, profile, record, near_by_id[id], limits[id], errors[id]))
+            record.update(verify_budget(id, near_by_id[id], errors[id]))
         sidecar = {
             "schema": SCHEMA, "raster": raster_layout(profile, ids),
             "codec": {"bits": profile.bits, "maxval": profile.maxval, "sofOrder": ids, "scans": actual},
@@ -255,19 +267,19 @@ def read_sidecar(args):
     for field in ("codestream", "reconstruction"):
         valid_fingerprint(sidecar[field], args.max_file_bytes)
     require(sidecar["reconstruction"]["bytes"] == profile.samples * 2 * len(ids), "combined reconstruction length mismatch")
-    scans, limits = choose_scans(args, profile, ids, components, codec["scans"], request=False)
+    scans, verify_budget = choose_scans(args, profile, ids, components, codec["scans"], request=False)
     near_by_id = {id: scan["near"] for scan in scans for id in scan["componentIds"]}
     for id, record in components.items():
         measured = record["originalComparison"]
         require(measured["status"] in ("passed", "not_run"), "invalid producer comparison status")
         error = int_field(measured, "maxSampleError", 0, near_by_id[id]) if measured["status"] == "passed" else None
-        declared = component_verification(args, profile, record, near_by_id[id], limits[id], error)
+        declared = verify_budget(id, near_by_id[id], error)
         require(all(record[key] == value for key, value in declared.items()), "component verification fields disagree")
-    return sidecar, checksum, profile, ids, components, scans, limits, near_by_id
+    return sidecar, checksum, profile, ids, components, scans, verify_budget, near_by_id
 
 
 def restore(args):
-    sidecar, checksum, profile, ids, components, scans, limits, near_by_id = read_sidecar(args)
+    sidecar, checksum, profile, ids, components, scans, verify_budget, near_by_id = read_sidecar(args)
     supplied = {}
     for entry in args.original:
         raw_id, delimiter, path = entry.partition("=")
@@ -296,7 +308,7 @@ def restore(args):
             match_fingerprint(planes[id], record["reconstruction"], f"component {id} reconstruction")
             if id in originals:
                 match_fingerprint(originals[id].fingerprint(), record["original"], f"component {id} original")
-            checked = component_verification(args, profile, record, near_by_id[id], limits[id], errors.get(id))
+            checked = verify_budget(id, near_by_id[id], errors.get(id))
             if id in originals and record["originalComparison"]["status"] == "passed":
                 require(checked["originalComparison"] == record["originalComparison"],
                         f"component {id} original comparison disagrees with sidecar")
