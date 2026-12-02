@@ -3,8 +3,10 @@
 
 import argparse
 from contextlib import ExitStack
+from dataclasses import dataclass
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 from time import perf_counter
@@ -124,8 +126,21 @@ def choose_scans(args, profile, ids, components, scans, *, request):
     return normalize_scans(profile, ids, limits, scans, request=request), verify_budget
 
 
-def stage_original(args, path, source, profile, disk):
+@dataclass(frozen=True)
+class FrozenSources:
+    planes: dict
+    combined: dict
+    identities: dict
+
+
+def file_identity(info):
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
+
+
+def stage_original(args, path, source, profile, disk, combined=None):
     stride = 1 if profile.bits <= 8 else 2
+    digest = hashlib.sha256() if combined is not None else None
+    canonical_size = 0
     with regular_reader(path, args.max_file_bytes) as (file, size):
         original = RasterReader(file, size, source["format"], profile, args)
         with source["staged"].open("xb") as out:
@@ -134,16 +149,37 @@ def stage_original(args, path, source, profile, disk):
                     row.byteswap()
                 data = row.tobytes() if stride == 2 else bytes(row.tolist())
                 disk.write(out, data, y * profile.width * stride)
-        return original.fingerprint()
+                if digest is not None:
+                    if stride == 1 and sys.byteorder == "big":
+                        row.byteswap()
+                    canonical = data if stride == 2 else row.tobytes()
+                    digest.update(canonical)
+                    combined.update(canonical)
+                    canonical_size += len(canonical)
+            if digest is not None:
+                out.flush()
+                info = os.fstat(out.fileno())
+        if digest is None:
+            return original.fingerprint(), None, None
+        identity = file_identity(info)
+        require(info.st_size == profile.samples * stride and canonical_size == profile.samples * 2 and
+                file_identity(source["staged"].stat()) == identity, "staged source changed while freezing")
+        return original.fingerprint(), {"bytes": canonical_size, "sha256": digest.hexdigest()}, identity
 
 
-def canonical_rows(file, profile):
+def canonical_rows(file, profile, *, as_bytes=False):
     width = profile.width
     stride = 1 if profile.bits <= 8 else 2
     for _ in range(profile.height):
         data = file.read(width * stride)
         require(len(data) == width * stride, "staged original ended inside a row")
-        yield values(data, stride, "little")
+        if as_bytes and stride == 2:
+            yield data
+        else:
+            row = values(data, stride, "little")
+            if as_bytes and sys.byteorder == "big":
+                row.byteswap()
+            yield row.tobytes() if as_bytes else row
     require(not file.read(1), "staged original has trailing bytes")
 
 
@@ -154,13 +190,20 @@ def scans_in_sof_order(ids, scans):
     )
 
 
-def decode(args, stream, sink, disk, profile, ids, scans, originals):
+def can_prove_lossless(ids, scans):
+    return not scans_in_sof_order(ids, scans) and all(scan["near"] == 0 for scan in scans)
+
+
+def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None):
+    if frozen is not None:
+        require(sink is None and can_prove_lossless(ids, scans) and set(originals) == set(ids),
+                "lossless proof requires all original planes and zero NEAR")
     slots = {id: index for index, id in enumerate(ids)}
     rows = dict.fromkeys(ids, 0)
     errors = dict.fromkeys(originals, 0)
     digests = {id: hashlib.sha256() for id in ids}
     actual = []
-    ordered_digest = hashlib.sha256() if sink is None else None
+    ordered_digest = hashlib.sha256() if sink is None and frozen is None else None
     ordered_size = 0
     with consumer_output(args, "decode-multi", stream, profile.width, profile.height, profile.bits,
                          profile.maxval, ",".join(map(str, ids)), args.chunk_bytes,
@@ -187,22 +230,31 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals):
             if id in originals:
                 expected = next(originals[id], None)
                 require(expected is not None, f"missing original row for component {id}")
-                error = max_abs_error(expected, values(raw, 2, "little"))
-                require(error <= scan["near"], f"component {id} row {y} exceeds NEAR")
-                errors[id] = max(errors[id], error)
+                if frozen is not None:
+                    require(raw == expected, f"component {id} row {y} differs from the frozen lossless source")
+                else:
+                    error = max_abs_error(expected, values(raw, 2, "little"))
+                    require(error <= scan["near"], f"component {id} row {y} exceeds NEAR")
+                    errors[id] = max(errors[id], error)
             digests[id].update(raw)
             position = (slots[id] * profile.height + y) * profile.row_bytes
             if ordered_digest is not None:
                 require(position == ordered_size, "Native row arrived outside canonical SOF order")
                 ordered_digest.update(raw)
                 ordered_size += len(raw)
-            else:
+            elif sink is not None:
                 sink.seek(position)
                 disk.write(sink, raw, position)
             rows[id] += 1
     require(len(actual) == len(scans) and all(count == profile.height for count in rows.values()),
             "incomplete reconstruction scan or row count")
     require(all(next(original, None) is None for original in originals.values()), "unexpected original rows")
+    planes = {id: {"bytes": rows[id] * profile.row_bytes, "sha256": sha.hexdigest()} for id, sha in digests.items()}
+    canonical_size = profile.samples * 2 * len(ids)
+    if frozen is not None:
+        require(planes == frozen.planes and frozen.combined["bytes"] == canonical_size,
+                "decoded plane fingerprints disagree with the frozen canonical source")
+        return actual, planes, frozen.combined, errors
     if ordered_digest is not None:
         digest, size = ordered_digest, ordered_size
     else:
@@ -211,8 +263,7 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals):
         while block := sink.read(args.chunk_bytes):
             digest.update(block)
         size = sink.tell()
-    require(size == profile.samples * 2 * len(ids), "combined reconstruction length mismatch")
-    planes = {id: {"bytes": profile.samples * 2, "sha256": sha.hexdigest()} for id, sha in digests.items()}
+    require(size == canonical_size, "combined reconstruction length mismatch")
     return actual, planes, {"bytes": size, "sha256": digest.hexdigest()}, errors
 
 
@@ -228,23 +279,37 @@ def read_request(args):
     return document, raw, profile, ids, components
 
 
-def snapshot_sources(args, sources, profile, components, staging, disk):
+def snapshot_sources(args, sources, profile, components, staging, disk, *, freeze=True):
     staged_planes = {}
+    plane_hashes, identities = {}, {}
+    combined = hashlib.sha256() if freeze else None
     for id, record in components.items():
         source = sources[str(id)]
         require(set(source) == {"path", "format", "name", "calibration"}, "unsupported component field")
         plane = staging / f"c{id}.raw"
         path = args.request.parent / source["path"]
-        record["original"] = stage_original(args, path, {**source, "staged": plane}, profile, disk)
+        original, plane_hash, identity = stage_original(args, path, {**source, "staged": plane}, profile, disk, combined)
+        record["original"] = original
+        if freeze:
+            plane_hashes[id], identities[id] = plane_hash, identity
         staged_planes[id] = plane
-    return staged_planes
+    frozen = None if combined is None else FrozenSources(
+        plane_hashes, {"bytes": sum(plane["bytes"] for plane in plane_hashes.values()),
+                       "sha256": combined.hexdigest()}, identities)
+    return staged_planes, frozen
 
 
-def encode_candidate(args, target, profile, ids, components, staged_planes, scans, verify_budget, disk):
+def encode_candidate(args, target, profile, ids, components, staged_planes, scans, verify_budget, disk, frozen=None):
     start = perf_counter()
     config = target.parent / "scans.json"
     canonical = target.parent / "canonical.raw"
     cli = SimpleNamespace(consumer=args.cli, timeout_seconds=args.timeout_seconds)
+    ordered = scans_in_sof_order(ids, scans)
+    proof = frozen if can_prove_lossless(ids, scans) else None
+    if proof is not None:
+        require(list(proof.planes) == ids and set(proof.identities) == set(ids), "invalid frozen source component order")
+        for id, path in staged_planes.items():
+            require(file_identity(path.stat()) == proof.identities[id], f"staged source changed for component {id}")
     try:
         write_json(config, {"schema": "moonjls.encode-scans/1", "width": profile.width, "height": profile.height,
                             "bits": profile.bits, "components": [{"id": id, "path": str(staged_planes[id])} for id in ids],
@@ -254,13 +319,23 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
             stream = copy_stream(output, target, args.chunk_bytes, disk)
         encoded = perf_counter()
         with ExitStack() as files:
-            originals = {id: canonical_rows(files.enter_context(path.open("rb")), profile)
-                         for id, path in staged_planes.items()}
-            ordered = scans_in_sof_order(ids, scans)
-            sink = None if ordered else files.enter_context(canonical.open("x+b"))
+            original_files = {id: files.enter_context(path.open("rb")) for id, path in staged_planes.items()}
+
+            def check_snapshot_files():
+                if proof is not None:
+                    for id, file in original_files.items():
+                        require(file_identity(os.fstat(file.fileno())) == proof.identities[id] and
+                                file_identity(staged_planes[id].stat()) == proof.identities[id],
+                                f"staged source changed for component {id}")
+
+            check_snapshot_files()
+            originals = {id: canonical_rows(file, profile, as_bytes=proof is not None)
+                         for id, file in original_files.items()}
+            sink = None if ordered or proof is not None else files.enter_context(canonical.open("x+b"))
             before_canonical = disk.filled
             actual, plane_hashes, reconstruction, errors = decode(
-                args, target, sink, disk, profile, ids, scans, originals)
+                args, target, sink, disk, profile, ids, scans, originals, frozen=proof)
+            check_snapshot_files()
             canonical_written = disk.filled - before_canonical
     finally:
         canonical.unlink(missing_ok=True)
@@ -276,7 +351,9 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
     end = perf_counter()
     timing = {"encodeMs": (encoded - start) * 1000, "verifyMs": (end - encoded) * 1000,
               "totalMs": (end - start) * 1000}
-    verification = {"digestMethod": "canonical_decoded_order" if ordered else "canonical_file_readback",
+    method = "frozen_input_lossless_proof" if proof is not None else (
+        "canonical_decoded_order" if ordered else "canonical_file_readback")
+    verification = {"digestMethod": method,
                     "logicalCanonicalBytes": reconstruction["bytes"],
                     "canonicalWrittenBytes": canonical_written,
                     "perPlaneDigestMethod": "decoded_bytes_sha256"}
@@ -289,10 +366,11 @@ def encode(args):
     disk = StageBudget(args)
     with exchange_outputs(args, args.jls, args.sidecar) as ((staged_jls, staged_sidecar), inputs):
         inputs["requestSha256"] = hashlib.sha256(raw).hexdigest()
-        staged_planes = snapshot_sources(args, document["components"], profile, components, staged_jls.parent, disk)
+        staged_planes, frozen = snapshot_sources(args, document["components"], profile, components, staged_jls.parent,
+                                                 disk, freeze=can_prove_lossless(ids, scans))
         inputs["originals"] = {id: record["original"] for id, record in components.items()}
         sidecar, _, verification = encode_candidate(
-            args, staged_jls, profile, ids, components, staged_planes, scans, verify_budget, disk)
+            args, staged_jls, profile, ids, components, staged_planes, scans, verify_budget, disk, frozen=frozen)
         write_json(staged_sidecar, sidecar, disk)
     return {"status": "passed", **sidecar, "stagingBytes": disk.filled, "verification": verification}
 
@@ -369,7 +447,8 @@ def compare(args):
             receipt["planningMs"] = (snapshot - planning) * 1000
             receipt["candidates"] = [{"id": id, "strategy": strategy, "status": "not_run"} for id, strategy, _ in plans]
             before_sources = disk.filled
-            paths = snapshot_sources(args, document["components"], profile, components, staging, disk)
+            paths, frozen = snapshot_sources(args, document["components"], profile, components, staging, disk,
+                                             freeze=any(can_prove_lossless(ids, scans) for _, _, scans in plans))
             receipt["sourceStagedBytes"] = disk.filled - before_sources
             inputs["originals"] = {id: record["original"] for id, record in components.items()}
             receipt["originals"] = inputs["originals"]
@@ -379,7 +458,7 @@ def compare(args):
             for current_record, (id, _, scans) in zip(receipt["candidates"], plans, strict=True):
                 initial_bytes = disk.filled
                 sidecar, timing, verification = encode_candidate(
-                    args, candidate_jls, profile, ids, components, paths, scans, verify_budget, disk)
+                    args, candidate_jls, profile, ids, components, paths, scans, verify_budget, disk, frozen=frozen)
                 wire = sidecar["codestream"]
                 rank = (wire["bytes"], len(scans), id)
                 current_record.update(

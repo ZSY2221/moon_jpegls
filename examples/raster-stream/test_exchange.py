@@ -176,7 +176,7 @@ class NativeComparisonHostTests(unittest.TestCase):
         self.args.request.write_text("{}")
         yield BytesIO(json.dumps(self.plans).encode())
 
-    def encode_fixture(self, args, target, profile, ids, components, paths, scans, verify_budget, disk):
+    def encode_fixture(self, args, target, profile, ids, components, paths, scans, verify_budget, disk, frozen=None):
         self.assertFalse(args.jls.exists())
         self.assertFalse(args.sidecar.exists())
         self.assertEqual(paths[11].read_bytes(), self.originals[11])
