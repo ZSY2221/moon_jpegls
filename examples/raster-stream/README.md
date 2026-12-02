@@ -65,6 +65,17 @@ Use the v1 command for single-component v1 sidecars. An omitted original leaves 
 
 The producer bounds and snapshots each source on disk, then verifies the JLS by decoding rows. Both sides use a disk-backed canonical file to order interleaved rows by SOF component. They hash each plane during decode and the combined file in a separate bounded pass. Working buffers scale with row width, up to four components and the I/O chunk. The disk budget covers snapshots, encoded or recovered data and generated JSON. The sample cap counts all planes together. DNL height resolution, restarts, mapped samples and special NoData are outside this application profile.
 
+## Recover an abruptly terminated task
+
+On Linux or WSL, keep `crash_journal.py` next to `exchange.py` and `multiplane.py` and add `--journal path/to/task` to the existing encode or restore command. Choose a new private journal directory under an existing parent. Use filesystems with hard links, file and directory `fsync`, and advisory locking. Keep the original output directories available during recovery.
+
+```sh
+python3 crash_journal.py inspect path/to/task
+python3 crash_journal.py recover path/to/task
+```
+
+A `discarded` result removes verified task-owned staging from an incomplete job. Retry the original command including the same journal path. It preserves the previous task record. A `complete` result has both verified output files, and recovery can safely run again. Recovery after publishing the first output checks the private stage's identity and digest, then publishes only the missing files. A `conflict` result leaves the replacement or unconfirmed files and reports the reason. Automatic recovery never deletes a public destination. Directory and file synchronization were exercised with process termination. Filesystem and device behavior under power loss remains unverified. [Crash-point verifier and receipt](../../reports/overnight-20261201/G4.md)
+
 ## Reproduce the large-file check
 
 The validation driver in this checkout uses the Native consumer built above, the outside project's `moon tree --json` result and the pinned NumPy/CharLS wheels. It measures fixed-width streaming at 2, 8 and 64 MiB of deterministic unsigned U16 source data. A separate complete-image CharLS decode verifies the actual 64 MiB case's codestream and reconstruction hash. [Pinned oracle](../../scripts/oracle-requirements.txt) · [Run and resource receipt](../../reports/host-streaming-20261201/raster-stream.json)

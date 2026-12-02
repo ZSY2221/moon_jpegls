@@ -11,8 +11,8 @@ from types import SimpleNamespace
 
 from exchange import (
     HEADER_LIMIT, SIDECAR_LIMIT, Profile, RasterReader, StageBudget, add_exchange_limits,
-    budget, calibration, consumer_output, copy_stream, int_field, layout, match_fingerprint,
-    regular_reader, require, stage_pair, unique_keys, valid_fingerprint, values, write_json,
+    budget, calibration, consumer_output, copy_stream, exchange_outputs, int_field, layout, match_fingerprint,
+    regular_reader, require, unique_keys, valid_fingerprint, values, write_json,
 )
 
 SCHEMA = "moonjls.raster-exchange/v2"
@@ -180,7 +180,7 @@ def component_verification(args, profile, record, near, limit, error):
 
 
 def encode(args):
-    document, _ = read_document(args.request, args, REQUEST)
+    document, request_sha = read_document(args.request, args, REQUEST)
     require(set(document) == {"schema", "width", "height", "bits", "maxval", "sofOrder", "components", "scans"},
             "unsupported request field")
     ids = component_ids(document["sofOrder"], 2, 4)
@@ -190,7 +190,8 @@ def encode(args):
     components = {id: component_metadata(id, sources[str(id)], profile) for id in ids}
     scans, limits = choose_scans(args, profile, ids, components, document["scans"], request=True)
     disk = StageBudget(args)
-    with stage_pair(args.jls, args.sidecar) as (staged_jls, staged_sidecar):
+    with exchange_outputs(args, args.jls, args.sidecar) as ((staged_jls, staged_sidecar), inputs):
+        inputs["requestSha256"] = request_sha
         staged_planes = {}
         for id in ids:
             source = sources[str(id)]
@@ -199,6 +200,7 @@ def encode(args):
             path = args.request.parent / source["path"]
             components[id]["original"] = stage_original(args, path, {**source, "staged": plane}, profile, disk)
             staged_planes[id] = plane
+        inputs["originals"] = {id: record["original"] for id, record in components.items()}
         config = staged_jls.parent / "scans.json"
         write_json(config, {"schema": "moonjls.encode-scans/1", "width": profile.width, "height": profile.height,
                             "bits": profile.bits, "components": [{"id": id, "path": str(staged_planes[id])} for id in ids],
@@ -273,12 +275,13 @@ def restore(args):
                 "use one --original ID=PATH per supplied component")
         supplied[int(raw_id)] = Path(path)
     disk = StageBudget(args)
-    with stage_pair(args.out, args.report) as (staged_raw, staged_report):
+    with exchange_outputs(args, args.out, args.report) as ((staged_raw, staged_report), inputs):
         staged_jls = staged_raw.parent / "input.jls"
         with regular_reader(args.jls, args.max_file_bytes) as (source, size):
             require(size == sidecar["codestream"]["bytes"], "JPEG-LS length disagrees with sidecar")
             stream = copy_stream(source, staged_jls, args.chunk_bytes, disk)
         match_fingerprint(stream, sidecar["codestream"], "JPEG-LS")
+        inputs.update(codestream=stream, sidecarSha256=checksum)
         with ExitStack() as files:
             originals = {}
             for id, path in supplied.items():
@@ -301,6 +304,7 @@ def restore(args):
         report = {"schema": REPORT, "status": "passed", "sidecarSha256": checksum, "codestream": stream,
                   "reconstruction": reconstruction, "raster": sidecar["raster"], "codec": sidecar["codec"],
                   "components": verified}
+        inputs["originals"] = {id: reader.fingerprint() for id, reader in originals.items()}
         write_json(staged_report, report, disk)
     return {**report, "stagingBytes": disk.filled}
 
