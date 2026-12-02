@@ -1,6 +1,7 @@
 ///|
 let help : String =
   #|moonjls physical-budget MAXVAL SCALE OFFSET EPSILON
+  #|moonjls plan-raster-scans REQUEST.json
   #|moonjls encode WIDTH HEIGHT BITS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--pt N] [--maxval N] [preset flags]
   #|moonjls encode-planar WIDTH HEIGHT BITS COMPONENTS NEAR INPUT OUTPUT [raw-le|raw-be] [CHUNK] [--dnl] [--ilv 0|1|2] [--comp-ids LIST] [--scan-order LIST] [--scan-near LIST] [--scan-pt LIST] [--pt N] [--maxval N] [preset flags] [--mapping-selectors LIST] [--scan-table SCAN,TID,FILE]... [--scan-wide-table SCAN,TID,WT,FILE]... [--table-stream FILE]
   #|moonjls encode-scans CONFIG.json OUTPUT [CHUNK]
@@ -40,10 +41,10 @@ async fn log_line(message : String) -> Unit {
 }
 
 ///|
-async fn with_reader(
+async fn[T] with_reader(
   path : String,
-  action : async (&@io.BinaryReader) -> Unit,
-) -> Unit {
+  action : async (&@io.BinaryReader) -> T,
+) -> T {
   if path == "-" {
     action(@stdio.stdin)
   } else {
@@ -1143,6 +1144,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       guard positional.length() <= 4 else { raise Usage(help) }
       encode_scans_config(config, output, parse_chunk(positional[:], 3), limits)
     }
+    ["plan-raster-scans", request] => plan_raster_exchange(request)
     ["encode-planar", w_s, h_s, b_s, c_s, n_s, input, output, ..] => {
       let (options, limits, table_path, _) = extract_image_options(args, 8, allow_table=true)
       let args = options[:]
