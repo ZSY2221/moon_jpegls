@@ -60,10 +60,10 @@ moon run --target native cmd/moonjls -- decode sample.jls sample-rebuilt.pgm pgm
 
 ## 获取与集成
 
-本说明书对应 `ZSY2221/moon_jpegls@0.10.1`。本版优化多分量恢复的预算启动开销，三个小向量的预算子进程由 15 次降到 3–5 次。发布记录分别关联受测源码、包源码、GitHub 交付、Pages 及仓库外消费。[本版对照](../reports/multiplane-budget-20261202/README.md) · [0.10.0 功能验收](../reports/overnight-20261201/README.md) · [Mooncakes 版本记录](MOONCAKES_RELEASE.md)
+本说明书对应 `ZSY2221/moon_jpegls@0.10.2`。工作台在输出写入和摘要更新后，直接转交适合整块传输的 JLS 缓冲。发布记录分别关联受测源码、包源码、GitHub 交付、Pages 及仓库外消费。[本版对照](../reports/worker-relay-20261202/README.md) · [0.10.1 预算进程优化](../reports/multiplane-budget-20261202/README.md) · [0.10.0 功能验收](../reports/overnight-20261201/README.md) · [Mooncakes 版本记录](MOONCAKES_RELEASE.md)
 
 ```sh
-moon add ZSY2221/moon_jpegls@0.10.1
+moon add ZSY2221/moon_jpegls@0.10.2
 ```
 
 有界 stdin/FIFO 暂存需要足够的显式磁盘预算。带特殊 NoData、浮点、有符号数、任意采样和其他文件容器属于各自的接口与验收范围。[工程路线](ROADMAP.md) · [要求矩阵](PROJECT_REQUIREMENTS.zh-CN.md)

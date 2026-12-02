@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.10.2 · 2026-12-02
+
+工作台在输出写入和可选摘要更新完成后，把可独占的整块 JLS 缓冲直接转交给解码 Worker。Chrome 的两种后端均验证 348,756 B 中继复制降至零，码流和完整重建摘要保持一致。[实测和复现](../reports/worker-relay-20261202/README.md) · [包版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.10.2)
+
 ## 0.10.1 · 2026-12-02
 
 多分量 v2 交换在同次任务中按分量复用 MoonBit 的精确预算和物理误差结果。三种扫描布局的预算进程由 15 次降到 3–5 次。六组码流、sidecar、重建文件和恢复报告与 0.10.0 字节一致。[对照与复跑](../reports/multiplane-budget-20261202/README.md) · [包版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.10.1)

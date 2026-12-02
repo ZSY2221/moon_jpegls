@@ -1,6 +1,6 @@
 # MoonJLS
 
-[English](README.md) · [两分钟评审指南](docs/REVIEWER_GUIDE.md) · [项目技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [0.10.1 验收](reports/multiplane-budget-20261202/README.md) · [工作台](https://zsy2221.github.io/moon_jpegls/web/)
+[English](README.md) · [两分钟评审指南](docs/REVIEWER_GUIDE.md) · [项目技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [0.10.2 验收](reports/worker-relay-20261202/README.md) · [工作台](https://zsy2221.github.io/moon_jpegls/web/)
 
 MoonJLS 用于高精度整数图像的无损或有界近无损 JPEG-LS 交换。一个 MoonBit 核心同时驱动 Native CLI、JS 与 Wasm GC SDK。核心保留预测行，命令行管道和 Worker 可以在输入仍到达时交付重建行。
 

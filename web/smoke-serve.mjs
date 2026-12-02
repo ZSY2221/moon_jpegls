@@ -4,9 +4,9 @@ import { extname, join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildWorkbench } from './build.mjs';
 
-export async function serveWorkbench(directory, onAsset = () => {}) {
+export async function serveWorkbench(directory, onAsset = () => {}, sourceRoot) {
   const dist = pathToFileURL(join(directory, 'dist') + sep);
-  const build = await buildWorkbench(dist);
+  const build = await buildWorkbench(dist, sourceRoot);
   const prefix = `builds/${build.buildId}/`;
   const names = new Set(['web/index.html', 'web/build-info.json', ...Object.keys(build.assets)]);
   const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript',

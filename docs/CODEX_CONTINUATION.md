@@ -1,5 +1,11 @@
 # MoonJLS 续跑记录
 
+## 2026-12-02 工作台 Worker 中继优化
+
+- 从公开 0.10.1 主分支 `dfdfaa9e` 接续，分支 `codex/moonjls-worker-relay-20261202`。0.10.1 的本机交付检查点保留在 `codex/moonjls-budget-closeout-20261202`。
+- 只有工作台在写入及摘要更新之后显式允许整块独占缓冲直传。Chrome 两后端各观察到 1,538 个缓冲和 348,756 B JLS 直接转移。端到端耗时变化随后端不同。两种队列峰值、码流、sidecar 和重建摘要一致。独占与部分交付的 Node 定向测试通过。[测量和复现](../reports/worker-relay-20261202/README.md)
+- 本轮原始记录存于 `.evidence/moonjls-relay-20261202/`。必要的 Chrome 文件输出回归在 CI 验证缓冲仍附着至写入应答，再由解码 Worker 接管。版本与发布身份以交付 PR 机器收据为准。
+
 ## 2026-12-02 多分量预算启动优化
 
 - 从已发布 0.10.0 的主分支 `d486d09d` 接续，分支 `codex/moonjls-budget-startup-20261202`。旧的本机交付检查点保留在 `codex/moonjls-overnight-closeout-20261202`。

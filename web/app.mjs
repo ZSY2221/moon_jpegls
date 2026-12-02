@@ -1093,7 +1093,7 @@ async function roundTrip(job, file, near, settings, sink) {
   job.hostConversionBufferBytes = input.hostConversionBufferBytes ?? 0;
   setFrame(job, input.frame);
   const componentCount = compCountOf(input.frame);
-  const pipe = createPipe();
+  const pipe = createPipe({ transferOwnership: true });
   let configured = false;
   let maxError = 0;
   const handleRow = async (frame, index, row, meta) => {

@@ -14,6 +14,8 @@ The Precision view exposes resolved P, MAXVAL, NEAR, T1, T2, T3 and RESET. PGM d
 
 The image display retains a maximum of 480 × 320 sampled positions. Click an image pixel or focus the preview and use the arrow keys to see its source coordinate and integer values. The magnifier shows the 7 × 7 neighborhood on this sampled grid, and the heat colors map the absolute sample errors relative to NEAR.
 
+During a round trip, the workbench awaits the output sink and updates the optional archive digest before transferring an owned, whole encoded chunk to the decode Worker. Split or non-owning chunks use copies. The relay accepts one outstanding chunk and holds its acknowledgement until the decoder requests the final byte. [Chrome buffer and latency measurements](../reports/worker-relay-20261202/README.md)
+
 The Streaming view shows actual staging and sink bytes, first-row time, acknowledgements and logical queue peaks. Compatibility displays the build revision, fixed source links, and the support scope. The verification report uses the same build metadata. The conformance table reads archived independent evidence. In-page comparison measures the current run.
 
 The stable workbench URL loads each build from its own `builds/<buildId>/` directory. That directory includes the app, CSS, Worker, both codecs, and their build metadata. If an already open workbench loses access to its build after a deployment, a new run can fail until the page is reloaded. The report's `assetBinding` records the versioned path and the availability of matching metadata. Browser reports record asset integrity as `not_run`. The separate Chrome deployment smoke compares actual response hashes against the build manifest across a switch from A to B.
