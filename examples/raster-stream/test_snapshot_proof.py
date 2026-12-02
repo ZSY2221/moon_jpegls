@@ -245,6 +245,19 @@ class SnapshotProofTests(unittest.TestCase):
             self.encode(trailing, TaggedChild(trailing, tail=b"S{}\n"))
         self.assert_unpublished(trailing)
 
+    def test_boolean_actual_scan_values_cannot_alias_integers(self):
+        for label, change in (
+            ("near", {"near": False}),
+            ("point-transform", {"pointTransform": False}),
+            ("component-id", {"componentIds": [11, 4, 19, False]}),
+        ):
+            with self.subTest(field=label):
+                source = CandidateInput(self.root / label, 16, 4)
+                child = TaggedChild(source, alter_scan=lambda scan: {**scan, **change})
+                with self.assertRaisesRegex(ValueError, r"invalid .*SOS 0 fields"):
+                    self.encode(source, child)
+                self.assert_unpublished(source)
+
     def test_snapshot_identity_is_rechecked_after_all_exact_rows(self):
         source = CandidateInput(self.root / "identity-after-rows", 16, 2)
         child = TaggedChild(source, tamper="after-exact-rows")

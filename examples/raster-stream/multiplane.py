@@ -4,6 +4,7 @@
 import argparse
 from contextlib import ExitStack
 from dataclasses import dataclass
+from errno import ENOSPC
 import hashlib
 import json
 import os
@@ -12,8 +13,9 @@ import sys
 from time import perf_counter
 from types import SimpleNamespace
 
+from crash_journal import JournalConflict
 from exchange import (
-    HEADER_LIMIT, SIDECAR_LIMIT, Profile, RasterReader, StageBudget, add_exchange_limits,
+    HEADER_LIMIT, SIDECAR_LIMIT, OutputConflict, Profile, RasterReader, StageBudget, StagingWriteError, add_exchange_limits,
     budget, calibration, consumer_output, copy_stream, exchange_outputs, int_field, layout, match_fingerprint,
     max_abs_error, regular_reader, require, unique_keys, valid_fingerprint, values, write_json,
 )
@@ -194,6 +196,14 @@ def can_prove_lossless(ids, scans):
     return not scans_in_sof_order(ids, scans) and all(scan["near"] == 0 for scan in scans)
 
 
+def digest_method(ids, scans):
+    if scans_in_sof_order(ids, scans):
+        return "canonical_decoded_order"
+    if can_prove_lossless(ids, scans):
+        return "frozen_input_lossless_proof"
+    return "canonical_file_readback"
+
+
 def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None):
     if frozen is not None:
         require(sink is None and can_prove_lossless(ids, scans) and set(originals) == set(ids),
@@ -214,6 +224,15 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None
                 header = output.readline(1024)
                 require(header.endswith(b"\n") and index < len(scans), "unexpected Native SOS record")
                 scan = json.loads(header, object_pairs_hook=unique_keys)
+                require(type(scan) is dict and type(scan.get("componentIds")) is list and
+                        all(type(id) is int for id in scan["componentIds"]) and
+                        all(type(scan.get(key)) is int for key in SCAN_FIELDS[1:]),
+                        f"invalid Native SOS {index} fields")
+                if "preset" in scan:
+                    preset = scan["preset"]
+                    require(type(preset) is dict and set(preset) == {"maxval", "t1", "t2", "t3", "reset"} and
+                            all(type(value) is int and 1 <= value <= 65535 for value in preset.values()) and
+                            preset["maxval"] == profile.maxval, f"invalid actual SOS {index} preset")
                 require(all(scan.get(key) == value for key, value in scans[index].items()),
                         f"actual SOS {index} disagrees with the exchange")
                 actual.append(scan)
@@ -311,11 +330,13 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
         for id, path in staged_planes.items():
             require(file_identity(path.stat()) == proof.identities[id], f"staged source changed for component {id}")
     try:
-        write_json(config, {"schema": "moonjls.encode-scans/1", "width": profile.width, "height": profile.height,
-                            "bits": profile.bits, "components": [{"id": id, "path": str(staged_planes[id])} for id in ids],
-                            "scans": [{**scan, "preset": {"maxval": profile.maxval}} for scan in scans]}, disk)
+        with disk.measure("metadataWrittenBytes"):
+            write_json(config, {"schema": "moonjls.encode-scans/1", "width": profile.width, "height": profile.height,
+                                "bits": profile.bits, "components": [{"id": id, "path": str(staged_planes[id])} for id in ids],
+                                "scans": [{**scan, "preset": {"maxval": profile.maxval}} for scan in scans]}, disk)
         with consumer_output(cli, "encode-scans", config, "-", args.chunk_bytes,
-                             "--max-width", profile.width, "--max-height", profile.height) as output:
+                             "--max-width", profile.width, "--max-height", profile.height) as output, \
+                disk.measure("candidateJlsWrittenBytes"):
             stream = copy_stream(output, target, args.chunk_bytes, disk)
         encoded = perf_counter()
         with ExitStack() as files:
@@ -333,8 +354,9 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
                          for id, file in original_files.items()}
             sink = None if ordered or proof is not None else files.enter_context(canonical.open("x+b"))
             before_canonical = disk.filled
-            actual, plane_hashes, reconstruction, errors = decode(
-                args, target, sink, disk, profile, ids, scans, originals, frozen=proof)
+            with disk.measure("canonicalWrittenBytes"):
+                actual, plane_hashes, reconstruction, errors = decode(
+                    args, target, sink, disk, profile, ids, scans, originals, frozen=proof)
             check_snapshot_files()
             canonical_written = disk.filled - before_canonical
     finally:
@@ -428,11 +450,41 @@ def read_plans(args, raw, profile, ids, limits, verify_budget, staging, disk):
     return results
 
 
+def resource_preflight(raw, profile, ids, plans):
+    canonical = profile.samples * 2 * len(ids)
+    snapshot = profile.samples * len(ids) * (1 if profile.bits <= 8 else 2)
+    methods = [digest_method(ids, scans) for _, _, scans in plans]
+    planned_writes = [canonical if method == "canonical_file_readback" else 0 for method in methods]
+    return {"samples": profile.samples * len(ids), "logicalCanonicalBytesPerCandidate": canonical,
+            "inputSnapshotBytes": snapshot, "canonicalFileBytes": sum(planned_writes),
+            "knownWriteLowerBoundBytes": len(raw) + snapshot + sum(planned_writes),
+            "candidateJlsBytes": None, "wallMs": None, "rssBytes": None, "peakDiskAllocationBytes": None,
+            "candidates": [{"id": id, "digestMethod": method, "canonicalFileBytes": size}
+                           for (id, _, _), method, size in zip(plans, methods, planned_writes, strict=True)]}
+
+
+def failure_kind(failure):
+    if isinstance(failure, StagingWriteError):
+        return failure.code
+    if isinstance(failure, KeyboardInterrupt):
+        return "cancelled"
+    if isinstance(failure, (OutputConflict, FileExistsError, JournalConflict)):
+        return "output_conflict"
+    if isinstance(failure, OSError) and failure.errno == ENOSPC:
+        return "enospc"
+    return "io_failed" if isinstance(failure, OSError) else "validation_failed"
+
+
+def write_ledger(disk):
+    require(sum(disk.write_counts.values()) == disk.filled, "comparison staging ledger disagrees with the quota")
+    return {**disk.write_counts, "cumulativeWrittenBytes": disk.filled}
+
+
 def compare(args):
     start = perf_counter()
     disk = StageBudget(args)
     receipt = {"schema": COMPARISON, "status": "running", "maxStagingBytes": args.max_staging_bytes,
-               "stagingAccounting": "cumulative_bytes_written", "candidates": []}
+               "stagingAccounting": "cumulative_bytes_written", "reference": {"status": "not_run"}, "candidates": []}
     current_record = None
     try:
         document, raw, profile, ids, components = read_request(args)
@@ -442,13 +494,17 @@ def compare(args):
             staging = staged_jls.parent
             planning = perf_counter()
             limits, verify_budget = component_budgets(args, profile, components)
-            plans = read_plans(args, raw, profile, ids, limits, verify_budget, staging, disk)
+            with disk.measure("metadataWrittenBytes"):
+                plans = read_plans(args, raw, profile, ids, limits, verify_budget, staging, disk)
             snapshot = perf_counter()
             receipt["planningMs"] = (snapshot - planning) * 1000
             receipt["candidates"] = [{"id": id, "strategy": strategy, "status": "not_run"} for id, strategy, _ in plans]
+            receipt["resourcePreflight"] = resource_preflight(raw, profile, ids, plans)
+            disk.check_total(receipt["resourcePreflight"]["knownWriteLowerBoundBytes"])
             before_sources = disk.filled
-            paths, frozen = snapshot_sources(args, document["components"], profile, components, staging, disk,
-                                             freeze=any(can_prove_lossless(ids, scans) for _, _, scans in plans))
+            with disk.measure("inputSnapshotWrittenBytes"):
+                paths, frozen = snapshot_sources(args, document["components"], profile, components, staging, disk,
+                                                 freeze=any(can_prove_lossless(ids, scans) for _, _, scans in plans))
             receipt["sourceStagedBytes"] = disk.filled - before_sources
             inputs["originals"] = {id: record["original"] for id, record in components.items()}
             receipt["originals"] = inputs["originals"]
@@ -475,26 +531,36 @@ def compare(args):
                     candidate_jls.unlink()
                 current_record = None
             rank, sidecar = winner
-            write_json(staged_sidecar, sidecar, disk)
+            with disk.measure("metadataWrittenBytes"):
+                write_json(staged_sidecar, sidecar, disk)
             _, sidecar_raw = read_document(staged_sidecar, args, SCHEMA)
             inputs["winnerPlanId"] = rank[2]
             receipt["winner"] = {"id": rank[2], "codestream": sidecar["codestream"],
                                  "sidecar": {"bytes": len(sidecar_raw), "sha256": hashlib.sha256(sidecar_raw).hexdigest()}}
             receipt["stagingBytes"] = disk.filled
+            receipt["writeLedger"] = write_ledger(disk)
             receipt["comparisonMs"] = (perf_counter() - start) * 1000
             require(len(json.dumps(receipt, indent=2).encode()) <= COMPARISON_LIMIT,
                     "comparison receipt exceeds the metadata limit")
         receipt["status"] = "passed"
     except (ValueError, OSError, KeyError, TypeError, KeyboardInterrupt) as failure:
         status = "cancelled" if isinstance(failure, KeyboardInterrupt) else "failed"
+        reason = failure_kind(failure)
         message = (str(failure) or "comparison cancelled")[:512]
         if current_record is not None:
-            current_record.update(status=status, error=message)
+            current_record.update(status=status, error=message, errorKind=reason)
+        for record in receipt["candidates"]:
+            if record["status"] == "not_run":
+                record["notRunReason"] = reason
         receipt.pop("winner", None)
-        receipt.update(status=status, error=message, stagingBytes=disk.filled,
+        receipt.update(status=status, error=message, errorKind=reason, stagingBytes=disk.filled,
+                       writeLedger=write_ledger(disk),
                        comparisonMs=(perf_counter() - start) * 1000)
+        if isinstance(failure, StagingWriteError) and failure.partial_bytes:
+            receipt["partialFailedWriteBytes"] = failure.partial_bytes
         if len(json.dumps(receipt, indent=2).encode()) > COMPARISON_LIMIT:
-            receipt["candidates"] = [{field: row[field] for field in ("id", "strategy", "status")}
+            receipt["candidates"] = [{field: row[field] for field in ("id", "strategy", "status", "notRunReason",
+                                                                     "errorKind") if field in row}
                                      for row in receipt["candidates"]]
             receipt["candidateDetailsOmitted"] = "comparison metadata limit"
     return receipt
