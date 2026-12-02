@@ -31,7 +31,7 @@ fn main {
     { component_ids: [19], interleave: 0 },
   ]
   let plans = @raster.plan_raster_scans(144, 111, 16, 65535, budgets, manual=Some(groups)) catch {
-    error => abort("public planner rejected the exact-budget probe: \{error}")
+    _ => abort("public planner rejected the exact-budget probe")
   }
   guard plans.map(plan => plan.id) == [
     "p-0-2-11_0-3-4_0-0-19", "p-1-0-11-4-19", "p-2-0-11-4-19", "p-2-2-11-4_0-0-19",
@@ -51,7 +51,7 @@ fn main {
     budgets[0],
     { id: 4, scale: "0.5", offset: "0", epsilon: "1.00" },
     budgets[2],
-  ]) catch { error => abort("public planner rejected tied limits: \{error}") }
+  ]) catch { _ => abort("public planner rejected tied limits") }
   guard tied.any(plan => plan.strategy == "equal-sample" && plan.scans[0].limiting_component_ids == [11, 4]) else {
     abort("both members with the same limit must be credited")
   }
