@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "sourceSha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89",
+  "method": "direct same-stream decode and full planar LE comparison",
+  "wheel": "2026.11.11",
+  "nativeLibrary": "charls 2.4.5",
+  "shape": [
+    3,
+    2731,
+    4096
+  ],
+  "sampleCount": 33558528,
+  "planeSha256": {
+    "11": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e",
+    "4": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850",
+    "19": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+  },
+  "canonicalSha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1",
+  "oraclePeakRssKiB": 189544
+}

@@ -1,5 +1,12 @@
 # MoonJLS 续跑记录
 
+## 2026-12-02 Native 扫描规划与比较
+
+- 专用分支 `codex/moonjls-native-plan-20261202` 以 0.11.0 的公开 `1ef20c923823b0ca6a4cde22721be2acb3042415` 为基线。0.11.0 的正常发布与公众消费已完成。[上一轮发布收据](https://github.com/ZSY2221/moon_jpegls/pull/23)
+- Native 只读的 `plan-raster-scans` 与 SDK 命中相同三个用例，另有 13 个拒绝用例。独立工具的 `compare` 用同一次源暂存比较实际数据。Lily 四候选与浏览器的长度及摘要相同，67,117,056 B 合成原始输入通过完整比较与独立恢复。大图的 CharLS 同流核对 33,558,528 个样本。[本轮收据](../reports/native-plans-20261202/README.md)
+- 审查包重新解包会检查相对链接并应用补丁核对 Git 树。0.10.1 的两份修正版和 0.11.0 交付修正版已独立验证，原包保留。不存在扩大候选搜索的直接实测证据。
+- 本轮本地任务已回收，原始日志存放在 `.evidence/moonjls-native-plan-20261202/`。下一步在冻结 Git 归档内执行 `moon package --frozen`，按交付 PR 完成 0.12.0 CI、发布和仓库外消费。
+
 ## 2026-12-02 用户多分量文件和扫描规划
 
 专用分支 `codex/moonjls-user-planes-20261202` 以公开 0.10.2 的 `54e99411793870860b586b385228f23e6d3fa5aa` 为基线。之前的本机结项仍在 `codex/moonjls-relay-closeout-20261202`。
