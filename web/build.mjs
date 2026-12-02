@@ -6,7 +6,7 @@ import { buildIdentity } from '../sdk/report-node.mjs';
 
 const root = new URL('../', import.meta.url);
 const entries = {
-  web: ['index.html', 'style.css', 'app.mjs', 'labels.mjs', 'pgm.mjs', 'ppm.mjs', 'scan-inspector.mjs', 'preview.mjs', 'transport.mjs', 'run-report.mjs', 'compatibility.mjs', 'raster-export.mjs', 'multiplane-sample.mjs',
+  web: ['index.html', 'style.css', 'app.mjs', 'labels.mjs', 'pgm.mjs', 'ppm.mjs', 'scan-inspector.mjs', 'preview.mjs', 'transport.mjs', 'run-report.mjs', 'compatibility.mjs', 'raster-export.mjs', 'multiplane-sample.mjs', 'multiplane.mjs', 'plane-controls.mjs',
     'samples/lily-8.ppm', 'samples/lily-16.ppm', 'samples/lily-sampled.jls', 'byte-digest.mjs',
     ...['sha2.js', '_md.js', '_u64.js', 'utils.js', 'LICENSE', 'package.json'].map(name => `vendor/noble-hashes/${name}`)],
   sdk: ['index.mjs', 'worker-client.mjs', 'worker.mjs', 'lunar.mjs', 'raster-exchange.mjs', 'verification-report.mjs', 'generated/core.mjs', 'generated/core.wasm'],

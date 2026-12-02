@@ -514,6 +514,23 @@ export function createPreview(canvases, reportPixel, magnifiers = []) {
     return state.componentCount * (reconstruction + original);
   };
 
+  function restore(saved) {
+    if (!saved) {
+      clear();
+      return;
+    }
+    state = saved;
+    state.selected = undefined;
+    for (const [index, canvas] of canvases.entries()) {
+      canvas.width = state.width;
+      canvas.height = state.height;
+      canvas.tabIndex = state.original || index === 1 ? 0 : -1;
+      hideOverlay(canvas);
+    }
+    overlaysVisible = false;
+    for (let row = 0, end = arrivedLimit(); row < end; row++) renderCanvasRow(row);
+  }
+
   const directions = new Map([
     ['ArrowLeft', [-1, 0]], ['ArrowRight', [1, 0]],
     ['ArrowUp', [0, -1]], ['ArrowDown', [0, 1]],
@@ -539,7 +556,7 @@ export function createPreview(canvases, reportPixel, magnifiers = []) {
     });
   }
   clear();
-  return { clear, configure, drawRow, setChannel, bufferBytes, syncOverlays };
+  return { clear, configure, drawRow, setChannel, bufferBytes, syncOverlays, snapshot: () => state, restore };
 }
 
 export const previewIds = ids;

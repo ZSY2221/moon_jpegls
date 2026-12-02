@@ -151,6 +151,7 @@ jobs:
           npm --prefix web run smoke | tee .evidence/ci/chrome-smoke.log
           node web/smoke-raster.mjs | tee .evidence/ci/chrome-raster-smoke.log
           MOONJLS_MULTIPLANE_RECEIPTS=.evidence/ci/chrome-multiplane node web/smoke-multiplane.mjs
+          MOONJLS_USER_RASTER_RECEIPTS=.evidence/ci/chrome-user-raster node web/smoke-user-raster.mjs
           MOONJLS_FILE_EXCHANGE_DIR=.evidence/ci/chrome-file-exchange node web/smoke-file-exchange.mjs
           MOONJLS_DEPLOYMENT_RECEIPT=.evidence/ci/chrome-deployment.json node web/smoke-deployment.mjs
           MOONJLS_DNL_CHROME_RECEIPT=.evidence/ci/dnl-c4-chrome.json node web/verify-dnl-table-worker.mjs
