@@ -1,0 +1,103 @@
+{
+  "data": "deterministic synthetic",
+  "buildId": "22a928f9cbe28cb591c2b3cde9f44dcb53056c9ea8a7e00cb6af91bd8036d4f4",
+  "cases": [
+    {
+      "width": 1440,
+      "lang": "en",
+      "backend": "wasm-gc",
+      "runId": "b9f9abb6-02c2-4fd4-ad3d-2280adc933c9",
+      "samples": 12960,
+      "firstLegend": "0 to 2 · NEAR limit",
+      "lastLegend": "NEAR 0 · only 0 satisfies contract",
+      "files": [
+        {
+          "name": "synthetic-sensor-planes.jls",
+          "sha256": "065e9cdbb980c19bceb7a68b324e77721cd63290e03183ac45f61dd90f5f6d25",
+          "bytes": 5324
+        },
+        {
+          "name": "synthetic-sensor-planes.raster.json",
+          "sha256": "c56655519d251e67cebdf8e6b900473050b6fd88cb70f963afcd70254c3c2175",
+          "bytes": 4054
+        },
+        {
+          "name": "moonjls-b9f9abb6-02c2-4fd4-ad3d-2280adc933c9.json",
+          "sha256": "42c92405a5412ede8b75432e01c8abca415dfc010ee8ed413b85b15c2b13848b",
+          "bytes": 8854
+        },
+        {
+          "name": "synthetic-component-11.u16le",
+          "sha256": "2cfd691cc038dba73e009c6c91e3e418057428cfbced5475d048bc80afbc2a4c",
+          "bytes": 8640
+        },
+        {
+          "name": "synthetic-component-4.u16le",
+          "sha256": "8a70ee4f6c1f259173d59f477a70b10f2caa441560cb9385065948fcef5990a2",
+          "bytes": 8640
+        },
+        {
+          "name": "synthetic-component-19.u16le",
+          "sha256": "b59c4e4b3b449640af7e63db4715c9cf7960c640cc67852d2598280bd7d0ee88",
+          "bytes": 8640
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "lang": "zh",
+      "backend": "js",
+      "runId": "23f69aa7-a2a6-41bb-a366-30750608ecf6",
+      "samples": 12960,
+      "firstLegend": "0 至 2 · NEAR 上限",
+      "lastLegend": "NEAR 0 · 仅 0 满足无损契约",
+      "files": [
+        {
+          "name": "synthetic-sensor-planes.jls",
+          "sha256": "065e9cdbb980c19bceb7a68b324e77721cd63290e03183ac45f61dd90f5f6d25",
+          "bytes": 5324
+        },
+        {
+          "name": "synthetic-sensor-planes.raster.json",
+          "sha256": "c56655519d251e67cebdf8e6b900473050b6fd88cb70f963afcd70254c3c2175",
+          "bytes": 4054
+        },
+        {
+          "name": "moonjls-23f69aa7-a2a6-41bb-a366-30750608ecf6.json",
+          "sha256": "141b7d8bf6a4496eeacb1b3fba73ff70e6607a25ed539d440ad5f48bb59ee078",
+          "bytes": 8848
+        },
+        {
+          "name": "synthetic-component-11.u16le",
+          "sha256": "2cfd691cc038dba73e009c6c91e3e418057428cfbced5475d048bc80afbc2a4c",
+          "bytes": 8640
+        },
+        {
+          "name": "synthetic-component-4.u16le",
+          "sha256": "8a70ee4f6c1f259173d59f477a70b10f2caa441560cb9385065948fcef5990a2",
+          "bytes": 8640
+        },
+        {
+          "name": "synthetic-component-19.u16le",
+          "sha256": "b59c4e4b3b449640af7e63db4715c9cf7960c640cc67852d2598280bd7d0ee88",
+          "bytes": 8640
+        }
+      ]
+    }
+  ],
+  "browser": "158.0.8127.38",
+  "cancelAndRestart": {
+    "status": "passed",
+    "gate": "first archive hash"
+  },
+  "writerFailureAndRetry": {
+    "status": "passed",
+    "method": "fault injection at first buffered writer page"
+  },
+  "asset": {
+    "path": "/builds/22a928f9cbe28cb591c2b3cde9f44dcb53056c9ea8a7e00cb6af91bd8036d4f4/web/multiplane-sample.mjs",
+    "bytes": 7739,
+    "sha256": "88e3cbb0b482a6d6927a407cde1a5357e75cea7e5009ef8e06b3207bcd599295"
+  },
+  "status": "passed"
+}

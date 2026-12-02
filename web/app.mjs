@@ -1,5 +1,6 @@
 import { RASTER_EXCHANGE_LIMIT } from '../sdk/raster-exchange.mjs';
 import { prepareRasterCapture, finalizeRasterExport } from './raster-export.mjs';
+import { makeMultiplaneSample, openMultiplaneSample } from './multiplane-sample.mjs';
 import { CodecError, componentDimensions, loadCore } from '../sdk/index.mjs';
 import { startWorker } from '../sdk/worker-client.mjs';
 import { lunarElevationMeters, lunarErrorMeters } from '../sdk/lunar.mjs';
@@ -33,7 +34,7 @@ const setHidden = (id, hidden) => {
 const presetFields = ['t1', 't2', 't3', 'reset'];
 const encodeControls = new Set(['near', 'point-transform', ...presetFields.map((field) => `preset-${field}`)]);
 const budgetControls = ['budget-enabled', 'budget-scale', 'budget-offset', 'budget-unit', 'budget-epsilon'];
-const controls = ['example', 'sample-lily-budget', 'sample-rgb8', 'sample-multi16', 'sample-sampling', 'sample-mapping', 'file', 'interleave', 'decode-sample-format', 'decode-table', 'clear-table', 'backend', 'chunk', 'sink', ...encodeControls];
+const controls = ['example', 'sample-lily-budget', 'sample-budget-multi', 'sample-rgb8', 'sample-multi16', 'sample-sampling', 'sample-mapping', 'file', 'interleave', 'decode-sample-format', 'decode-table', 'clear-table', 'backend', 'chunk', 'sink', ...encodeControls];
 const measures = ['frame', 'raw-size', 'encoded', 'ratio', 'error', 'latency', 'first-canvas', 'workspace', 'queues', 'host-conv-buffer', 'preview-buffer'];
 const isJls = (file) => /\.jls$/i.test(file?.name ?? '');
 const isPpm = (file) => /\.ppm$/i.test(file?.name ?? '');
@@ -151,6 +152,7 @@ function channelLabelsFor(job) {
 }
 
 function provenanceKeyFor(job) {
+  if (job?.budgetComponents) return 'provenanceSynthetic';
   const metaKey = job?.file?.moonjlsMeta?.labelKey;
   if (metaKey === 'sampleRgb8Desc') return 'provenanceRgb8';
   if (metaKey === 'sampleMulti16Desc') return 'provenanceMulti16';
@@ -176,6 +178,7 @@ function renderMulticomponent(job) {
 
   const btnWrap = get('channel-buttons');
   if (btnWrap && typeof document.createElement === 'function') {
+    const focus = document.activeElement?.parentElement === btnWrap ? document.activeElement.dataset.comp : null;
     const composite = job.canComposite;
     const options = composite
       ? [{ id: 'composite', label: translate('channelComposite'), compAttr: 'composite' },
@@ -192,10 +195,12 @@ function renderMulticomponent(job) {
       btn.addEventListener('click', () => {
         job.activeChannel = opt.id;
         preview.setChannel(opt.id);
+        renderErrorLegend();
         renderMulticomponent(job);
       });
       return btn;
     }));
+    if (focus !== null) [...btnWrap.children].find(btn => btn.dataset.comp === focus)?.focus();
   }
 
   const progWrap = get('multicomponent-progress');
@@ -257,6 +262,7 @@ function renderInspector(job) {
         preview.setChannel(scan.componentIndex);
       }
       renderPrecision(job);
+      renderErrorLegend();
       renderMulticomponent(job);
       renderInspector(job);
     },
@@ -328,6 +334,13 @@ function renderPixel() {
         card.textContent = c.original === undefined
           ? `${c.label}: ${formatInt(c.reconstructed)} (${limit})`
           : `${c.label}: ${formatInt(c.original)} -> ${formatInt(c.reconstructed)} (|e|=${formatInt(c.error)}, ${limit})`;
+        const item = presented?.budgetComponents?.[c.index];
+        if (item && c.original !== undefined) {
+          const value = document.createElement('small');
+          value.textContent = translate('budgetPixel', item.budget.physicalValue(c.original),
+            item.budget.physicalValue(c.reconstructed), item.budget.physicalError(c.error), item.physical.unit);
+          card.append(document.createElement('br'), value);
+        }
         return card;
       }));
     } else {
@@ -342,12 +355,13 @@ let legendKey = '';
 function renderErrorLegend() {
   const frame = presented?.frame;
   const decodeOnly = effectiveDecodeOnly();
-  const scan = firstScan(presented);
+  const channel = presented?.budgetComponents?.[presented.activeChannel];
+  const scan = channel ? { near: channel.near, pointTransform: 0 } : firstScan(presented);
   const pt = scan?.pointTransform ?? 0;
   const bound = scanReconstructionBound(scan);
   const nextLegendKey = !frame || decodeOnly ? '' : `${locale}:${pt}:${bound}`;
   setText('error-legend-value', frame && !decodeOnly ? translate(pt ? 'originalLegendLimit' : 'legendMax', bound) : '—');
-  const maxErr = presented?.result?.maxError;
+  const maxErr = channel ? presented?.componentStats?.[presented.activeChannel]?.maxError : presented?.result?.maxError;
   const boundText = frame && !decodeOnly ? translate('errorBoundSummary', maxErr ?? null, bound) : '—';
   setText('error-legend-max', boundText);
   setText('difference-bound', frame && !decodeOnly ? boundText : '');
@@ -391,8 +405,9 @@ function renderIdentity() {
   setText('selected', name);
   setText('source-name', name);
   const mapping = source?.moonjlsMeta?.mappingInput;
+  const synthetic = source?.moonjlsMeta?.multiBudgetSource;
   const specLabel = !source ? translate('noSourceSpec')
-    : (mapping ? 'JLS · LSE2 · Tmi 7' : decodeOnly ? 'JLS'
+    : (synthetic ? 'Planar U16LE · synthetic' : mapping ? 'JLS · LSE2 · Tmi 7' : decodeOnly ? 'JLS'
       : ((isPpm(source) || sourcePgm?.header?.magic === 'P6') ? 'PPM' : 'PGM'));
   const input = sourcePgm?.header;
   setText('source-spec', input ? `${specLabel} · ${input.width}×${input.height} · 0–${input.maxval}` : specLabel);
@@ -408,7 +423,7 @@ function renderIdentity() {
   const formDecodeOnly = isJls(source);
   const formPpm = isPpm(source) || sourcePgm?.header?.magic === 'P6';
   setHidden('interleave-setting', !formPpm);
-  setHidden('point-transform-setting', formDecodeOnly);
+  setHidden('point-transform-setting', formDecodeOnly || Boolean(synthetic));
   setHidden('decode-sample-format-setting', !formDecodeOnly);
   setHidden('decode-table-setting', !formDecodeOnly);
   renderTableStatus(presented);
@@ -420,7 +435,7 @@ function renderIdentity() {
   const sinkValue = sinkSelect?.value ?? 'buffered';
   const sinkText = translate(sinkValue === 'file' ? 'streamed' : sinkValue);
   setText('settings-summary-meta', [
-    formDecodeOnly ? 'JLS' : formBudget ? translate('budgetTitle') : `NEAR ${formNear}`,
+    formDecodeOnly ? 'JLS' : formBudget || synthetic ? translate('budgetTitle') : `NEAR ${formNear}`,
     ...(formDecodeOnly && get('decode-sample-format').value === 'u32' ? [translate('wideSamples')] : []),
     ...(!formDecodeOnly && configuredPt() ? [translate('scanPt', configuredPt())] : []),
     ...(formPpm ? [`ILV ${get('interleave')?.value ?? 0}`] : []),
@@ -529,7 +544,8 @@ function transition(phase, message = phase, ...args) {
 function renderBudgetControls(running = Boolean(active)) {
   const header = sourcePgm?.header;
   const unsupported = !source ? null
-    : header?.magic !== 'P5' ? 'budgetPgmOnly'
+    : source.moonjlsMeta?.multiBudgetSource ? 'syntheticPreset'
+      : header?.magic !== 'P5' ? 'budgetPgmOnly'
       : configuredPt() !== 0 ? 'budgetPtOnly'
         : get('sink').value !== 'buffered' ? 'budgetBufferedOnly'
           : source.size > RASTER_EXCHANGE_LIMIT ? 'budgetFileLimit' : null;
@@ -549,17 +565,20 @@ function renderBudgetControls(running = Boolean(active)) {
     if (calibrationField) input.parentElement.hidden = nasa;
   }
   const near = get('near');
-  if (near) near.disabled = running || enabled || isJls(source) || Boolean(sourcePgm?.pending);
+  if (near) near.disabled = running || enabled || isJls(source) || Boolean(sourcePgm?.pending) ||
+    Boolean(source?.moonjlsMeta?.multiBudgetSource);
 }
 
 function lock(running) {
   for (const id of controls) {
     const control = get(id);
     const ppm = isPpm(source) || sourcePgm?.header?.magic === 'P6';
+    const synthetic = source?.moonjlsMeta?.multiBudgetSource;
     if (control) control.disabled = running ||
       (id === 'interleave' && (!ppm || Boolean(sourcePgm?.pending))) ||
+      (id === 'sink' && Boolean(synthetic)) ||
       (['decode-sample-format', 'decode-table', 'clear-table'].includes(id) && !isJls(source)) ||
-      (encodeControls.has(id) && (isJls(source) || Boolean(sourcePgm?.pending)));
+      (encodeControls.has(id) && (isJls(source) || Boolean(sourcePgm?.pending) || Boolean(synthetic)));
   }
   renderBudgetControls(running);
   const filePick = get('file')?.parentElement;
@@ -644,7 +663,24 @@ function renderResult(job) {
 }
 
 function renderPhysicalBudget(job) {
-  setHidden('budget-results', !job?.rasterBudget);
+  const multiple = job?.budgetComponents;
+  setHidden('budget-results', !job?.rasterBudget && !multiple);
+  setHidden('physical-budget-value', !job?.rasterBudget);
+  setHidden('multi-budget-results', !multiple);
+  if (multiple) {
+    setHidden('physical-budget', true);
+    setText('budget-result-source', translate('provenanceSynthetic'));
+    const list = get('multi-budget-results');
+    if (list) list.replaceChildren(...multiple.map(({ id, budget, near, physical, limiting }, index) => {
+      const item = document.createElement('li');
+      const maximum = job.status === 'passed' ? job.componentStats?.[index]?.maxError : null;
+      item.textContent = translate('multiBudgetResult', id, budget.scale, budget.epsilon, physical.unit,
+        budget.near, near, limiting.join(', '), budget.physicalError(near),
+        maximum == null ? '—' : `${budget.physicalError(maximum)} ${physical.unit}`);
+      return item;
+    }));
+    return;
+  }
   if (job?.rasterBudget) {
     const { budget, unit, source: calibrationSource } = job.rasterBudget;
     setHidden('physical-budget', true);
@@ -715,31 +751,45 @@ function renderArchive(job) {
   setText('archive-status', translate('archiveReady', job.runId, reference));
   setHidden('archive-status', false);
   setHidden('raster-archive', false);
-  const items = files.map(({ name, bytes: size, sha256 }) => {
+  const items = files.map(({ name, bytes: size, sha256, blob }) => {
     const item = document.createElement('li');
     const digest = document.createElement('code');
     item.append(`${name} · ${bytes(size)} · SHA-256 `, digest);
     digest.textContent = sha256;
+    if (blob) {
+      const download = document.createElement('button');
+      download.type = 'button';
+      download.className = 'button';
+      download.textContent = translate('downloadPlane', name);
+      download.addEventListener('click', () => downloadBlob(blob, name));
+      item.append(' ', download);
+    }
     return item;
   });
   get('archive-files').replaceChildren(...items);
   const quote = (value) => "'" + value.replaceAll("'", "'\"'\"'") + "'";
   const [coded, sidecar] = files;
   const stem = coded.name.replace(/\.jls$/i, '');
-  const original = job.file.moonjlsMeta?.lilyBudget ? ` --original ${quote(job.file.name)}` : '';
+  const isMulti = Boolean(job.budgetComponents);
+  setAttr('restore-guide', 'href', `https://github.com/ZSY2221/moon_jpegls/tree/main/examples/${
+    isMulti ? 'raster-stream' : 'raster-restore'}`);
+  const original = isMulti ? files.filter(({ id }) => id !== undefined).map(({ id, name }) =>
+    ` --original ${quote(`${id}=${name}`)}`).join('')
+    : job.file.moonjlsMeta?.lilyBudget ? ` --original ${quote(job.file.name)}` : '';
   setText('restore-command', [
-    'python3 restore.py --consumer /path/to/native-consumer',
+    isMulti ? 'python3 multiplane.py restore --consumer /path/to/native-consumer'
+      : 'python3 restore.py --consumer /path/to/native-consumer',
     `  --jls ${quote(coded.name)} --sidecar ${quote(sidecar.name)}`,
     `  --out ${quote(stem + '.u16le')} --report ${quote(stem + '.restore.json')}${original}`,
   ].join(' \\\n'));
-  setHidden('export-original', !original);
+  setHidden('export-original', isMulti || !original);
 }
 
 function setSource(file) {
   if (active) return;
   sourceSelection++;
   source = file;
-  const pgm = file && !isJls(file) ? {} : undefined;
+  const pgm = file && !isJls(file) && !file.moonjlsMeta?.multiBudgetSource ? {} : undefined;
   sourcePgm = pgm;
   if (pgm) {
     pgm.lunarReady = lunarIdentity(file).then((identity) => {
@@ -836,7 +886,7 @@ function draw(job, index, reconstructed, original, meta) {
 }
 
 async function writeOutput(job, sink, bytes, position = undefined) {
-  if (job.rasterBudget && job.outputBytes + bytes.byteLength > RASTER_EXCHANGE_LIMIT) {
+  if ((job.rasterBudget || job.multiBudget) && job.outputBytes + bytes.byteLength > RASTER_EXCHANGE_LIMIT) {
     throw new CodecError('ResourceLimit', 'JPEG-LS exceeds the 4 MiB raster exchange limit');
   }
   if (position === undefined) await sink.write(bytes);
@@ -1026,11 +1076,11 @@ async function decodeFile(job, file, settings, sink) {
 
 async function roundTrip(job, file, near, settings, sink) {
   const isPpmInput = job.pgmHeader?.magic === 'P6' || isPpm(file);
-  job.inputFormat = isPpmInput ? 'ppm' : 'pgm';
+  job.inputFormat = job.multiBudget ? 'planar-u16le' : isPpmInput ? 'ppm' : 'pgm';
   job.outputFormat = 'jls';
-  const input = isPpmInput
+  const input = job.multiBudget ?? (isPpmInput
     ? await openPpm(file, near, job.abort.signal, job.pgmHeader, file.moonjlsMeta?.channelRoles, job.interleave)
-    : await openPgm(file, near, job.abort.signal, job.pgmHeader);
+    : await openPgm(file, near, job.abort.signal, job.pgmHeader));
   requireActive(job);
   job.hostConversionBufferBytes = input.hostConversionBufferBytes ?? 0;
   setFrame(job, input.frame);
@@ -1079,10 +1129,11 @@ async function roundTrip(job, file, near, settings, sink) {
       throw new Error(`Row ${index}: coded error ${codedRowMax} (NEAR ${allowedNear}), original error ${rowMax} (bound ${reconstructionBound})`);
     }
     job.rasterBudget?.capture.append(index, row);
+    job.multiBudget?.append(index, row, meta);
     draw(job, index, row, original, meta);
   };
   const decoded = launch(job, {
-    ...settings, mode: 'decode', sampleFormat: job.sampleFormat, read: pipe.read,
+    ...settings, mode: 'decode', trailing: 'reject', sampleFormat: job.sampleFormat, read: pipe.read,
     maxBatchBytes: settings.inputChunkSize >= 256 ? 16384 : 0,
     async onEvent(event) {
       recordStats(job, event.stats, event.frame, event.structure);
@@ -1165,6 +1216,7 @@ async function run() {
   const near = Number(get('near').value);
   const sinkMode = get('sink').value;
   const file = source;
+  const multiBudgetSource = file.moonjlsMeta?.multiBudgetSource;
   const decodeOnly = isJls(file);
   const pointTransform = decodeOnly ? 0 : configuredPt();
   if (!Number.isInteger(pointTransform) || pointTransform < 0 || pointTransform > 15) {
@@ -1184,7 +1236,7 @@ async function run() {
   const job = {
     id: ++sequence, runId: createRunId(), backend: settings.backend, near, decodeOnly, pgmHeader: pgm?.header,
     interleave: Number(get('interleave')?.value ?? 0), pointTransform,
-    inputFormat: decodeOnly ? 'jls' : (pgm?.header?.magic === 'P6' || isPpm(file) ? 'ppm' : 'pgm'),
+    inputFormat: multiBudgetSource ? 'planar-u16le' : decodeOnly ? 'jls' : (pgm?.header?.magic === 'P6' || isPpm(file) ? 'ppm' : 'pgm'),
     outputFormat, sampleFormat, opaqueMapping,
     tableFile: decodeOnly ? get('decode-table')?.files?.[0] : undefined,
     file, outputName, sinkMode, settings, pgm, rowsDelivered: 0,
@@ -1208,6 +1260,15 @@ async function run() {
   let sink;
   try {
     if (pgm?.error) throw pgm.error;
+    if (multiBudgetSource) {
+      const core = await loadCore({ backend: job.backend });
+      requireActive(job);
+      job.multiBudget = openMultiplaneSample(file, core);
+      job.budgetComponents = job.multiBudget.entries;
+      job.rasterCaptureBytes = job.multiBudget.captureBytes;
+      job.near = job.multiBudget.frame.scans[0].near;
+      renderPhysicalBudget(job);
+    }
     if (useBudget) {
       const customSettings = {
         scale: get('budget-scale').value, offset: get('budget-offset').value,
@@ -1248,9 +1309,11 @@ async function run() {
     requireActive(job);
     job.elapsed = performance.now() - job.started;
     job.result = result;
-    if (job.rasterBudget) {
+    if (job.rasterBudget || job.multiBudget) {
       transition('finalizing', 'verifyingArchive');
-      const rasterExport = await finalizeRasterExport(job, result, artifact, boundedSha256);
+      const rasterExport = job.multiBudget
+        ? await job.multiBudget.finalize(job, result, artifact, boundedSha256)
+        : await finalizeRasterExport(job, result, artifact, boundedSha256);
       const report = await workbenchReport({ ...job, artifact, rasterExport, status: 'passed' });
       const reportBlob = new Blob([serializeVerificationReport(report)], { type: 'application/json' });
       const reportSha = await boundedSha256(reportBlob);
@@ -1261,6 +1324,7 @@ async function run() {
         { name: job.outputName, bytes: artifact.size, sha256: rasterExport.codestreamSha256 },
         { name: job.outputName.replace(/\.jls$/i, '.raster.json'), bytes: rasterExport.blob.size, sha256: rasterExport.report.sidecar.sha256 },
         { name: reportName(job), bytes: reportBlob.size, sha256: reportSha },
+        ...(rasterExport.files ?? []),
       ] };
       setHidden('export-sidecar', false);
     }
@@ -1311,6 +1375,7 @@ async function run() {
       lock(false);
     }
     if (job.rasterBudget) job.rasterBudget.capture = undefined;
+    job.multiBudget = undefined;
     job.workers.length = 0;
   }
 }
@@ -1320,6 +1385,17 @@ get('file').addEventListener('change', (event) => {
   if (file) setSource(file);
 });
 get('example').addEventListener('click', () => { get('file').value = ''; setSource(samplePgm()); });
+get('sample-budget-multi')?.addEventListener('click', () => {
+  try {
+    get('file').value = '';
+    get('point-transform').value = '0';
+    get('sink').value = 'buffered';
+    for (const field of presetFields) get(`preset-${field}`).value = '0';
+    setSource(makeMultiplaneSample());
+  } catch {
+    transition('failed', 'sampleUnavailable');
+  }
+});
 get('sample-lily-budget').addEventListener('click', async () => {
   const selection = ++sourceSelection;
   setAttr('sample-lily-budget', 'aria-busy', 'true');

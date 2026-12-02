@@ -6,7 +6,8 @@
 - G1 的 stdin/FIFO 显式暂存已通过本地小矩阵、CharLS、慢速链路、超时、取消和写失败测试。资源验收覆盖 6、24、72 MiB，三档峰值 RSS 为 2,996、2,772、3,008 KiB，暂存 RAM 载荷均为 131,072 B。G1 是本地候选，尚未合入或发布。[G1 原始收据及使用方法](../reports/overnight-20261201/G1.md)
 - 阶段包默认目录为 `.evidence/moon-jls-night-reviews/`，G1 完整包为 `MoonJLS_Night_G1_ff5fcde1_Review.zip`。新任务日志在 `.evidence/moonjls-overnight-20261201/`。
 - G2 的 Native 独立构建、六组小用例、SDK 两后端的同流与同参数样本对照、负例和 v1 定向恢复已通过。该独立消费者只从公开 0.9.2 依赖构建。留存旧依赖访问失败以及两项早期夹具的故障诊断。[G2 小矩阵与边界](../reports/overnight-20261201/G2.md)
-- G2 大档命令见下。Windows 可用内存曾降至 0.62 GiB，未启动大矩阵或参考解码。此时继续工作台和其他轻量工作。剩余阶段为多分量工作台真实演示、突然中断恢复、浏览器文件 sink 物理交换和证据驱动改进。没有新 PR、CI 或包发布正在运行。
+- G2 小矩阵提交 `a593d0e8`，阶段包为 `MoonJLS_Night_G2-small_a593d0e8_Review.zip`。G2 大档命令见下。Windows 可用内存曾降至 0.62 GiB，尚未启动大图参考解码。
+- G3 已完成本机 Chrome 1440 px 英文 Wasm GC 与 390 px 中文 JS、键盘、实际下载、取消即重启、注入写失败及仓库外消费者恢复。剩余阶段为突然中断恢复、浏览器文件 sink 物理交换和证据驱动改进。截至此记录没有新 PR、CI 或包发布正在运行。[G3 实测](../reports/overnight-20261201/G3.md)
 
 ```powershell
 $stage=(Get-Content .evidence/moonjls-overnight-20261201/g2-consumer-stage.txt).Trim()

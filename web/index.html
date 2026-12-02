@@ -73,6 +73,9 @@
             <button type="button" id="sample-lily-budget" class="sample-button sample-secondary">
               <span data-label="sampleLilyBudget">Lily · Physical budget</span>
             </button>
+            <button type="button" id="sample-budget-multi" class="sample-button sample-secondary">
+              <span data-label="sampleBudgetMulti">Synthetic planes · Physical budgets</span>
+            </button>
             <button type="button" id="sample-rgb8" class="sample-button sample-secondary">
               <span data-label="sampleRgb8">Microscopy · 8-bit</span>
             </button>
@@ -218,7 +221,7 @@
           <details id="raster-archive" hidden>
             <summary data-label="archiveDetails">File hashes and independent restore</summary>
             <ul id="archive-files"></ul>
-            <a href="https://github.com/ZSY2221/moon_jpegls/tree/main/examples/raster-restore" data-label="restoreGuide">Prepare the Native consumer</a>
+            <a id="restore-guide" href="https://github.com/ZSY2221/moon_jpegls/tree/main/examples/raster-restore" data-label="restoreGuide">Prepare the Native consumer</a>
             <pre id="restore-command"></pre>
             <button id="export-original" type="button" class="button" hidden data-label="downloadExampleOriginal">Download Lily source PGM</button>
           </details>
@@ -407,6 +410,7 @@
             <div><dt data-label="budgetBound">Physical error bound</dt> <dd id="budget-result-bound"></dd></div>
             <div><dt data-label="budgetMeasured">All-sample maximum</dt> <dd id="budget-result-measured"></dd></div>
           </dl>
+          <ul id="multi-budget-results" hidden></ul>
           <p class="microcopy" id="budget-result-source"></p>
         </section>
         <div class="kpi-grid">
@@ -523,7 +527,7 @@
               </div>
             </div>
             <p class="microcopy" data-label="resourceHelp">Browser measurements report logical payloads. Bounded verification discards the processed output.</p>
-            <p id="native-resource-help" class="microcopy" data-label="nativeResourceHelp">Native ILV=1/2 planar encoding uses bounded read-ahead for H=V=1 regular files. Stdin and FIFOs retain the full planar input. Native large-raster exchange uses row buffers and bounded disk staging.</p>
+            <p id="native-resource-help" class="microcopy" data-label="nativeResourceHelp">Native ILV=1/2 planar encoding uses bounded read-ahead for H=V=1 regular files. For stdin or a FIFO, the explicit spool policy bounds RAM using temporary disk space. Native large-raster exchange uses row buffers and bounded disk staging.</p>
             <a id="native-resource-evidence" href="https://github.com/ZSY2221/moon_jpegls/blob/1da7467fd86337cc11b0f153ecc7396bbc0e2290/reports/native-output-batch-20261201/README.md" data-label="nativeResourceEvidence">Native planar time and memory measurements</a>
           </div>
         </details>

@@ -405,6 +405,12 @@ summary:hover { color: var(--accent); }
   font: 0.94rem var(--mono);
   overflow-wrap: anywhere;
 }
+#multi-budget-results {
+  display: grid;
+  gap: 0.35rem;
+  padding-inline-start: 1.25rem;
+  overflow-wrap: anywhere;
+}
 .run-cta {
   width: 100%;
   min-height: 2.75rem;
