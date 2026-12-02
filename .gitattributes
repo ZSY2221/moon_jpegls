@@ -3,3 +3,4 @@ REVIEW_EVIDENCE/** linguist-documentation
 submission/** linguist-documentation
 sdk/generated/** linguist-generated=true
 web/dist/** linguist-generated=true
+web/vendor/noble-hashes/*.js -text whitespace=-trailing-space linguist-vendored=true

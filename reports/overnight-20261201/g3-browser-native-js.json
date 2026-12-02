@@ -1,0 +1,157 @@
+{
+  "schema": "moonjls.raster-restore/v2",
+  "status": "passed",
+  "sidecarSha256": "c56655519d251e67cebdf8e6b900473050b6fd88cb70f963afcd70254c3c2175",
+  "codestream": {
+    "bytes": 5324,
+    "sha256": "065e9cdbb980c19bceb7a68b324e77721cd63290e03183ac45f61dd90f5f6d25"
+  },
+  "reconstruction": {
+    "bytes": 25920,
+    "sha256": "87f481eb66f3b765bd986bbafca00ebe5472a5d262a40220172e628ae643e838"
+  },
+  "raster": {
+    "width": 80,
+    "height": 54,
+    "components": 3,
+    "dtype": "uint16",
+    "layout": "planar-sof",
+    "byteOrder": "little",
+    "sampleBytes": 2
+  },
+  "codec": {
+    "bits": 12,
+    "maxval": 4095,
+    "sofOrder": [
+      11,
+      4,
+      19
+    ],
+    "scans": [
+      {
+        "componentIds": [
+          11,
+          4
+        ],
+        "interleave": 2,
+        "pointTransform": 0,
+        "near": 2,
+        "preset": {
+          "maxval": 4095,
+          "t1": 24,
+          "t2": 77,
+          "t3": 290,
+          "reset": 64
+        }
+      },
+      {
+        "componentIds": [
+          19
+        ],
+        "interleave": 0,
+        "pointTransform": 0,
+        "near": 0,
+        "preset": {
+          "maxval": 4095,
+          "t1": 18,
+          "t2": 67,
+          "t3": 276,
+          "reset": 64
+        }
+      }
+    ]
+  },
+  "components": {
+    "11": {
+      "id": 11,
+      "name": "Temperature",
+      "width": 80,
+      "height": 54,
+      "samples": 4320,
+      "calibration": {
+        "scale": "-0.25",
+        "offset": "275",
+        "epsilon": "0.74999999999999",
+        "unit": "K",
+        "source": "user_declared"
+      },
+      "nearLimit": 2,
+      "actualNear": 2,
+      "physicalErrorBound": "0.5",
+      "originalComparison": {
+        "status": "passed",
+        "verifiedSamples": 4320,
+        "maxSampleError": 2,
+        "maxPhysicalError": "0.5"
+      },
+      "reference": {
+        "status": "not_run"
+      },
+      "reconstruction": {
+        "bytes": 8640,
+        "sha256": "5d6fc45e84819a051676e92d4235f57f1b39bd75558ea10b2754e07cd5b6c0cd"
+      }
+    },
+    "4": {
+      "id": 4,
+      "name": "Height",
+      "width": 80,
+      "height": 54,
+      "samples": 4320,
+      "calibration": {
+        "scale": "0.5",
+        "offset": "-100",
+        "epsilon": "1.50",
+        "unit": "m",
+        "source": "user_declared"
+      },
+      "nearLimit": 3,
+      "actualNear": 2,
+      "physicalErrorBound": "1",
+      "originalComparison": {
+        "status": "passed",
+        "verifiedSamples": 4320,
+        "maxSampleError": 2,
+        "maxPhysicalError": "1"
+      },
+      "reference": {
+        "status": "not_run"
+      },
+      "reconstruction": {
+        "bytes": 8640,
+        "sha256": "45305700bd1e727d547df347b0d8cbeb8a4fcc2ea21fbdd6e8f7911ff511b138"
+      }
+    },
+    "19": {
+      "id": 19,
+      "name": "Count",
+      "width": 80,
+      "height": 54,
+      "samples": 4320,
+      "calibration": {
+        "scale": "1.5",
+        "offset": "0",
+        "epsilon": "0",
+        "unit": "count",
+        "source": "user_declared"
+      },
+      "nearLimit": 0,
+      "actualNear": 0,
+      "physicalErrorBound": "0",
+      "originalComparison": {
+        "status": "passed",
+        "verifiedSamples": 4320,
+        "maxSampleError": 0,
+        "maxPhysicalError": "0"
+      },
+      "reference": {
+        "status": "not_run"
+      },
+      "reconstruction": {
+        "bytes": 8640,
+        "sha256": "b59c4e4b3b449640af7e63db4715c9cf7960c640cc67852d2598280bd7d0ee88"
+      }
+    }
+  },
+  "stagingBytes": 34731
+}

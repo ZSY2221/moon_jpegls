@@ -15,10 +15,10 @@ MoonJLS 是用纯 MoonBit 实现的 JPEG-LS 编解码引擎，用于高精度无
 | 入口 | 当前能力 | 证据 |
 | --- | --- | --- |
 | MoonBit 编解码核心 | `P=2–16`、有效 MAXVAL、合法 NEAR、自定义 LSE1、多扫描、三种 ILV、H/V 采样与边缘 MCU、无映射 Pt。支持 LSE2/LSE3 映射、C.3 和 C.4、DRI/RST、DNL 和 LSE4。 | [标准范围](SCOPE.md) · [三后端符合性结果](CONFORMANCE_RESULTS.md) |
-| Native CLI | 灰度 PGM、PPM、分量 PGM 和 RAW 输入。可逐行输出重建，检查实际扫描结构和严格尾部。常规 planar 文件支持定位读取，还可按扫描配置输入各分量。 | [CLI API](API.md) · [定位读取实测](../reports/host-streaming-20261201/native-positional.json) |
+| Native CLI | 灰度 PGM、PPM、分量 PGM 和 RAW 输入。可逐行输出重建，检查实际扫描结构和严格尾部。常规 planar 文件支持定位读取，stdin/FIFO 可显式暂存到磁盘，混合扫描按分量文件声明。 | [CLI API](API.md) · [暂存实测](../reports/overnight-20261201/G1.md) |
 | JS 与 Wasm GC SDK / Worker | 流式输入、逐行或批量交付、ACK 背压、取消与立即重启。整图便利接口返回完整样本。C.4 表流可交给 Worker，各会话使用相应的表快照。 | [SDK 指南](../sdk/README.md) · [Worker 真实 codec 和 Chrome 验证](../reports/080-audit-20261201/README.md) |
-| 浏览器工作台 | 对原始整数样本做完整比较，提供原图、重建、误差图和抽样点读。可运行物理预算演示并下载同次运行的 JLS、sidecar 和报告。 | [公开工作台](https://zsy2221.github.io/moon_jpegls/web/) · [两分钟评审指南](REVIEWER_GUIDE.md) |
-| 独立交换与恢复 | 小文件使用已有栅格交换和仓库外恢复。大文件由 Native 消费者和 Python 宿主逐行检查样本、分块计算哈希并暂存输出。64 MiB 合成原始栅格已实跑。 | [栅格交换](RASTER_EXCHANGE.md) · [大文件复现](../examples/raster-stream/README.md) |
+| 浏览器工作台 | 完整样本比较、逐分量误差图与点读。合成平面演示逐分量预算，单分量 PGM 可流式写出 JLS。严格验证并关闭输出后提供 sidecar 和报告。 | [公开工作台](https://zsy2221.github.io/moon_jpegls/web/) · [双语浏览器验收](../reports/overnight-20261201/G3.md) · [文件输出](../reports/overnight-20261201/G5.md) |
+| 独立交换与恢复 | Native 和 Python 逐行检查样本、分块哈希并使用带配额的磁盘暂存。v2 记录每个分量的标定和摘要。Linux/WSL 可显式记录任务，在进程突然终止后检查或恢复。 | [栅格交换](RASTER_EXCHANGE.md) · [大文件复现与恢复](../examples/raster-stream/README.md) |
 
 普通整图可用无损 `NEAR=0`。对单分量、无映射且 Pt=0 的无符号整数栅格，可按精确十进制比例计算保守的 NEAR。LOLA 固定流的 1,036,800 个样本已完成同流 CharLS 比对。工作台的 Lily 演示使用声明单位 `count`，恢复验收比较 15,984 个样本，最大整数误差 2，物理误差界限 0.5。省略原图的恢复记录 `originalComparison.status = not_run`。[LOLA 数据与出处](../tests/fixtures/LUNAR_DATA.md) · [Lily 公开核验](../reports/080-audit-20261201/README.md)
 
@@ -51,22 +51,22 @@ moon run --target native cmd/moonjls -- decode sample.jls sample-rebuilt.pgm pgm
 
 - 核心按扫描保留预测行、统计上下文和需要的表。已知高度可即时交付暂定行。DNL 可能先保存不超过 32 MiB 的首扫描供回放，并在 EOF 或其他严格终止检查完成后确认结果。
 - JS/Wasm GC 桥接和 Worker 以输入块、输出事件和 ACK 管理传输。浏览器预览有固定网格上限。完整 Blob 下载、整图 SDK 和 Gray16 便利适配使用各自的整图存储。
-- Native 常规文件路径按声明平面偏移定位读取。每个分量的原始预读窗口上限为 16 KiB，实际还受 `CHUNK` 和整行大小约束。窗口容不下两行时，沿用一个分量行的原始缓冲。整数暂存为 ILV=1 的一条分量行或 ILV=2 的一条交错行。固定宽度下，容量与图像高度无关。stdin/FIFO 仍保留完整 planar 输入。[0.9.1 容量公式与实测](../reports/native-read-ahead-20261201/README.md)
+- Native 常规文件路径按声明平面偏移定位读取。每分量预读窗口受 16 KiB、`CHUNK` 和整行大小约束。窗口容不下两行时使用一个分量行。整数暂存为 ILV=1 的一条分量行或 ILV=2 的一条交错行。stdin/FIFO 启用 `--input-policy spool` 时先验证完整输入，再复用定位路径。6、24、72 MiB 三档的暂存内存载荷均为 128 KiB，磁盘按实际原始大小计费。默认顺序路径仍可保留完整输入。[Native 暂存证据](../reports/overnight-20261201/G1.md)
 - 0.9.0 的单行定位读取保留了约 2.4 MiB 的峰值 RSS。0.9.1 在同一固定宽度的三档测试中将逻辑转换容量提高至 50/54 KiB，观测峰值 RSS 为 2,464–2,540 KiB，最高档的中位耗时较 0.9.0 缩短约 41% 和 45%。[0.9.0 历史 RSS](../reports/host-streaming-20261201/native-planar-height-rss.json) · [0.9.1 对照](../reports/native-read-ahead-20261201/ab.json)
 - 0.9.2 在多行定位窗口使用至多 64 KiB 的独立输出缓冲。首个图像行及窗口边界刷新，输入校验完成后才写出 EOI，最终刷新结束后报告成功。相同 WSL2 最高档的写入次数降到 514，ILV=1/2 中位耗时比公开 0.9.1 缩短约 74% 和 31%。[0.9.2 容量、背压与实测](../reports/native-output-batch-20261201/README.md)
-- 大文件交换把规范输入和输出暂存在磁盘，逐行比较并逐块哈希。编码时最后交付 sidecar，恢复时最后交付报告。文件、像素、磁盘暂存和分块各有上限。小文件浏览器交换继续使用 4 MiB 限额。[资源模型](ARCHITECTURE.md) · [64 MiB 收据](../reports/host-streaming-20261201/raster-stream.json)
+- 大文件交换把规范输入与输出暂存在磁盘，逐行比较并分块哈希。编码时最后交付 sidecar，恢复时最后交付报告。v2 的 67,117,056 B 合成三分量向量由 CharLS 对同流逐样本核对。浏览器物理交换的缓冲上限为 4 MiB，单分量文件输出按 128 MiB 限额使用逐行摘要。[Native 三分量实测](../reports/overnight-20261201/G2.md) · [浏览器流式实测](../reports/overnight-20261201/G5.md)
 
-物理误差交换限定于已声明的无符号单分量栅格，Pt=0 且无映射及特殊 NoData。支持范围对宽输出、映射、无效数据、Part 2、DICOM 与可选 SPIFF 分别说明。[应用上限](SCOPE.md) · [验证报告](VERIFICATION_REPORT.md)
+物理误差交换接受无符号整数、Pt=0、无映射、无特殊 NoData 的输入。v1 为单分量。v2 支持 2–4 分量同宽高、H=V=1、共同 P/MAXVAL，共享扫描取分量预算下限。独立参考的范围和历史未通过的互操作仍随记录保留。进程恢复采用私有暂存文件的身份与 SHA-256 认领，已验证 SIGKILL，断电为 `not_run`。[应用上限](SCOPE.md) · [恢复证据](../reports/overnight-20261201/G4.md)
 
 ## 获取与集成
 
-本说明书对应 `ZSY2221/moon_jpegls@0.9.2`。在外部 MoonBit 工程可以运行下面的安装命令。发布记录链接包源码、包哈希、GitHub 交付提交、Pages 构建及全新在线消费证据。[0.9.2 定向验证](../reports/native-output-batch-20261201/README.md) · [Mooncakes 发布](MOONCAKES_RELEASE.md)
+本说明书对应 `ZSY2221/moon_jpegls@0.10.0`。发布记录分别关联受测源码、包源码、GitHub 交付、Pages 及仓库外消费。[本版验收与复跑](../reports/overnight-20261201/README.md) · [Mooncakes 版本记录](MOONCAKES_RELEASE.md)
 
 ```sh
-moon add ZSY2221/moon_jpegls@0.9.2
+moon add ZSY2221/moon_jpegls@0.10.0
 ```
 
-后续仍可评估不可定位 planar 输入的有界重排。若要扩大到不同物理样本语义或其他容器，需要单独定义对应接口和验收向量。[工程路线](ROADMAP.md) · [要求矩阵](PROJECT_REQUIREMENTS.zh-CN.md)
+有界 stdin/FIFO 暂存需要足够的显式磁盘预算。带特殊 NoData、浮点、有符号数、任意采样和其他文件容器属于各自的接口与验收范围。[工程路线](ROADMAP.md) · [要求矩阵](PROJECT_REQUIREMENTS.zh-CN.md)
 
 ## 实现、参考与协作
 

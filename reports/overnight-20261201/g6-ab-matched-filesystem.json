@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "method": "alternating AB/BA, Linux wait4 peak RSS and process wall time",
+  "baselineSha256": "d64e3090fa37883a0c0567754a24c64d02c8c80c2d4ce0ac6ca80a375ac17b92",
+  "candidateSha256": "97485b964035a674ae0ce5925ee7353a222d68ec123b2192bbd55f07eb54a8b9",
+  "sourceJlsSha256": "cede4bf2951c5d20e24004a3fbbf566c1d6d1908c30e5438004a59d30c910a6f",
+  "reconstruction": {
+    "bytes": 3145728,
+    "sha256": "f02364b1dc2322d42548c416b9369d338c1fd3741869a78d2831eea7c8d63bd5"
+  },
+  "medians": {
+    "baseline": {
+      "wallNs": 812017078.5,
+      "firstVerifiedRowNs": 103655311.0,
+      "rssKiB": 18488.0
+    },
+    "candidate": {
+      "wallNs": 1237796671.5,
+      "firstVerifiedRowNs": 170118412.0,
+      "rssKiB": 18628.0
+    }
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "method": "baseline",
+      "firstVerifiedRowNs": 278214858,
+      "wallNs": 1766633940,
+      "rssKiB": 18416
+    },
+    {
+      "pair": 1,
+      "method": "candidate",
+      "firstVerifiedRowNs": 441040788,
+      "wallNs": 1706807317,
+      "rssKiB": 19324
+    },
+    {
+      "pair": 2,
+      "method": "candidate",
+      "firstVerifiedRowNs": 162943232,
+      "wallNs": 1433298743,
+      "rssKiB": 18464
+    },
+    {
+      "pair": 2,
+      "method": "baseline",
+      "firstVerifiedRowNs": 127142769,
+      "wallNs": 990898049,
+      "rssKiB": 18484
+    },
+    {
+      "pair": 3,
+      "method": "baseline",
+      "firstVerifiedRowNs": 114642115,
+      "wallNs": 1004606310,
+      "rssKiB": 18664
+    },
+    {
+      "pair": 3,
+      "method": "candidate",
+      "firstVerifiedRowNs": 178089841,
+      "wallNs": 1211234790,
+      "rssKiB": 18792
+    },
+    {
+      "pair": 4,
+      "method": "candidate",
+      "firstVerifiedRowNs": 177293592,
+      "wallNs": 1264358553,
+      "rssKiB": 18960
+    },
+    {
+      "pair": 4,
+      "method": "baseline",
+      "firstVerifiedRowNs": 85763855,
+      "wallNs": 633136108,
+      "rssKiB": 18492
+    },
+    {
+      "pair": 5,
+      "method": "baseline",
+      "firstVerifiedRowNs": 92668507,
+      "wallNs": 581881879,
+      "rssKiB": 18432
+    },
+    {
+      "pair": 5,
+      "method": "candidate",
+      "firstVerifiedRowNs": 70350098,
+      "wallNs": 378085877,
+      "rssKiB": 18232
+    },
+    {
+      "pair": 6,
+      "method": "candidate",
+      "firstVerifiedRowNs": 58455109,
+      "wallNs": 375234971,
+      "rssKiB": 18216
+    },
+    {
+      "pair": 6,
+      "method": "baseline",
+      "firstVerifiedRowNs": 59802371,
+      "wallNs": 411822790,
+      "rssKiB": 18608
+    }
+  ],
+  "losslessOriginalMutation": "component 11 row 0 exceeds NEAR"
+}

@@ -1,0 +1,100 @@
+{
+  "browser": "158.0.8127.38",
+  "width": 1536,
+  "height": 1500,
+  "large": true,
+  "source": "deterministic uint16 PGM",
+  "systemPicker": "not_run",
+  "method": "real Chrome and codec with injected picker/writable backed by an actual disk file",
+  "outcomes": [
+    {
+      "mode": "deny",
+      "status": "failed",
+      "archiveWithheld": true
+    },
+    {
+      "mode": "cancel-picker",
+      "status": "cancelled",
+      "archiveWithheld": true
+    },
+    {
+      "mode": "write-failure",
+      "status": "failed",
+      "archiveWithheld": true
+    },
+    {
+      "mode": "close-failure",
+      "status": "failed",
+      "archiveWithheld": true
+    }
+  ],
+  "success": {
+    "original": {
+      "bytes": 4608059,
+      "sha256": "da54cde96933b349f7543594addf25a0f580e3211797eca266399cc0250f4e71",
+      "format": "pgm",
+      "byteOrder": "big",
+      "sampleBytes": 2
+    },
+    "codestream": {
+      "bytes": 968364,
+      "sha256": "713d0e0d69fcaaa0c862ff1c22b66e142e04afabb8411a094f3ddc81936a894c"
+    },
+    "reconstruction": {
+      "bytes": 4608000,
+      "sha256": "ce7794e1843e464e61d3135755c5eab745de1d98a133dbf3f49cff11db6905f7"
+    },
+    "maxWrite": 1208,
+    "sidecar": "chosen-sensor-raster.raster.json",
+    "report": "moonjls-7b8f7a60-221a-4c12-a378-74c1d208d341.json",
+    "backpressure": "passed",
+    "archiveWaitedForClose": true,
+    "physical": {
+      "quantity": "codec_added_error",
+      "unit": "count",
+      "scale": "-0.25",
+      "offset": "12.5",
+      "epsilon": "0.74999999999999",
+      "source": "user_declared",
+      "errorBound": "0.5",
+      "maxError": "0.5"
+    }
+  },
+  "retry": "passed",
+  "cancelDuringClose": {
+    "status": "passed",
+    "ownArchiveSuppressed": true,
+    "nextRunArchiveRetained": true
+  },
+  "pickerActivations": [
+    {
+      "active": true,
+      "suggestedName": "synthetic-pgm.jls"
+    },
+    {
+      "active": true,
+      "suggestedName": "small.jls"
+    },
+    {
+      "active": true,
+      "suggestedName": "small.jls"
+    },
+    {
+      "active": true,
+      "suggestedName": "small.jls"
+    },
+    {
+      "active": true,
+      "suggestedName": "small.jls"
+    },
+    {
+      "active": true,
+      "suggestedName": "small.jls"
+    },
+    {
+      "active": true,
+      "suggestedName": "small.jls"
+    }
+  ],
+  "status": "passed"
+}

@@ -1,5 +1,6 @@
 import { lunarErrorMeters, lunarFixture, lunarMetadataFor } from '../sdk/lunar.mjs';
 import { codecMeasurements, createVerificationReport, reconstructionErrorBound } from '../sdk/verification-report.mjs';
+import { hashBlobInWindows } from './byte-digest.mjs';
 
 const hashLimit = 4 * 1024 * 1024;
 const buildId = new URL('../', import.meta.url).pathname.match(/\/builds\/([a-f0-9]{64})\/$/)?.[1] ?? null;
@@ -17,7 +18,11 @@ export async function boundedSha256(data) {
 
 export async function lunarIdentity(file) {
   if (file.size !== lunarFixture.pgmBytes) return null;
-  return lunarMetadataFor({ sha256: await boundedSha256(file), bytes: file.size, format: 'pgm' });
+  try {
+    return lunarMetadataFor({ sha256: await hashBlobInWindows(file), bytes: file.size, format: 'pgm' });
+  } catch {
+    return null;
+  }
 }
 
 export function deployedBuild() {
@@ -30,7 +35,7 @@ export function deployedBuild() {
 
 export function finishWorkbenchReport(job, status, error = null) {
   job.status = status;
-  job.reportError = error && { code: error.code ?? error.name ?? 'Error', message: error.message };
+  job.reportError = error && { code: typeof error.code === 'string' ? error.code : error.name ?? 'Error', message: error.message };
   job.elapsed ??= job.started === undefined ? null : performance.now() - job.started;
   if (status === 'cancelled') {
     for (const stage of ['encode', 'decode', 'compare']) {
@@ -41,7 +46,7 @@ export function finishWorkbenchReport(job, status, error = null) {
 
 export async function workbenchReport(job) {
   const [inputSha, outputSha, build] = await Promise.all([
-    job.rasterExport?.originalSha256 ?? job.pgm?.lunar?.pgmSha256 ?? boundedSha256(job.file),
+    job.rasterExport?.originalSha256 ?? job.pgm?.lunar?.pgmSha256 ?? (job.sinkMode === 'file' ? null : boundedSha256(job.file)),
     job.rasterExport?.codestreamSha256 ?? boundedSha256(job.artifact),
     deployedBuild(),
   ]);
@@ -84,7 +89,7 @@ export async function workbenchReport(job) {
       encode: codecMeasurements(job.encodedStats, 'worker'), decode: codecMeasurements(job.stats, 'worker'),
       host: {
         sink: job.sinkMode,
-        retainedOutputBytes: job.artifact?.size ?? (job.sinkMode === 'bounded' ? 0 : null),
+        retainedOutputBytes: job.artifact?.size ?? (job.sinkMode === 'buffered' ? null : 0),
         hostConversionBufferBytes: job.hostConversionBufferBytes ?? 0,
         previewBufferBytes: job.previewBufferBytes ?? 0,
       },
@@ -119,6 +124,10 @@ export async function workbenchReport(job) {
   if (job.rasterExport) {
     report.rasterExchange = job.rasterExport.report;
     report.rasterExchange.hostCaptureBytes = job.rasterCaptureBytes;
+    if (job.rasterBudget?.fileOutput) {
+      report.rasterExchange.hashScope = 'incremental PGM reads, accepted JLS writes, and canonical U16LE rows';
+      report.rasterExchange.savedFileReadback = 'not_run';
+    }
   }
   if (job.componentStats?.length > 1) {
     report.samples.components = job.componentStats.map(({ absoluteError, ...component }) => ({

@@ -23,6 +23,8 @@ let help : String =
   #|Use --scan-wide-table for entries containing WT bytes each.
   #|Use --table-stream FILE to supply C.4 mapping definitions for a C.3 image.
   #|Use --dnl on encode-planar to declare the input height after the first scan.
+  #|For ILV=1/2 stdin or FIFO, --input-policy spool stages the declared RAW bytes before encoding.
+  #|Spool options: --max-input-bytes N, --max-staging-bytes N, --staging-directory DIR, --input-timeout-ms N.
   #|Use --allow-height-redefinition on decode, decode-pgms, inspect or verify to honor a differing DNL after a positive SOF height.
   #|mapped-bytes uses delivered row order. Multi-byte entries keep table order. Scalar rows use uint32le.
   #|raw32-le and raw32-be decode each exact sample into four bytes in delivered row order.
@@ -52,10 +54,10 @@ async fn with_reader(
 }
 
 ///|
-async fn with_writer(
+async fn[T] with_writer(
   path : String,
-  action : async (&@io.BinaryWriter) -> Unit,
-) -> Unit {
+  action : async (&@io.BinaryWriter) -> T,
+) -> T {
   if path == "-" {
     action(@stdio.stdout)
   } else {
@@ -1178,6 +1180,11 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       let mut restart_interval = 0L
       let mut seen = 0
       let mut defer_height = false
+      let mut use_spool = false
+      let mut spool_input_limit : Int64? = None
+      let mut spool_staging_limit : Int64? = None
+      let mut spool_directory : String? = None
+      let mut spool_timeout : Int32? = None
       while index < args.length() {
         let flag = args[index]
         if flag == "--dnl" {
@@ -1189,6 +1196,32 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         guard index + 1 < args.length() else { raise Usage("missing flag value") }
         let raw_val = args[index + 1]
         match flag {
+          "--input-policy" => {
+            guard !use_spool && raw_val == "spool" else {
+              raise Usage("--input-policy must be specified once as spool")
+            }
+            use_spool = true
+          }
+          "--max-input-bytes" => {
+            guard spool_input_limit is None else { raise Usage("duplicate --max-input-bytes") }
+            spool_input_limit = Some(parse_spool_bytes(raw_val))
+          }
+          "--max-staging-bytes" => {
+            guard spool_staging_limit is None else { raise Usage("duplicate --max-staging-bytes") }
+            spool_staging_limit = Some(parse_spool_bytes(raw_val))
+          }
+          "--staging-directory" => {
+            guard spool_directory is None && !raw_val.is_empty() else {
+              raise Usage("--staging-directory must be specified once with a nonempty path")
+            }
+            spool_directory = Some(raw_val)
+          }
+          "--input-timeout-ms" => {
+            guard spool_timeout is None else { raise Usage("duplicate --input-timeout-ms") }
+            let timeout = @string.parse_int(raw_val[:])
+            guard timeout > 0 else { raise Usage("--input-timeout-ms must be positive") }
+            spool_timeout = Some(timeout)
+          }
           "--comp-ids" => comp_ids = Some(parse_int_list(raw_val))
           "--scan-order" => scan_order = Some(parse_int_list(raw_val))
           "--scan-near" => scan_near = Some(parse_int_list(raw_val))
@@ -1236,6 +1269,14 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           }
         }
         index += 2
+      }
+      if use_spool {
+        guard ilv == 1 || ilv == 2 else { raise Usage("planar spool requires ILV=1 or ILV=2") }
+      } else {
+        guard spool_input_limit is None && spool_staging_limit is None &&
+          spool_directory is None && spool_timeout is None else {
+          raise Usage("spool options require --input-policy spool")
+        }
       }
       let ids = match comp_ids {
         Some(list) => list
@@ -1348,8 +1389,21 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
           defer_height~,
         )
         let big = format is RawBig
+        if use_spool {
+          let settings : PlanarSpoolOptions = {
+            directory: spool_directory,
+            input_limit: spool_input_limit.unwrap_or(536_870_912L),
+            staging_limit: spool_staging_limit.unwrap_or(536_870_912L),
+            input_timeout: spool_timeout.unwrap_or(300_000),
+          }
+          let report = with_planar_spool(input, frame_info, settings, chunk, (file, stats) => {
+            encode_positioned_planar(encoder, file, output, order, ilv, nears[0], transforms[0], big, chunk, spool=stats)
+          })
+          log_line(report)
+          return
+        }
         with_planar_input(input, file => {
-          encode_positioned_planar(encoder, file, output, order, ilv, nears[0], transforms[0], big, chunk)
+          log_line(encode_positioned_planar(encoder, file, output, order, ilv, nears[0], transforms[0], big, chunk))
         }, reader => {
           let total = frame_info.total_samples()
           guard total <= 2_147_483_647L else {

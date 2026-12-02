@@ -2,7 +2,7 @@
 
 This independent example exchanges known-height, unsigned, single-component integer rasters with Pt=0 and identity sample mapping. Input is binary P5 PGM or row-major U16 raw in explicit little- or big-endian order. Calibration is a linear user declaration using exact decimal strings. The host writes the same `moonjls.raster-exchange/v1` sidecar and canonical little-endian U16 reconstruction as the bounded example. [Bounded browser exchange](../raster-restore/README.md) · [Application profile](../../docs/RASTER_EXCHANGE.md)
 
-Copy `moon.mod`, `moon.pkg`, `main.mbt` and `exchange.py` to a directory outside the MoonJLS checkout. Build with Python 3.10 or later and MoonBit 0.1.20261119. The Native project imports the exact public dependency `ZSY2221/moon_jpegls@0.8.1`.
+Copy `moon.mod`, `moon.pkg`, `main.mbt`, `multi.mbt` and `exchange.py` to a directory outside the MoonJLS checkout. Copy `multiplane.py` as well for the multicomponent workflow below. Build with Python 3.10 or later and MoonBit 0.1.20261119. The Native project imports the exact public dependency `ZSY2221/moon_jpegls@0.9.2`.
 
 ~~~sh
 moon update
@@ -32,6 +32,49 @@ The producer stages one canonical copy of the original on disk. It hashes the or
 | `--timeout-seconds` | 300 | Per Native subprocess |
 
 Input dimensions are limited to 65,535 on each axis, PGM headers to 64 KiB, and each sidecar or report to 16 KiB. Choose new final paths with existing parent directories on filesystems that support hard links. The sidecar follows the JLS and the recovery report follows the RAW as the completion record. Each file is published by its own no-overwrite operation after validation. A handled error before completion removes files from that attempt, allowing the same command to be retried after fixing the cause.
+
+## Multicomponent exchange
+
+`multiplane.py` handles two to four known-height planes with equal dimensions, H=V=1, a common coded precision and MAXVAL, Pt=0, and identity mapping. It supports independent ILV=0 scans, shared ILV=1 or ILV=2 scans, and valid mixed groups. Originals may use P5 PGM or separately declared U16 byte order. Shared scans use the smallest exact NEAR limit among their members. The v2 sidecar records the actual scan structure and per-ID calibration, original and canonical plane hashes, and error measurements. Units remain attached to each component. Raw recovery concatenates tight U16LE planes in SOF order.
+
+```json
+{
+  "schema": "moonjls.raster-exchange-request/v2",
+  "width": 3, "height": 2, "bits": 16, "maxval": 65535,
+  "sofOrder": [11, 4, 19],
+  "components": {
+    "11": { "name": "Temperature", "path": "c11.u16le", "format": "raw-u16le", "calibration": { "source": "user_declared", "scale": "-0.25", "offset": "100", "epsilon": "0.74999999999999", "unit": "K" } },
+    "4": { "name": "Height", "path": "c4.u16be", "format": "raw-u16be", "calibration": { "source": "user_declared", "scale": "0.5", "offset": "0", "epsilon": "1.50", "unit": "m" } },
+    "19": { "name": "Count", "path": "c19.u16le", "format": "raw-u16le", "calibration": { "source": "user_declared", "scale": "1.5", "offset": "0", "epsilon": "0", "unit": "count" } }
+  },
+  "scans": [{ "componentIds": [11, 4], "interleave": 2 }, { "componentIds": [19], "interleave": 0 }]
+}
+```
+
+Save this request as `planes.json` next to three twelve-byte RAW inputs. Use the published Native CLI (0.9.0 or later) for production. Recovery only needs the independently built consumer and Python scripts.
+
+```sh
+python3 multiplane.py encode --cli /path/to/moonjls --consumer "$consumer" \
+  --request planes.json --jls planes.jls --sidecar planes.raster.json
+python3 multiplane.py restore --consumer "$consumer" \
+  --jls planes.jls --sidecar planes.raster.json --out planes.u16le --report planes.restore.json \
+  --original 11=c11.u16le --original 4=c4.u16be --original 19=c19.u16le
+```
+
+Use the v1 command for single-component v1 sidecars. An omitted original leaves that component's `originalComparison.status` as `not_run`. The decoder checks the actual SOF/SOS, each row's ID and index, strict EOI and EOF, per-plane and whole-output digests, and any provided original. SHA-256 associates file bytes. Calibration authenticity requires an external trusted source.
+
+The producer bounds and snapshots each source on disk, then verifies the JLS by decoding rows. Both sides use a disk-backed canonical file to order interleaved rows by SOF component. They hash each plane during decode and the combined file in a separate bounded pass. Working buffers scale with row width, up to four components and the I/O chunk. The disk budget covers snapshots, encoded or recovered data and generated JSON. The sample cap counts all planes together. DNL height resolution, restarts, mapped samples and special NoData are outside this application profile.
+
+## Recover an abruptly terminated task
+
+On Linux or WSL, keep `crash_journal.py` next to `exchange.py` and `multiplane.py` and add `--journal path/to/task` to the existing encode or restore command. Choose a new private journal directory under an existing parent. Use filesystems with hard links, file and directory `fsync`, and advisory locking. Keep the original output directories available during recovery.
+
+```sh
+python3 crash_journal.py inspect path/to/task
+python3 crash_journal.py recover path/to/task
+```
+
+A `discarded` result removes verified task-owned staging from an incomplete job. Retry the original command including the same journal path. It preserves the previous task record. A `complete` result has both verified output files, and recovery can safely run again. Recovery after publishing the first output checks the private stage's identity and digest, then publishes only the missing files. A `conflict` result leaves the replacement or unconfirmed files and reports the reason. Automatic recovery never deletes a public destination. Directory and file synchronization were exercised with process termination. Filesystem and device behavior under power loss remains unverified. [Crash-point verifier and receipt](../../reports/overnight-20261201/G4.md)
 
 ## Reproduce the large-file check
 

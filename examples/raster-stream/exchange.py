@@ -275,6 +275,17 @@ def stage_pair(first, last):
         rollback.pop_all()
 
 
+@contextmanager
+def exchange_outputs(args, first, last):
+    if getattr(args, "journal", None) is None:
+        with stage_pair(first, last) as files:
+            yield files, {}
+    else:
+        from crash_journal import stage
+        with stage(args, first, last) as transaction:
+            yield transaction
+
+
 def write_json(path, value, disk):
     data = (json.dumps(value, indent=2) + "\n").encode()
     require(len(data) <= SIDECAR_LIMIT, "report or sidecar byte limit exceeded")
@@ -403,13 +414,14 @@ def encode(args):
     requested = None if args.format == "pgm" else from_geometry(*numeric, args)
     physical = calibration({"scale": args.scale, "offset": args.offset, "epsilon": args.epsilon,
                             "unit": args.unit, "source": "user_declared"})
-    with stage_pair(args.jls, args.sidecar) as (staged_jls, staged_sidecar):
+    with exchange_outputs(args, args.jls, args.sidecar) as ((staged_jls, staged_sidecar), inputs):
         canonical = staged_jls.parent / "original.u16le"
         with regular_reader(args.input, args.max_file_bytes) as (file, size):
             source = RasterReader(file, size, args.format, requested, args)
             profile = source.profile
             near, bound, _ = budget(args, profile, physical)
             original = arrange(source, canonical, disk)
+            inputs["original"] = original
         with open_codec(args, "encode", canonical, profile, near) as output:
             stream = copy_stream(output, staged_jls, args.chunk_bytes, disk)
         with regular_reader(canonical, args.max_file_bytes) as (file, size):
@@ -433,7 +445,7 @@ def encode(args):
 def restore(args):
     disk = StageBudget(args)
     sidecar, sidecar_sha, profile, near, physical = read_sidecar(args.sidecar, args)
-    with stage_pair(args.out, args.report) as (staged_raw, staged_report):
+    with exchange_outputs(args, args.out, args.report) as ((staged_raw, staged_report), inputs):
         checked_near, bound, _ = budget(args, profile, physical)
         require(near == checked_near, "sidecar NEAR disagrees with physical error budget")
         staged_jls = staged_raw.parent / "input.jls"
@@ -441,6 +453,7 @@ def restore(args):
             require(size == sidecar["codestream"]["bytes"], "JPEG-LS size disagrees with sidecar")
             stream = copy_stream(source, staged_jls, args.chunk_bytes, disk)
         match_fingerprint(stream, sidecar["codestream"], "JPEG-LS")
+        inputs.update(codestream=stream, sidecarSha256=sidecar_sha)
         with ExitStack() as opened:
             original = None
             if args.original:
@@ -455,6 +468,7 @@ def restore(args):
         match_fingerprint(reconstruction, sidecar["reconstruction"], "reconstruction")
         if original is not None:
             match_fingerprint(original.fingerprint(), sidecar["original"], "original")
+            inputs["original"] = original.fingerprint()
         report = {
             "schema": "moonjls.raster-restore/v1", "status": "passed",
             "sidecarSha256": sidecar_sha, "codestreamSha256": stream["sha256"],
@@ -475,21 +489,26 @@ def bounded_int(minimum, maximum):
     return parse
 
 
+def add_exchange_limits(command):
+    command.add_argument("--consumer", type=Path, required=True)
+    command.add_argument("--jls", type=Path, required=True)
+    command.add_argument("--sidecar", type=Path, required=True)
+    command.add_argument("--max-file-bytes", type=bounded_int(1, 2**63 - 1), default=512 * MIB)
+    command.add_argument("--max-staging-bytes", type=bounded_int(1, 2**63 - 1), default=1024 * MIB)
+    command.add_argument("--max-pixels", type=bounded_int(1, 2**31 - 1), default=100_000_000)
+    command.add_argument("--max-metadata-bytes", type=bounded_int(0, 2**31 - 1), default=MIB)
+    command.add_argument("--chunk-bytes", type=bounded_int(1, MIB), default=65536)
+    command.add_argument("--timeout-seconds", type=bounded_int(1, 3600), default=300)
+    command.add_argument("--journal", type=Path, help="enable crash recovery in a private Linux/WSL task directory")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     operations = parser.add_subparsers(dest="operation", required=True)
     encoder = operations.add_parser("encode")
     recovery = operations.add_parser("restore")
     for command in (encoder, recovery):
-        command.add_argument("--consumer", type=Path, required=True)
-        command.add_argument("--jls", type=Path, required=True)
-        command.add_argument("--sidecar", type=Path, required=True)
-        command.add_argument("--max-file-bytes", type=bounded_int(1, 2**63 - 1), default=512 * MIB)
-        command.add_argument("--max-staging-bytes", type=bounded_int(1, 2**63 - 1), default=1024 * MIB)
-        command.add_argument("--max-pixels", type=bounded_int(1, 2**31 - 1), default=100_000_000)
-        command.add_argument("--max-metadata-bytes", type=bounded_int(0, 2**31 - 1), default=MIB)
-        command.add_argument("--chunk-bytes", type=bounded_int(1, MIB), default=65536)
-        command.add_argument("--timeout-seconds", type=bounded_int(1, 3600), default=300)
+        add_exchange_limits(command)
     encoder.add_argument("--input", type=Path, required=True)
     encoder.add_argument("--format", choices=FORMATS, default="pgm")
     for option in ("width", "height", "maxval"):

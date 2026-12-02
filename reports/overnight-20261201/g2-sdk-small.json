@@ -1,0 +1,178 @@
+{
+  "status": "passed",
+  "node": "v24.20.0",
+  "results": [
+    {
+      "case": "four",
+      "backend": "js",
+      "status": "passed",
+      "samples": 308,
+      "codestreamSha256": "326fad40781099e46ecc828210c922411a3a160a4c5f4c527ffef00fd86870c6",
+      "nativeCodestreamSha256": "326fad40781099e46ecc828210c922411a3a160a4c5f4c527ffef00fd86870c6",
+      "sameWire": true,
+      "firstWireDifference": null,
+      "canonicalSha256": "4c81a58117181d63f1b1b98d75d1f4504800516b35080173a6a3ee8671b6d9b7"
+    },
+    {
+      "case": "independent",
+      "backend": "js",
+      "status": "passed",
+      "samples": 231,
+      "codestreamSha256": "76004ba89e6f4880b76c6933aec566f140da99d3b928d59f3ef95a6e001367d5",
+      "nativeCodestreamSha256": "9e1775bca2b218e93c26e4e0d6943e1cca230c814fb1b2e452822c9730bc628e",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 22,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "f32972e2ad9582de7c48382b6d8ebcc521db9f78e98cd9a65b0973db963feedd"
+    },
+    {
+      "case": "line",
+      "backend": "js",
+      "status": "passed",
+      "samples": 231,
+      "codestreamSha256": "1e87a855517312d63c9962c33cb7f83c3daffcfe8664091373f98b3a528cd7fb",
+      "nativeCodestreamSha256": "bebf8a8f194adc35632c575fd9d6aeab2eeca2f19a069e5cf5dcf6ae45ba162c",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 22,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "0c8912c56a4eef64935756f185c183235f513c22bb11976ed53268c67342aa8a"
+    },
+    {
+      "case": "mixed",
+      "backend": "js",
+      "status": "passed",
+      "samples": 231,
+      "codestreamSha256": "c3a811412b9d4ce38d1e1b5f7ff2e36ae396fa1c512a5dc68af236bee62381cf",
+      "nativeCodestreamSha256": "32f94eadd7374ccf0853c04da5641dbe1607a4522f236694be045a6222aece99",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 22,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "42a612cadba1225d6b2fce694644f919e9fd069fb5655deba46ae9e4920736aa"
+    },
+    {
+      "case": "sample",
+      "backend": "js",
+      "status": "passed",
+      "samples": 231,
+      "codestreamSha256": "069a99bcf8dd784aecada761e268b2bb0ed330577be82abc3d022b808b46b54c",
+      "nativeCodestreamSha256": "64758c2b7e639f2a97824dd7243ec8ec1fade10e2cb11efa11ee9c18090b2b63",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 22,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "9b7c5a6269c881d59e094854ed23ef6d2fae70fcaef44c700d6ef997a3aa5042"
+    },
+    {
+      "case": "two-reversed-sos",
+      "backend": "js",
+      "status": "passed",
+      "samples": 154,
+      "codestreamSha256": "9a40bf3a8babdaaeae53574d780b4d2ece8ac3bc58a54856cd7218f8a349307d",
+      "nativeCodestreamSha256": "9d98b417fea51b0e4832a4cbffd8d60c7f798db5df3edd231efedb9f25d9b28e",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 19,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "7c1dbdd62134d43a95235457966f547235dde2defabf9268e4f768c5475e4bf3"
+    },
+    {
+      "case": "four",
+      "backend": "wasm-gc",
+      "status": "passed",
+      "samples": 308,
+      "codestreamSha256": "326fad40781099e46ecc828210c922411a3a160a4c5f4c527ffef00fd86870c6",
+      "nativeCodestreamSha256": "326fad40781099e46ecc828210c922411a3a160a4c5f4c527ffef00fd86870c6",
+      "sameWire": true,
+      "firstWireDifference": null,
+      "canonicalSha256": "4c81a58117181d63f1b1b98d75d1f4504800516b35080173a6a3ee8671b6d9b7"
+    },
+    {
+      "case": "independent",
+      "backend": "wasm-gc",
+      "status": "passed",
+      "samples": 231,
+      "codestreamSha256": "76004ba89e6f4880b76c6933aec566f140da99d3b928d59f3ef95a6e001367d5",
+      "nativeCodestreamSha256": "9e1775bca2b218e93c26e4e0d6943e1cca230c814fb1b2e452822c9730bc628e",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 22,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "f32972e2ad9582de7c48382b6d8ebcc521db9f78e98cd9a65b0973db963feedd"
+    },
+    {
+      "case": "line",
+      "backend": "wasm-gc",
+      "status": "passed",
+      "samples": 231,
+      "codestreamSha256": "1e87a855517312d63c9962c33cb7f83c3daffcfe8664091373f98b3a528cd7fb",
+      "nativeCodestreamSha256": "bebf8a8f194adc35632c575fd9d6aeab2eeca2f19a069e5cf5dcf6ae45ba162c",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 22,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "0c8912c56a4eef64935756f185c183235f513c22bb11976ed53268c67342aa8a"
+    },
+    {
+      "case": "mixed",
+      "backend": "wasm-gc",
+      "status": "passed",
+      "samples": 231,
+      "codestreamSha256": "c3a811412b9d4ce38d1e1b5f7ff2e36ae396fa1c512a5dc68af236bee62381cf",
+      "nativeCodestreamSha256": "32f94eadd7374ccf0853c04da5641dbe1607a4522f236694be045a6222aece99",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 22,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "42a612cadba1225d6b2fce694644f919e9fd069fb5655deba46ae9e4920736aa"
+    },
+    {
+      "case": "sample",
+      "backend": "wasm-gc",
+      "status": "passed",
+      "samples": 231,
+      "codestreamSha256": "069a99bcf8dd784aecada761e268b2bb0ed330577be82abc3d022b808b46b54c",
+      "nativeCodestreamSha256": "64758c2b7e639f2a97824dd7243ec8ec1fade10e2cb11efa11ee9c18090b2b63",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 22,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "9b7c5a6269c881d59e094854ed23ef6d2fae70fcaef44c700d6ef997a3aa5042"
+    },
+    {
+      "case": "two-reversed-sos",
+      "backend": "wasm-gc",
+      "status": "passed",
+      "samples": 154,
+      "codestreamSha256": "9a40bf3a8babdaaeae53574d780b4d2ece8ac3bc58a54856cd7218f8a349307d",
+      "nativeCodestreamSha256": "9d98b417fea51b0e4832a4cbffd8d60c7f798db5df3edd231efedb9f25d9b28e",
+      "sameWire": false,
+      "firstWireDifference": {
+        "offset": 19,
+        "nativeByte": 248,
+        "sdkByte": 218
+      },
+      "canonicalSha256": "7c1dbdd62134d43a95235457966f547235dde2defabf9268e4f768c5475e4bf3"
+    }
+  ]
+}

@@ -159,22 +159,20 @@ fn check_row(
 }
 
 ///|
-async fn decode(
+async fn decode_rows(
   path : String,
-  expected : @raster.RasterSpec,
   limits : @jls.Limits,
   chunk : Int,
-) -> Unit {
+  consume : async (@jls.Decoder) -> Unit,
+) -> @jls.Decoder {
   let decoder = @jls.Decoder::new(limits)
   let file = @fs.open(path[:], mode=ReadOnly)
   defer file.close()
   let read_buffer = FixedArray::make(chunk, b'\x00')
-  let row_bytes = FixedArray::make(expected.width * 2, b'\x00')
   let mut input = b""
   let mut position = 0
   let mut refill = true
   let mut eof = false
-  let mut rows = 0
   while true {
     if position == input.length() && refill && !eof {
       let count = file.read_into(read_buffer.mut_view())
@@ -190,35 +188,57 @@ async fn decode(
     }
     refill = step.status is NeedInput
     match step.status {
-      RowReady => {
-        check_row(decoder, expected, rows)
-        let row = decoder.row()
-        for x in 0..<row.length() {
-          let sample = row[x]
-          guard sample >= 0 && sample <= expected.maxval else {
-            raise InvalidExchange("reconstructed sample exceeds MAXVAL")
-          }
-          row_bytes[2 * x] = (sample & 255).to_byte()
-          row_bytes[2 * x + 1] = (sample >> 8).to_byte()
-        }
-        let encoded = Bytes::from_array(row_bytes[:])
-        @stdio.stdout.write(encoded[:])
-        rows += 1
-      }
+      RowReady => consume(decoder)
       Done => {
         guard position == input.length() && file.read_into(FixedArray::make(1, b'\x00').mut_view()) == 0 else {
           raise InvalidExchange("trailing bytes after EOI")
         }
-        guard rows == expected.height else {
-          raise InvalidExchange("reconstructed raster sample count mismatch")
-        }
-        return
+        return decoder
       }
       Failed(error) => raise error
       NeedInput if !eof => ()
       NeedInput => raise @jls.Truncated
       NeedOutput => raise InvalidExchange("unexpected decoder output status")
     }
+  } nobreak {
+    raise InvalidExchange("decoder stopped before EOI")
+  }
+}
+
+///|
+fn put_samples(
+  row : FixedArray[Int],
+  row_bytes : FixedArray[Byte],
+  offset : Int,
+  maxval : Int,
+) -> Unit raise {
+  for x in 0..<row.length() {
+    let sample = row[x]
+    guard sample >= 0 && sample <= maxval else {
+      raise InvalidExchange("reconstructed sample exceeds MAXVAL")
+    }
+    row_bytes[offset + 2 * x] = (sample & 255).to_byte()
+    row_bytes[offset + 2 * x + 1] = (sample >> 8).to_byte()
+  }
+}
+
+///|
+async fn decode(
+  path : String,
+  expected : @raster.RasterSpec,
+  limits : @jls.Limits,
+  chunk : Int,
+) -> Unit {
+  let row_bytes = FixedArray::make(expected.width * 2, b'\x00')
+  let mut rows = 0
+  let _ = decode_rows(path, limits, chunk, decoder => {
+    check_row(decoder, expected, rows)
+    put_samples(decoder.row(), row_bytes, 0, expected.maxval)
+    @stdio.stdout.write(Bytes::from_array(row_bytes[:])[:])
+    rows += 1
+  })
+  guard rows == expected.height else {
+    raise InvalidExchange("reconstructed raster sample count mismatch")
   }
 }
 
@@ -229,6 +249,16 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
       budget(maxval, scale, offset, epsilon, None)
     ["budget", maxval, scale, offset, epsilon, observed] =>
       budget(maxval, scale, offset, epsilon, Some(observed))
+    ["decode-multi", path, w, h, p, m, ids, chunk, pixels, metadata] => {
+      let expected = spec(w, h, p, m, "0")
+      let component_ids = parse_component_ids(ids)
+      let limit = caps(expected, pixels, metadata)
+      let samples = limit.max_pixels.to_int64() * component_ids.length().to_int64()
+      guard samples <= number(pixels).to_int64() else {
+        raise @jls.ResourceLimit("multicomponent pixel limit")
+      }
+      decode_multi(path, expected, component_ids, { ..limit, max_pixels: samples.to_int() }, chunk_size(chunk))
+    }
     ["encode" | "decode" as operation, path, w, h, p, m, n, chunk, pixels, metadata] => {
       let expected = spec(w, h, p, m, n)
       let limits = caps(expected, pixels, metadata)
@@ -239,7 +269,7 @@ async fn dispatch(args : ArrayView[String]) -> Unit {
         decode(path, expected, limits, size)
       }
     }
-    _ => raise InvalidExchange("use budget, encode, or decode through exchange.py")
+    _ => raise InvalidExchange("use exchange.py or multiplane.py to drive the Native consumer")
   }
 }
 

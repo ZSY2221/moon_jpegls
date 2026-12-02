@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "interruption": "SIGKILL",
+  "powerLoss": "not_run",
+  "sourceJlsSha256": "871f86e0e0ac92d25a63bfbdb167c2488c696261c6cbc4d91b592b110093192b",
+  "sourceJlsBytes": 5837076,
+  "expectedReconstructionBytes": 12582912,
+  "cases": [
+    {
+      "point": "staging",
+      "before": "staging",
+      "recovered": "discarded",
+      "sha256": "7142650e1be9f73a6edeeea59b0e6e250642ccc8f791d26df13f265e94504b2c",
+      "noPrivateStageRemains": true
+    },
+    {
+      "point": "output",
+      "before": "staging",
+      "recovered": "discarded",
+      "sha256": "7142650e1be9f73a6edeeea59b0e6e250642ccc8f791d26df13f265e94504b2c",
+      "noPrivateStageRemains": true
+    },
+    {
+      "point": "after-first",
+      "before": "first_published",
+      "recovered": "complete",
+      "sha256": "7142650e1be9f73a6edeeea59b0e6e250642ccc8f791d26df13f265e94504b2c",
+      "noPrivateStageRemains": true
+    },
+    {
+      "point": "before-completion",
+      "before": "first_published",
+      "recovered": "complete",
+      "sha256": "7142650e1be9f73a6edeeea59b0e6e250642ccc8f791d26df13f265e94504b2c",
+      "noPrivateStageRemains": true
+    },
+    {
+      "point": "replaced-target",
+      "status": "conflict",
+      "replacementPreserved": true
+    },
+    {
+      "point": "modified-owned-target",
+      "status": "conflict",
+      "modifiedFilePreserved": true
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "status": "passed",
+  "candidateSha256": "3b89c8ea240377c76d2304385a9fe2356dda8a64c4bfbf7cd56526e221e20c79",
+  "baselineSha256": "9019315fba036d4ae4c633a0c40c65d2b7edde33f3569696aabf50e41500f94a",
+  "regularVsSequential": [
+    {
+      "width": 9,
+      "height": 5,
+      "bits": 8,
+      "format": "raw-le",
+      "chunk": 1,
+      "ilv": 1,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 135,
+      "maxError": 0,
+      "rawReadBufferBytes": 9,
+      "sampleStagingBytes": 36,
+      "conversionBytes": 45,
+      "outputBufferBytes": 0,
+      "streamSha256": "23fe96e80c9f85c7fab4b3f88189b62e3e744b45b1a91160b40e5fa296bd08a4",
+      "baseline": "matched"
+    },
+    {
+      "width": 11,
+      "height": 7,
+      "bits": 16,
+      "format": "raw-le",
+      "chunk": 7,
+      "ilv": 1,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 462,
+      "maxError": 0,
+      "rawReadBufferBytes": 22,
+      "sampleStagingBytes": 44,
+      "conversionBytes": 66,
+      "outputBufferBytes": 0,
+      "streamSha256": "8ac376fbbd25c2be3479d018a83850db5881e89df393f350213fcbb465157aaa",
+      "baseline": "matched"
+    },
+    {
+      "width": 13,
+      "height": 5,
+      "bits": 16,
+      "format": "raw-be",
+      "chunk": 4096,
+      "ilv": 1,
+      "near": 3,
+      "flags": [
+        "--restart",
+        "2"
+      ],
+      "inputBytes": 390,
+      "maxError": 3,
+      "rawReadBufferBytes": 12246,
+      "sampleStagingBytes": 52,
+      "conversionBytes": 12298,
+      "outputBufferBytes": 4096,
+      "streamSha256": "97e08ee64503f35e13d4b1813b9c253a7e8bedcef6bdfc0d647f07fa592df17b",
+      "baseline": "matched"
+    },
+    {
+      "width": 11,
+      "height": 7,
+      "bits": 12,
+      "format": "raw-be",
+      "chunk": 7,
+      "ilv": 1,
+      "near": 1,
+      "flags": [
+        "--pt",
+        "1",
+        "--restart",
+        "2",
+        "--dnl"
+      ],
+      "inputBytes": 462,
+      "maxError": 3,
+      "rawReadBufferBytes": 22,
+      "sampleStagingBytes": 44,
+      "conversionBytes": 66,
+      "outputBufferBytes": 0,
+      "streamSha256": "20dfaac463cc2274ae5abb3677ad18fd357af5890a07e3899ba82580f1407aad",
+      "baseline": "matched"
+    },
+    {
+      "width": 8209,
+      "height": 2,
+      "bits": 16,
+      "format": "raw-le",
+      "chunk": 65536,
+      "ilv": 1,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 98508,
+      "maxError": 0,
+      "rawReadBufferBytes": 16418,
+      "sampleStagingBytes": 32836,
+      "conversionBytes": 49254,
+      "outputBufferBytes": 0,
+      "streamSha256": "1f21419dcc341ab7fdef68489e81d205a8446bd83d0055ad13874cd0ad5a15ea",
+      "baseline": "matched"
+    },
+    {
+      "width": 257,
+      "height": 87,
+      "bits": 16,
+      "format": "raw-be",
+      "chunk": 4096,
+      "ilv": 1,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 134154,
+      "maxError": 0,
+      "rawReadBufferBytes": 10794,
+      "sampleStagingBytes": 1028,
+      "conversionBytes": 11822,
+      "outputBufferBytes": 4096,
+      "streamSha256": "19e50ae9487e58bc39fcd77d19b97a91f28e22bd2f6be1c608b59e918d75dc37",
+      "baseline": "matched"
+    },
+    {
+      "width": 257,
+      "height": 174,
+      "bits": 16,
+      "format": "raw-be",
+      "chunk": 4096,
+      "ilv": 1,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 268308,
+      "maxError": 0,
+      "rawReadBufferBytes": 10794,
+      "sampleStagingBytes": 1028,
+      "conversionBytes": 11822,
+      "outputBufferBytes": 4096,
+      "streamSha256": "c316f1d560f6e800306511d23dadba4826a58c336ffc9a1e28d73d1e90ba0a9d",
+      "baseline": "matched"
+    },
+    {
+      "width": 9,
+      "height": 5,
+      "bits": 8,
+      "format": "raw-le",
+      "chunk": 1,
+      "ilv": 2,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 135,
+      "maxError": 0,
+      "rawReadBufferBytes": 9,
+      "sampleStagingBytes": 108,
+      "conversionBytes": 117,
+      "outputBufferBytes": 0,
+      "streamSha256": "2d5761c8f06a566184a05e2dacd21d6b7e58afaddd6bd22cb13104337e64c840",
+      "baseline": "matched"
+    },
+    {
+      "width": 11,
+      "height": 7,
+      "bits": 16,
+      "format": "raw-le",
+      "chunk": 7,
+      "ilv": 2,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 462,
+      "maxError": 0,
+      "rawReadBufferBytes": 22,
+      "sampleStagingBytes": 132,
+      "conversionBytes": 154,
+      "outputBufferBytes": 0,
+      "streamSha256": "65e6d69b3a76b561273b9dd333c35fccd39e5128275ec4479f65a42fd6f15ca1",
+      "baseline": "matched"
+    },
+    {
+      "width": 13,
+      "height": 5,
+      "bits": 16,
+      "format": "raw-be",
+      "chunk": 4096,
+      "ilv": 2,
+      "near": 3,
+      "flags": [
+        "--restart",
+        "2"
+      ],
+      "inputBytes": 390,
+      "maxError": 3,
+      "rawReadBufferBytes": 12246,
+      "sampleStagingBytes": 156,
+      "conversionBytes": 12402,
+      "outputBufferBytes": 4096,
+      "streamSha256": "d47e913c6ab3d3062e4cadcfa6f40d4ba2b7963bb62969c0305e046cd1bb3ee8",
+      "baseline": "matched"
+    },
+    {
+      "width": 11,
+      "height": 7,
+      "bits": 12,
+      "format": "raw-be",
+      "chunk": 7,
+      "ilv": 2,
+      "near": 1,
+      "flags": [
+        "--pt",
+        "1",
+        "--restart",
+        "2",
+        "--dnl"
+      ],
+      "inputBytes": 462,
+      "maxError": 3,
+      "rawReadBufferBytes": 22,
+      "sampleStagingBytes": 132,
+      "conversionBytes": 154,
+      "outputBufferBytes": 0,
+      "streamSha256": "76b0234d87ed7b5ef79297a6f5cfa7e6dc7d13e37bf709aea1701019cfa9e6b5",
+      "baseline": "matched"
+    },
+    {
+      "width": 8209,
+      "height": 2,
+      "bits": 16,
+      "format": "raw-le",
+      "chunk": 65536,
+      "ilv": 2,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 98508,
+      "maxError": 0,
+      "rawReadBufferBytes": 16418,
+      "sampleStagingBytes": 98508,
+      "conversionBytes": 114926,
+      "outputBufferBytes": 0,
+      "streamSha256": "98169dfe91786589ee11bdb819770256038ebd5bcc6354e479daf2e97524fbde",
+      "baseline": "matched"
+    },
+    {
+      "width": 257,
+      "height": 87,
+      "bits": 16,
+      "format": "raw-be",
+      "chunk": 4096,
+      "ilv": 2,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 134154,
+      "maxError": 0,
+      "rawReadBufferBytes": 10794,
+      "sampleStagingBytes": 3084,
+      "conversionBytes": 13878,
+      "outputBufferBytes": 4096,
+      "streamSha256": "e168d5f11a7e50377dbac32643c0a3a220c5c42ec2bfec3345e393e8369b9ccd",
+      "baseline": "matched"
+    },
+    {
+      "width": 257,
+      "height": 174,
+      "bits": 16,
+      "format": "raw-be",
+      "chunk": 4096,
+      "ilv": 2,
+      "near": 0,
+      "flags": [],
+      "inputBytes": 268308,
+      "maxError": 0,
+      "rawReadBufferBytes": 10794,
+      "sampleStagingBytes": 3084,
+      "conversionBytes": 13878,
+      "outputBufferBytes": 4096,
+      "streamSha256": "2712f8765108dce41203724a68c9762c1d0bbd174b676f411bc5b2c1198ab34b",
+      "baseline": "matched"
+    }
+  ],
+  "preflight": {
+    "sizeRejections": [
+      {
+        "bytes": 268,
+        "error": "truncated raw planes"
+      },
+      {
+        "bytes": 269,
+        "error": "incomplete 16-bit sample"
+      },
+      {
+        "bytes": 271,
+        "error": "incomplete 16-bit sample"
+      },
+      {
+        "bytes": 272,
+        "error": "extra samples after raw planes"
+      },
+      {
+        "bytes": 273,
+        "error": "extra samples after raw planes"
+      }
+    ],
+    "existingOutputPreserved": true,
+    "inputOutputAliasPreserved": true
+  },
+  "pipeBehavior": {
+    "status": "passed",
+    "namedInputFifoMatchedStdin": true,
+    "interrupted": [
+      {
+        "case": "truncate",
+        "exit": 1,
+        "prefixReadBytes": 128,
+        "successTerminal": false
+      },
+      {
+        "case": "append",
+        "exit": 1,
+        "prefixReadBytes": 128,
+        "successTerminal": false
+      },
+      {
+        "case": "same_size_rewrite",
+        "exit": 1,
+        "prefixReadBytes": 128,
+        "successTerminal": false
+      },
+      {
+        "case": "sink_closed",
+        "exit": 1,
+        "prefixReadBytes": 128,
+        "successTerminal": false
+      }
+    ]
+  },
+  "independentReference": {
+    "status": "passed",
+    "reference": "charls 2.4.5",
+    "method": "Direct same-wire lossless decode in frame component order",
+    "cases": [
+      {
+        "ilv": 1,
+        "bits": 8,
+        "samples": 399,
+        "streamSha256": "74bb3865419f6e101ac3faad8ce04fb2d0b1481dcd8a68291c50c9eee239c2a4"
+      },
+      {
+        "ilv": 1,
+        "bits": 16,
+        "samples": 399,
+        "streamSha256": "650be30bdab69969c13c9f35918ee2606e4bf7fb6eea54c871566d1020107274"
+      },
+      {
+        "ilv": 2,
+        "bits": 8,
+        "samples": 399,
+        "streamSha256": "99b33d07758b5a0369b1636b38b8f502a813d70259fe76636e48c133c9529830"
+      },
+      {
+        "ilv": 2,
+        "bits": 16,
+        "samples": 399,
+        "streamSha256": "a538101fd1cb7ea00d00179b713ef34913a8d49beee4f71367a0b762a43de5b9"
+      }
+    ]
+  },
+  "outputBatching": {
+    "status": "passed",
+    "cases": [
+      {
+        "ilv": 1,
+        "pipeCapacityBytes": 4096,
+        "pipeWireSha256": "c2c1bc98307ad18d14f13734352110f4b4680db93d0a89e081899be50f0f4584",
+        "pipeWireBytes": 53274,
+        "limitedOutputBytes": 809,
+        "finalFlushExit": 1,
+        "successTerminal": false
+      },
+      {
+        "ilv": 2,
+        "pipeCapacityBytes": 4096,
+        "pipeWireSha256": "5844919b59ff2da8b1b8d992bf693b464b89afc6e5bf07aae753faf3b65ac826",
+        "pipeWireBytes": 53259,
+        "limitedOutputBytes": 807,
+        "finalFlushExit": 1,
+        "successTerminal": false
+      }
+    ]
+  }
+}

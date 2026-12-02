@@ -1,0 +1,213 @@
+{
+  "status": "passed",
+  "binarySha256": "3b89c8ea240377c76d2304385a9fe2356dda8a64c4bfbf7cd56526e221e20c79",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "small": [
+    {
+      "case": [
+        13,
+        9,
+        8,
+        "raw-le",
+        7,
+        1,
+        0,
+        []
+      ],
+      "wireSha256": "975a23c301f7c2e2190df4664d23d853dde3baf537e0e6a463cf94e263d9381b",
+      "stdin": {
+        "spool_disk_bytes": 351,
+        "spool_payload_peak_bytes": 14,
+        "spool_high_water": 7,
+        "spool_read_calls": 52,
+        "spool_ms": 10,
+        "encode_ms": 9,
+        "host_conversion_buffer_bytes": 65,
+        "host_output_buffer_bytes": 0,
+        "core_payload_bytes": 6416,
+        "input_read_calls": 54,
+        "output_bytes": 379
+      },
+      "fifo": {
+        "spool_disk_bytes": 351,
+        "spool_payload_peak_bytes": 14,
+        "spool_high_water": 7,
+        "spool_read_calls": 52,
+        "spool_ms": 10,
+        "encode_ms": 9,
+        "host_conversion_buffer_bytes": 65,
+        "host_output_buffer_bytes": 0,
+        "core_payload_bytes": 6416,
+        "input_read_calls": 54,
+        "output_bytes": 379
+      },
+      "charls": "passed"
+    },
+    {
+      "case": [
+        19,
+        7,
+        16,
+        "raw-be",
+        4096,
+        2,
+        0,
+        []
+      ],
+      "wireSha256": "a538101fd1cb7ea00d00179b713ef34913a8d49beee4f71367a0b762a43de5b9",
+      "stdin": {
+        "spool_disk_bytes": 798,
+        "spool_payload_peak_bytes": 4894,
+        "spool_high_water": 798,
+        "spool_read_calls": 2,
+        "spool_ms": 3,
+        "encode_ms": 1,
+        "host_conversion_buffer_bytes": 12426,
+        "host_output_buffer_bytes": 4096,
+        "core_payload_bytes": 8600,
+        "input_read_calls": 3,
+        "output_bytes": 533
+      },
+      "fifo": {
+        "spool_disk_bytes": 798,
+        "spool_payload_peak_bytes": 4894,
+        "spool_high_water": 798,
+        "spool_read_calls": 2,
+        "spool_ms": 3,
+        "encode_ms": 1,
+        "host_conversion_buffer_bytes": 12426,
+        "host_output_buffer_bytes": 4096,
+        "core_payload_bytes": 8600,
+        "input_read_calls": 3,
+        "output_bytes": 533
+      },
+      "charls": "passed"
+    },
+    {
+      "case": [
+        13,
+        13,
+        16,
+        "raw-le",
+        4096,
+        1,
+        3,
+        [
+          "--restart",
+          "2"
+        ]
+      ],
+      "wireSha256": "d1bbf129eba2d1250beba9d4fd59ba4bdfb7076963a3baab2919aa264c13fc00",
+      "stdin": {
+        "spool_disk_bytes": 1014,
+        "spool_payload_peak_bytes": 5110,
+        "spool_high_water": 1014,
+        "spool_read_calls": 2,
+        "spool_ms": 3,
+        "encode_ms": 1,
+        "host_conversion_buffer_bytes": 12298,
+        "host_output_buffer_bytes": 4096,
+        "core_payload_bytes": 8624,
+        "input_read_calls": 3,
+        "output_bytes": 568
+      },
+      "fifo": {
+        "spool_disk_bytes": 1014,
+        "spool_payload_peak_bytes": 5110,
+        "spool_high_water": 1014,
+        "spool_read_calls": 2,
+        "spool_ms": 5,
+        "encode_ms": 1,
+        "host_conversion_buffer_bytes": 12298,
+        "host_output_buffer_bytes": 4096,
+        "core_payload_bytes": 8624,
+        "input_read_calls": 3,
+        "output_bytes": 568
+      },
+      "charls": "not_run"
+    },
+    {
+      "case": [
+        9,
+        7,
+        12,
+        "raw-be",
+        7,
+        2,
+        1,
+        [
+          "--pt",
+          "1",
+          "--restart",
+          "2",
+          "--dnl"
+        ]
+      ],
+      "wireSha256": "c1e20d16278dbd97dfd96d92746ee5f6004e4f726544fb68a936aebb07ae83ec",
+      "stdin": {
+        "spool_disk_bytes": 378,
+        "spool_payload_peak_bytes": 14,
+        "spool_high_water": 7,
+        "spool_read_calls": 55,
+        "spool_ms": 10,
+        "encode_ms": 8,
+        "host_conversion_buffer_bytes": 126,
+        "host_output_buffer_bytes": 0,
+        "core_payload_bytes": 8416,
+        "input_read_calls": 63,
+        "output_bytes": 298
+      },
+      "fifo": {
+        "spool_disk_bytes": 378,
+        "spool_payload_peak_bytes": 14,
+        "spool_high_water": 7,
+        "spool_read_calls": 55,
+        "spool_ms": 10,
+        "encode_ms": 8,
+        "host_conversion_buffer_bytes": 126,
+        "host_output_buffer_bytes": 0,
+        "core_payload_bytes": 8416,
+        "input_read_calls": 63,
+        "output_bytes": 298
+      },
+      "charls": "not_run"
+    }
+  ],
+  "failures": {
+    "invalidInput": [
+      "truncated raw planes",
+      "incomplete 16-bit sample",
+      "extra bytes after raw planes",
+      "--max-input-bytes one short",
+      "--max-staging-bytes one short"
+    ],
+    "outputPreserved": true,
+    "unavailableDirectory": true,
+    "diskWriteFailureCleaned": true,
+    "fifoConnectAndReadTimeouts": true,
+    "sigtermCleaned": true,
+    "downstreamFailureCleaned": true
+  },
+  "slowFifo": {
+    "sha256": "32eaec60ed3c0144c150644ae9a5a05727ffc6190eb0671a4d7dba6279c795ba",
+    "wireBytes": 39760,
+    "noOutputBeforeEof": true,
+    "producerChunkBytes": 511,
+    "consumerChunkBytes": 1024,
+    "pipeCapacityBytes": 4096,
+    "metrics": {
+      "spool_disk_bytes": 36864,
+      "spool_payload_peak_bytes": 8192,
+      "spool_high_water": 4096,
+      "spool_read_calls": 53,
+      "spool_ms": 182,
+      "encode_ms": 23,
+      "host_conversion_buffer_bytes": 13824,
+      "host_output_buffer_bytes": 4096,
+      "core_payload_bytes": 9176,
+      "input_read_calls": 9,
+      "output_bytes": 39760
+    }
+  },
+  "resources": null
+}
