@@ -263,6 +263,50 @@ const WASM_IMPORT_OPTIONS = { builtins: ['js-string'], importedStringConstants: 
 const INV_2_32 = 1 / 4294967296;
 const DEFERRED_HEIGHT_STAGES = [null, 'awaiting-height', 'caching-first-scan', 'replaying-first-scan'];
 
+function plannerObject(value, fields, label) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) ||
+      Object.keys(value).some((key) => !fields.includes(key))) {
+    throw new CodecError('InvalidArgument', `Invalid ${label}; expected ${fields.join(', ')}`);
+  }
+  return value;
+}
+
+function plannerArray(value, minimum, maximum, label) {
+  if (!Array.isArray(value) || value.length < minimum || value.length > maximum) {
+    throw new CodecError('InvalidArgument', `${label} requires ${minimum}..${maximum} entries`);
+  }
+  return value;
+}
+
+function normalizePlannerRequest(request) {
+  const { width, height, bits, maxval, components, manual } = plannerObject(request,
+    ['width', 'height', 'bits', 'maxval', 'components', 'manual'], 'planner request');
+  const maximum = plannerArray(components, 2, 4, 'Planner components').length;
+  return {
+    width: integer(width, 'Width', 1),
+    height: integer(height, 'Height', 1),
+    bits: integer(bits, 'Precision', 2, 16),
+    maxval: integer(maxval, 'MAXVAL', 1, 65535),
+    components: components.map((component) => {
+      const { id, scale, offset, epsilon } = plannerObject(component,
+        ['id', 'scale', 'offset', 'epsilon'], 'planner component');
+      integer(id, 'Component ID', 0, 255);
+      if (![scale, offset, epsilon].every((value) => typeof value === 'string' && value.length > 0 && value.length <= 48)) {
+        throw new CodecError('InvalidArgument', `Component ${id} requires decimal strings of 1..48 characters`);
+      }
+      return { id, scale, offset, epsilon };
+    }),
+    ...(manual === undefined ? {} : { manual: plannerArray(manual, 1, maximum, 'Manual scans').map((scan) => {
+      const { componentIds, interleave } = plannerObject(scan, ['componentIds', 'interleave'], 'manual scan');
+      return {
+        componentIds: plannerArray(componentIds, 1, maximum, 'Scan component IDs')
+          .map((id) => integer(id, 'Scan component ID', 0, 255)),
+        interleave: integer(interleave, 'Interleave', 0, 2),
+      };
+    }) }),
+  };
+}
+
 export async function loadCore({ backend = 'wasm-gc', url, module: compiledModule, bytes } = {}) {
   if (backend !== 'js' && backend !== 'wasm-gc') {
     throw new CodecError('InvalidArgument', `Unknown backend ${backend}`);
@@ -284,6 +328,14 @@ export async function loadCore({ backend = 'wasm-gc', url, module: compiledModul
     createEncoder(frame, options = {}) { return new Session(bindings, frame, options, backend); },
     createDecoder(options = {}) { return new Session(bindings, null, options, backend); },
     createTableLoader(options = {}) { return new TableLoadSession(bindings, options); },
+    planRasterScans(request) {
+      if (typeof bindings.raster_scan_plans !== 'function') {
+        throw new CodecError('UnsupportedFeature', 'This core does not expose raster scan planning');
+      }
+      const result = JSON.parse(bindings.raster_scan_plans(JSON.stringify(normalizePlannerRequest(request))));
+      if (!Array.isArray(result)) throw new CodecError(result.code, result.message);
+      return result;
+    },
     createPhysicalBudget(maxval, scale, offset, epsilon) {
       integer(maxval, 'MAXVAL', 1, 65535);
       if (![scale, offset, epsilon].every((value) => typeof value === 'string')) {
