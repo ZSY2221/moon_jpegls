@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -214,12 +215,13 @@ def main():
     script = Path(__file__).resolve().with_name("exchange.py")
     consumer = args.consumer.resolve(strict=True)
     project = args.consumer_source.resolve(strict=True)
-    names = ("main.mbt", "moon.mod", "moon.pkg")
+    names = ("main.mbt", "multi.mbt", "moon.mod", "moon.pkg")
     identities = {name: digest(project / name) for name in names}
     assert identities == {name: digest(script.with_name(name)) for name in names}
     tree = json.loads(args.dependency_tree.read_text())
     registry = [module for module in tree["modules"] if module["name"] == "ZSY2221/moon_jpegls"]
-    assert registry == [{"name": "ZSY2221/moon_jpegls", "version": "0.8.1", "source": {"kind": "registry"},
+    version = re.search(r'"ZSY2221/moon_jpegls@([^"\s]+)"', (project / "moon.mod").read_text())[1]
+    assert registry == [{"name": "ZSY2221/moon_jpegls", "version": version, "source": {"kind": "registry"},
                          "workspace_member": False}]
     report = {
         "status": "running", "platform": platform.platform(), "python": platform.python_version(),

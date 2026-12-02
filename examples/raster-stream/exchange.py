@@ -475,21 +475,25 @@ def bounded_int(minimum, maximum):
     return parse
 
 
+def add_exchange_limits(command):
+    command.add_argument("--consumer", type=Path, required=True)
+    command.add_argument("--jls", type=Path, required=True)
+    command.add_argument("--sidecar", type=Path, required=True)
+    command.add_argument("--max-file-bytes", type=bounded_int(1, 2**63 - 1), default=512 * MIB)
+    command.add_argument("--max-staging-bytes", type=bounded_int(1, 2**63 - 1), default=1024 * MIB)
+    command.add_argument("--max-pixels", type=bounded_int(1, 2**31 - 1), default=100_000_000)
+    command.add_argument("--max-metadata-bytes", type=bounded_int(0, 2**31 - 1), default=MIB)
+    command.add_argument("--chunk-bytes", type=bounded_int(1, MIB), default=65536)
+    command.add_argument("--timeout-seconds", type=bounded_int(1, 3600), default=300)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     operations = parser.add_subparsers(dest="operation", required=True)
     encoder = operations.add_parser("encode")
     recovery = operations.add_parser("restore")
     for command in (encoder, recovery):
-        command.add_argument("--consumer", type=Path, required=True)
-        command.add_argument("--jls", type=Path, required=True)
-        command.add_argument("--sidecar", type=Path, required=True)
-        command.add_argument("--max-file-bytes", type=bounded_int(1, 2**63 - 1), default=512 * MIB)
-        command.add_argument("--max-staging-bytes", type=bounded_int(1, 2**63 - 1), default=1024 * MIB)
-        command.add_argument("--max-pixels", type=bounded_int(1, 2**31 - 1), default=100_000_000)
-        command.add_argument("--max-metadata-bytes", type=bounded_int(0, 2**31 - 1), default=MIB)
-        command.add_argument("--chunk-bytes", type=bounded_int(1, MIB), default=65536)
-        command.add_argument("--timeout-seconds", type=bounded_int(1, 3600), default=300)
+        add_exchange_limits(command)
     encoder.add_argument("--input", type=Path, required=True)
     encoder.add_argument("--format", choices=FORMATS, default="pgm")
     for option in ("width", "height", "maxval"):

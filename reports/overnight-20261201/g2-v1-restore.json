@@ -1,0 +1,27 @@
+{
+  "schema": "moonjls.raster-restore/v1",
+  "status": "passed",
+  "sidecarSha256": "1925a77c504c3e4da02ee5d70eeaf3bf37289414dbe4174f1c702522f632313d",
+  "codestreamSha256": "d610295503697400332d2fd0f33b6ed5c8019a915322866d356b17d3a1dc7b82",
+  "reconstructionSha256": "9da583568d959e81f36da087ab892c60d4a18aad9888d69be6e4ab732f90a097",
+  "raster": {
+    "width": 11,
+    "height": 7,
+    "components": 1,
+    "dtype": "uint16",
+    "layout": "row-major",
+    "byteOrder": "little"
+  },
+  "samples": 77,
+  "physicalErrorBound": "0.5",
+  "unit": "count",
+  "originalComparison": {
+    "status": "passed",
+    "verifiedSamples": 77,
+    "maxSampleError": 2
+  },
+  "reference": {
+    "status": "not_run"
+  },
+  "stagingBytes": 956
+}

@@ -4,8 +4,16 @@
 
 - 工作树 `moonjls-audit-20261201/moon_jpegls`，分支 `codex/moonjls-overnight-20261201`，基线 `21abb48212781b725f210668db27c4883ea5226c`，发布包 0.9.2。G0 已接收原 0.9.1 收据，三个后端和公开 ZIP 的 Native 验证均为 `passed`。没有重启原验收或重复发布。[0.9.1 收据](https://github.com/ZSY2221/moon_jpegls/pull/18) · [0.9.2 基线](https://github.com/ZSY2221/moon_jpegls/pull/19)
 - G1 的 stdin/FIFO 显式暂存已通过本地小矩阵、CharLS、慢速链路、超时、取消和写失败测试。资源验收覆盖 6、24、72 MiB，三档峰值 RSS 为 2,996、2,772、3,008 KiB，暂存 RAM 载荷均为 131,072 B。G1 是本地候选，尚未合入或发布。[G1 原始收据及使用方法](../reports/overnight-20261201/G1.md)
-- 72 MiB 验收命令在 WSL 仓库根目录为 `python3 scripts/verify_native_planar_spool.py .tools/moonjls-overnight/native/release/build/cmd/moonjls/moonjls.exe --measure-only --launcher .evidence/host-streaming-20261201/native-rss-probe`。阶段包默认目录为 `.evidence/moon-jls-night-reviews/`。新任务日志在 `.evidence/moonjls-overnight-20261201/`。
-- 预授权队列顺序为 G2 多分量精确预算和独立恢复、真实工作台演示、突然中断恢复、浏览器文件 sink 物理交换，以及实际复用路径的证据驱动改进。当前未启动这些阶段的重型验收。
+- 阶段包默认目录为 `.evidence/moon-jls-night-reviews/`，G1 完整包为 `MoonJLS_Night_G1_ff5fcde1_Review.zip`。新任务日志在 `.evidence/moonjls-overnight-20261201/`。
+- G2 的 Native 独立构建、六组小用例、SDK 两后端的同流与同参数样本对照、负例和 v1 定向恢复已通过。该独立消费者只从公开 0.9.2 依赖构建。留存旧依赖访问失败以及两项早期夹具的故障诊断。[G2 小矩阵与边界](../reports/overnight-20261201/G2.md)
+- G2 大档命令见下。Windows 可用内存曾降至 0.62 GiB，未启动大矩阵或参考解码。此时继续工作台和其他轻量工作。剩余阶段为多分量工作台真实演示、突然中断恢复、浏览器文件 sink 物理交换和证据驱动改进。没有新 PR、CI 或包发布正在运行。
+
+```powershell
+$stage=(Get-Content .evidence/moonjls-overnight-20261201/g2-consumer-stage.txt).Trim()
+$cli=(Get-Content .evidence/planar-output-batch-20261201/public-0.9.2.json -Raw | ConvertFrom-Json).isolatedRoot + '/archive-cli/sources/_build/native/release/build/cmd/moonjls/moonjls.exe'
+$tool='/mnt/d/Program Files/GPT_project/moon_jpegls/.tools'
+wsl -d OpenAtom-Validation-2204-20261120 --exec "$tool/linux-python312/python/bin/python3.12" examples/raster-stream/measure_multiplane.py --directory "$stage/large-01" --consumer "$stage/_build/native/release/build/moonjls_raster_stream.exe" --cli $cli --deps "$tool/linux-oracle-pydeps"
+```
 
 ## 0.9.2 Native 输出写入
 
