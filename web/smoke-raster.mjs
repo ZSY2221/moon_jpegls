@@ -121,20 +121,20 @@ try {
     const runButton = await e('run').boundingBox();
     assert.ok(runButton.y + runButton.height <= (width === 390 ? 844 : 960));
     await openAdvanced();
-    assert.match(await name('budget-hint'), /up to 4 MiB per file/);
-    const fixedSource = 'https://github.com/ZSY2221/moon_jpegls/blob/91e5e87d73ba8388510de574247125d49bc07eb1';
+    assert.match(await name('budget-hint'), /Buffered exchange allows 4 MiB per file.*Stream to a file allows 128 MiB/);
+    const fixedSource = 'https://github.com/ZSY2221/moon_jpegls/blob/fbc9d9554b6f66dd133f29508513e9ffb60c3f3e';
     assert.equal(await e('large-raster-guide').getAttribute('href'), `${fixedSource}/examples/raster-stream/README.md`);
     const resourceSummary = e('resource-details').locator('summary');
     await resourceSummary.focus();
     await page.keyboard.press('Enter');
     assert.ok(await e('native-resource-help').isVisible());
-    assert.match(await name('native-resource-help'), /bounded read-ahead for H=V=1 regular files.*Stdin and FIFOs retain the full planar input.*bounded disk staging/);
-    assert.equal(await e('native-resource-evidence').getAttribute('href'), 'https://github.com/ZSY2221/moon_jpegls/blob/1da7467fd86337cc11b0f153ecc7396bbc0e2290/reports/native-output-batch-20261201/README.md');
+    assert.match(await name('native-resource-help'), /bounded read-ahead.*explicit spool policy bounds RAM.*default sequential path retains the whole planar input.*bounded disk staging/);
+    assert.equal(await e('native-resource-evidence').getAttribute('href'), 'https://github.com/ZSY2221/moon_jpegls/blob/ff5fcde1bc6793e91666a8451ca0ca39c2178584/reports/overnight-20261201/G1.md');
     if (width === 390) {
       await e('language').selectOption('zh');
-      assert.match(await name('budget-hint'), /单文件上限 4 MiB/);
+      assert.match(await name('budget-hint'), /缓冲交换单文件上限 4 MiB.*流式交换上限 128 MiB/);
       assert.match(await name('large-raster-guide'), /大文件栅格交换/);
-      assert.match(await name('native-resource-help'), /有界预读.*保留整份.*磁盘暂存/);
+      assert.match(await name('native-resource-help'), /有界预读.*显式使用磁盘暂存来限制 RAM.*默认顺序路径保留整份.*磁盘暂存/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await e('language').selectOption('en');
     }

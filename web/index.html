@@ -172,7 +172,7 @@
               </div>
               <p class="microcopy" id="budget-hint">
                 <span data-label="budgetHint">Unsigned single-component PGM, Pt=0, without mapping or special NoData. Buffered exchange allows 4 MiB per file. Stream to a file allows 128 MiB when the browser supports it.</span>
-                <a id="large-raster-guide" href="https://github.com/ZSY2221/moon_jpegls/blob/91e5e87d73ba8388510de574247125d49bc07eb1/examples/raster-stream/README.md" data-label="largeRasterGuide">Native CLI for larger rasters</a>
+                <a id="large-raster-guide" href="https://github.com/ZSY2221/moon_jpegls/blob/fbc9d9554b6f66dd133f29508513e9ffb60c3f3e/examples/raster-stream/README.md" data-label="largeRasterGuide">Native CLI for larger rasters</a>
               </p>
               <p class="microcopy" id="budget-unavailable" hidden></p>
               <p class="microcopy" id="budget-provenance" hidden></p>
@@ -527,8 +527,8 @@
               </div>
             </div>
             <p class="microcopy" data-label="resourceHelp">Browser measurements report logical payloads. Bounded verification discards the processed output.</p>
-            <p id="native-resource-help" class="microcopy" data-label="nativeResourceHelp">Native ILV=1/2 planar encoding uses bounded read-ahead for H=V=1 regular files. For stdin or a FIFO, the explicit spool policy bounds RAM using temporary disk space. Native large-raster exchange uses row buffers and bounded disk staging.</p>
-            <a id="native-resource-evidence" href="https://github.com/ZSY2221/moon_jpegls/blob/1da7467fd86337cc11b0f153ecc7396bbc0e2290/reports/native-output-batch-20261201/README.md" data-label="nativeResourceEvidence">Native planar time and memory measurements</a>
+            <p id="native-resource-help" class="microcopy" data-label="nativeResourceHelp">Native ILV=1/2 planar encoding uses bounded read-ahead for H=V=1 regular files. For stdin or a FIFO, the explicit spool policy bounds RAM using temporary disk space. The default sequential path retains the whole planar input. Native large-raster exchange uses row buffers and bounded disk staging.</p>
+            <a id="native-resource-evidence" href="https://github.com/ZSY2221/moon_jpegls/blob/ff5fcde1bc6793e91666a8451ca0ca39c2178584/reports/overnight-20261201/G1.md" data-label="nativeResourceEvidence">Native planar time and memory measurements</a>
           </div>
         </details>
 
