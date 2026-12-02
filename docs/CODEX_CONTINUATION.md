@@ -14,6 +14,10 @@
 
 R1 后的顺序独立扫描哈希探针已退出，证据在 `.evidence/moonjls-next-opt-20261202/` 并保留计量失败与纠正后的收据。该探索未改产品源码。R2-B 原始日志在 `.evidence/moonjls-planner-20261202/`，R3 本地浏览器和独立恢复记录在 `.evidence/moonjls-user-r3-20261202/`，最新浏览器原始目录为 `chrome-06`。下一步在候选 Git 归档内运行 `moon package --frozen`，随后以 `python3 scripts/verify_planner_consumer.py --mode offline --help` 核对独立候选消费参数。当前没有待回收的本地运行。暂无本轮 PR 或发布动作。
 
+- 0.11.0 实际交付 `1ef20c923823b0ca6a4cde22721be2acb3042415`，受测和包源码 `6b95ba02db73732ec6c58c479efdca8f74ff35b8`，三者 Git 树 `63f60b579b6bf79499cae626899482c611d8c2b8`。PR 和主分支验收通过，Pages 的 34 项资源已核对。[正式交付收据](https://github.com/ZSY2221/moon_jpegls/pull/23)
+- 冻结 ZIP 与公网 ZIP 的 SHA-256 为 `7c9331a8a4c4cffb4864a35a4e633b274e6a8014fdc12a4090495e185ebb7f17`，共 968,659 B。候选离线和公开全新安装的三种 Release 后端均通过。另一仓库外 Native 工程使用该公开安装的同一依赖构建，完成两个所选产物的恢复。网络失败原件保留。所有原始会话已回收。
+- 本机交付审查包为 `MoonJLS_Night_Next-Delivery_6b95ba02_Review.zip`。从 origin/main 启动独立的后续分支 `codex/moonjls-native-plan-20261202`，先将规划器接到 v2 请求的 Native 入口，再试验一次输入暂存下的串行候选比较及累计磁盘配额。
+
 ## 2026-12-02 工作台 Worker 中继优化
 
 - 从公开 0.10.1 主分支 `dfdfaa9e` 接续，分支 `codex/moonjls-worker-relay-20261202`。0.10.1 的本机交付检查点保留在 `codex/moonjls-budget-closeout-20261202`。
