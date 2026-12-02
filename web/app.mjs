@@ -1,5 +1,5 @@
-import { RASTER_EXCHANGE_LIMIT } from '../sdk/raster-exchange.mjs';
-import { prepareRasterCapture, finalizeRasterExport } from './raster-export.mjs';
+import { RASTER_EXCHANGE_LIMIT, RASTER_FILE_EXCHANGE_LIMIT } from '../sdk/raster-exchange.mjs';
+import { checkRasterProfile, prepareRasterCapture, sealRasterFile, finalizeRasterExport } from './raster-export.mjs';
 import { makeMultiplaneSample, openMultiplaneSample } from './multiplane-sample.mjs';
 import { CodecError, componentDimensions, loadCore } from '../sdk/index.mjs';
 import { startWorker } from '../sdk/worker-client.mjs';
@@ -543,12 +543,15 @@ function transition(phase, message = phase, ...args) {
 
 function renderBudgetControls(running = Boolean(active)) {
   const header = sourcePgm?.header;
+  const sink = get('sink').value;
+  const fileOutput = sink === 'file';
+  const limit = fileOutput ? RASTER_FILE_EXCHANGE_LIMIT : RASTER_EXCHANGE_LIMIT;
   const unsupported = !source ? null
     : source.moonjlsMeta?.multiBudgetSource ? 'syntheticPreset'
       : header?.magic !== 'P5' ? 'budgetPgmOnly'
       : configuredPt() !== 0 ? 'budgetPtOnly'
-        : get('sink').value !== 'buffered' ? 'budgetBufferedOnly'
-          : source.size > RASTER_EXCHANGE_LIMIT ? 'budgetFileLimit' : null;
+        : sink === 'bounded' ? 'budgetBufferedOnly'
+          : source.size > limit || header.count * 2 > limit ? (fileOutput ? 'budgetStreamLimit' : 'budgetFileLimit') : null;
   const available = !unsupported;
   const enabled = available && Boolean(get('budget-enabled')?.checked);
   const nasa = enabled && Boolean(sourcePgm?.lunar);
@@ -771,18 +774,20 @@ function renderArchive(job) {
   const [coded, sidecar] = files;
   const stem = coded.name.replace(/\.jls$/i, '');
   const isMulti = Boolean(job.budgetComponents);
+  const streaming = job.rasterBudget?.fileOutput;
   setAttr('restore-guide', 'href', `https://github.com/ZSY2221/moon_jpegls/tree/main/examples/${
-    isMulti ? 'raster-stream' : 'raster-restore'}`);
+    isMulti || streaming ? 'raster-stream' : 'raster-restore'}`);
   const original = isMulti ? files.filter(({ id }) => id !== undefined).map(({ id, name }) =>
     ` --original ${quote(`${id}=${name}`)}`).join('')
-    : job.file.moonjlsMeta?.lilyBudget ? ` --original ${quote(job.file.name)}` : '';
+    : job.file.moonjlsMeta?.lilyBudget || streaming ? ` --original ${quote(job.file.name)}` : '';
   setText('restore-command', [
     isMulti ? 'python3 multiplane.py restore --consumer /path/to/native-consumer'
-      : 'python3 restore.py --consumer /path/to/native-consumer',
+      : streaming ? 'python3 exchange.py restore --consumer /path/to/native-consumer'
+        : 'python3 restore.py --consumer /path/to/native-consumer',
     `  --jls ${quote(coded.name)} --sidecar ${quote(sidecar.name)}`,
     `  --out ${quote(stem + '.u16le')} --report ${quote(stem + '.restore.json')}${original}`,
   ].join(' \\\n'));
-  setHidden('export-original', isMulti || !original);
+  setHidden('export-original', isMulti || !job.file.moonjlsMeta?.lilyBudget);
 }
 
 function setSource(file) {
@@ -886,13 +891,15 @@ function draw(job, index, reconstructed, original, meta) {
 }
 
 async function writeOutput(job, sink, bytes, position = undefined) {
-  if ((job.rasterBudget || job.multiBudget) && job.outputBytes + bytes.byteLength > RASTER_EXCHANGE_LIMIT) {
-    throw new CodecError('ResourceLimit', 'JPEG-LS exceeds the 4 MiB raster exchange limit');
+  const limit = job.rasterBudget?.limit ?? (job.multiBudget ? RASTER_EXCHANGE_LIMIT : null);
+  if (limit !== null && job.outputBytes + bytes.byteLength > limit) {
+    throw new CodecError('ResourceLimit', `JPEG-LS exceeds the ${limit / 1024 ** 2} MiB raster exchange limit`);
   }
   if (position === undefined) await sink.write(bytes);
   else await sink.writeAt(bytes, position);
   requireActive(job);
   job.outputBytes += bytes.byteLength;
+  if (job.rasterBudget?.fileOutput) job.rasterBudget.capture.wire.update(bytes);
 }
 
 function launch(job, options) {
@@ -1080,7 +1087,8 @@ async function roundTrip(job, file, near, settings, sink) {
   job.outputFormat = 'jls';
   const input = job.multiBudget ?? (isPpmInput
     ? await openPpm(file, near, job.abort.signal, job.pgmHeader, file.moonjlsMeta?.channelRoles, job.interleave)
-    : await openPgm(file, near, job.abort.signal, job.pgmHeader));
+    : await openPgm(file, near, job.abort.signal, job.pgmHeader,
+      job.rasterBudget?.fileOutput ? job.rasterBudget.capture.source.update : undefined));
   requireActive(job);
   job.hostConversionBufferBytes = input.hostConversionBufferBytes ?? 0;
   setFrame(job, input.frame);
@@ -1260,6 +1268,14 @@ async function run() {
   let sink;
   try {
     if (pgm?.error) throw pgm.error;
+    const type = outputFormat === 'planar-u32le' || opaqueMapping ? 'application/octet-stream'
+      : decodeOnly ? 'image/x-portable-graymap' : 'image/jls';
+    if (useBudget && sinkMode === 'file') {
+      checkRasterProfile(job);
+      // The browser requires the picker to run before any asynchronous preflight.
+      sink = await openSink(sinkMode, outputName, type);
+      requireActive(job);
+    }
     if (multiBudgetSource) {
       const core = await loadCore({ backend: job.backend });
       requireActive(job);
@@ -1284,9 +1300,7 @@ async function run() {
       job.near = job.rasterBudget.budget.near;
       renderPhysicalBudget(job);
     }
-    const type = outputFormat === 'planar-u32le' || opaqueMapping ? 'application/octet-stream'
-      : decodeOnly ? 'image/x-portable-graymap' : 'image/jls';
-    sink = await openSink(sinkMode, outputName, type);
+    sink ??= await openSink(sinkMode, outputName, type);
     requireActive(job);
     job.fileOutputName = sink.name;
     job.started = performance.now();
@@ -1305,6 +1319,7 @@ async function run() {
     const mimeType = job.outputFormat === 'pgm' ? 'image/x-portable-graymap'
       : job.outputFormat === 'ppm' ? 'image/x-portable-pixmap'
       : job.outputFormat === 'jls' ? 'image/jls' : 'application/octet-stream';
+    const sealedRaster = job.rasterBudget?.fileOutput ? sealRasterFile(job, result) : undefined;
     const artifact = await sink.close(mimeType);
     requireActive(job);
     job.elapsed = performance.now() - job.started;
@@ -1313,16 +1328,17 @@ async function run() {
       transition('finalizing', 'verifyingArchive');
       const rasterExport = job.multiBudget
         ? await job.multiBudget.finalize(job, result, artifact, boundedSha256)
-        : await finalizeRasterExport(job, result, artifact, boundedSha256);
+        : await finalizeRasterExport(job, result, artifact, boundedSha256, sealedRaster);
       const report = await workbenchReport({ ...job, artifact, rasterExport, status: 'passed' });
       const reportBlob = new Blob([serializeVerificationReport(report)], { type: 'application/json' });
       const reportSha = await boundedSha256(reportBlob);
       requireActive(job);
       if (!reportSha) throw new Error('Verification report SHA-256 is unavailable');
       job.rasterExport = rasterExport;
+      const encodedName = job.fileOutputName ?? job.outputName;
       job.archive = { reportBlob, reference: report.reference.status, files: [
-        { name: job.outputName, bytes: artifact.size, sha256: rasterExport.codestreamSha256 },
-        { name: job.outputName.replace(/\.jls$/i, '.raster.json'), bytes: rasterExport.blob.size, sha256: rasterExport.report.sidecar.sha256 },
+        { name: encodedName, bytes: job.outputBytes, sha256: rasterExport.codestreamSha256 },
+        { name: encodedName.replace(/\.jls$/i, '') + '.raster.json', bytes: rasterExport.blob.size, sha256: rasterExport.report.sidecar.sha256 },
         { name: reportName(job), bytes: reportBlob.size, sha256: reportSha },
         ...(rasterExport.files ?? []),
       ] };

@@ -10,11 +10,13 @@ import { buildWorkbench } from './build.mjs';
 
 const required = [
   'web/app.mjs', 'web/style.css', 'web/raster-export.mjs', 'web/run-report.mjs',
+  'web/byte-digest.mjs', 'web/vendor/noble-hashes/sha2.js',
   'sdk/index.mjs', 'sdk/worker-client.mjs', 'sdk/worker.mjs',
   'sdk/generated/core.mjs', 'sdk/generated/core.wasm',
 ];
 const mime = {
   '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm',
 };
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');

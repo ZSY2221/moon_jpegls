@@ -1,40 +1,23 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { createServer } from 'node:http';
-import { dirname, extname, join, resolve, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
-import { buildWorkbench } from './build.mjs';
+import { serveWorkbench } from './smoke-serve.mjs';
 
 const output = resolve(process.env.MOONJLS_MULTIPLANE_RECEIPTS ?? 'web/.evidence/multiplane');
 await mkdir(dirname(output), { recursive: true });
 await mkdir(output);
-const dist = pathToFileURL(join(output, 'dist') + sep);
-const build = await buildWorkbench(dist);
-const expectedPath = `/builds/${build.buildId}/web/multiplane-sample.mjs`;
 const actualAsset = [];
-const server = createServer(async (request, response) => {
-  const path = new URL(request.url, 'http://localhost').pathname;
-  const relative = path === '/web/' ? 'web/index.html' : path.slice(1);
-  const names = ['web/index.html', 'web/build-info.json', ...Object.keys(build.assets)];
-  const prefix = `builds/${build.buildId}/`;
-  const asset = relative.startsWith(prefix) ? relative.slice(prefix.length) : relative;
-  if (!names.includes(asset)) { response.writeHead(404).end(); return; }
-  try {
-    const file = await readFile(new URL(relative, dist));
-    const mime = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm' };
-    if (path === expectedPath) actualAsset.push(sha(file));
-    response.writeHead(200, { 'content-type': mime[extname(relative)] ?? 'application/octet-stream' }).end(file);
-  } catch {
-    response.writeHead(404).end();
-  }
-});
 const sha = value => createHash('sha256').update(value).digest('hex');
+const server = await serveWorkbench(output, (path, file) => {
+  if (path === expectedPath) actualAsset.push(sha(file));
+});
+const { build } = server;
+const expectedPath = `/builds/${build.buildId}/web/multiplane-sample.mjs`;
 const receipt = { data: 'deterministic synthetic', buildId: build.buildId, cases: [] };
 let browser;
 try {
-  await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
   const executablePath = process.env.MOONJLS_CHROME;
   browser = await chromium.launch(executablePath ? { executablePath } : { channel: 'chrome' });
   receipt.browser = browser.version();
@@ -46,7 +29,7 @@ try {
   const terminal = () => page.waitForFunction(() => ['complete', 'failed', 'cancelled'].includes(document.querySelector('#status').dataset.state));
   const ready = async (width, lang, backend) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
-    await page.goto(`http://127.0.0.1:${server.address().port}/web/`);
+    await page.goto(server.url);
     await e('language').selectOption(lang);
     await e('sample-budget-multi').focus();
     await e('sample-budget-multi').press('Enter');

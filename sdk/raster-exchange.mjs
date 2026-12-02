@@ -1,6 +1,7 @@
 import { lunarMetadataFor } from './lunar.mjs';
 
 export const RASTER_EXCHANGE_LIMIT = 4 * 1024 * 1024;
+export const RASTER_FILE_EXCHANGE_LIMIT = 128 * 1024 * 1024;
 export const RASTER_SIDECAR_FORMAT = 'moonjls.raster-exchange/v1';
 
 const pgmHeaderLimit = 64 * 1024;
@@ -27,19 +28,19 @@ function digest(value, label) {
   return value;
 }
 
-function fingerprint(value, label) {
+function fingerprint(value, label, limit) {
   const data = record(value, label);
   return {
-    bytes: integer(data.bytes, 1, RASTER_EXCHANGE_LIMIT, label + ' byte count'),
+    bytes: integer(data.bytes, 1, limit, label + ' byte count'),
     sha256: digest(data.sha256, label),
   };
 }
 
-function rasterDescriptor(value) {
+function rasterDescriptor(value, limit = RASTER_EXCHANGE_LIMIT) {
   const raster = record(value, 'raster representation');
   const width = integer(raster.width, 1, 65535, 'width');
   const height = integer(raster.height, 1, 65535, 'height');
-  require(width * height * 2 <= RASTER_EXCHANGE_LIMIT, 'Reconstructed raster exceeds the exchange limit');
+  require(width * height * 2 <= limit, 'Reconstructed raster exceeds the exchange limit');
   require(raster.dtype === 'uint16' && raster.layout === 'row-major' &&
     raster.byteOrder === 'little' && raster.components === 1, 'Unsupported raster representation');
   return { width, height, dtype: raster.dtype, layout: raster.layout, byteOrder: raster.byteOrder, components: 1 };
@@ -54,9 +55,9 @@ function codecDescriptor(value) {
   return { bits, maxval, near, pointTransform: 0, mappingSelector: 0 };
 }
 
-function sourceDescriptor(value, raster, codec) {
+function sourceDescriptor(value, raster, codec, limit) {
   const original = record(value, 'original representation');
-  const file = fingerprint(original, 'original');
+  const file = fingerprint(original, 'original', limit);
   const { format, byteOrder, sampleBytes } = original;
   const pgm = format === 'pgm';
   require(pgm || format === 'raw-u16le' || format === 'raw-u16be', 'Unsupported original raster format');
@@ -99,30 +100,31 @@ function calibrationDescriptor(value, original, raster, codec) {
 }
 
 /** Check the sidecar structure. Budget semantics and codestream checks run in the consumer. */
-export function validateRasterSidecar(input) {
+export function validateRasterSidecar(input, { fileOutput = false } = {}) {
   const sidecar = record(input, 'raster sidecar');
+  const limit = fileOutput ? RASTER_FILE_EXCHANGE_LIMIT : RASTER_EXCHANGE_LIMIT;
   require(sidecar.schema === RASTER_SIDECAR_FORMAT, 'Unknown raster sidecar version');
-  const raster = rasterDescriptor(sidecar.raster);
+  const raster = rasterDescriptor(sidecar.raster, limit);
   const codec = codecDescriptor(sidecar.codec);
-  const original = sourceDescriptor(sidecar.original, raster, codec);
+  const original = sourceDescriptor(sidecar.original, raster, codec, limit);
   const calibration = calibrationDescriptor(sidecar.calibration, original, raster, codec);
-  const codestream = fingerprint(sidecar.codestream, 'JPEG-LS');
-  const reconstruction = fingerprint(sidecar.reconstruction, 'reconstructed raster');
+  const codestream = fingerprint(sidecar.codestream, 'JPEG-LS', limit);
+  const reconstruction = fingerprint(sidecar.reconstruction, 'reconstructed raster', limit);
   require(reconstruction.bytes === raster.width * raster.height * 2, 'Reconstruction size disagrees with raster geometry');
   return { schema: RASTER_SIDECAR_FORMAT, raster, codec, calibration, original, codestream, reconstruction };
 }
 
 /** Build from decoded geometry and real file fingerprints. */
-export function buildRasterSidecar({ width, height, codec, calibration, original, codestream, reconstruction }) {
+export function buildRasterSidecar({ width, height, codec, calibration, original, codestream, reconstruction }, options) {
   return validateRasterSidecar({
     schema: RASTER_SIDECAR_FORMAT,
     raster: { width, height, dtype: 'uint16', layout: 'row-major', byteOrder: 'little', components: 1 },
     codec, calibration, original, codestream, reconstruction,
-  });
+  }, options);
 }
 
-export function serializeRasterSidecar(sidecar) {
-  return JSON.stringify(validateRasterSidecar(sidecar), null, 2) + '\n';
+export function serializeRasterSidecar(sidecar, options) {
+  return JSON.stringify(validateRasterSidecar(sidecar, options), null, 2) + '\n';
 }
 
 /**
@@ -163,8 +165,8 @@ export function captureRasterRows(width, height, maxval) {
  * Build the optional verification-report extension. The budget object is from
  * the MoonBit codec. This layer never converts a physical decimal to Number.
  */
-export function rasterExchangeReport(sidecar, { sidecarSha256, budget, verifiedSamples, maxSampleError }) {
-  const { raster, codec, calibration } = validateRasterSidecar(sidecar);
+export function rasterExchangeReport(sidecar, { sidecarSha256, budget, verifiedSamples, maxSampleError, fileOutput }) {
+  const { raster, codec, calibration } = validateRasterSidecar(sidecar, { fileOutput });
   const sha256 = digest(sidecarSha256, 'raster sidecar');
   require(verifiedSamples === raster.width * raster.height, 'Raster exchange requires a complete integer comparison');
   integer(maxSampleError, 0, codec.near, 'observed sample error');

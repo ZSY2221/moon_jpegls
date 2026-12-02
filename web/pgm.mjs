@@ -49,7 +49,7 @@ export async function readPgmHeader(file) {
   return { width, height, bits, maxval, sampleBytes, count, position };
 }
 
-export async function openPgm(file, near, signal, header) {
+export async function openPgm(file, near, signal, header, onSourceBytes) {
   const { width, height, bits, maxval, sampleBytes, count, position } = header ?? await readPgmHeader(file);
   const frame = { width, height, bits, near };
   if (maxval !== 2 ** bits - 1) frame.maxval = maxval;
@@ -67,10 +67,17 @@ export async function openPgm(file, near, signal, header) {
     }
     return output;
   };
-  const readRange = async (start, size) => {
+  const rawRange = async (start, size) => {
     const offset = position + start * sampleBytes;
-    return materialize(new Uint8Array(await file.slice(offset, offset + size * sampleBytes).arrayBuffer()), size);
+    const bytes = new Uint8Array(await file.slice(offset, offset + size * sampleBytes).arrayBuffer());
+    if (bytes.byteLength !== size * sampleBytes) throw invalid('PGM ended inside a raster range');
+    return bytes;
   };
+  if (onSourceBytes) {
+    const prefix = new Uint8Array(await file.slice(0, position).arrayBuffer());
+    if (prefix.byteLength !== position) throw invalid('PGM ended inside its header');
+    onSourceBytes(prefix);
+  }
   let cursor = 0;
   const rowBytes = width * sampleBytes;
   const rowsPerWindow = Math.floor(maxReferenceBytes / rowBytes);
@@ -92,15 +99,17 @@ export async function openPgm(file, near, signal, header) {
     async read(capacity) {
       if (cursor === count) return null;
       const size = Math.min(capacity, count - cursor);
-      const result = await readRange(cursor, size);
+      const bytes = await rawRange(cursor, size);
+      signal?.throwIfAborted();
+      onSourceBytes?.(bytes);
       cursor += size;
-      return result;
+      return materialize(bytes, size);
     },
     async row(index) {
       assertReferenceOpen();
       // Keep the first preview row small, and preserve the direct path for rows wider than the window.
       if (rowsPerWindow === 0 || !Number.isInteger(index) || index < 1 || index >= height) {
-        const pixels = await readRange(index * width, width);
+        const pixels = materialize(await rawRange(index * width, width), width);
         assertReferenceOpen();
         return pixels;
       }
@@ -114,6 +123,7 @@ export async function openPgm(file, near, signal, header) {
             const end = first + count * rowBytes;
             const buffer = await file.slice(first, end).arrayBuffer();
             assertReferenceOpen();
+            if (buffer.byteLength !== end - first) throw invalid('PGM ended inside a reference window');
             referenceWindow = { firstRow: index, count, bytes: new Uint8Array(buffer) };
           })().finally(() => { loading = undefined; });
         }
