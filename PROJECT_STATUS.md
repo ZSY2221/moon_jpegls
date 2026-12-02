@@ -1,5 +1,7 @@
 # MoonJLS 工程状态
 
+0.12.1 的 Native v2 比较支持资源预检和分项暂存写量。固定 67,117,056 B 输入在 160 MiB 下完成三个候选与完整验证，累计写入 155,500,007 B，旧消费者重新核验全部样本。[配额实测与恢复](reports/native-resource-proof-20261202/README.md)
+
 0.12.0 把 MoonBit 扫描规划接到 Native v2 请求，并支持有累计暂存配额的实际比较。Lily 和 67,117,056 B 的合成输入都完成试编与独立恢复。[Native 结果](reports/native-plans-20261202/README.md)
 
 0.11.0 工作台可导入用户的 2–4 个整数平面，调用公共 MoonBit 扫描规划器，再实际比较各方案的体积和逐分量误差。旧 v2 消费者可恢复所选 JLS 与 sidecar。[实测和复跑](reports/user-planes-20261202/README.md)

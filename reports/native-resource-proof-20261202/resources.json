@@ -1,0 +1,3616 @@
+{
+  "schema": "moonjls.native-resource-proof/1",
+  "status": "passed",
+  "frozenBaseline": "7d23e8e544c9fbe75c17014f3bcbc8c78729a460",
+  "g1Source": "997b76165d443aca9fadc20268e821caaac27c9a",
+  "g2Source": "a2315ac67c07c3259b1e99abe375efbe172ae521",
+  "g3Source": "be2a3aa0222c3f9d903b60456166ba4845349916",
+  "g4Source": "9c01cda78d5af8c17eae4d0a012fdb5792c82a2d",
+  "g1": {
+    "status": "passed",
+    "quotaMiB": 320,
+    "rawReceiptSha256": "d8efc936e9375cab1805b73cb6dd52042c23d8cf6b3875155af0677026956849",
+    "sourceIdentity": {
+      "request": {
+        "bytes": 799,
+        "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+      },
+      "frozenReport": {
+        "bytes": 18852,
+        "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+      },
+      "originals": {
+        "11": {
+          "bytes": 22372352,
+          "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+        },
+        "4": {
+          "bytes": 22372352,
+          "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+        },
+        "19": {
+          "bytes": 22372352,
+          "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+        }
+      },
+      "host": {
+        "multiplane.py": {
+          "bytes": 29565,
+          "sha256": "47bab340592331f8be62deee9d83b43fe8fa59ecbccdebbf8f96492a6a54ee5f"
+        },
+        "exchange.py": {
+          "bytes": 22818,
+          "sha256": "ca47b46ff39b8e4406cb75709cd4a0353bb19b44ac02b23806f519dc739602fd"
+        }
+      },
+      "cli": {
+        "bytes": 2260200,
+        "sha256": "9f8fca8c1d760673444e553afaca883aa00656c870a3633f541f8cff1c3614da"
+      },
+      "consumer": {
+        "bytes": 1159944,
+        "sha256": "1a2ed6327d00d36099abee21d56dd6970c35c6d005c656975c35c4efc9cc535c"
+      }
+    },
+    "environment": {
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "vmHwm": "10 ms Linux /proc polling of host and direct Native decoder",
+      "cpu": "waited subprocess resource usage with Linux waited descendants",
+      "wall": "whole subprocess from launch through exit"
+    },
+    "quotaBoundary": {
+      "status": "passed",
+      "exactBytes": 289734119,
+      "oneByteBelow": 289734118
+    },
+    "oldRestore": {
+      "status": "passed",
+      "withOriginals": true,
+      "reconstruction": {
+        "bytes": 67117056,
+        "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+      },
+      "script": {
+        "bytes": 19146,
+        "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+      },
+      "consumer": {
+        "bytes": 1159944,
+        "sha256": "1a2ed6327d00d36099abee21d56dd6970c35c6d005c656975c35c4efc9cc535c"
+      },
+      "samples": 33558528
+    },
+    "runs": {
+      "goal-0": {
+        "exitCode": 0,
+        "wallMs": 14686.314242999742,
+        "userCpuMs": 15412.188,
+        "systemCpuMs": 4293.477,
+        "hostObservedVmHwmKiB": 20244,
+        "nativeChildObservedVmHwmKiB": 2868,
+        "result": {
+          "schema": "moonjls.native-raster-scan-comparison/v1",
+          "status": "passed",
+          "maxStagingBytes": 335544320,
+          "stagingAccounting": "cumulative_bytes_written",
+          "candidates": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "strategy": "independent",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 1617.5561959998959,
+                "verifyMs": 2837.1947400000863,
+                "totalMs": 4454.750935999982
+              },
+              "stagingBytes": 26116543,
+              "digestMethod": "canonical_decoded_order",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 0,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 26115505,
+                "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 24,
+                    "t2": 77,
+                    "t3": 290,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 27,
+                    "t2": 82,
+                    "t3": 297,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "physicalErrorBound": "0.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 2,
+                    "maxPhysicalError": "0.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "physicalErrorBound": "1.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 3,
+                    "maxPhysicalError": "1.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "strategy": "line",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 1495.5105889998777,
+                "verifyMs": 2763.3318650000547,
+                "totalMs": 4258.842453999932
+              },
+              "stagingBytes": 98248609,
+              "digestMethod": "canonical_file_readback",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 67117056,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 31130839,
+                "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "strategy": "sample",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 2429.6991420001177,
+                "verifyMs": 2812.7489940002306,
+                "totalMs": 5242.448136000348
+              },
+              "stagingBytes": 98246676,
+              "digestMethod": "canonical_file_readback",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 67117056,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 31128906,
+                "sha256": "e3691ef764588491604c3de7d70bcd603bacf1dc25651225f17723e76231a3ac"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            }
+          ],
+          "requestSha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4",
+          "planningMs": 37.10295099972427,
+          "sourceStagedBytes": 67117056,
+          "originals": {
+            "11": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            },
+            "4": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            },
+            "19": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            }
+          },
+          "snapshotMs": 615.2031090000492,
+          "winner": {
+            "id": "p-0-2-11_0-3-4_0-0-19",
+            "codestream": {
+              "bytes": 26115505,
+              "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+            },
+            "sidecar": {
+              "bytes": 4436,
+              "sha256": "8738dcdeebf3e05508b230aa26cd55f2b50023c69c65f5525afb79205b31dfa4"
+            }
+          },
+          "stagingBytes": 289734119,
+          "comparisonMs": 14614.189257999897
+        },
+        "derivedWriteLedger": {
+          "inputSnapshotWrittenBytes": 67117056,
+          "candidateJlsWrittenBytes": 88375250,
+          "canonicalWrittenBytes": 134234112,
+          "metadataWrittenBytes": 7701,
+          "cumulativeWrittenBytes": 289734119
+        }
+      },
+      "restore": {
+        "exitCode": 0,
+        "wallMs": 3372.200464999878,
+        "userCpuMs": 3732.258999999999,
+        "systemCpuMs": 991.5829999999994,
+        "hostObservedVmHwmKiB": 18856,
+        "nativeChildObservedVmHwmKiB": 2784,
+        "result": {
+          "schema": "moonjls.raster-restore/v2",
+          "status": "passed",
+          "sidecarSha256": "8738dcdeebf3e05508b230aa26cd55f2b50023c69c65f5525afb79205b31dfa4",
+          "codestream": {
+            "bytes": 26115505,
+            "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+          },
+          "reconstruction": {
+            "bytes": 67117056,
+            "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+          },
+          "raster": {
+            "width": 4096,
+            "height": 2731,
+            "components": 3,
+            "dtype": "uint16",
+            "layout": "planar-sof",
+            "byteOrder": "little",
+            "sampleBytes": 2
+          },
+          "codec": {
+            "bits": 16,
+            "maxval": 65535,
+            "sofOrder": [
+              11,
+              4,
+              19
+            ],
+            "scans": [
+              {
+                "componentIds": [
+                  11
+                ],
+                "interleave": 0,
+                "near": 2,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 24,
+                  "t2": 77,
+                  "t3": 290,
+                  "reset": 64
+                }
+              },
+              {
+                "componentIds": [
+                  4
+                ],
+                "interleave": 0,
+                "near": 3,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 27,
+                  "t2": 82,
+                  "t3": 297,
+                  "reset": 64
+                }
+              },
+              {
+                "componentIds": [
+                  19
+                ],
+                "interleave": 0,
+                "near": 0,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 18,
+                  "t2": 67,
+                  "t3": 276,
+                  "reset": 64
+                }
+              }
+            ]
+          },
+          "components": {
+            "11": {
+              "id": 11,
+              "name": "Synthetic component 11",
+              "width": 4096,
+              "height": 2731,
+              "samples": 11186176,
+              "calibration": {
+                "scale": "-0.25",
+                "offset": "0",
+                "epsilon": "0.74999999999999",
+                "unit": "K",
+                "source": "user_declared"
+              },
+              "nearLimit": 2,
+              "actualNear": 2,
+              "physicalErrorBound": "0.5",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 11186176,
+                "maxSampleError": 2,
+                "maxPhysicalError": "0.5"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 22372352,
+                "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+              }
+            },
+            "4": {
+              "id": 4,
+              "name": "Synthetic component 4",
+              "width": 4096,
+              "height": 2731,
+              "samples": 11186176,
+              "calibration": {
+                "scale": "0.5",
+                "offset": "1",
+                "epsilon": "1.50",
+                "unit": "m",
+                "source": "user_declared"
+              },
+              "nearLimit": 3,
+              "actualNear": 3,
+              "physicalErrorBound": "1.5",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 11186176,
+                "maxSampleError": 3,
+                "maxPhysicalError": "1.5"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 22372352,
+                "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+              }
+            },
+            "19": {
+              "id": 19,
+              "name": "Synthetic component 19",
+              "width": 4096,
+              "height": 2731,
+              "samples": 11186176,
+              "calibration": {
+                "scale": "1.5",
+                "offset": "2",
+                "epsilon": "0",
+                "unit": "count",
+                "source": "user_declared"
+              },
+              "nearLimit": 0,
+              "actualNear": 0,
+              "physicalErrorBound": "0",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 11186176,
+                "maxSampleError": 0,
+                "maxPhysicalError": "0"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 22372352,
+                "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+              }
+            }
+          },
+          "stagingBytes": 93236418
+        }
+      },
+      "exact1": {
+        "exitCode": 0,
+        "wallMs": 13999.727261999851,
+        "userCpuMs": 14699.100999999999,
+        "systemCpuMs": 4211.205000000001,
+        "hostObservedVmHwmKiB": 20212,
+        "nativeChildObservedVmHwmKiB": 2868,
+        "result": {
+          "schema": "moonjls.native-raster-scan-comparison/v1",
+          "status": "passed",
+          "maxStagingBytes": 289734119,
+          "stagingAccounting": "cumulative_bytes_written",
+          "candidates": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "strategy": "independent",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 1513.9792289996876,
+                "verifyMs": 2739.035291000164,
+                "totalMs": 4253.0145199998515
+              },
+              "stagingBytes": 26116543,
+              "digestMethod": "canonical_decoded_order",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 0,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 26115505,
+                "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 24,
+                    "t2": 77,
+                    "t3": 290,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 27,
+                    "t2": 82,
+                    "t3": 297,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "physicalErrorBound": "0.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 2,
+                    "maxPhysicalError": "0.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "physicalErrorBound": "1.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 3,
+                    "maxPhysicalError": "1.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "strategy": "line",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 1378.2939519996944,
+                "verifyMs": 2634.6608220001144,
+                "totalMs": 4012.954773999809
+              },
+              "stagingBytes": 98248609,
+              "digestMethod": "canonical_file_readback",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 67117056,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 31130839,
+                "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "strategy": "sample",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 2431.2224840000454,
+                "verifyMs": 2636.2554940001246,
+                "totalMs": 5067.47797800017
+              },
+              "stagingBytes": 98246676,
+              "digestMethod": "canonical_file_readback",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 67117056,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 31128906,
+                "sha256": "e3691ef764588491604c3de7d70bcd603bacf1dc25651225f17723e76231a3ac"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            }
+          ],
+          "requestSha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4",
+          "planningMs": 21.60883600026864,
+          "sourceStagedBytes": 67117056,
+          "originals": {
+            "11": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            },
+            "4": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            },
+            "19": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            }
+          },
+          "snapshotMs": 588.8298309996571,
+          "winner": {
+            "id": "p-0-2-11_0-3-4_0-0-19",
+            "codestream": {
+              "bytes": 26115505,
+              "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+            },
+            "sidecar": {
+              "bytes": 4436,
+              "sha256": "8738dcdeebf3e05508b230aa26cd55f2b50023c69c65f5525afb79205b31dfa4"
+            }
+          },
+          "stagingBytes": 289734119,
+          "comparisonMs": 13949.40896900016
+        },
+        "derivedWriteLedger": {
+          "inputSnapshotWrittenBytes": 67117056,
+          "candidateJlsWrittenBytes": 88375250,
+          "canonicalWrittenBytes": 134234112,
+          "metadataWrittenBytes": 7701,
+          "cumulativeWrittenBytes": 289734119
+        }
+      },
+      "below1": {
+        "exitCode": 1,
+        "wallMs": 13574.216613999852,
+        "userCpuMs": 14540.423000000004,
+        "systemCpuMs": 3902.296,
+        "hostObservedVmHwmKiB": 20104,
+        "nativeChildObservedVmHwmKiB": 2868,
+        "result": {
+          "schema": "moonjls.native-raster-scan-comparison/v1",
+          "status": "failed",
+          "maxStagingBytes": 289734118,
+          "stagingAccounting": "cumulative_bytes_written",
+          "candidates": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "strategy": "independent",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 1479.2859159997533,
+                "verifyMs": 2743.060083000273,
+                "totalMs": 4222.3459990000265
+              },
+              "stagingBytes": 26116543,
+              "digestMethod": "canonical_decoded_order",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 0,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 26115505,
+                "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 24,
+                    "t2": 77,
+                    "t3": 290,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 27,
+                    "t2": 82,
+                    "t3": 297,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "physicalErrorBound": "0.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 2,
+                    "maxPhysicalError": "0.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "physicalErrorBound": "1.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 3,
+                    "maxPhysicalError": "1.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "strategy": "line",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 1347.9522080001516,
+                "verifyMs": 2606.0335199999827,
+                "totalMs": 3953.9857280001343
+              },
+              "stagingBytes": 98248609,
+              "digestMethod": "canonical_file_readback",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 67117056,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 31130839,
+                "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "strategy": "sample",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 2289.3474409997907,
+                "verifyMs": 2512.7653429999555,
+                "totalMs": 4802.112783999746
+              },
+              "stagingBytes": 98246676,
+              "digestMethod": "canonical_file_readback",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 67117056,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 31128906,
+                "sha256": "e3691ef764588491604c3de7d70bcd603bacf1dc25651225f17723e76231a3ac"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            }
+          ],
+          "requestSha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4",
+          "planningMs": 20.28594900002645,
+          "sourceStagedBytes": 67117056,
+          "originals": {
+            "11": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            },
+            "4": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            },
+            "19": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            }
+          },
+          "snapshotMs": 514.6978120001222,
+          "error": "staging byte limit exceeded",
+          "stagingBytes": 289729683,
+          "comparisonMs": 13525.411774000077
+        }
+      }
+    }
+  },
+  "g3AndLedger": {
+    "status": "passed",
+    "quotaMiB": 160,
+    "rawReceiptSha256": "16319ed435ae7d60761a8d3174d5e427ab089650cbbe4a8958c90269b52984a1",
+    "sourceIdentity": {
+      "request": {
+        "bytes": 799,
+        "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+      },
+      "frozenReport": {
+        "bytes": 18852,
+        "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+      },
+      "originals": {
+        "11": {
+          "bytes": 22372352,
+          "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+        },
+        "4": {
+          "bytes": 22372352,
+          "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+        },
+        "19": {
+          "bytes": 22372352,
+          "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+        }
+      },
+      "host": {
+        "multiplane.py": {
+          "bytes": 37489,
+          "sha256": "5fbed34f01ff583562cc80f0c6c50032ee0f28688d09421b4687850d095f6ae5"
+        },
+        "exchange.py": {
+          "bytes": 24063,
+          "sha256": "77ace6a3fa3859f2ce725f67cd0e45268b625c39203743bc2b27b4c47fae0224"
+        }
+      },
+      "cli": {
+        "bytes": 2260224,
+        "sha256": "807b5a7d222f959d2f09d34a761d39f25d098d03991581259335b66c225bfb24"
+      },
+      "consumer": {
+        "bytes": 1159944,
+        "sha256": "1a2ed6327d00d36099abee21d56dd6970c35c6d005c656975c35c4efc9cc535c"
+      }
+    },
+    "environment": {
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "vmHwm": "10 ms Linux /proc polling of host and direct Native decoder",
+      "cpu": "waited subprocess resource usage with Linux waited descendants",
+      "wall": "whole subprocess from launch through exit"
+    },
+    "quotaBoundary": {
+      "status": "not_run"
+    },
+    "oldRestore": {
+      "status": "passed",
+      "withOriginals": true,
+      "reconstruction": {
+        "bytes": 67117056,
+        "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+      },
+      "script": {
+        "bytes": 19146,
+        "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+      },
+      "consumer": {
+        "bytes": 1159944,
+        "sha256": "1a2ed6327d00d36099abee21d56dd6970c35c6d005c656975c35c4efc9cc535c"
+      },
+      "samples": 33558528
+    },
+    "runs": {
+      "goal-0": {
+        "exitCode": 0,
+        "wallMs": 11986.931060000643,
+        "userCpuMs": 9691.079,
+        "systemCpuMs": 4032.369,
+        "hostObservedVmHwmKiB": 21536,
+        "nativeChildObservedVmHwmKiB": 2984,
+        "result": {
+          "schema": "moonjls.native-raster-scan-comparison/v1",
+          "status": "passed",
+          "maxStagingBytes": 167772160,
+          "stagingAccounting": "cumulative_bytes_written",
+          "reference": {
+            "status": "not_run"
+          },
+          "candidates": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "strategy": "independent",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 1622.804575000373,
+                "verifyMs": 1993.1413849999444,
+                "totalMs": 3615.9459600003174
+              },
+              "stagingBytes": 26116543,
+              "digestMethod": "canonical_decoded_order",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 0,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 26115505,
+                "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 24,
+                    "t2": 77,
+                    "t3": 290,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 27,
+                    "t2": 82,
+                    "t3": 297,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "physicalErrorBound": "0.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 2,
+                    "maxPhysicalError": "0.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "physicalErrorBound": "1.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 3,
+                    "maxPhysicalError": "1.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "strategy": "line",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 1400.6678730002022,
+                "verifyMs": 1255.9236650004095,
+                "totalMs": 2656.5915380006118
+              },
+              "stagingBytes": 31131553,
+              "digestMethod": "frozen_input_lossless_proof",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 0,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 31130839,
+                "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "strategy": "sample",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 2301.4629459994467,
+                "verifyMs": 2530.098088000159,
+                "totalMs": 4831.561033999606
+              },
+              "stagingBytes": 31129620,
+              "digestMethod": "frozen_input_lossless_proof",
+              "logicalCanonicalBytes": 67117056,
+              "canonicalWrittenBytes": 0,
+              "perPlaneDigestMethod": "decoded_bytes_sha256",
+              "codestream": {
+                "bytes": 31128906,
+                "sha256": "e3691ef764588491604c3de7d70bcd603bacf1dc25651225f17723e76231a3ac"
+              },
+              "reconstruction": {
+                "bytes": 67117056,
+                "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 11186176,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 22372352,
+                    "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+                  }
+                }
+              }
+            }
+          ],
+          "requestSha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4",
+          "planningMs": 27.16813099959836,
+          "resourcePreflight": {
+            "samples": 33558528,
+            "logicalCanonicalBytesPerCandidate": 67117056,
+            "inputSnapshotBytes": 67117056,
+            "canonicalFileBytes": 0,
+            "knownWriteLowerBoundBytes": 67117855,
+            "candidateJlsBytes": null,
+            "wallMs": null,
+            "rssBytes": null,
+            "peakDiskAllocationBytes": null,
+            "candidates": [
+              {
+                "id": "p-0-2-11_0-3-4_0-0-19",
+                "digestMethod": "canonical_decoded_order",
+                "canonicalFileBytes": 0
+              },
+              {
+                "id": "p-1-0-11-4-19",
+                "digestMethod": "frozen_input_lossless_proof",
+                "canonicalFileBytes": 0
+              },
+              {
+                "id": "p-2-0-11-4-19",
+                "digestMethod": "frozen_input_lossless_proof",
+                "canonicalFileBytes": 0
+              }
+            ]
+          },
+          "sourceStagedBytes": 67117056,
+          "originals": {
+            "11": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            },
+            "4": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            },
+            "19": {
+              "format": "raw-u16le",
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98",
+              "sampleBytes": 2,
+              "byteOrder": "little"
+            }
+          },
+          "snapshotMs": 658.5110060004808,
+          "winner": {
+            "id": "p-0-2-11_0-3-4_0-0-19",
+            "codestream": {
+              "bytes": 26115505,
+              "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+            },
+            "sidecar": {
+              "bytes": 4436,
+              "sha256": "8738dcdeebf3e05508b230aa26cd55f2b50023c69c65f5525afb79205b31dfa4"
+            }
+          },
+          "stagingBytes": 155500007,
+          "writeLedger": {
+            "inputSnapshotWrittenBytes": 67117056,
+            "candidateJlsWrittenBytes": 88375250,
+            "canonicalWrittenBytes": 0,
+            "metadataWrittenBytes": 7701,
+            "cumulativeWrittenBytes": 155500007
+          },
+          "comparisonMs": 11795.257165000294
+        },
+        "derivedWriteLedger": {
+          "inputSnapshotWrittenBytes": 67117056,
+          "candidateJlsWrittenBytes": 88375250,
+          "canonicalWrittenBytes": 0,
+          "metadataWrittenBytes": 7701,
+          "cumulativeWrittenBytes": 155500007
+        }
+      },
+      "restore": {
+        "exitCode": 0,
+        "wallMs": 3240.791227000045,
+        "userCpuMs": 3597.889,
+        "systemCpuMs": 926.4999999999999,
+        "hostObservedVmHwmKiB": 18808,
+        "nativeChildObservedVmHwmKiB": 2788,
+        "result": {
+          "schema": "moonjls.raster-restore/v2",
+          "status": "passed",
+          "sidecarSha256": "8738dcdeebf3e05508b230aa26cd55f2b50023c69c65f5525afb79205b31dfa4",
+          "codestream": {
+            "bytes": 26115505,
+            "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+          },
+          "reconstruction": {
+            "bytes": 67117056,
+            "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+          },
+          "raster": {
+            "width": 4096,
+            "height": 2731,
+            "components": 3,
+            "dtype": "uint16",
+            "layout": "planar-sof",
+            "byteOrder": "little",
+            "sampleBytes": 2
+          },
+          "codec": {
+            "bits": 16,
+            "maxval": 65535,
+            "sofOrder": [
+              11,
+              4,
+              19
+            ],
+            "scans": [
+              {
+                "componentIds": [
+                  11
+                ],
+                "interleave": 0,
+                "near": 2,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 24,
+                  "t2": 77,
+                  "t3": 290,
+                  "reset": 64
+                }
+              },
+              {
+                "componentIds": [
+                  4
+                ],
+                "interleave": 0,
+                "near": 3,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 27,
+                  "t2": 82,
+                  "t3": 297,
+                  "reset": 64
+                }
+              },
+              {
+                "componentIds": [
+                  19
+                ],
+                "interleave": 0,
+                "near": 0,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 18,
+                  "t2": 67,
+                  "t3": 276,
+                  "reset": 64
+                }
+              }
+            ]
+          },
+          "components": {
+            "11": {
+              "id": 11,
+              "name": "Synthetic component 11",
+              "width": 4096,
+              "height": 2731,
+              "samples": 11186176,
+              "calibration": {
+                "scale": "-0.25",
+                "offset": "0",
+                "epsilon": "0.74999999999999",
+                "unit": "K",
+                "source": "user_declared"
+              },
+              "nearLimit": 2,
+              "actualNear": 2,
+              "physicalErrorBound": "0.5",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 11186176,
+                "maxSampleError": 2,
+                "maxPhysicalError": "0.5"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 22372352,
+                "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+              }
+            },
+            "4": {
+              "id": 4,
+              "name": "Synthetic component 4",
+              "width": 4096,
+              "height": 2731,
+              "samples": 11186176,
+              "calibration": {
+                "scale": "0.5",
+                "offset": "1",
+                "epsilon": "1.50",
+                "unit": "m",
+                "source": "user_declared"
+              },
+              "nearLimit": 3,
+              "actualNear": 3,
+              "physicalErrorBound": "1.5",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 11186176,
+                "maxSampleError": 3,
+                "maxPhysicalError": "1.5"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 22372352,
+                "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+              }
+            },
+            "19": {
+              "id": 19,
+              "name": "Synthetic component 19",
+              "width": 4096,
+              "height": 2731,
+              "samples": 11186176,
+              "calibration": {
+                "scale": "1.5",
+                "offset": "2",
+                "epsilon": "0",
+                "unit": "count",
+                "source": "user_declared"
+              },
+              "nearLimit": 0,
+              "actualNear": 0,
+              "physicalErrorBound": "0",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 11186176,
+                "maxSampleError": 0,
+                "maxPhysicalError": "0"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 22372352,
+                "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+              }
+            }
+          },
+          "stagingBytes": 93236418
+        }
+      }
+    }
+  },
+  "g2": {
+    "status": "passed",
+    "rawReceiptSha256": "2cc302fedee18346741e1f07876cb71274b09f55c38903988973eb14043ba796",
+    "stats": {
+      "compareInternalMs": {
+        "scope": "compare through staged sidecar checking",
+        "mediansMs": {
+          "B": 2680.859566500203,
+          "D": 2315.3300670001045
+        },
+        "pairedGainPercent": [
+          13.013125626036047,
+          15.604439939747994,
+          18.669090233337773,
+          9.412989605760055
+        ],
+        "medianPairedGainPercent": 14.30878278289202,
+        "positivePairs": 4
+      },
+      "compareWallMs": {
+        "scope": "complete compare subprocess through publication and exit",
+        "mediansMs": {
+          "B": 2723.587148,
+          "D": 2360.008595
+        },
+        "pairedGainPercent": [
+          12.756127099158748,
+          15.339219668067694,
+          18.15270698272035,
+          9.182796937843909
+        ],
+        "medianPairedGainPercent": 14.04767338361322,
+        "positivePairs": 4
+      },
+      "restoreWallMs": {
+        "scope": "complete restore subprocess with supplied originals",
+        "mediansMs": {
+          "B": 687.0771514999999,
+          "D": 487.90855999999997
+        },
+        "pairedGainPercent": [
+          24.86511244633962,
+          26.486969209675014,
+          30.691980753939152,
+          30.44289265610866
+        ],
+        "medianPairedGainPercent": 28.46493093289184,
+        "positivePairs": 4
+      },
+      "combinedProcessWallMs": {
+        "scope": "sum of timed compare and restore subprocess walls",
+        "mediansMs": {
+          "B": 3393.965036,
+          "D": 2848.931495
+        },
+        "pairedGainPercent": [
+          15.182896994504304,
+          17.508730598584304,
+          20.56266140553524,
+          13.750326228973897
+        ],
+        "medianPairedGainPercent": 16.345813796544306,
+        "positivePairs": 4
+      },
+      "compareCpuMs": {
+        "scope": "compare subprocess and its waited Native descendants",
+        "mediansMs": {
+          "B": 3676.922499999999,
+          "D": 3108.5790000000015
+        },
+        "pairedGainPercent": [
+          14.782482722228915,
+          15.758423431043964,
+          20.517026732007558,
+          10.275675692841242
+        ],
+        "medianPairedGainPercent": 15.27045307663644,
+        "positivePairs": 4
+      },
+      "restoreCpuMs": {
+        "scope": "restore subprocess and its waited Native descendants",
+        "mediansMs": {
+          "B": 927.4405000000005,
+          "D": 713.1679999999996
+        },
+        "pairedGainPercent": [
+          19.211771935724727,
+          20.622503762404115,
+          25.665978059401684,
+          24.254654396262765
+        ],
+        "medianPairedGainPercent": 22.43857907933344,
+        "positivePairs": 4
+      },
+      "combinedCpuMs": {
+        "scope": "sum of compare and restore CPU",
+        "mediansMs": {
+          "B": 4574.9035,
+          "D": 3821.3764999999994
+        },
+        "pairedGainPercent": [
+          15.657745176115483,
+          16.70659922501254,
+          21.51630849967079,
+          13.303330157963442
+        ],
+        "medianPairedGainPercent": 16.18217220056401,
+        "positivePairs": 4
+      },
+      "candidateEncodeSumMs": {
+        "scope": "sum of internal candidate encode timings",
+        "mediansMs": {
+          "B": 1007.1695669998917,
+          "D": 1018.3432775002075
+        },
+        "pairedGainPercent": [
+          -5.1083148283175435,
+          3.101323476194015,
+          -0.36427642837335894,
+          2.087763064291169
+        ],
+        "medianPairedGainPercent": 0.8617433179589051,
+        "positivePairs": 2
+      },
+      "candidateVerifySumMs": {
+        "scope": "sum of internal candidate verification timings",
+        "mediansMs": {
+          "B": 1550.6282135002039,
+          "D": 1162.7452630000334
+        },
+        "pairedGainPercent": [
+          25.39098541382441,
+          25.70079989764622,
+          32.06853090931298,
+          15.095431838232539
+        ],
+        "medianPairedGainPercent": 25.545892655735315,
+        "positivePairs": 4
+      }
+    },
+    "warmupExcluded": [
+      {
+        "variant": "B",
+        "status": "passed",
+        "timing": {
+          "compareInternalMs": 2996.4504520003175,
+          "compareWallMs": 3164.053597,
+          "restoreWallMs": 700.254585,
+          "combinedProcessWallMs": 3864.308182,
+          "compareCpuMs": 4270.561,
+          "restoreCpuMs": 966.873,
+          "combinedCpuMs": 5237.433999999999,
+          "candidateEncodeSumMs": 1024.7347370004718,
+          "candidateVerifySumMs": 1678.9292919993386
+        }
+      },
+      {
+        "variant": "D",
+        "status": "passed",
+        "timing": {
+          "compareInternalMs": 2430.1971539998704,
+          "compareWallMs": 2486.959656,
+          "restoreWallMs": 519.845648,
+          "combinedProcessWallMs": 3006.805304,
+          "compareCpuMs": 3318.364,
+          "restoreCpuMs": 746.9849999999996,
+          "combinedCpuMs": 4065.3489999999997,
+          "candidateEncodeSumMs": 965.7756679998784,
+          "candidateVerifySumMs": 1336.0810730000594
+        }
+      }
+    ],
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "B",
+          "D"
+        ],
+        "runs": [
+          {
+            "variant": "B",
+            "status": "passed",
+            "timing": {
+              "compareInternalMs": 2677.264601999923,
+              "compareWallMs": 2721.364763,
+              "restoreWallMs": 682.088321,
+              "combinedProcessWallMs": 3403.4530839999998,
+              "compareCpuMs": 3706.7860000000005,
+              "restoreCpuMs": 912.8830000000003,
+              "combinedCpuMs": 4619.669000000001,
+              "candidateEncodeSumMs": 979.4022819996826,
+              "candidateVerifySumMs": 1572.0438750004178
+            },
+            "exactBytesMatch": true,
+            "artifacts": {
+              "winner.jls": {
+                "bytes": 4898346,
+                "sha256": "df9ecf9f18eff6bca6c31d4f6c683564e17cc719e00ada25959eb949d745b6a0"
+              },
+              "winner.raster.json": {
+                "bytes": 4419,
+                "sha256": "f39ca192f612161bc8206245088a3856e4ad9c80700013e6785d65fc37d1c537"
+              },
+              "restored.u16le": {
+                "bytes": 12582912,
+                "sha256": "470d2a0ee0ceee99507352682934ca5bd9a3ac529e14feb15ec2aa06acef4c7f"
+              },
+              "restore.json": {
+                "bytes": 3843,
+                "sha256": "056d0c0161f23196f1f2fa6012d305d1fae026f5ae413b48717dfd8ec6892972"
+              }
+            }
+          },
+          {
+            "variant": "D",
+            "status": "passed",
+            "timing": {
+              "compareInternalMs": 2328.868796000279,
+              "compareWallMs": 2374.224015,
+              "restoreWallMs": 512.486293,
+              "combinedProcessWallMs": 2886.7103079999997,
+              "compareCpuMs": 3158.831,
+              "restoreCpuMs": 737.5019999999982,
+              "combinedCpuMs": 3896.3329999999983,
+              "candidateEncodeSumMs": 1029.4332339999528,
+              "candidateVerifySumMs": 1172.8864440001416
+            },
+            "exactBytesMatch": true,
+            "artifacts": {
+              "winner.jls": {
+                "bytes": 4898346,
+                "sha256": "df9ecf9f18eff6bca6c31d4f6c683564e17cc719e00ada25959eb949d745b6a0"
+              },
+              "winner.raster.json": {
+                "bytes": 4419,
+                "sha256": "f39ca192f612161bc8206245088a3856e4ad9c80700013e6785d65fc37d1c537"
+              },
+              "restored.u16le": {
+                "bytes": 12582912,
+                "sha256": "470d2a0ee0ceee99507352682934ca5bd9a3ac529e14feb15ec2aa06acef4c7f"
+              },
+              "restore.json": {
+                "bytes": 3843,
+                "sha256": "056d0c0161f23196f1f2fa6012d305d1fae026f5ae413b48717dfd8ec6892972"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "pair": 2,
+        "order": [
+          "D",
+          "B"
+        ],
+        "runs": [
+          {
+            "variant": "D",
+            "status": "passed",
+            "timing": {
+              "compareInternalMs": 2265.560436000669,
+              "compareWallMs": 2307.691621,
+              "restoreWallMs": 484.206409,
+              "combinedProcessWallMs": 2791.89803,
+              "compareCpuMs": 3072.3400000000006,
+              "restoreCpuMs": 700.966000000001,
+              "combinedCpuMs": 3773.3060000000014,
+              "candidateEncodeSumMs": 1007.2533210004622,
+              "candidateVerifySumMs": 1136.1926940007834
+            },
+            "exactBytesMatch": true,
+            "artifacts": {
+              "winner.jls": {
+                "bytes": 4898346,
+                "sha256": "df9ecf9f18eff6bca6c31d4f6c683564e17cc719e00ada25959eb949d745b6a0"
+              },
+              "winner.raster.json": {
+                "bytes": 4419,
+                "sha256": "f39ca192f612161bc8206245088a3856e4ad9c80700013e6785d65fc37d1c537"
+              },
+              "restored.u16le": {
+                "bytes": 12582912,
+                "sha256": "470d2a0ee0ceee99507352682934ca5bd9a3ac529e14feb15ec2aa06acef4c7f"
+              },
+              "restore.json": {
+                "bytes": 3843,
+                "sha256": "056d0c0161f23196f1f2fa6012d305d1fae026f5ae413b48717dfd8ec6892972"
+              }
+            }
+          },
+          {
+            "variant": "B",
+            "status": "passed",
+            "timing": {
+              "compareInternalMs": 2684.4545310004833,
+              "compareWallMs": 2725.809533,
+              "restoreWallMs": 658.667455,
+              "combinedProcessWallMs": 3384.4769880000003,
+              "compareCpuMs": 3647.058999999998,
+              "restoreCpuMs": 883.0790000000021,
+              "combinedCpuMs": 4530.138,
+              "candidateEncodeSumMs": 1039.4913089994589,
+              "candidateVerifySumMs": 1529.21255199999
+            },
+            "exactBytesMatch": true,
+            "artifacts": {
+              "winner.jls": {
+                "bytes": 4898346,
+                "sha256": "df9ecf9f18eff6bca6c31d4f6c683564e17cc719e00ada25959eb949d745b6a0"
+              },
+              "winner.raster.json": {
+                "bytes": 4419,
+                "sha256": "f39ca192f612161bc8206245088a3856e4ad9c80700013e6785d65fc37d1c537"
+              },
+              "restored.u16le": {
+                "bytes": 12582912,
+                "sha256": "470d2a0ee0ceee99507352682934ca5bd9a3ac529e14feb15ec2aa06acef4c7f"
+              },
+              "restore.json": {
+                "bytes": 3843,
+                "sha256": "056d0c0161f23196f1f2fa6012d305d1fae026f5ae413b48717dfd8ec6892972"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "pair": 3,
+        "order": [
+          "B",
+          "D"
+        ],
+        "runs": [
+          {
+            "variant": "B",
+            "status": "passed",
+            "timing": {
+              "compareInternalMs": 2862.686694000331,
+              "compareWallMs": 2908.833991,
+              "restoreWallMs": 692.065982,
+              "combinedProcessWallMs": 3600.899973,
+              "compareCpuMs": 3911.789999999999,
+              "restoreCpuMs": 941.9980000000007,
+              "combinedCpuMs": 4853.788,
+              "candidateEncodeSumMs": 1034.9368520001008,
+              "candidateVerifySumMs": 1696.7159659998288
+            },
+            "exactBytesMatch": true,
+            "artifacts": {
+              "winner.jls": {
+                "bytes": 4898346,
+                "sha256": "df9ecf9f18eff6bca6c31d4f6c683564e17cc719e00ada25959eb949d745b6a0"
+              },
+              "winner.raster.json": {
+                "bytes": 4419,
+                "sha256": "f39ca192f612161bc8206245088a3856e4ad9c80700013e6785d65fc37d1c537"
+              },
+              "restored.u16le": {
+                "bytes": 12582912,
+                "sha256": "470d2a0ee0ceee99507352682934ca5bd9a3ac529e14feb15ec2aa06acef4c7f"
+              },
+              "restore.json": {
+                "bytes": 3843,
+                "sha256": "056d0c0161f23196f1f2fa6012d305d1fae026f5ae413b48717dfd8ec6892972"
+              }
+            }
+          },
+          {
+            "variant": "D",
+            "status": "passed",
+            "timing": {
+              "compareInternalMs": 2328.249131999655,
+              "compareWallMs": 2380.80188,
+              "restoreWallMs": 479.657224,
+              "combinedProcessWallMs": 2860.459104,
+              "compareCpuMs": 3109.207000000001,
+              "restoreCpuMs": 700.2249999999979,
+              "combinedCpuMs": 3809.431999999999,
+              "candidateEncodeSumMs": 1038.7068830004864,
+              "candidateVerifySumMs": 1152.6040819999253
+            },
+            "exactBytesMatch": true,
+            "artifacts": {
+              "winner.jls": {
+                "bytes": 4898346,
+                "sha256": "df9ecf9f18eff6bca6c31d4f6c683564e17cc719e00ada25959eb949d745b6a0"
+              },
+              "winner.raster.json": {
+                "bytes": 4419,
+                "sha256": "f39ca192f612161bc8206245088a3856e4ad9c80700013e6785d65fc37d1c537"
+              },
+              "restored.u16le": {
+                "bytes": 12582912,
+                "sha256": "470d2a0ee0ceee99507352682934ca5bd9a3ac529e14feb15ec2aa06acef4c7f"
+              },
+              "restore.json": {
+                "bytes": 3843,
+                "sha256": "056d0c0161f23196f1f2fa6012d305d1fae026f5ae413b48717dfd8ec6892972"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "pair": 4,
+        "order": [
+          "D",
+          "B"
+        ],
+        "runs": [
+          {
+            "variant": "D",
+            "status": "passed",
+            "timing": {
+              "compareInternalMs": 2302.4110020005537,
+              "compareWallMs": 2345.793175,
+              "restoreWallMs": 491.610711,
+              "combinedProcessWallMs": 2837.4038859999996,
+              "compareCpuMs": 3107.951000000002,
+              "restoreCpuMs": 725.3699999999981,
+              "combinedCpuMs": 3833.321,
+              "candidateEncodeSumMs": 958.3295729999008,
+              "candidateVerifySumMs": 1233.3196800000223
+            },
+            "exactBytesMatch": true,
+            "artifacts": {
+              "winner.jls": {
+                "bytes": 4898346,
+                "sha256": "df9ecf9f18eff6bca6c31d4f6c683564e17cc719e00ada25959eb949d745b6a0"
+              },
+              "winner.raster.json": {
+                "bytes": 4419,
+                "sha256": "f39ca192f612161bc8206245088a3856e4ad9c80700013e6785d65fc37d1c537"
+              },
+              "restored.u16le": {
+                "bytes": 12582912,
+                "sha256": "470d2a0ee0ceee99507352682934ca5bd9a3ac529e14feb15ec2aa06acef4c7f"
+              },
+              "restore.json": {
+                "bytes": 3843,
+                "sha256": "056d0c0161f23196f1f2fa6012d305d1fae026f5ae413b48717dfd8ec6892972"
+              }
+            }
+          },
+          {
+            "variant": "B",
+            "status": "passed",
+            "timing": {
+              "compareInternalMs": 2541.656901999886,
+              "compareWallMs": 2582.983285,
+              "restoreWallMs": 706.772794,
+              "combinedProcessWallMs": 3289.7560789999998,
+              "compareCpuMs": 3463.8890000000038,
+              "restoreCpuMs": 957.6430000000009,
+              "combinedCpuMs": 4421.532000000005,
+              "candidateEncodeSumMs": 978.7638430007064,
+              "candidateVerifySumMs": 1452.5951979994716
+            },
+            "exactBytesMatch": true,
+            "artifacts": {
+              "winner.jls": {
+                "bytes": 4898346,
+                "sha256": "df9ecf9f18eff6bca6c31d4f6c683564e17cc719e00ada25959eb949d745b6a0"
+              },
+              "winner.raster.json": {
+                "bytes": 4419,
+                "sha256": "f39ca192f612161bc8206245088a3856e4ad9c80700013e6785d65fc37d1c537"
+              },
+              "restored.u16le": {
+                "bytes": 12582912,
+                "sha256": "470d2a0ee0ceee99507352682934ca5bd9a3ac529e14feb15ec2aa06acef4c7f"
+              },
+              "restore.json": {
+                "bytes": 3843,
+                "sha256": "056d0c0161f23196f1f2fa6012d305d1fae026f5ae413b48717dfd8ec6892972"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "directedSmall": {
+    "status": "passed",
+    "cases": [
+      {
+        "variant": "B",
+        "sameAsFrozen": true,
+        "case": "ordered-8",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 255,
+              "t1": 9,
+              "t2": 17,
+              "t3": 35,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 255,
+              "t1": 12,
+              "t2": 22,
+              "t3": 42,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3
+        },
+        "codestream": {
+          "bytes": 170,
+          "sha256": "89ac4947e95e128901354472277e50c24d5ff6ba156045c854e350162fe18a0a"
+        },
+        "reconstruction": {
+          "bytes": 308,
+          "sha256": "2cd40ca89513899d821403fc9c63517701c578fbbac35d7ebb8f1476d4d7ac32"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          }
+        },
+        "digestMethod": "canonical_decoded_order",
+        "logicalCanonicalBytes": 308,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "E",
+        "sameAsFrozen": true,
+        "case": "ordered-8",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 255,
+              "t1": 9,
+              "t2": 17,
+              "t3": 35,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 255,
+              "t1": 12,
+              "t2": 22,
+              "t3": 42,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3
+        },
+        "codestream": {
+          "bytes": 170,
+          "sha256": "89ac4947e95e128901354472277e50c24d5ff6ba156045c854e350162fe18a0a"
+        },
+        "reconstruction": {
+          "bytes": 308,
+          "sha256": "2cd40ca89513899d821403fc9c63517701c578fbbac35d7ebb8f1476d4d7ac32"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          }
+        },
+        "digestMethod": "canonical_decoded_order",
+        "logicalCanonicalBytes": 308,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "B",
+        "sameAsFrozen": true,
+        "case": "ordered-12",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 4095,
+              "t1": 24,
+              "t2": 77,
+              "t3": 290,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 4095,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              19
+            ],
+            "interleave": 0,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 4095,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0
+        },
+        "codestream": {
+          "bytes": 264,
+          "sha256": "787f74aac5ec21653cfc19069d0b4e71bf62ccc964223765520152fcc4dccf22"
+        },
+        "reconstruction": {
+          "bytes": 462,
+          "sha256": "0e53f0d029006ebe09ecb404122c51830b9d8da51177c263e78c808a0b900c42"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          }
+        },
+        "digestMethod": "canonical_decoded_order",
+        "logicalCanonicalBytes": 462,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "E",
+        "sameAsFrozen": true,
+        "case": "ordered-12",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 4095,
+              "t1": 24,
+              "t2": 77,
+              "t3": 290,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 4095,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              19
+            ],
+            "interleave": 0,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 4095,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0
+        },
+        "codestream": {
+          "bytes": 264,
+          "sha256": "787f74aac5ec21653cfc19069d0b4e71bf62ccc964223765520152fcc4dccf22"
+        },
+        "reconstruction": {
+          "bytes": 462,
+          "sha256": "0e53f0d029006ebe09ecb404122c51830b9d8da51177c263e78c808a0b900c42"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          }
+        },
+        "digestMethod": "canonical_decoded_order",
+        "logicalCanonicalBytes": 462,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "B",
+        "sameAsFrozen": true,
+        "case": "ordered-16",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 24,
+              "t2": 77,
+              "t3": 290,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              19
+            ],
+            "interleave": 0,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              53
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0,
+          "53": 3
+        },
+        "codestream": {
+          "bytes": 415,
+          "sha256": "73647da54a9310517b7b85ed0593ebdcab390fba03f74c2fdd8b7287ff39c034"
+        },
+        "reconstruction": {
+          "bytes": 616,
+          "sha256": "8321231c7305973de5410824fbda5689306642b3aaf84bcb091ff06d1c023859"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "53": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "0.12"
+          }
+        },
+        "digestMethod": "canonical_decoded_order",
+        "logicalCanonicalBytes": 616,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "E",
+        "sameAsFrozen": true,
+        "case": "ordered-16",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 24,
+              "t2": 77,
+              "t3": 290,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              19
+            ],
+            "interleave": 0,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              53
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0,
+          "53": 3
+        },
+        "codestream": {
+          "bytes": 415,
+          "sha256": "73647da54a9310517b7b85ed0593ebdcab390fba03f74c2fdd8b7287ff39c034"
+        },
+        "reconstruction": {
+          "bytes": 616,
+          "sha256": "8321231c7305973de5410824fbda5689306642b3aaf84bcb091ff06d1c023859"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "53": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "0.12"
+          }
+        },
+        "digestMethod": "canonical_decoded_order",
+        "logicalCanonicalBytes": 616,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "B",
+        "sameAsFrozen": true,
+        "case": "reversed-8",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 255,
+              "t1": 12,
+              "t2": 22,
+              "t3": 42,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 255,
+              "t1": 9,
+              "t2": 17,
+              "t3": 35,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3
+        },
+        "codestream": {
+          "bytes": 170,
+          "sha256": "24d302f800160dc13b29c4e876ee946df6b21b35466f749ff9e8f422062087a1"
+        },
+        "reconstruction": {
+          "bytes": 308,
+          "sha256": "2cd40ca89513899d821403fc9c63517701c578fbbac35d7ebb8f1476d4d7ac32"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          }
+        },
+        "digestMethod": "canonical_file_readback",
+        "logicalCanonicalBytes": 308,
+        "canonicalWrittenBytes": 308,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "E",
+        "sameAsFrozen": true,
+        "case": "reversed-8",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 255,
+              "t1": 12,
+              "t2": 22,
+              "t3": 42,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 255,
+              "t1": 9,
+              "t2": 17,
+              "t3": 35,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3
+        },
+        "codestream": {
+          "bytes": 170,
+          "sha256": "24d302f800160dc13b29c4e876ee946df6b21b35466f749ff9e8f422062087a1"
+        },
+        "reconstruction": {
+          "bytes": 308,
+          "sha256": "2cd40ca89513899d821403fc9c63517701c578fbbac35d7ebb8f1476d4d7ac32"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          }
+        },
+        "digestMethod": "canonical_file_readback",
+        "logicalCanonicalBytes": 308,
+        "canonicalWrittenBytes": 308,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "B",
+        "sameAsFrozen": true,
+        "case": "shared-12",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4,
+              19
+            ],
+            "interleave": 1,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 4095,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0
+        },
+        "codestream": {
+          "bytes": 241,
+          "sha256": "bebf8a8f194adc35632c575fd9d6aeab2eeca2f19a069e5cf5dcf6ae45ba162c"
+        },
+        "reconstruction": {
+          "bytes": 462,
+          "sha256": "0c8912c56a4eef64935756f185c183235f513c22bb11976ed53268c67342aa8a"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          }
+        },
+        "digestMethod": "canonical_file_readback",
+        "logicalCanonicalBytes": 462,
+        "canonicalWrittenBytes": 462,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "E",
+        "sameAsFrozen": true,
+        "case": "shared-12",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4,
+              19
+            ],
+            "interleave": 1,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 4095,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0
+        },
+        "codestream": {
+          "bytes": 241,
+          "sha256": "bebf8a8f194adc35632c575fd9d6aeab2eeca2f19a069e5cf5dcf6ae45ba162c"
+        },
+        "reconstruction": {
+          "bytes": 462,
+          "sha256": "0c8912c56a4eef64935756f185c183235f513c22bb11976ed53268c67342aa8a"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          }
+        },
+        "digestMethod": "frozen_input_lossless_proof",
+        "logicalCanonicalBytes": 462,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "B",
+        "sameAsFrozen": true,
+        "case": "shared-16",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4,
+              19,
+              53
+            ],
+            "interleave": 2,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0,
+          "53": 3
+        },
+        "codestream": {
+          "bytes": 361,
+          "sha256": "f60016729679decd7fd5266b72864680fbbd85d324522183ecb6d674110fddd1"
+        },
+        "reconstruction": {
+          "bytes": 616,
+          "sha256": "f7541457930c79753e75a5298c6d08477250814481cae8f1879415869bd4616c"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "53": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          }
+        },
+        "digestMethod": "canonical_file_readback",
+        "logicalCanonicalBytes": 616,
+        "canonicalWrittenBytes": 616,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "E",
+        "sameAsFrozen": true,
+        "case": "shared-16",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4,
+              19,
+              53
+            ],
+            "interleave": 2,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0,
+          "53": 3
+        },
+        "codestream": {
+          "bytes": 361,
+          "sha256": "f60016729679decd7fd5266b72864680fbbd85d324522183ecb6d674110fddd1"
+        },
+        "reconstruction": {
+          "bytes": 616,
+          "sha256": "f7541457930c79753e75a5298c6d08477250814481cae8f1879415869bd4616c"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "53": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          }
+        },
+        "digestMethod": "frozen_input_lossless_proof",
+        "logicalCanonicalBytes": 616,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "B",
+        "sameAsFrozen": true,
+        "case": "mixed-near",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4
+            ],
+            "interleave": 2,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 24,
+              "t2": 77,
+              "t3": 290,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              19
+            ],
+            "interleave": 0,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              53
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0,
+          "53": 3
+        },
+        "codestream": {
+          "bytes": 384,
+          "sha256": "4f290625b48eb31bc9c125a2d1634dfe8cf3efb09d6f4e8687d48c584236bbe1"
+        },
+        "reconstruction": {
+          "bytes": 616,
+          "sha256": "a3bfb0f1aa6ca1ffe8f1966fc116417793e2a99b6b7dcc238a520e334f3fa153"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "1"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "53": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "0.12"
+          }
+        },
+        "digestMethod": "canonical_file_readback",
+        "logicalCanonicalBytes": 616,
+        "canonicalWrittenBytes": 616,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      },
+      {
+        "variant": "E",
+        "sameAsFrozen": true,
+        "case": "mixed-near",
+        "status": "passed",
+        "chunkBytes": 7,
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4
+            ],
+            "interleave": 2,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 24,
+              "t2": 77,
+              "t3": 290,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              19
+            ],
+            "interleave": 0,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              53
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          }
+        ],
+        "nearLimits": {
+          "11": 2,
+          "4": 3,
+          "19": 0,
+          "53": 3
+        },
+        "codestream": {
+          "bytes": 384,
+          "sha256": "4f290625b48eb31bc9c125a2d1634dfe8cf3efb09d6f4e8687d48c584236bbe1"
+        },
+        "reconstruction": {
+          "bytes": 616,
+          "sha256": "a3bfb0f1aa6ca1ffe8f1966fc116417793e2a99b6b7dcc238a520e334f3fa153"
+        },
+        "comparisons": {
+          "11": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "4": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 2,
+            "maxPhysicalError": "1"
+          },
+          "19": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "53": {
+            "status": "passed",
+            "verifiedSamples": 77,
+            "maxSampleError": 3,
+            "maxPhysicalError": "0.12"
+          }
+        },
+        "digestMethod": "canonical_file_readback",
+        "logicalCanonicalBytes": 616,
+        "canonicalWrittenBytes": 616,
+        "perPlaneDigestMethod": "decoded_bytes_sha256"
+      }
+    ]
+  },
+  "charls": {
+    "status": "historical_same_codestream",
+    "report": "../native-plans-20261202/large-charls.json"
+  }
+}

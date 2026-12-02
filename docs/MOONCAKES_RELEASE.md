@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.12.1 · 2026-12-02
+
+Native v2 保留原扫描候选、预算和恢复格式。顺序独立扫描直接计算重建摘要，全无损候选在逐行相等和逐分量摘要核对后复用冻结输入的规范摘要。其他布局继续重排暂存。实测 160 MiB 配额和旧消费者恢复记录见本版报告，包源码与交付记录由对应 PR 绑定。[本版验收](../reports/native-resource-proof-20261202/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-resource-proof-20261202)
+
 ## 0.12.0 · 2026-12-02
 
 Native CLI 从 v2 请求生成与 SDK 一致的扫描规划。独立工具使用一次原始输入暂存和累计中间文件限额执行并比较实际候选；仍发布既有 v2 sidecar。[Native 本版实测](../reports/native-plans-20261202/README.md)

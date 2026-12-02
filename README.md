@@ -30,7 +30,7 @@ For sampled images, encode from separate component PGMs with explicit H/V factor
 
 Native ILV=1/2 reads regular planar files through bounded positioned windows. For stdin or a FIFO, `--input-policy spool` bounds RAM under explicit disk and time limits. Use `encode-scans` to declare mixed scans with separate component files. The independent raster exchange tools verify single- and multicomponent files by row and offer opt-in task recovery on Linux/WSL. [Native CLI](docs/API.md) · [Large file exchange](examples/raster-stream/README.md)
 
-Native can also plan from a v2 request with `plan-raster-scans` and use the independent `compare` command to test actual output sizes under a cumulative disk budget. [Commands and large input results](reports/native-plans-20261202/README.md)
+Native can plan from a v2 request with `plan-raster-scans` and use `compare` to test actual output sizes under a cumulative disk budget. The fixed 67,117,056-byte input completes all three plans at 160 MiB. [Write ledger, verification and recovery](reports/native-resource-proof-20261202/README.md)
 
 ## Verified scope
 

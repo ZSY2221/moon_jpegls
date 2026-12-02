@@ -1,5 +1,12 @@
 # MoonJLS 续跑记录
 
+## 2026-12-02 Native 比较资源验证
+
+- 当前分支 `codex/moonjls-resource-proof-20261202`，专用工作树 `moonjls-audit-20261201/moon_jpegls`，公开基线 `7d23e8e544c9fbe75c17014f3bcbc8c78729a460`（0.12.0）。上个本机检查点仍保留在 `codex/moonjls-native-plan-closeout-20261202`。
+- G1 `997b76165d443aca9fadc20268e821caaac27c9a` 已完成三候选，累计写入 289,734,119 B，通过 320 MiB 和恰好配额。少 1 B 时保留三个已验证候选的收据并回滚发布。独立扫描直接按 SOF 顺序计算重建摘要，ILV1/2 各保留 67,117,056 B 重建暂存。旧版仓库外消费者核对 33,558,528 个样本。
+- G2 `a2315ac67c07c3259b1e99abe375efbe172ae521` 的四对冻结比较完成，所有产物一致，CPU 与进程墙钟均单独记录。G3 `be2a3aa0222c3f9d903b60456166ba4845349916` 与写量预检通过定向验收，160 MiB 实测累计写入 155,500,007 B，旧消费者再次完成逐样本恢复。[本轮机器收据](../reports/native-resource-proof-20261202/resources.json)
+- 原始收据、冻结对照、失败日志与复跑脚本位于 `.evidence/moonjls-resource-proof-20261202/`，WSL 目录见 `workspace.txt`。本版发布身份证据以[交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-resource-proof-20261202)为准。恢复后先核对活动任务和注册表，已发布归档只需重新验证。
+
 ## 2026-12-02 Native 扫描规划与比较
 
 - 专用分支 `codex/moonjls-native-plan-20261202` 以 0.11.0 的公开 `1ef20c923823b0ca6a4cde22721be2acb3042415` 为基线。0.11.0 的正常发布与公众消费已完成。[上一轮发布收据](https://github.com/ZSY2221/moon_jpegls/pull/23)
