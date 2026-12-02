@@ -1,5 +1,11 @@
 # MoonJLS 续跑记录
 
+## 2026-12-02 多分量预算启动优化
+
+- 从已发布 0.10.0 的主分支 `d486d09d` 接续，分支 `codex/moonjls-budget-startup-20261202`。旧的本机交付检查点保留在 `codex/moonjls-overnight-closeout-20261202`。
+- 预算结果的复用限定于同一次任务、同一分量和同一整数误差。小图三类扫描分别由 15 次预算子进程降到 5、4、3 次。六组文件和报告逐字节一致，附篡改、失败回滚、取消和不同任务隔离验收。首轮混合扫描的数秒级波动，以及后来统一到 WSL 存储的全部交替样本均保留。[本轮收据](../reports/multiplane-budget-20261202/README.md)
+- 本轮原始运行保存在 `.evidence/moonjls-budget-20261202/`。运行 `python -m unittest discover -s examples/raster-stream -p test_exchange.py` 可核对预算复用边界。候选、CI、发布和公开消费身份由交付 PR 记录。
+
 ## 2026-12-01 离机开发
 
 - 工作树 `moonjls-audit-20261201/moon_jpegls`，分支 `codex/moonjls-overnight-20261201`，基线 `21abb48212781b725f210668db27c4883ea5226c`，发布包 0.9.2。G0 已接收原 0.9.1 收据，三个后端和公开 ZIP 的 Native 验证均为 `passed`。没有重启原验收或重复发布。[0.9.1 收据](https://github.com/ZSY2221/moon_jpegls/pull/18) · [0.9.2 基线](https://github.com/ZSY2221/moon_jpegls/pull/19)

@@ -63,6 +63,8 @@ python3 multiplane.py restore --consumer "$consumer" \
 
 Use the v1 command for single-component v1 sidecars. An omitted original leaves that component's `originalComparison.status` as `not_run`. The decoder checks the actual SOF/SOS, each row's ID and index, strict EOI and EOF, per-plane and whole-output digests, and any provided original. SHA-256 associates file bytes. Calibration authenticity requires an external trusted source.
 
+The host reuses a component's exact MoonBit results within one operation for identical integer errors. In the three small recovery fixtures, this reduced the number of Native budget processes from 15 to 3–5. [Paired measurements](../../reports/multiplane-budget-20261202/README.md)
+
 The producer bounds and snapshots each source on disk, then verifies the JLS by decoding rows. Both sides use a disk-backed canonical file to order interleaved rows by SOF component. They hash each plane during decode and the combined file in a separate bounded pass. Working buffers scale with row width, up to four components and the I/O chunk. The disk budget covers snapshots, encoded or recovered data and generated JSON. The sample cap counts all planes together. DNL height resolution, restarts, mapped samples and special NoData are outside this application profile.
 
 ## Recover an abruptly terminated task

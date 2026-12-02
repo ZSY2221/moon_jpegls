@@ -1,0 +1,518 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "independent",
+      "status": "passed",
+      "chunkBytes": 1,
+      "scans": [
+        {
+          "componentIds": [
+            11
+          ],
+          "interleave": 0,
+          "near": 2,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 255,
+            "t1": 9,
+            "t2": 17,
+            "t3": 35,
+            "reset": 64
+          }
+        },
+        {
+          "componentIds": [
+            4
+          ],
+          "interleave": 0,
+          "near": 3,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 255,
+            "t1": 12,
+            "t2": 22,
+            "t3": 42,
+            "reset": 64
+          }
+        },
+        {
+          "componentIds": [
+            19
+          ],
+          "interleave": 0,
+          "near": 0,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 255,
+            "t1": 3,
+            "t2": 7,
+            "t3": 21,
+            "reset": 64
+          }
+        }
+      ],
+      "nearLimits": {
+        "11": 2,
+        "4": 3,
+        "19": 0
+      },
+      "codestream": {
+        "bytes": 274,
+        "sha256": "9e1775bca2b218e93c26e4e0d6943e1cca230c814fb1b2e452822c9730bc628e"
+      },
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "f32972e2ad9582de7c48382b6d8ebcc521db9f78e98cd9a65b0973db963feedd"
+      },
+      "comparisons": {
+        "11": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 2,
+          "maxPhysicalError": "0.5"
+        },
+        "4": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 3,
+          "maxPhysicalError": "1.5"
+        },
+        "19": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        }
+      }
+    },
+    {
+      "case": "line",
+      "status": "passed",
+      "chunkBytes": 7,
+      "scans": [
+        {
+          "componentIds": [
+            11,
+            4,
+            19
+          ],
+          "interleave": 1,
+          "near": 0,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 4095,
+            "t1": 18,
+            "t2": 67,
+            "t3": 276,
+            "reset": 64
+          }
+        }
+      ],
+      "nearLimits": {
+        "11": 2,
+        "4": 3,
+        "19": 0
+      },
+      "codestream": {
+        "bytes": 241,
+        "sha256": "bebf8a8f194adc35632c575fd9d6aeab2eeca2f19a069e5cf5dcf6ae45ba162c"
+      },
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "0c8912c56a4eef64935756f185c183235f513c22bb11976ed53268c67342aa8a"
+      },
+      "comparisons": {
+        "11": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        },
+        "4": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        },
+        "19": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        }
+      }
+    },
+    {
+      "case": "sample",
+      "status": "passed",
+      "chunkBytes": 4096,
+      "scans": [
+        {
+          "componentIds": [
+            11,
+            4,
+            19
+          ],
+          "interleave": 2,
+          "near": 0,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 1023,
+            "t1": 6,
+            "t2": 19,
+            "t3": 72,
+            "reset": 64
+          }
+        }
+      ],
+      "nearLimits": {
+        "11": 2,
+        "4": 3,
+        "19": 0
+      },
+      "codestream": {
+        "bytes": 245,
+        "sha256": "64758c2b7e639f2a97824dd7243ec8ec1fade10e2cb11efa11ee9c18090b2b63"
+      },
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "9b7c5a6269c881d59e094854ed23ef6d2fae70fcaef44c700d6ef997a3aa5042"
+      },
+      "comparisons": {
+        "11": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        },
+        "4": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        },
+        "19": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        }
+      }
+    },
+    {
+      "case": "mixed",
+      "status": "passed",
+      "chunkBytes": 7,
+      "scans": [
+        {
+          "componentIds": [
+            11,
+            4
+          ],
+          "interleave": 2,
+          "near": 2,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 255,
+            "t1": 9,
+            "t2": 17,
+            "t3": 35,
+            "reset": 64
+          }
+        },
+        {
+          "componentIds": [
+            19
+          ],
+          "interleave": 0,
+          "near": 0,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 255,
+            "t1": 3,
+            "t2": 7,
+            "t3": 21,
+            "reset": 64
+          }
+        }
+      ],
+      "nearLimits": {
+        "11": 2,
+        "4": 3,
+        "19": 0
+      },
+      "codestream": {
+        "bytes": 249,
+        "sha256": "32f94eadd7374ccf0853c04da5641dbe1607a4522f236694be045a6222aece99"
+      },
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "42a612cadba1225d6b2fce694644f919e9fd069fb5655deba46ae9e4920736aa"
+      },
+      "comparisons": {
+        "11": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 2,
+          "maxPhysicalError": "0.5"
+        },
+        "4": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 2,
+          "maxPhysicalError": "1"
+        },
+        "19": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        }
+      }
+    },
+    {
+      "case": "two-reversed-sos",
+      "status": "passed",
+      "chunkBytes": 1,
+      "scans": [
+        {
+          "componentIds": [
+            4
+          ],
+          "interleave": 0,
+          "near": 3,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 63,
+            "t1": 9,
+            "t2": 16,
+            "t3": 26,
+            "reset": 64
+          }
+        },
+        {
+          "componentIds": [
+            11
+          ],
+          "interleave": 0,
+          "near": 2,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 63,
+            "t1": 6,
+            "t2": 11,
+            "t3": 19,
+            "reset": 64
+          }
+        }
+      ],
+      "nearLimits": {
+        "11": 2,
+        "4": 3
+      },
+      "codestream": {
+        "bytes": 148,
+        "sha256": "9d98b417fea51b0e4832a4cbffd8d60c7f798db5df3edd231efedb9f25d9b28e"
+      },
+      "reconstruction": {
+        "bytes": 308,
+        "sha256": "7c1dbdd62134d43a95235457966f547235dde2defabf9268e4f768c5475e4bf3"
+      },
+      "comparisons": {
+        "11": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 2,
+          "maxPhysicalError": "0.5"
+        },
+        "4": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 3,
+          "maxPhysicalError": "1.5"
+        }
+      }
+    },
+    {
+      "case": "four",
+      "status": "passed",
+      "chunkBytes": 4096,
+      "scans": [
+        {
+          "componentIds": [
+            11,
+            4
+          ],
+          "interleave": 1,
+          "near": 2,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 65535,
+            "t1": 24,
+            "t2": 77,
+            "t3": 290,
+            "reset": 64
+          }
+        },
+        {
+          "componentIds": [
+            53
+          ],
+          "interleave": 0,
+          "near": 3,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 65535,
+            "t1": 27,
+            "t2": 82,
+            "t3": 297,
+            "reset": 64
+          }
+        },
+        {
+          "componentIds": [
+            19
+          ],
+          "interleave": 0,
+          "near": 0,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 65535,
+            "t1": 18,
+            "t2": 67,
+            "t3": 276,
+            "reset": 64
+          }
+        }
+      ],
+      "nearLimits": {
+        "11": 2,
+        "4": 3,
+        "19": 0,
+        "53": 3
+      },
+      "codestream": {
+        "bytes": 383,
+        "sha256": "326fad40781099e46ecc828210c922411a3a160a4c5f4c527ffef00fd86870c6"
+      },
+      "reconstruction": {
+        "bytes": 616,
+        "sha256": "4c81a58117181d63f1b1b98d75d1f4504800516b35080173a6a3ee8671b6d9b7"
+      },
+      "comparisons": {
+        "11": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 2,
+          "maxPhysicalError": "0.5"
+        },
+        "4": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 2,
+          "maxPhysicalError": "1"
+        },
+        "19": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 0,
+          "maxPhysicalError": "0"
+        },
+        "53": {
+          "status": "passed",
+          "verifiedSamples": 77,
+          "maxSampleError": 3,
+          "maxPhysicalError": "0.12"
+        }
+      }
+    }
+  ],
+  "failures": {
+    "protected-existing": {
+      "exitCode": 1,
+      "diagnostic": "choose a new output path: /tmp/moonjls-budget-startup.QqkIE3kd/functional/independent/recovered.u16le"
+    },
+    "duplicate": {
+      "exitCode": 1,
+      "diagnostic": "scan selects a repeated or unknown component"
+    },
+    "missing": {
+      "exitCode": 1,
+      "diagnostic": "scan sequence omits a frame component"
+    },
+    "unknown": {
+      "exitCode": 1,
+      "diagnostic": "scan selects a repeated or unknown component"
+    },
+    "bad-unit": {
+      "exitCode": 1,
+      "diagnostic": "missing or invalid unit"
+    },
+    "bad-decimal": {
+      "exitCode": 1,
+      "diagnostic": "invalid decimal: scale\nNative budget failed"
+    },
+    "forged-preset": {
+      "exitCode": 1,
+      "diagnostic": "actual SOS 0 disagrees with the exchange"
+    },
+    "forged-geometry": {
+      "exitCode": 1,
+      "diagnostic": "ZSY2221/moon_jpegls/core.CodecError.ResourceLimit: frame dimensions exceed limits\nNative decode-multi failed"
+    },
+    "alternate-id-key": {
+      "exitCode": 1,
+      "diagnostic": "identity, geometry or calibration disagrees for component 11"
+    },
+    "forged-physical-bound": {
+      "exitCode": 1,
+      "diagnostic": "component verification fields disagree"
+    },
+    "changed-scale-same-near": {
+      "exitCode": 1,
+      "diagnostic": "component verification fields disagree"
+    },
+    "forged-observed-physical-error": {
+      "exitCode": 1,
+      "diagnostic": "component verification fields disagree"
+    },
+    "altered-wire": {
+      "exitCode": 1,
+      "diagnostic": "JPEG-LS fingerprint disagrees with sidecar"
+    },
+    "truncated-codestream": {
+      "exitCode": 1,
+      "diagnostic": "ZSY2221/moon_jpegls/core.CodecError.Truncated\nNative decode-multi failed"
+    },
+    "trailing-codestream": {
+      "exitCode": 1,
+      "diagnostic": "trailing bytes after EOI\nNative decode-multi failed"
+    },
+    "swapped-plane": {
+      "exitCode": 1,
+      "diagnostic": "component 11 row 0 exceeds NEAR"
+    },
+    "staging-cap": {
+      "exitCode": 1,
+      "diagnostic": "staging byte limit exceeded"
+    }
+  },
+  "injectedHostFaults": {
+    "write-failure": {
+      "status": "passed",
+      "beforeCompletion": true,
+      "temporaryFiles": 0
+    },
+    "cancel": {
+      "status": "passed",
+      "beforeCompletion": true,
+      "temporaryFiles": 0
+    },
+    "completion-collision-and-retry": {
+      "status": "passed",
+      "unrelatedFilePreserved": true,
+      "retrySha256": "f32972e2ad9582de7c48382b6d8ebcc521db9f78e98cd9a65b0973db963feedd"
+    }
+  }
+}

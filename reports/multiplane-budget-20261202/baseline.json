@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "method": "alternating AB/BA, same filesystem and Native binary, wait4 child RSS",
+  "sourceSha256": {
+    "baseline": "d64e3090fa37883a0c0567754a24c64d02c8c80c2d4ce0ac6ca80a375ac17b92"
+  },
+  "consumerSha256": "c372ea7304dae1fae925b1835f2b11647d7fbe6266ba9d2166f15ac27c76a251",
+  "launcherSha256": "3d9a5f3a02209064ed4dde99bd9139e10e67ce616781559acba067e8c89fdfe4",
+  "cases": [
+    {
+      "case": "sample",
+      "codestreamSha256": "64758c2b7e639f2a97824dd7243ec8ec1fade10e2cb11efa11ee9c18090b2b63",
+      "sidecarSha256": "bbf7c593f732e727cb6c37c35e7d6019204853fe4e8ec9499761db747e31cbeb",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "9b7c5a6269c881d59e094854ed23ef6d2fae70fcaef44c700d6ef997a3aa5042"
+      },
+      "reportSha256": "b2e6e51e0b407b8fdd28e74c49b00f9147c686793d2e4e75a623fc20d03e74a7",
+      "stdoutSha256": "63f378efa9425ad26262f87a4143250f4eaf33f8a9e9c87f678beaa6a4e992fc",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 218860799,
+          "firstVerifiedRowNs": 81539143,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18716
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 218860799,
+          "firstVerifiedRowNs": 81539143,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18716
+        }
+      }
+    },
+    {
+      "case": "mixed",
+      "codestreamSha256": "32f94eadd7374ccf0853c04da5641dbe1607a4522f236694be045a6222aece99",
+      "sidecarSha256": "47ffe62d36adce6e6664ffb3a5da5672b29edc46356df7bc18f58ee688d2b304",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "42a612cadba1225d6b2fce694644f919e9fd069fb5655deba46ae9e4920736aa"
+      },
+      "reportSha256": "81c4b6d784946ce211a2b60a1269154ccdd8525f356cfb58507802c62d75c324",
+      "stdoutSha256": "a45e550c509e1a0b84c09c6ce1b6eea1ee333b38e08a39aa2142e0e43de46faf",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 212708071,
+          "firstVerifiedRowNs": 69642474,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18556
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 212708071,
+          "firstVerifiedRowNs": 69642474,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18556
+        }
+      }
+    },
+    {
+      "case": "independent",
+      "codestreamSha256": "9e1775bca2b218e93c26e4e0d6943e1cca230c814fb1b2e452822c9730bc628e",
+      "sidecarSha256": "9ff4b8f7470aaa942fc555766a13091484f637462d45cb2396b408a70f3b6e6c",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "f32972e2ad9582de7c48382b6d8ebcc521db9f78e98cd9a65b0973db963feedd"
+      },
+      "reportSha256": "5dfaf061c46243acb369e064e1b0071dfd1c7b98e47ed3f7a0705035a3806d8c",
+      "stdoutSha256": "c3c3c876e5ef8c6ba8dcff0ca533c6c17a2cbd17d6040a05bfbacded47f81657",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 189135914,
+          "firstVerifiedRowNs": 60653831,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18588
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 189135914,
+          "firstVerifiedRowNs": 60653831,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18588
+        }
+      }
+    }
+  ]
+}

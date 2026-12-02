@@ -1,0 +1,479 @@
+{
+  "status": "passed",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "method": "alternating AB/BA, same filesystem and Native binary, wait4 child RSS",
+  "sourceSha256": {
+    "baseline": "d64e3090fa37883a0c0567754a24c64d02c8c80c2d4ce0ac6ca80a375ac17b92",
+    "candidate": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+  },
+  "consumerSha256": "c372ea7304dae1fae925b1835f2b11647d7fbe6266ba9d2166f15ac27c76a251",
+  "launcherSha256": "3d9a5f3a02209064ed4dde99bd9139e10e67ce616781559acba067e8c89fdfe4",
+  "cases": [
+    {
+      "case": "sample",
+      "codestreamSha256": "64758c2b7e639f2a97824dd7243ec8ec1fade10e2cb11efa11ee9c18090b2b63",
+      "sidecarSha256": "bbf7c593f732e727cb6c37c35e7d6019204853fe4e8ec9499761db747e31cbeb",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "9b7c5a6269c881d59e094854ed23ef6d2fae70fcaef44c700d6ef997a3aa5042"
+      },
+      "reportSha256": "b2e6e51e0b407b8fdd28e74c49b00f9147c686793d2e4e75a623fc20d03e74a7",
+      "stdoutSha256": "63f378efa9425ad26262f87a4143250f4eaf33f8a9e9c87f678beaa6a4e992fc",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 412735346,
+          "firstVerifiedRowNs": 161668374,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18720
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "wallNs": 329097928,
+          "firstVerifiedRowNs": 122053296,
+          "budgetProcesses": 5,
+          "hostRssKiB": 19916
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "wallNs": 294632775,
+          "firstVerifiedRowNs": 92484707,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18792
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "wallNs": 324751336,
+          "firstVerifiedRowNs": 114316994,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18404
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "wallNs": 273607225,
+          "firstVerifiedRowNs": 89211957,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18392
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "wallNs": 217532053,
+          "firstVerifiedRowNs": 71290462,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18728
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "wallNs": 218894906,
+          "firstVerifiedRowNs": 72646856,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18336
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "wallNs": 10303343166,
+          "firstVerifiedRowNs": 1998810304,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18788
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "wallNs": 482325145,
+          "firstVerifiedRowNs": 119799396,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18352
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "wallNs": 259941780,
+          "firstVerifiedRowNs": 75938604,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18912
+        },
+        {
+          "pair": 6,
+          "variant": "candidate",
+          "wallNs": 216803104,
+          "firstVerifiedRowNs": 64560280,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18448
+        },
+        {
+          "pair": 6,
+          "variant": "baseline",
+          "wallNs": 261977352,
+          "firstVerifiedRowNs": 85791671,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18072
+        },
+        {
+          "pair": 7,
+          "variant": "baseline",
+          "wallNs": 265816922,
+          "firstVerifiedRowNs": 90104401,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18356
+        },
+        {
+          "pair": 7,
+          "variant": "candidate",
+          "wallNs": 330373555,
+          "firstVerifiedRowNs": 108981927,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18820
+        },
+        {
+          "pair": 8,
+          "variant": "candidate",
+          "wallNs": 310772542,
+          "firstVerifiedRowNs": 106148756,
+          "budgetProcesses": 5,
+          "hostRssKiB": 18760
+        },
+        {
+          "pair": 8,
+          "variant": "baseline",
+          "wallNs": 358640660,
+          "firstVerifiedRowNs": 115490550,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18804
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 341695998.0,
+          "firstVerifiedRowNs": 114903772.0,
+          "budgetProcesses": 15.0,
+          "hostRssKiB": 18398.0
+        },
+        "candidate": {
+          "wallNs": 277287277.5,
+          "firstVerifiedRowNs": 84211655.5,
+          "budgetProcesses": 5.0,
+          "hostRssKiB": 18776.0
+        }
+      }
+    },
+    {
+      "case": "mixed",
+      "codestreamSha256": "32f94eadd7374ccf0853c04da5641dbe1607a4522f236694be045a6222aece99",
+      "sidecarSha256": "47ffe62d36adce6e6664ffb3a5da5672b29edc46356df7bc18f58ee688d2b304",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "42a612cadba1225d6b2fce694644f919e9fd069fb5655deba46ae9e4920736aa"
+      },
+      "reportSha256": "81c4b6d784946ce211a2b60a1269154ccdd8525f356cfb58507802c62d75c324",
+      "stdoutSha256": "a45e550c509e1a0b84c09c6ce1b6eea1ee333b38e08a39aa2142e0e43de46faf",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 275323767,
+          "firstVerifiedRowNs": 80804381,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18736
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "wallNs": 211043803,
+          "firstVerifiedRowNs": 65112633,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18504
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "wallNs": 203498839,
+          "firstVerifiedRowNs": 63757390,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18456
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "wallNs": 245174156,
+          "firstVerifiedRowNs": 83742401,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18748
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "wallNs": 358285970,
+          "firstVerifiedRowNs": 191493581,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18628
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "wallNs": 8323404924,
+          "firstVerifiedRowNs": 2529583840,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18680
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "wallNs": 7977924383,
+          "firstVerifiedRowNs": 219544665,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18736
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "wallNs": 656619987,
+          "firstVerifiedRowNs": 181820105,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18144
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "wallNs": 493731064,
+          "firstVerifiedRowNs": 150705367,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18792
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "wallNs": 447612450,
+          "firstVerifiedRowNs": 157069385,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18444
+        },
+        {
+          "pair": 6,
+          "variant": "candidate",
+          "wallNs": 351649934,
+          "firstVerifiedRowNs": 103795028,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18588
+        },
+        {
+          "pair": 6,
+          "variant": "baseline",
+          "wallNs": 376399792,
+          "firstVerifiedRowNs": 113614927,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18412
+        },
+        {
+          "pair": 7,
+          "variant": "baseline",
+          "wallNs": 584226212,
+          "firstVerifiedRowNs": 226740767,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18724
+        },
+        {
+          "pair": 7,
+          "variant": "candidate",
+          "wallNs": 2538000334,
+          "firstVerifiedRowNs": 1438629321,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18728
+        },
+        {
+          "pair": 8,
+          "variant": "candidate",
+          "wallNs": 2214022870,
+          "firstVerifiedRowNs": 111782778,
+          "budgetProcesses": 4,
+          "hostRssKiB": 18760
+        },
+        {
+          "pair": 8,
+          "variant": "baseline",
+          "wallNs": 1258316616,
+          "firstVerifiedRowNs": 167635786,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18528
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 435065428.0,
+          "firstVerifiedRowNs": 159170576.5,
+          "budgetProcesses": 15.0,
+          "hostRssKiB": 18676.0
+        },
+        "candidate": {
+          "wallNs": 1330817660.0,
+          "firstVerifiedRowNs": 134426081.5,
+          "budgetProcesses": 4.0,
+          "hostRssKiB": 18634.0
+        }
+      }
+    },
+    {
+      "case": "independent",
+      "codestreamSha256": "9e1775bca2b218e93c26e4e0d6943e1cca230c814fb1b2e452822c9730bc628e",
+      "sidecarSha256": "9ff4b8f7470aaa942fc555766a13091484f637462d45cb2396b408a70f3b6e6c",
+      "reconstruction": {
+        "bytes": 462,
+        "sha256": "f32972e2ad9582de7c48382b6d8ebcc521db9f78e98cd9a65b0973db963feedd"
+      },
+      "reportSha256": "5dfaf061c46243acb369e064e1b0071dfd1c7b98e47ed3f7a0705035a3806d8c",
+      "stdoutSha256": "c3c3c876e5ef8c6ba8dcff0ca533c6c17a2cbd17d6040a05bfbacded47f81657",
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "wallNs": 1617966976,
+          "firstVerifiedRowNs": 132849992,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18392
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "wallNs": 377563711,
+          "firstVerifiedRowNs": 109179142,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18252
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "wallNs": 303328203,
+          "firstVerifiedRowNs": 80714097,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18000
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "wallNs": 301277708,
+          "firstVerifiedRowNs": 101676962,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18748
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "wallNs": 258128736,
+          "firstVerifiedRowNs": 85896850,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18340
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "wallNs": 231662469,
+          "firstVerifiedRowNs": 73416403,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18760
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "wallNs": 221285075,
+          "firstVerifiedRowNs": 63515711,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18772
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "wallNs": 477169130,
+          "firstVerifiedRowNs": 207817738,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18596
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "wallNs": 1252642143,
+          "firstVerifiedRowNs": 175340438,
+          "budgetProcesses": 15,
+          "hostRssKiB": 19080
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "wallNs": 1500052862,
+          "firstVerifiedRowNs": 601470700,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18584
+        },
+        {
+          "pair": 6,
+          "variant": "candidate",
+          "wallNs": 888508105,
+          "firstVerifiedRowNs": 118030577,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18904
+        },
+        {
+          "pair": 6,
+          "variant": "baseline",
+          "wallNs": 614632686,
+          "firstVerifiedRowNs": 202779117,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18792
+        },
+        {
+          "pair": 7,
+          "variant": "baseline",
+          "wallNs": 1295807227,
+          "firstVerifiedRowNs": 134292449,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18204
+        },
+        {
+          "pair": 7,
+          "variant": "candidate",
+          "wallNs": 369716258,
+          "firstVerifiedRowNs": 98033764,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18084
+        },
+        {
+          "pair": 8,
+          "variant": "candidate",
+          "wallNs": 328855428,
+          "firstVerifiedRowNs": 86424452,
+          "budgetProcesses": 3,
+          "hostRssKiB": 18820
+        },
+        {
+          "pair": 8,
+          "variant": "baseline",
+          "wallNs": 294387173,
+          "firstVerifiedRowNs": 95525599,
+          "budgetProcesses": 15,
+          "hostRssKiB": 18224
+        }
+      ],
+      "medians": {
+        "baseline": {
+          "wallNs": 545900908.0,
+          "firstVerifiedRowNs": 133571220.5,
+          "budgetProcesses": 15.0,
+          "hostRssKiB": 18494.0
+        },
+        "candidate": {
+          "wallNs": 349285843.0,
+          "firstVerifiedRowNs": 92229108.0,
+          "budgetProcesses": 3.0,
+          "hostRssKiB": 18672.0
+        }
+      }
+    }
+  ]
+}

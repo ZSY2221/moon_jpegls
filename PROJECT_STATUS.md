@@ -1,5 +1,7 @@
 # MoonJLS 工程状态
 
+0.10.1 复用同一任务和分量的精确预算结果。小型三分量恢复的受控 A/B 中，预算进程从 15 次减少到 3–5 次，耗时中位数下降 20%–26%。历史全量和大文件数据保留原受测版本。[0.10.1 对照](reports/multiplane-budget-20261202/README.md)
+
 2026-12-02（Asia/Singapore）。MoonJLS 在公开应用限额内完成历史 T.87 Part 1 项目验收。附录 E 和跨功能证据保持各自的受测源码身份。0.10.0 增加 Native 显式 stdin/FIFO 暂存、逐分量精确预算、进程中断后的文件交换恢复，以及浏览器文件输出物理交换。[0.10.0 证据](reports/overnight-20261201/README.md) · [技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [逐项要求](docs/PROJECT_REQUIREMENTS.zh-CN.md)
 
 0.9.2 为 Native 常规 planar 文件合并输出写入。在指定 WSL2 负载的最高档，ILV=1/2 相对 0.9.1 分别缩短约 74% 和 31% 的中位编码耗时。0.9.1 的定位预读以及 0.9.0 的混合扫描、独立大栅格交换和采样 DNL/RST 证据保留固定身份。[0.9.2 定向结果](reports/native-output-batch-20261201/README.md) · [项目技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [原始要求与验收](docs/PROJECT_REQUIREMENTS.zh-CN.md)

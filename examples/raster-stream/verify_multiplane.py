@@ -158,6 +158,13 @@ def failures(args, paths):
 
     reject_sidecar("forged-geometry", rotate_dimensions, "frame dimensions exceed limits")
     reject_sidecar("alternate-id-key", lambda obj: obj["components"][record].update(id=253), "identity, geometry")
+    reject_sidecar("forged-physical-bound", lambda obj: obj["components"][record].update(physicalErrorBound="0"),
+                   "component verification fields disagree")
+    reject_sidecar("changed-scale-same-near", lambda obj: obj["components"][record]["calibration"].update(scale="-0.26"),
+                   "component verification fields disagree")
+    reject_sidecar("forged-observed-physical-error",
+                   lambda obj: obj["components"][record]["originalComparison"].update(maxPhysicalError="0.1"),
+                   "component verification fields disagree")
     reject_sidecar("altered-wire", lambda obj: None, "fingerprint disagrees", wire=good_wire[:-1] + b"\x23")
     truncated = good_wire[:-2]
     reject_sidecar("truncated-codestream", lambda obj: obj.update(codestream=fingerprint(truncated)),

@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.10.1 · 2026-12-02
+
+多分量 v2 交换在同次任务中按分量复用 MoonBit 的精确预算和物理误差结果。三种扫描布局的预算进程由 15 次降到 3–5 次。六组码流、sidecar、重建文件和恢复报告与 0.10.0 字节一致。[对照与复跑](../reports/multiplane-budget-20261202/README.md) · [包版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.10.1)
+
 ## 0.10.0 · 2026-12-02
 
 本版增加 Native 明示暂存策略、逐分量精确预算与 v2 sidecar 示例、Linux/WSL 交换任务恢复及工作台文件输出。受测源码、打包源码、合并提交和部署分别核对，公开注册表与独立安装见交付 PR 的发布记录。[0.10.0 验收](../reports/overnight-20261201/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-overnight-20261201) · [包版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.10.0) · [Pages 构建](https://zsy2221.github.io/moon_jpegls/web/build-info.json)

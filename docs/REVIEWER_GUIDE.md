@@ -4,6 +4,8 @@ MoonJLS 面向科研栅格、高程数据等整数图像的 JPEG-LS 无损和有
 
 0.10.0 支持 stdin/FIFO 显式暂存、逐分量物理交换和进程中断后的检查与恢复。工作台的合成平面演示三分量混合扫描，可下载实际 JLS、sidecar、报告和原始平面。单分量 PGM 还可用兼容浏览器流式写出文件。历史采样重启归因的参考边界保持公开。[当前验收与发布入口](../reports/overnight-20261201/README.md) · [项目说明书](PROJECT_OVERVIEW.zh-CN.md)
 
+0.10.1 减少了多分量交换的预算进程启动，六组恢复文件和报告与 0.10.0 逐字节一致。[对照和当前交付入口](../reports/multiplane-budget-20261202/README.md)
+
 ## 一次运行
 
 可打开公开工作台，或从仓库根目录构建同一工作台。[工作台](https://zsy2221.github.io/moon_jpegls/web/) · [部署记录](https://github.com/ZSY2221/moon_jpegls/deployments)

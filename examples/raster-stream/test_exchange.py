@@ -1,6 +1,7 @@
 """Focused host regressions for raw rows and publication before Native integration."""
 
 from argparse import Namespace
+from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 import tempfile
@@ -8,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import exchange
+import multiplane
 
 
 class ExchangeHostTests(unittest.TestCase):
@@ -61,6 +63,27 @@ class ExchangeHostTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "staging byte limit"):
                 disk.write(file, b"e", 4)
         self.assertEqual(output.read_bytes(), b"abcd")
+
+    def test_component_budget_results_are_local_to_each_job_and_component(self):
+        profile = exchange.Profile(2, 1, 8, 255)
+
+        def reply(args, selected_profile, physical, observed=None):
+            scale = abs(Decimal(physical["scale"]))
+            return 2, str(2 * scale), None if observed is None else str(observed * scale)
+
+        first = {11: {"calibration": {"scale": "-0.25"}}, 19: {"calibration": {"scale": "0.125"}}}
+        second = {11: {"calibration": {"scale": "-0.5"}}}
+        with patch.object(multiplane, "budget", side_effect=reply) as tool:
+            limits, verify = multiplane.component_budgets(self.limits, profile, first)
+            self.assertEqual(limits, {11: 2, 19: 2})
+            self.assertEqual(verify(11, 2, 1)["originalComparison"]["maxPhysicalError"], "0.25")
+            self.assertEqual(verify(19, 2, 1)["originalComparison"]["maxPhysicalError"], "0.125")
+            self.assertEqual(verify(11, 2, 1)["physicalErrorBound"], "0.50")
+            self.assertEqual(verify(11, 2, None)["originalComparison"]["status"], "not_run")
+            self.assertEqual(tool.call_count, 4)
+            _, next_verify = multiplane.component_budgets(self.limits, profile, second)
+            self.assertEqual(next_verify(11, 2, 1)["originalComparison"]["maxPhysicalError"], "0.5")
+            self.assertEqual(tool.call_count, 6)
 
     def publish_pair(self):
         with exchange.stage_pair(self.first, self.last) as (staged_first, staged_last):

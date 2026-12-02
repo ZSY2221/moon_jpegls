@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "caseCount": 6,
+  "cases": [
+    {
+      "case": "independent",
+      "files": {
+        "image.jls": {
+          "bytes": 274,
+          "sha256": "9e1775bca2b218e93c26e4e0d6943e1cca230c814fb1b2e452822c9730bc628e"
+        },
+        "image.raster.json": {
+          "bytes": 4290,
+          "sha256": "9ff4b8f7470aaa942fc555766a13091484f637462d45cb2396b408a70f3b6e6c"
+        },
+        "recovered.u16le": {
+          "bytes": 462,
+          "sha256": "f32972e2ad9582de7c48382b6d8ebcc521db9f78e98cd9a65b0973db963feedd"
+        },
+        "restore.json": {
+          "bytes": 3727,
+          "sha256": "5dfaf061c46243acb369e064e1b0071dfd1c7b98e47ed3f7a0705035a3806d8c"
+        }
+      }
+    },
+    {
+      "case": "line",
+      "files": {
+        "image.jls": {
+          "bytes": 241,
+          "sha256": "bebf8a8f194adc35632c575fd9d6aeab2eeca2f19a069e5cf5dcf6ae45ba162c"
+        },
+        "image.raster.json": {
+          "bytes": 3752,
+          "sha256": "6c194e3c4f854a0ce5bf065c6b39247f03834be526b242584b5cd016d1fe6a6b"
+        },
+        "recovered.u16le": {
+          "bytes": 462,
+          "sha256": "0c8912c56a4eef64935756f185c183235f513c22bb11976ed53268c67342aa8a"
+        },
+        "restore.json": {
+          "bytes": 3200,
+          "sha256": "fc114a9c3adb7dbf935b28feae37e488af4d68784fb0a2525188732b87023c86"
+        }
+      }
+    },
+    {
+      "case": "sample",
+      "files": {
+        "image.jls": {
+          "bytes": 245,
+          "sha256": "64758c2b7e639f2a97824dd7243ec8ec1fade10e2cb11efa11ee9c18090b2b63"
+        },
+        "image.raster.json": {
+          "bytes": 3750,
+          "sha256": "bbf7c593f732e727cb6c37c35e7d6019204853fe4e8ec9499761db747e31cbeb"
+        },
+        "recovered.u16le": {
+          "bytes": 462,
+          "sha256": "9b7c5a6269c881d59e094854ed23ef6d2fae70fcaef44c700d6ef997a3aa5042"
+        },
+        "restore.json": {
+          "bytes": 3198,
+          "sha256": "b2e6e51e0b407b8fdd28e74c49b00f9147c686793d2e4e75a623fc20d03e74a7"
+        }
+      }
+    },
+    {
+      "case": "mixed",
+      "files": {
+        "image.jls": {
+          "bytes": 249,
+          "sha256": "32f94eadd7374ccf0853c04da5641dbe1607a4522f236694be045a6222aece99"
+        },
+        "image.raster.json": {
+          "bytes": 4023,
+          "sha256": "47ffe62d36adce6e6664ffb3a5da5672b29edc46356df7bc18f58ee688d2b304"
+        },
+        "recovered.u16le": {
+          "bytes": 462,
+          "sha256": "42a612cadba1225d6b2fce694644f919e9fd069fb5655deba46ae9e4920736aa"
+        },
+        "restore.json": {
+          "bytes": 3460,
+          "sha256": "81c4b6d784946ce211a2b60a1269154ccdd8525f356cfb58507802c62d75c324"
+        }
+      }
+    },
+    {
+      "case": "two-reversed-sos",
+      "files": {
+        "image.jls": {
+          "bytes": 148,
+          "sha256": "9d98b417fea51b0e4832a4cbffd8d60c7f798db5df3edd231efedb9f25d9b28e"
+        },
+        "image.raster.json": {
+          "bytes": 3057,
+          "sha256": "6d7dd9e3db8a52d0590fb6db16bc5e1330d3e0ac5e71e05a2311212b83b1b96b"
+        },
+        "recovered.u16le": {
+          "bytes": 308,
+          "sha256": "7c1dbdd62134d43a95235457966f547235dde2defabf9268e4f768c5475e4bf3"
+        },
+        "restore.json": {
+          "bytes": 2718,
+          "sha256": "ae9d25df260923e352bf6500684a58cb3c73c637b0008bf57cb71ce07d18e058"
+        }
+      }
+    },
+    {
+      "case": "four",
+      "files": {
+        "image.jls": {
+          "bytes": 383,
+          "sha256": "326fad40781099e46ecc828210c922411a3a160a4c5f4c527ffef00fd86870c6"
+        },
+        "image.raster.json": {
+          "bytes": 5257,
+          "sha256": "edbc5f23fb0fa5735b47e8d86ae1d5491b0cba068b03a947a34b610db28fbc68"
+        },
+        "recovered.u16le": {
+          "bytes": 616,
+          "sha256": "4c81a58117181d63f1b1b98d75d1f4504800516b35080173a6a3ee8671b6d9b7"
+        },
+        "restore.json": {
+          "bytes": 4490,
+          "sha256": "369224b004b2e60733dfa6acf29303b511681cb93d4ce606935800bde8f7b6cb"
+        }
+      }
+    }
+  ]
+}
