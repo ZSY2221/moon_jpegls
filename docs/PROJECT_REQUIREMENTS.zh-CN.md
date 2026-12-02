@@ -1,5 +1,7 @@
 # MoonJLS 原始要求与验收矩阵
 
+0.11.0 新增用户多分量文件、公共扫描规划和实测比较。其 2–4 平面浏览器范围以及仓库外 v2 恢复另有固定验收，归属后来新增的应用能力。[本版能力和验收](../reports/user-planes-20261202/README.md)
+
 最初申报希望保留高位深整数、分块处理数据，并让 MoonBit 图像应用能直接调用。T.87 Part 1 的完整编解码和数据格式随后成为工程终点。M0–M5 已在公开应用限额内完成验收，以下记录 0.9.0 的原要求、实际宿主入口和定向证据。[原始提案参考稿](../submission/2026-11/03_ONE_PAGE_PROPOSAL.md) · [申报事实与证据](../submission/2026-11/FACTS_FOR_APPLICANT.md) · [阶段路线](ROADMAP.md) · [0.9.0 验收索引](../reports/host-streaming-20261201/README.md)
 
 | 状态 | 判定依据 |

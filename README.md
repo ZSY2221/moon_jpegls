@@ -1,6 +1,6 @@
 # MoonJLS
 
-[简体中文](README.zh-CN.md) · [Two-minute review](docs/REVIEWER_GUIDE.md) · [Project overview](docs/PROJECT_OVERVIEW.zh-CN.md) · [0.10.2 evidence](reports/worker-relay-20261202/README.md) · [Workbench](https://zsy2221.github.io/moon_jpegls/web/)
+[简体中文](README.zh-CN.md) · [Two-minute review](docs/REVIEWER_GUIDE.md) · [Project overview](docs/PROJECT_OVERVIEW.zh-CN.md) · [User data and planner evidence](reports/user-planes-20261202/README.md) · [Workbench](https://zsy2221.github.io/moon_jpegls/web/)
 
 MoonJLS preserves high-precision integer images through lossless or bounded near-lossless JPEG-LS exchange. The same MoonBit codec runs as a Native CLI and drives the JavaScript and Wasm GC SDKs. It keeps prediction rows in core memory and lets a pipe or Worker deliver reconstructed rows while the input is still arriving.
 
@@ -16,7 +16,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 
 Open [the local workbench](http://127.0.0.1:8000/web/). Load the 8-bit or 16-bit microscopy example, choose ILV and NEAR, and run. The scan inspector shows the coded component order and geometry. The comparison uses the original integer samples. Download the JPEG-LS stream or the run report. [Browser checks](web/README.md)
 
-For a PGM with a physical error budget, enable the setting under Advanced and enter scale, offset, unit and the maximum codec error. Select buffered output for up to 4 MiB per artifact or stream to a file for up to 128 MiB where supported. The synthetic-plane example verifies separate component budgets and downloads a v2 sidecar. An independent Native consumer can recover the canonical sample files. [Raster exchange](docs/RASTER_EXCHANGE.md) · [Independent Native commands](examples/raster-stream/README.md)
+For a single PGM, enable the physical error budget under Advanced. Buffered exchange allows up to 4 MiB per artifact. Eligible browsers can stream a single-component exchange up to 128 MiB. In **Multicomponent physical exchange**, add two to four matching PGM or U16 RAW planes, set each component's calibration and run the MoonBit scan candidates. The workbench reports actual verified JLS sizes and exports the selected JLS, v2 sidecar and report for independent Native recovery. [Raster exchange](docs/RASTER_EXCHANGE.md) · [Independent Native commands](examples/raster-stream/README.md)
 
 The Native CLI can encode and inspect a tiny 8-bit image from a pipe.
 

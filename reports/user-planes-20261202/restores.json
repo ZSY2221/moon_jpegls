@@ -1,0 +1,421 @@
+{
+  "status": "passed",
+  "sourceVersion": "0.10.1",
+  "package_source_sha": "42e9cc455831c98f552c74340bf5e32ec24cc3e9",
+  "runs": [
+    {
+      "backend": "wasm-gc",
+      "selection": "recommended",
+      "schema": "moonjls.user-raster-verification/1",
+      "status": "passed",
+      "native": {
+        "status": "passed",
+        "consumer": {
+          "bytes": 1159952,
+          "sha256": "3a44a9c3e0ef2b2e9bc3585550759955426df96dded94ef5088d645622094070"
+        },
+        "restoreScript": {
+          "bytes": 19146,
+          "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+        },
+        "components": {
+          "11": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 2,
+              "maxPhysicalError": "0.5"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "36ad4e1245cb9f5c0adb879c578294e8bf58a0e87924d461dcb0ecea7b08b192"
+            }
+          },
+          "4": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 3,
+              "maxPhysicalError": "1.5"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "a879aa4c5fd29cf97b7a69e9c56c1b074d16e15d3b712679aad2d8f202d41ae3"
+            }
+          },
+          "19": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+            }
+          }
+        },
+        "reconstruction": {
+          "bytes": 95904,
+          "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+        }
+      },
+      "browserReport": {
+        "status": "passed",
+        "runId": "5f5a3220-5fe4-456b-85f3-ce6aca97f436",
+        "backend": "wasm-gc",
+        "bytes": 20977,
+        "sha256": "c7a2fbcc41bded684f597590c4eb6924b533de9aa0bc77e3f8b3b696de8a8a5a"
+      },
+      "codestream": {
+        "bytes": 48953,
+        "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+      },
+      "sidecar": {
+        "bytes": 4335,
+        "sha256": "db5b26ca34b83419d68bfac3b36d5fd9c72c758f02d2638fe3d6d417ad356353"
+      },
+      "charls": {
+        "wheel": "2026.11.11",
+        "nativeLibrary": "charls 2.4.5",
+        "codestream": {
+          "bytes": 48953,
+          "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+        },
+        "method": "direct same-stream decode and sample comparison in SOF order; no header adaptation",
+        "status": "passed",
+        "sampleCount": 47952,
+        "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+      }
+    },
+    {
+      "backend": "wasm-gc",
+      "selection": "manual",
+      "schema": "moonjls.user-raster-verification/1",
+      "status": "passed",
+      "native": {
+        "status": "passed",
+        "consumer": {
+          "bytes": 1159952,
+          "sha256": "3a44a9c3e0ef2b2e9bc3585550759955426df96dded94ef5088d645622094070"
+        },
+        "restoreScript": {
+          "bytes": 19146,
+          "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+        },
+        "components": {
+          "11": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 2,
+              "maxPhysicalError": "0.5"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "2f3153b15d00b147e945e50ca84b8fb910f9a6ee3243bec98897bd89352a7638"
+            }
+          },
+          "4": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 2,
+              "maxPhysicalError": "1"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "b70b0786fd1b18740b5c56f2082ee82b5e6ee383c4b8a5e742cdadb2af0b81ef"
+            }
+          },
+          "19": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+            }
+          }
+        },
+        "reconstruction": {
+          "bytes": 95904,
+          "sha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21"
+        }
+      },
+      "browserReport": {
+        "status": "passed",
+        "runId": "5f5a3220-5fe4-456b-85f3-ce6aca97f436",
+        "backend": "wasm-gc",
+        "bytes": 20346,
+        "sha256": "1cd0e3615062d6e1d05c3fc1d684d8492800b2f73a9e32a222c4f6f9d5ace00a"
+      },
+      "codestream": {
+        "bytes": 49721,
+        "sha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe"
+      },
+      "sidecar": {
+        "bytes": 4065,
+        "sha256": "4cd26971ea9fa31d9d43ca0ccdb8b4d5c037bef035f539917c239cb1aab8ee9e"
+      },
+      "charls": {
+        "wheel": "2026.11.11",
+        "nativeLibrary": "charls 2.4.5",
+        "codestream": {
+          "bytes": 49721,
+          "sha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe"
+        },
+        "method": "direct same-stream decode and sample comparison in SOF order; no header adaptation",
+        "status": "reference_unsupported",
+        "diagnostic": "charls_jpegls_decoder_read_header returned 'The JPEG-LS stream is encoded with a parameter value that is not supported by the CharLS decoder'"
+      }
+    },
+    {
+      "backend": "js",
+      "selection": "recommended",
+      "schema": "moonjls.user-raster-verification/1",
+      "status": "passed",
+      "native": {
+        "status": "passed",
+        "consumer": {
+          "bytes": 1159952,
+          "sha256": "3a44a9c3e0ef2b2e9bc3585550759955426df96dded94ef5088d645622094070"
+        },
+        "restoreScript": {
+          "bytes": 19146,
+          "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+        },
+        "components": {
+          "11": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 2,
+              "maxPhysicalError": "0.5"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "36ad4e1245cb9f5c0adb879c578294e8bf58a0e87924d461dcb0ecea7b08b192"
+            }
+          },
+          "4": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 3,
+              "maxPhysicalError": "1.5"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "a879aa4c5fd29cf97b7a69e9c56c1b074d16e15d3b712679aad2d8f202d41ae3"
+            }
+          },
+          "19": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+            }
+          }
+        },
+        "reconstruction": {
+          "bytes": 95904,
+          "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+        }
+      },
+      "browserReport": {
+        "status": "passed",
+        "runId": "af6ff995-21a2-434e-bf11-2b8c2929c822",
+        "backend": "js",
+        "bytes": 20964,
+        "sha256": "a938e3b09f7d196bc8a6d9b6291618295863ef865ae3e19830d27afa80fd878e"
+      },
+      "codestream": {
+        "bytes": 48953,
+        "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+      },
+      "sidecar": {
+        "bytes": 4335,
+        "sha256": "db5b26ca34b83419d68bfac3b36d5fd9c72c758f02d2638fe3d6d417ad356353"
+      },
+      "charls": {
+        "wheel": "2026.11.11",
+        "nativeLibrary": "charls 2.4.5",
+        "codestream": {
+          "bytes": 48953,
+          "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+        },
+        "method": "direct same-stream decode and sample comparison in SOF order; no header adaptation",
+        "status": "passed",
+        "sampleCount": 47952,
+        "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+      }
+    },
+    {
+      "backend": "js",
+      "selection": "manual",
+      "schema": "moonjls.user-raster-verification/1",
+      "status": "passed",
+      "native": {
+        "status": "passed",
+        "consumer": {
+          "bytes": 1159952,
+          "sha256": "3a44a9c3e0ef2b2e9bc3585550759955426df96dded94ef5088d645622094070"
+        },
+        "restoreScript": {
+          "bytes": 19146,
+          "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+        },
+        "components": {
+          "11": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 2,
+              "maxPhysicalError": "0.5"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "2f3153b15d00b147e945e50ca84b8fb910f9a6ee3243bec98897bd89352a7638"
+            }
+          },
+          "4": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 2,
+              "maxPhysicalError": "1"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "b70b0786fd1b18740b5c56f2082ee82b5e6ee383c4b8a5e742cdadb2af0b81ef"
+            }
+          },
+          "19": {
+            "withOriginal": {
+              "status": "passed",
+              "verifiedSamples": 15984,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "withoutOriginal": {
+              "status": "not_run",
+              "verifiedSamples": 0,
+              "maxSampleError": null,
+              "maxPhysicalError": null
+            },
+            "reconstruction": {
+              "bytes": 31968,
+              "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+            }
+          }
+        },
+        "reconstruction": {
+          "bytes": 95904,
+          "sha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21"
+        }
+      },
+      "browserReport": {
+        "status": "passed",
+        "runId": "af6ff995-21a2-434e-bf11-2b8c2929c822",
+        "backend": "js",
+        "bytes": 20321,
+        "sha256": "2275f0378ed6807efb4f4a920968bd5b71d5a7d9456618d4258601376f59863f"
+      },
+      "codestream": {
+        "bytes": 49721,
+        "sha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe"
+      },
+      "sidecar": {
+        "bytes": 4065,
+        "sha256": "4cd26971ea9fa31d9d43ca0ccdb8b4d5c037bef035f539917c239cb1aab8ee9e"
+      },
+      "charls": {
+        "wheel": "2026.11.11",
+        "nativeLibrary": "charls 2.4.5",
+        "codestream": {
+          "bytes": 49721,
+          "sha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe"
+        },
+        "method": "direct same-stream decode and sample comparison in SOF order; no header adaptation",
+        "status": "reference_unsupported",
+        "diagnostic": "charls_jpegls_decoder_read_header returned 'The JPEG-LS stream is encoded with a parameter value that is not supported by the CharLS decoder'"
+      }
+    }
+  ]
+}

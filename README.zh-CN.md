@@ -1,6 +1,6 @@
 # MoonJLS
 
-[English](README.md) · [两分钟评审指南](docs/REVIEWER_GUIDE.md) · [项目技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [0.10.2 验收](reports/worker-relay-20261202/README.md) · [工作台](https://zsy2221.github.io/moon_jpegls/web/)
+[English](README.md) · [两分钟评审指南](docs/REVIEWER_GUIDE.md) · [项目技术说明书](docs/PROJECT_OVERVIEW.zh-CN.md) · [多分量文件与规划验收](reports/user-planes-20261202/README.md) · [工作台](https://zsy2221.github.io/moon_jpegls/web/)
 
 MoonJLS 用于高精度整数图像的无损或有界近无损 JPEG-LS 交换。一个 MoonBit 核心同时驱动 Native CLI、JS 与 Wasm GC SDK。核心保留预测行，命令行管道和 Worker 可以在输入仍到达时交付重建行。
 
@@ -16,7 +16,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 
 打开[本机工作台](http://127.0.0.1:8000/web/)，加载 8 位或 16 位显微图像，选择 ILV 和 NEAR 后运行。扫描检查器展示实际编码次序和分量尺寸，误差计算使用原始整数样本。可下载 JPEG-LS 码流与运行报告。[浏览器检查](web/README.md)
 
-处理带物理误差预算的 PGM 时，在高级设置启用预算，输入比例、偏移、单位和允许的最大误差。缓冲交换单文件上限 4 MiB，支持保存对话框的浏览器可流式写入文件，单文件上限 128 MiB。「合成平面」演示逐分量预算，并导出 v2 sidecar。独立 Native 消费者可恢复规范样本。Native 的 stdin 和 FIFO 另提供带配额的显式磁盘暂存。[栅格交换](docs/RASTER_EXCHANGE.md) · [Native 编码与恢复](examples/raster-stream/README.md)
+单张 PGM 可在高级设置启用物理预算。缓冲交换单文件上限 4 MiB，支持浏览器文件输出时单分量上限为 128 MiB。在「多分量物理交换」添加 2–4 个同规格的 PGM 或 U16 RAW 平面，逐分量填写标定后运行 MoonBit 生成的候选。体积来自实际编解码与全样本核验，选择的 JLS、v2 sidecar 和报告可交给仓库外 Native 工程恢复。[栅格交换](docs/RASTER_EXCHANGE.md) · [Native 编码与恢复](examples/raster-stream/README.md)
 
 Native CLI 可从管道压缩一张小图并检查结果。
 

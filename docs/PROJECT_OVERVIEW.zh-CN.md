@@ -17,7 +17,7 @@ MoonJLS 是用纯 MoonBit 实现的 JPEG-LS 编解码引擎，用于高精度无
 | MoonBit 编解码核心 | `P=2–16`、有效 MAXVAL、合法 NEAR、自定义 LSE1、多扫描、三种 ILV、H/V 采样与边缘 MCU、无映射 Pt。支持 LSE2/LSE3 映射、C.3 和 C.4、DRI/RST、DNL 和 LSE4。 | [标准范围](SCOPE.md) · [三后端符合性结果](CONFORMANCE_RESULTS.md) |
 | Native CLI | 灰度 PGM、PPM、分量 PGM 和 RAW 输入。可逐行输出重建，检查实际扫描结构和严格尾部。常规 planar 文件支持定位读取，stdin/FIFO 可显式暂存到磁盘，混合扫描按分量文件声明。 | [CLI API](API.md) · [暂存实测](../reports/overnight-20261201/G1.md) |
 | JS 与 Wasm GC SDK / Worker | 流式输入、逐行或批量交付、ACK 背压、取消与立即重启。整图便利接口返回完整样本。C.4 表流可交给 Worker，各会话使用相应的表快照。 | [SDK 指南](../sdk/README.md) · [Worker 真实 codec 和 Chrome 验证](../reports/080-audit-20261201/README.md) |
-| 浏览器工作台 | 完整样本比较、逐分量误差图与点读。合成平面演示逐分量预算，单分量 PGM 可流式写出 JLS。严格验证并关闭输出后提供 sidecar 和报告。 | [公开工作台](https://zsy2221.github.io/moon_jpegls/web/) · [双语浏览器验收](../reports/overnight-20261201/G3.md) · [文件输出](../reports/overnight-20261201/G5.md) |
+| 浏览器工作台 | 可导入 2–4 个 PGM 或 U16 RAW 平面。MoonBit 生成扫描方案，Worker 串行试编并核验全样本。候选绑定逐分量预览、JLS、v2 sidecar 和报告。单分量 PGM 仍可流式写出。 | [公开工作台](https://zsy2221.github.io/moon_jpegls/web/) · [用户文件和扫描规划](../reports/user-planes-20261202/README.md) · [单分量文件输出](../reports/overnight-20261201/G5.md) |
 | 独立交换与恢复 | Native 和 Python 逐行检查样本、分块哈希并使用带配额的磁盘暂存。v2 记录每个分量的标定和摘要。Linux/WSL 可显式记录任务，在进程突然终止后检查或恢复。 | [栅格交换](RASTER_EXCHANGE.md) · [大文件复现与恢复](../examples/raster-stream/README.md) |
 
 普通整图可用无损 `NEAR=0`。对单分量、无映射且 Pt=0 的无符号整数栅格，可按精确十进制比例计算保守的 NEAR。LOLA 固定流的 1,036,800 个样本已完成同流 CharLS 比对。工作台的 Lily 演示使用声明单位 `count`，恢复验收比较 15,984 个样本，最大整数误差 2，物理误差界限 0.5。省略原图的恢复记录 `originalComparison.status = not_run`。[LOLA 数据与出处](../tests/fixtures/LUNAR_DATA.md) · [Lily 公开核验](../reports/080-audit-20261201/README.md)
@@ -41,7 +41,7 @@ moon run --target native cmd/moonjls -- decode sample.jls sample-rebuilt.pgm pgm
 
 已有分量文件时，`moonjls encode-scans CONFIG.json OUTPUT [CHUNK]` 读取 `moonjls.encode-scans/1` 配置。`components` 给出 ID、采样因子、文件和端序，`scans` 声明分量顺序、ILV、NEAR、Pt、预置、重启与映射关联。可选 `deferHeight` 与 `tableStream` 提供 DNL 和 C.4 表上下文。核心校验编码几何和扫描参数。9×7 混合扫描的码流逐字节匹配独立参考，宽值用例保留 65540。[完整配置和命令](API.md#native-mixed-scan-configuration) · [混合扫描收据](../reports/host-streaming-20261201/native-scan-config.json)
 
-科学工作台打开「Lily · 物理预算」即可运行 90–120 秒演示。选定同次运行的 JLS、sidecar、验证报告及原图后，在仓库外用 Native 消费者恢复。工程集成或评审者可据原图和哈希重新验收。[演示步骤](REVIEWER_GUIDE.md) · [独立恢复命令](../examples/raster-restore/README.md)
+科学工作台用「多分量物理交换」导入 Lily 原始三平面或用户文件。可以把一个分量预算改为零，再对照共享扫描与独立、混合扫描的实际文件大小和逐分量误差。选定同次运行的 JLS、sidecar、报告及原图后，可在仓库外用 Native 消费者恢复。[演示步骤](REVIEWER_GUIDE.md) · [独立恢复命令](../examples/raster-stream/README.md)
 
 ## 哪些证据对应哪些结论
 
@@ -60,10 +60,10 @@ moon run --target native cmd/moonjls -- decode sample.jls sample-rebuilt.pgm pgm
 
 ## 获取与集成
 
-本说明书对应 `ZSY2221/moon_jpegls@0.10.2`。工作台在输出写入和摘要更新后，直接转交适合整块传输的 JLS 缓冲。发布记录分别关联受测源码、包源码、GitHub 交付、Pages 及仓库外消费。[本版对照](../reports/worker-relay-20261202/README.md) · [0.10.1 预算进程优化](../reports/multiplane-budget-20261202/README.md) · [0.10.0 功能验收](../reports/overnight-20261201/README.md) · [Mooncakes 版本记录](MOONCAKES_RELEASE.md)
+本说明书对应 `ZSY2221/moon_jpegls@0.11.0`。多分量浏览器路径按同一输入快照串行核验至多五个默认候选和一个手动候选。合计源文件、规范 U16 输入、规范重建和每次 JLS 各受 4 MiB 上限约束，期间只保留当前和一个先前结果。发布记录分别关联受测源码、包源码、GitHub 交付、Pages 和仓库外消费。[本版验收](../reports/user-planes-20261202/README.md) · [0.10.2 中继](../reports/worker-relay-20261202/README.md) · [Mooncakes 版本记录](MOONCAKES_RELEASE.md)
 
 ```sh
-moon add ZSY2221/moon_jpegls@0.10.2
+moon add ZSY2221/moon_jpegls@0.11.0
 ```
 
 有界 stdin/FIFO 暂存需要足够的显式磁盘预算。带特殊 NoData、浮点、有符号数、任意采样和其他文件容器属于各自的接口与验收范围。[工程路线](ROADMAP.md) · [要求矩阵](PROJECT_REQUIREMENTS.zh-CN.md)

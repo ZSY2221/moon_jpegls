@@ -1,0 +1,1606 @@
+{
+  "status": "passed",
+  "systemPicker": "not_run",
+  "dataset": "pinned Lily original uint16 counts",
+  "cases": [
+    {
+      "viewportWidth": 1440,
+      "language": "en",
+      "backend": "wasm-gc",
+      "recommended": {
+        "runId": "5f5a3220-5fe4-456b-85f3-ce6aca97f436",
+        "inputSha256": "c428420ab91803f403cdde61428bb6082fb8e3265263a56fe796d32a22c0bf76",
+        "file": {
+          "jls": {
+            "name": "user-planes-p-0-2-11_0-3-4_0-0-19.jls",
+            "bytes": 48953,
+            "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+          },
+          "sidecar": {
+            "name": "user-planes-p-0-2-11_0-3-4_0-0-19.raster.json",
+            "bytes": 4335,
+            "sha256": "db5b26ca34b83419d68bfac3b36d5fd9c72c758f02d2638fe3d6d417ad356353"
+          },
+          "report": {
+            "name": "moonjls-5f5a3220-5fe4-456b-85f3-ce6aca97f436-p-0-2-11_0-3-4_0-0-19.json",
+            "bytes": 20977,
+            "sha256": "c7a2fbcc41bded684f597590c4eb6924b533de9aa0bc77e3f8b3b696de8a8a5a"
+          }
+        },
+        "reconstruction": {
+          "bytes": 95904,
+          "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+        },
+        "comparison": {
+          "schema": "moonjls.raster-scan-comparison/v1",
+          "runId": "5f5a3220-5fe4-456b-85f3-ce6aca97f436",
+          "backend": "wasm-gc",
+          "inputSha256": "c428420ab91803f403cdde61428bb6082fb8e3265263a56fe796d32a22c0bf76",
+          "state": "complete",
+          "recommended": "p-0-2-11_0-3-4_0-0-19",
+          "selected": "p-0-2-11_0-3-4_0-0-19",
+          "rows": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    11
+                  ]
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    4
+                  ]
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 184.79999995231628,
+              "bytes": 48953,
+              "sidecarBytes": 4335,
+              "codestreamSha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83",
+              "sidecarSha256": "db5b26ca34b83419d68bfac3b36d5fd9c72c758f02d2638fe3d6d417ad356353",
+              "reconstructionSha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f",
+              "timing": {
+                "pipelineMs": 176.79999995231628,
+                "encodeWorkerMs": 144.90000009536743,
+                "decodeWorkerMs": 149.89999985694885,
+                "sampleComparisonMs": 1.6000001430511475
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 205,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 0,
+                "otherRetainedPreviewBytes": 0
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "0.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "0.5"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "unit": "count",
+                  "physicalErrorBound": "1.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 3,
+                  "maxPhysicalError": "1.5"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 150.29999995231628,
+              "bytes": 58214,
+              "sidecarBytes": 3795,
+              "codestreamSha256": "d2df7309404686dff05f383a3b4431aeb82985aef065f6c8b3cb2fcd2f0712fa",
+              "sidecarSha256": "f68fd6519336949251f9a68dc506d52275fa9cb65135f48b98b296ee187cdb0a",
+              "reconstructionSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+              "timing": {
+                "pipelineMs": 142.79999995231628,
+                "encodeWorkerMs": 130,
+                "decodeWorkerMs": 130.5,
+                "sampleComparisonMs": 0.6999998092651367
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 201,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 127.79999995231628,
+              "bytes": 58444,
+              "sidecarBytes": 3795,
+              "codestreamSha256": "2d31484ec5be53c84d43ea8f32d968e3327afb01c50aed25228a368b181bd00f",
+              "sidecarSha256": "973de6f2596420d48365349e9a2b813aa9e5e137f5f521607867204520c2a560",
+              "reconstructionSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+              "timing": {
+                "pipelineMs": 123.5,
+                "encodeWorkerMs": 105.79999995231628,
+                "decodeWorkerMs": 110.70000004768372,
+                "sampleComparisonMs": 1.3000004291534424
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 582,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-2-2-11-4_0-0-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4
+                  ],
+                  "interleave": 2,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    11
+                  ]
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 139.79999995231628,
+              "bytes": 49721,
+              "sidecarBytes": 4065,
+              "codestreamSha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe",
+              "sidecarSha256": "4cd26971ea9fa31d9d43ca0ccdb8b4d5c037bef035f539917c239cb1aab8ee9e",
+              "reconstructionSha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21",
+              "timing": {
+                "pipelineMs": 134.5,
+                "encodeWorkerMs": 118,
+                "decodeWorkerMs": 116.60000014305115,
+                "sampleComparisonMs": 0.8999998569488525
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 317,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "0.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "0.5"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "1",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "1"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            }
+          ],
+          "searchElapsedMs": 608.3999998569489,
+          "selectionElapsedMs": null,
+          "timingBoundary": "Candidate elapsed covers setup through report hashing. Worker times overlap. Sample comparison excludes reading originals and preview. Search elapsed covers serial candidate runs.",
+          "tieBreak": "JLS bytes, number of scans, canonical plan ID"
+        }
+      },
+      "manual": {
+        "runId": "5f5a3220-5fe4-456b-85f3-ce6aca97f436",
+        "inputSha256": "c428420ab91803f403cdde61428bb6082fb8e3265263a56fe796d32a22c0bf76",
+        "file": {
+          "jls": {
+            "name": "user-planes-p-2-2-11-4_0-0-19.jls",
+            "bytes": 49721,
+            "sha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe"
+          },
+          "sidecar": {
+            "name": "user-planes-p-2-2-11-4_0-0-19.raster.json",
+            "bytes": 4065,
+            "sha256": "4cd26971ea9fa31d9d43ca0ccdb8b4d5c037bef035f539917c239cb1aab8ee9e"
+          },
+          "report": {
+            "name": "moonjls-5f5a3220-5fe4-456b-85f3-ce6aca97f436-p-2-2-11-4_0-0-19.json",
+            "bytes": 20346,
+            "sha256": "1cd0e3615062d6e1d05c3fc1d684d8492800b2f73a9e32a222c4f6f9d5ace00a"
+          }
+        },
+        "reconstruction": {
+          "bytes": 95904,
+          "sha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21"
+        },
+        "comparison": {
+          "schema": "moonjls.raster-scan-comparison/v1",
+          "runId": "5f5a3220-5fe4-456b-85f3-ce6aca97f436",
+          "backend": "wasm-gc",
+          "inputSha256": "c428420ab91803f403cdde61428bb6082fb8e3265263a56fe796d32a22c0bf76",
+          "state": "complete",
+          "recommended": "p-0-2-11_0-3-4_0-0-19",
+          "selected": "p-2-2-11-4_0-0-19",
+          "rows": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    11
+                  ]
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    4
+                  ]
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 184.79999995231628,
+              "bytes": 48953,
+              "sidecarBytes": 4335,
+              "codestreamSha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83",
+              "sidecarSha256": "db5b26ca34b83419d68bfac3b36d5fd9c72c758f02d2638fe3d6d417ad356353",
+              "reconstructionSha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f",
+              "timing": {
+                "pipelineMs": 176.79999995231628,
+                "encodeWorkerMs": 144.90000009536743,
+                "decodeWorkerMs": 149.89999985694885,
+                "sampleComparisonMs": 1.6000001430511475
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 205,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 0,
+                "otherRetainedPreviewBytes": 0
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "0.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "0.5"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "unit": "count",
+                  "physicalErrorBound": "1.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 3,
+                  "maxPhysicalError": "1.5"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 150.29999995231628,
+              "bytes": 58214,
+              "sidecarBytes": 3795,
+              "codestreamSha256": "d2df7309404686dff05f383a3b4431aeb82985aef065f6c8b3cb2fcd2f0712fa",
+              "sidecarSha256": "f68fd6519336949251f9a68dc506d52275fa9cb65135f48b98b296ee187cdb0a",
+              "reconstructionSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+              "timing": {
+                "pipelineMs": 142.79999995231628,
+                "encodeWorkerMs": 130,
+                "decodeWorkerMs": 130.5,
+                "sampleComparisonMs": 0.6999998092651367
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 201,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 127.79999995231628,
+              "bytes": 58444,
+              "sidecarBytes": 3795,
+              "codestreamSha256": "2d31484ec5be53c84d43ea8f32d968e3327afb01c50aed25228a368b181bd00f",
+              "sidecarSha256": "973de6f2596420d48365349e9a2b813aa9e5e137f5f521607867204520c2a560",
+              "reconstructionSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+              "timing": {
+                "pipelineMs": 123.5,
+                "encodeWorkerMs": 105.79999995231628,
+                "decodeWorkerMs": 110.70000004768372,
+                "sampleComparisonMs": 1.3000004291534424
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 582,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-2-2-11-4_0-0-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4
+                  ],
+                  "interleave": 2,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    11
+                  ]
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 139.79999995231628,
+              "bytes": 49721,
+              "sidecarBytes": 4065,
+              "codestreamSha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe",
+              "sidecarSha256": "4cd26971ea9fa31d9d43ca0ccdb8b4d5c037bef035f539917c239cb1aab8ee9e",
+              "reconstructionSha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21",
+              "timing": {
+                "pipelineMs": 134.5,
+                "encodeWorkerMs": 118,
+                "decodeWorkerMs": 116.60000014305115,
+                "sampleComparisonMs": 0.8999998569488525
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 317,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "0.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "0.5"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "1",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "1"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            }
+          ],
+          "searchElapsedMs": 608.3999998569489,
+          "selectionElapsedMs": 226.59999990463257,
+          "timingBoundary": "Candidate elapsed covers setup through report hashing. Worker times overlap. Sample comparison excludes reading originals and preview. Search elapsed covers serial candidate runs.",
+          "tieBreak": "JLS bytes, number of scans, canonical plan ID"
+        }
+      },
+      "originals": [
+        {
+          "name": "lily-page-0.pgm",
+          "bytes": 31985,
+          "sha256": "a6d7fb560215723d4338f1c359648f952fbdf02ec06f87e8fc1e56f9cfa0fe02"
+        },
+        {
+          "name": "lily-page-1.pgm",
+          "bytes": 31985,
+          "sha256": "73330db8a5f164c17df814ad5b212b4603492f04e71df586557915e56dbb7c3e"
+        },
+        {
+          "name": "lily-page-2.pgm",
+          "bytes": 31985,
+          "sha256": "20de9adfab84e6d82c5c18329becf376b80602900d8be063714962f44ecb0390"
+        }
+      ],
+      "changedBudgetInvalidatedDownloads": true,
+      "maxCanonicalSampleError": [
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "viewportWidth": 390,
+      "language": "zh",
+      "backend": "js",
+      "recommended": {
+        "runId": "af6ff995-21a2-434e-bf11-2b8c2929c822",
+        "inputSha256": "c428420ab91803f403cdde61428bb6082fb8e3265263a56fe796d32a22c0bf76",
+        "file": {
+          "jls": {
+            "name": "user-planes-p-0-2-11_0-3-4_0-0-19.jls",
+            "bytes": 48953,
+            "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+          },
+          "sidecar": {
+            "name": "user-planes-p-0-2-11_0-3-4_0-0-19.raster.json",
+            "bytes": 4335,
+            "sha256": "db5b26ca34b83419d68bfac3b36d5fd9c72c758f02d2638fe3d6d417ad356353"
+          },
+          "report": {
+            "name": "moonjls-af6ff995-21a2-434e-bf11-2b8c2929c822-p-0-2-11_0-3-4_0-0-19.json",
+            "bytes": 20964,
+            "sha256": "a938e3b09f7d196bc8a6d9b6291618295863ef865ae3e19830d27afa80fd878e"
+          }
+        },
+        "reconstruction": {
+          "bytes": 95904,
+          "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+        },
+        "comparison": {
+          "schema": "moonjls.raster-scan-comparison/v1",
+          "runId": "af6ff995-21a2-434e-bf11-2b8c2929c822",
+          "backend": "js",
+          "inputSha256": "c428420ab91803f403cdde61428bb6082fb8e3265263a56fe796d32a22c0bf76",
+          "state": "complete",
+          "recommended": "p-0-2-11_0-3-4_0-0-19",
+          "selected": "p-0-2-11_0-3-4_0-0-19",
+          "rows": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    11
+                  ]
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    4
+                  ]
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 248.70000004768372,
+              "bytes": 48953,
+              "sidecarBytes": 4335,
+              "codestreamSha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83",
+              "sidecarSha256": "db5b26ca34b83419d68bfac3b36d5fd9c72c758f02d2638fe3d6d417ad356353",
+              "reconstructionSha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f",
+              "timing": {
+                "pipelineMs": 239.70000004768372,
+                "encodeWorkerMs": 197,
+                "decodeWorkerMs": 205,
+                "sampleComparisonMs": 1.999999761581421
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 205,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 0,
+                "otherRetainedPreviewBytes": 0
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "0.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "0.5"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "unit": "count",
+                  "physicalErrorBound": "1.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 3,
+                  "maxPhysicalError": "1.5"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 227.30000019073486,
+              "bytes": 58214,
+              "sidecarBytes": 3795,
+              "codestreamSha256": "d2df7309404686dff05f383a3b4431aeb82985aef065f6c8b3cb2fcd2f0712fa",
+              "sidecarSha256": "f68fd6519336949251f9a68dc506d52275fa9cb65135f48b98b296ee187cdb0a",
+              "reconstructionSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+              "timing": {
+                "pipelineMs": 218.89999985694885,
+                "encodeWorkerMs": 192.5,
+                "decodeWorkerMs": 196.90000009536743,
+                "sampleComparisonMs": 0.6999998092651367
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 201,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 194.5,
+              "bytes": 58444,
+              "sidecarBytes": 3795,
+              "codestreamSha256": "2d31484ec5be53c84d43ea8f32d968e3327afb01c50aed25228a368b181bd00f",
+              "sidecarSha256": "973de6f2596420d48365349e9a2b813aa9e5e137f5f521607867204520c2a560",
+              "reconstructionSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+              "timing": {
+                "pipelineMs": 188.29999995231628,
+                "encodeWorkerMs": 158.79999995231628,
+                "decodeWorkerMs": 162.29999995231628,
+                "sampleComparisonMs": 0.7999997138977051
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 582,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-2-2-11-4_0-0-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4
+                  ],
+                  "interleave": 2,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    11
+                  ]
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 236.39999985694885,
+              "bytes": 49721,
+              "sidecarBytes": 4065,
+              "codestreamSha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe",
+              "sidecarSha256": "4cd26971ea9fa31d9d43ca0ccdb8b4d5c037bef035f539917c239cb1aab8ee9e",
+              "reconstructionSha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21",
+              "timing": {
+                "pipelineMs": 230.5,
+                "encodeWorkerMs": 201.40000009536743,
+                "decodeWorkerMs": 202.29999995231628,
+                "sampleComparisonMs": 1.3999998569488525
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 317,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "0.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "0.5"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "1",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "1"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            }
+          ],
+          "searchElapsedMs": 914.3999998569489,
+          "selectionElapsedMs": null,
+          "timingBoundary": "Candidate elapsed covers setup through report hashing. Worker times overlap. Sample comparison excludes reading originals and preview. Search elapsed covers serial candidate runs.",
+          "tieBreak": "JLS bytes, number of scans, canonical plan ID"
+        }
+      },
+      "manual": {
+        "runId": "af6ff995-21a2-434e-bf11-2b8c2929c822",
+        "inputSha256": "c428420ab91803f403cdde61428bb6082fb8e3265263a56fe796d32a22c0bf76",
+        "file": {
+          "jls": {
+            "name": "user-planes-p-2-2-11-4_0-0-19.jls",
+            "bytes": 49721,
+            "sha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe"
+          },
+          "sidecar": {
+            "name": "user-planes-p-2-2-11-4_0-0-19.raster.json",
+            "bytes": 4065,
+            "sha256": "4cd26971ea9fa31d9d43ca0ccdb8b4d5c037bef035f539917c239cb1aab8ee9e"
+          },
+          "report": {
+            "name": "moonjls-af6ff995-21a2-434e-bf11-2b8c2929c822-p-2-2-11-4_0-0-19.json",
+            "bytes": 20321,
+            "sha256": "2275f0378ed6807efb4f4a920968bd5b71d5a7d9456618d4258601376f59863f"
+          }
+        },
+        "reconstruction": {
+          "bytes": 95904,
+          "sha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21"
+        },
+        "comparison": {
+          "schema": "moonjls.raster-scan-comparison/v1",
+          "runId": "af6ff995-21a2-434e-bf11-2b8c2929c822",
+          "backend": "js",
+          "inputSha256": "c428420ab91803f403cdde61428bb6082fb8e3265263a56fe796d32a22c0bf76",
+          "state": "complete",
+          "recommended": "p-0-2-11_0-3-4_0-0-19",
+          "selected": "p-2-2-11-4_0-0-19",
+          "rows": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    11
+                  ]
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    4
+                  ]
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 248.70000004768372,
+              "bytes": 48953,
+              "sidecarBytes": 4335,
+              "codestreamSha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83",
+              "sidecarSha256": "db5b26ca34b83419d68bfac3b36d5fd9c72c758f02d2638fe3d6d417ad356353",
+              "reconstructionSha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f",
+              "timing": {
+                "pipelineMs": 239.70000004768372,
+                "encodeWorkerMs": 197,
+                "decodeWorkerMs": 205,
+                "sampleComparisonMs": 1.999999761581421
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 205,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 0,
+                "otherRetainedPreviewBytes": 0
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "0.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "0.5"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "unit": "count",
+                  "physicalErrorBound": "1.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 3,
+                  "maxPhysicalError": "1.5"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 227.30000019073486,
+              "bytes": 58214,
+              "sidecarBytes": 3795,
+              "codestreamSha256": "d2df7309404686dff05f383a3b4431aeb82985aef065f6c8b3cb2fcd2f0712fa",
+              "sidecarSha256": "f68fd6519336949251f9a68dc506d52275fa9cb65135f48b98b296ee187cdb0a",
+              "reconstructionSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+              "timing": {
+                "pipelineMs": 218.89999985694885,
+                "encodeWorkerMs": 192.5,
+                "decodeWorkerMs": 196.90000009536743,
+                "sampleComparisonMs": 0.6999998092651367
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 201,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 194.5,
+              "bytes": 58444,
+              "sidecarBytes": 3795,
+              "codestreamSha256": "2d31484ec5be53c84d43ea8f32d968e3327afb01c50aed25228a368b181bd00f",
+              "sidecarSha256": "973de6f2596420d48365349e9a2b813aa9e5e137f5f521607867204520c2a560",
+              "reconstructionSha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461",
+              "timing": {
+                "pipelineMs": 188.29999995231628,
+                "encodeWorkerMs": 158.79999995231628,
+                "decodeWorkerMs": 162.29999995231628,
+                "sampleComparisonMs": 0.7999997138977051
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 582,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            },
+            {
+              "id": "p-2-2-11-4_0-0-19",
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4
+                  ],
+                  "interleave": 2,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    11
+                  ]
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "limitingComponentIds": [
+                    19
+                  ]
+                }
+              ],
+              "status": "passed",
+              "elapsedMs": 236.39999985694885,
+              "bytes": 49721,
+              "sidecarBytes": 4065,
+              "codestreamSha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe",
+              "sidecarSha256": "4cd26971ea9fa31d9d43ca0ccdb8b4d5c037bef035f539917c239cb1aab8ee9e",
+              "reconstructionSha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21",
+              "timing": {
+                "pipelineMs": 230.5,
+                "encodeWorkerMs": 201.40000009536743,
+                "decodeWorkerMs": 202.29999995231628,
+                "sampleComparisonMs": 1.3999998569488525
+              },
+              "memory": {
+                "sourceSampleBytes": 95904,
+                "canonicalCaptureBytes": 95904,
+                "hostConversionBufferBytes": 65536,
+                "previewBufferBytes": 191808,
+                "encodeOutputPeak": 317,
+                "decodeOutputPeak": 16416,
+                "otherRetainedJlsBytes": 48953,
+                "otherRetainedPreviewBytes": 191808
+              },
+              "components": [
+                {
+                  "id": 11,
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "0.5",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "0.5"
+                },
+                {
+                  "id": 4,
+                  "nearLimit": 3,
+                  "actualNear": 2,
+                  "unit": "count",
+                  "physicalErrorBound": "1",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 2,
+                  "maxPhysicalError": "1"
+                },
+                {
+                  "id": 19,
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "unit": "count",
+                  "physicalErrorBound": "0",
+                  "verifiedSamples": 15984,
+                  "maxSampleError": 0,
+                  "maxPhysicalError": "0"
+                }
+              ]
+            }
+          ],
+          "searchElapsedMs": 914.3999998569489,
+          "selectionElapsedMs": 248.60000014305115,
+          "timingBoundary": "Candidate elapsed covers setup through report hashing. Worker times overlap. Sample comparison excludes reading originals and preview. Search elapsed covers serial candidate runs.",
+          "tieBreak": "JLS bytes, number of scans, canonical plan ID"
+        }
+      },
+      "originals": [
+        {
+          "name": "lily-page-0.pgm",
+          "bytes": 31985,
+          "sha256": "a6d7fb560215723d4338f1c359648f952fbdf02ec06f87e8fc1e56f9cfa0fe02"
+        },
+        {
+          "name": "lily-page-1.pgm",
+          "bytes": 31985,
+          "sha256": "73330db8a5f164c17df814ad5b212b4603492f04e71df586557915e56dbb7c3e"
+        },
+        {
+          "name": "lily-page-2.pgm",
+          "bytes": 31985,
+          "sha256": "20de9adfab84e6d82c5c18329becf376b80602900d8be063714962f44ecb0390"
+        }
+      ],
+      "changedBudgetInvalidatedDownloads": true,
+      "maxCanonicalSampleError": [
+        2,
+        3,
+        0
+      ],
+      "cancellation": {
+        "status": "passed",
+        "gate": "first encoder input handoff",
+        "pauseResume": true,
+        "lateInputReleased": true
+      }
+    }
+  ],
+  "sources": {
+    "schema": "moonjls.lily-plane-sources/1",
+    "source": "Lily of the Valley confocal fluorescence microscopy, uint16 counts",
+    "license": "CC0",
+    "acquisition": {
+      "by": "Genevieve Buckley",
+      "at": "Monash Micro Imaging",
+      "year": 2018
+    },
+    "sourceTiff": {
+      "sha256": "395c2f0194c25b9824a8cd79266920362a0816bc9e906dd392adce2d8309af03",
+      "url": "https://gitlab.com/scikit-image/data/-/blob/2cdc5ce89b334d28f06a58c9f0ca21aa6992a5ba/lily-of-the-valley-fluorescence.tif",
+      "verifiedInThisRun": false
+    },
+    "pinnedPpm": {
+      "path": "web/samples/lily-16.ppm",
+      "sha256": "364565515c9623b242a02f92ce3dd6057fff898309c00acf6b9334cbca088239",
+      "bytes": 95921
+    },
+    "cropOrigin": [
+      395,
+      344
+    ],
+    "width": 144,
+    "height": 111,
+    "bits": 16,
+    "maxval": 65535,
+    "unit": "count",
+    "cropExtractor": {
+      "path": "web/samples/extract_lily.py",
+      "bytes": 2362,
+      "sha256": "59d253a3bb2a1bf116869ac75a593fbcde973a69bf114acc99b8174858852cec"
+    },
+    "planeExtractor": {
+      "path": "scripts/verify_user_raster.py",
+      "bytes": 13266,
+      "sha256": "03212f9d9d74a22efc4d1ee8c559c3d27a52ba5b143a35743dcd451b1dfbffd5"
+    },
+    "planes": [
+      {
+        "page": 0,
+        "name": "lily-page-0.pgm",
+        "format": "pgm",
+        "byteOrder": "big",
+        "sampleBytes": 2,
+        "bytes": 31985,
+        "sha256": "a6d7fb560215723d4338f1c359648f952fbdf02ec06f87e8fc1e56f9cfa0fe02"
+      },
+      {
+        "page": 1,
+        "name": "lily-page-1.pgm",
+        "format": "pgm",
+        "byteOrder": "big",
+        "sampleBytes": 2,
+        "bytes": 31985,
+        "sha256": "73330db8a5f164c17df814ad5b212b4603492f04e71df586557915e56dbb7c3e"
+      },
+      {
+        "page": 2,
+        "name": "lily-page-2.pgm",
+        "format": "pgm",
+        "byteOrder": "big",
+        "sampleBytes": 2,
+        "bytes": 31985,
+        "sha256": "20de9adfab84e6d82c5c18329becf376b80602900d8be063714962f44ecb0390"
+      }
+    ]
+  },
+  "buildId": "edb179bc72907a5b6f2c5f04f12de24fedbec2f664ff48df2bb1c34ecc2a223e",
+  "method": "real Chrome, ordinary file input and browser downloads",
+  "browser": "158.0.8127.38",
+  "assets": {
+    "web/app.mjs": {
+      "bytes": 87350,
+      "sha256": "04e660c933301996c3656a4c00f89e8443990b11478e0ce5268bba875651a3f1"
+    },
+    "web/plane-controls.mjs": {
+      "bytes": 10693,
+      "sha256": "97ef4dda3fa002e3b25921adae22b1cda2eadc3e21f8c3feb150e80d1d0ef93d"
+    },
+    "web/multiplane.mjs": {
+      "bytes": 17116,
+      "sha256": "cdec99ccd93bcbb386a0dfd23b66dd0ce59420490ea95b0be4180ca06f6d5215"
+    },
+    "sdk/worker.mjs": {
+      "bytes": 8655,
+      "sha256": "775dee5fca9701401ba6a70d5b0e4af61334db40bedfdcab1cc3203dd91ab751"
+    }
+  }
+}
