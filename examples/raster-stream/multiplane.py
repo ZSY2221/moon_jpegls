@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from exchange import (
     HEADER_LIMIT, SIDECAR_LIMIT, Profile, RasterReader, StageBudget, add_exchange_limits,
     budget, calibration, consumer_output, copy_stream, exchange_outputs, int_field, layout, match_fingerprint,
-    regular_reader, require, unique_keys, valid_fingerprint, values, write_json,
+    max_abs_error, regular_reader, require, unique_keys, valid_fingerprint, values, write_json,
 )
 
 SCHEMA = "moonjls.raster-exchange/v2"
@@ -187,7 +187,7 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals):
             if id in originals:
                 expected = next(originals[id], None)
                 require(expected is not None, f"missing original row for component {id}")
-                error = max(abs(a - b) for a, b in zip(expected, values(raw, 2, "little"), strict=True))
+                error = max_abs_error(expected, values(raw, 2, "little"))
                 require(error <= scan["near"], f"component {id} row {y} exceeds NEAR")
                 errors[id] = max(errors[id], error)
             digests[id].update(raw)

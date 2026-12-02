@@ -7,6 +7,7 @@ from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 import hashlib
 import json
+from operator import sub
 import os
 from pathlib import Path
 import stat
@@ -127,6 +128,14 @@ def values(data, stride, endian):
     if endian != sys.byteorder:
         result.byteswap()
     return result
+
+
+def max_abs_error(expected, reconstructed):
+    """Return the largest exact absolute difference between two sample rows."""
+    width = len(expected)
+    require(width > 0 and len(reconstructed) == width,
+            "sample rows must be nonempty and have equal widths")
+    return max(map(abs, map(sub, expected, reconstructed)))
 
 
 class RasterReader:
@@ -324,7 +333,7 @@ def compare_rows(output, profile, near, *, original=None, sink=None, disk=None):
             expected = next(original, None)
             require(expected is not None and len(expected) == profile.width, "missing original row")
             reconstructed = values(raw, 2, "little")
-            error = max(abs(a - b) for a, b in zip(expected, reconstructed, strict=True))
+            error = max_abs_error(expected, reconstructed)
             require(error <= near, f"compression error exceeds NEAR on row {y}")
             max_error = max(max_error, error)
         digest.update(raw)
