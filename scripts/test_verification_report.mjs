@@ -31,6 +31,22 @@ test('a passing comparison requires measured errors within NEAR on every sample'
   assert.equal(createVerificationReport({ ...fields, samples: { verified: 6, maxError: 0 } }).samples.maxError, 0);
 });
 
+test('different untransformed scan budgets retain their bounds in the report', () => {
+  const fields = {
+    host: 'workbench', status: 'passed', stages: { compare: 'passed' },
+    frame: {
+      width: 2, height: 1, bits: 16, components: [11, 4, 19],
+      scans: [{ near: 2, componentIds: [11] }, { near: 3, componentIds: [4] }, { near: 0, componentIds: [19] }],
+    },
+    samples: { verified: 6, maxError: 3 },
+  };
+  const report = createVerificationReport(fields);
+  assert.equal(report.frame.near, 2);
+  assert.equal(report.samples.errorBound, 3);
+  assert.deepEqual(report.frame.scanParameters.map(({ near }) => near), [2, 3, 0]);
+  assert.throws(() => createVerificationReport({ ...fields, samples: { verified: 6, maxError: 4 } }), /within NEAR/);
+});
+
 test('sampled verification reports use real plane dimensions, offsets and scan mode', () => {
   const fields = {
     host: 'workbench', status: 'passed', stages: { decode: 'passed', compare: 'passed' },

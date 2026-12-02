@@ -73,7 +73,8 @@ function describeFrame(frame, preset) {
     scans,
     interleave,
     pointTransform,
-    ...(mapping || scanParameters.some((scan) => scan.pointTransform || scan.restartInterval) ? { scanParameters } : {}),
+    ...(mapping || scanParameters.some((scan) => scan.near !== near || scan.pointTransform || scan.restartInterval)
+      ? { scanParameters } : {}),
     ...(componentGeometry ? { componentGeometry } : {}),
     mapping,
   };
@@ -93,8 +94,8 @@ export function createVerificationReport(fields) {
       ?? (frame ? frame.width * frame.height * frame.components : null),
     verified: fields.samples?.verified ?? null,
     maxError: fields.samples?.maxError ?? null,
-    errorBound: frame?.mapping ? null : transformed
-      ? Math.max(...transformed.map((scan) => scan.reconstructionErrorBound))
+    errorBound: frame?.mapping ? null : frame?.scanParameters
+      ? Math.max(...frame.scanParameters.map((scan) => scan.reconstructionErrorBound))
       : frame?.near ?? null,
     unit: 'sample',
     ...(transformed ? { coded: {
