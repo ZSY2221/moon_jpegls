@@ -193,7 +193,7 @@ class NativeComparisonHostTests(unittest.TestCase):
         records = {id: {**record, **verify_budget(id, 0, 0), "reconstruction": summary}
                    for id, record in components.items()}
         return {"schema": multiplane.SCHEMA, "codec": {"scans": scans}, "components": records,
-                "codestream": summary, "reconstruction": summary}, {"encodeMs": 1, "verifyMs": 2, "totalMs": 3}
+                "codestream": summary, "reconstruction": summary}, {"encodeMs": 1, "verifyMs": 2, "totalMs": 3}, {}
 
     def compare(self):
         with patch.object(multiplane, "budget", return_value=(0, "0", None)), \

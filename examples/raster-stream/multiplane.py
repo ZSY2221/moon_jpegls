@@ -147,12 +147,21 @@ def canonical_rows(file, profile):
     require(not file.read(1), "staged original has trailing bytes")
 
 
+def scans_in_sof_order(ids, scans):
+    return len(ids) == len(scans) and all(
+        scan["interleave"] == 0 and scan["componentIds"] == [id]
+        for id, scan in zip(ids, scans, strict=True)
+    )
+
+
 def decode(args, stream, sink, disk, profile, ids, scans, originals):
     slots = {id: index for index, id in enumerate(ids)}
     rows = dict.fromkeys(ids, 0)
     errors = dict.fromkeys(originals, 0)
     digests = {id: hashlib.sha256() for id in ids}
     actual = []
+    ordered_digest = hashlib.sha256() if sink is None else None
+    ordered_size = 0
     with consumer_output(args, "decode-multi", stream, profile.width, profile.height, profile.bits,
                          profile.maxval, ",".join(map(str, ids)), args.chunk_bytes,
                          args.max_pixels, args.max_metadata_bytes) as output:
@@ -183,17 +192,25 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals):
                 errors[id] = max(errors[id], error)
             digests[id].update(raw)
             position = (slots[id] * profile.height + y) * profile.row_bytes
-            sink.seek(position)
-            disk.write(sink, raw, position)
+            if ordered_digest is not None:
+                require(position == ordered_size, "Native row arrived outside canonical SOF order")
+                ordered_digest.update(raw)
+                ordered_size += len(raw)
+            else:
+                sink.seek(position)
+                disk.write(sink, raw, position)
             rows[id] += 1
     require(len(actual) == len(scans) and all(count == profile.height for count in rows.values()),
             "incomplete reconstruction scan or row count")
     require(all(next(original, None) is None for original in originals.values()), "unexpected original rows")
-    digest = hashlib.sha256()
-    sink.seek(0)
-    while block := sink.read(args.chunk_bytes):
-        digest.update(block)
-    size = sink.tell()
+    if ordered_digest is not None:
+        digest, size = ordered_digest, ordered_size
+    else:
+        digest = hashlib.sha256()
+        sink.seek(0)
+        while block := sink.read(args.chunk_bytes):
+            digest.update(block)
+        size = sink.tell()
     require(size == profile.samples * 2 * len(ids), "combined reconstruction length mismatch")
     planes = {id: {"bytes": profile.samples * 2, "sha256": sha.hexdigest()} for id, sha in digests.items()}
     return actual, planes, {"bytes": size, "sha256": digest.hexdigest()}, errors
@@ -239,9 +256,12 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
         with ExitStack() as files:
             originals = {id: canonical_rows(files.enter_context(path.open("rb")), profile)
                          for id, path in staged_planes.items()}
-            sink = files.enter_context(canonical.open("x+b"))
+            ordered = scans_in_sof_order(ids, scans)
+            sink = None if ordered else files.enter_context(canonical.open("x+b"))
+            before_canonical = disk.filled
             actual, plane_hashes, reconstruction, errors = decode(
                 args, target, sink, disk, profile, ids, scans, originals)
+            canonical_written = disk.filled - before_canonical
     finally:
         canonical.unlink(missing_ok=True)
         config.unlink(missing_ok=True)
@@ -254,8 +274,13 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
         "components": verified, "codestream": stream, "reconstruction": reconstruction,
     }
     end = perf_counter()
-    return sidecar, {"encodeMs": (encoded - start) * 1000, "verifyMs": (end - encoded) * 1000,
-                     "totalMs": (end - start) * 1000}
+    timing = {"encodeMs": (encoded - start) * 1000, "verifyMs": (end - encoded) * 1000,
+              "totalMs": (end - start) * 1000}
+    verification = {"digestMethod": "canonical_decoded_order" if ordered else "canonical_file_readback",
+                    "logicalCanonicalBytes": reconstruction["bytes"],
+                    "canonicalWrittenBytes": canonical_written,
+                    "perPlaneDigestMethod": "decoded_bytes_sha256"}
+    return sidecar, timing, verification
 
 
 def encode(args):
@@ -266,9 +291,10 @@ def encode(args):
         inputs["requestSha256"] = hashlib.sha256(raw).hexdigest()
         staged_planes = snapshot_sources(args, document["components"], profile, components, staged_jls.parent, disk)
         inputs["originals"] = {id: record["original"] for id, record in components.items()}
-        sidecar, _ = encode_candidate(args, staged_jls, profile, ids, components, staged_planes, scans, verify_budget, disk)
+        sidecar, _, verification = encode_candidate(
+            args, staged_jls, profile, ids, components, staged_planes, scans, verify_budget, disk)
         write_json(staged_sidecar, sidecar, disk)
-    return {"status": "passed", **sidecar, "stagingBytes": disk.filled}
+    return {"status": "passed", **sidecar, "stagingBytes": disk.filled, "verification": verification}
 
 
 def read_plans(args, raw, profile, ids, limits, verify_budget, staging, disk):
@@ -352,12 +378,12 @@ def compare(args):
             candidate_jls = staging / "input.jls"
             for current_record, (id, _, scans) in zip(receipt["candidates"], plans, strict=True):
                 initial_bytes = disk.filled
-                sidecar, timing = encode_candidate(
+                sidecar, timing, verification = encode_candidate(
                     args, candidate_jls, profile, ids, components, paths, scans, verify_budget, disk)
                 wire = sidecar["codestream"]
                 rank = (wire["bytes"], len(scans), id)
                 current_record.update(
-                    status="passed", timings=timing, stagingBytes=disk.filled - initial_bytes,
+                    status="passed", timings=timing, stagingBytes=disk.filled - initial_bytes, **verification,
                     codestream=wire, reconstruction=sidecar["reconstruction"], scans=sidecar["codec"]["scans"],
                     components={key: {field: record[field] for field in (
                         "nearLimit", "actualNear", "physicalErrorBound", "originalComparison", "reconstruction")}
