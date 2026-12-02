@@ -1,7 +1,8 @@
 import { CodecError } from '../sdk/index.mjs';
 
-// One encoder output may be offered at a time. Its acknowledgement waits until every byte is pulled.
-export function createPipe() {
+// One output may be offered at a time. With transferOwnership, the caller gives up
+// whole owned chunks, whose buffers can be detached by the downstream Worker.
+export function createPipe({ transferOwnership = false } = {}) {
   let pending;
   let reader;
   let closed = false;
@@ -13,15 +14,17 @@ export function createPipe() {
       reader = undefined;
       reject(failure);
     } else if (pending) {
-      const end = Math.min(pending.offset + capacity, pending.bytes.length);
-      const bytes = pending.bytes.slice(pending.offset, end);
-      pending.offset = end;
+      const { bytes: source, offset, resolve: acknowledge } = pending;
+      const end = Math.min(offset + capacity, source.length);
+      const complete = end === source.length;
+      const wholeOwned = transferOwnership && offset === 0 && complete &&
+        source.buffer instanceof ArrayBuffer && source.byteOffset === 0 && source.byteLength === source.buffer.byteLength;
+      const bytes = wholeOwned ? source : source.slice(offset, end);
+      if (complete) pending = undefined;
+      else pending.offset = end;
       reader = undefined;
       resolve(bytes);
-      if (end === pending.bytes.length) {
-        pending.resolve();
-        pending = undefined;
-      }
+      if (complete) acknowledge();
     } else if (closed) {
       reader = undefined;
       resolve(null);

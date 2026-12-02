@@ -78,7 +78,10 @@ try {
             if (mode === 'write-failure') throw new Error('injected write failure');
             if (mode === 'record' && first) {
               first = false;
+              const size = bytes.byteLength;
+              window.heldWriteBuffer = bytes.buffer;
               await new Promise(resolve => { window.releaseWrite = resolve; });
+              if (bytes.byteLength !== size) throw new Error('Write buffer detached before the sink acknowledged it');
             }
             if (mode === 'record') await window.acceptFileBytes([...bytes]);
           },
@@ -127,9 +130,11 @@ try {
   await e('run').click();
   await page.waitForFunction(() => typeof window.releaseWrite === 'function');
   assert.equal(accepted, 0);
+  assert.ok(await page.evaluate(() => window.heldWriteBuffer.byteLength > 0));
   assert.equal(await e('export-sidecar').isHidden(), true);
   await page.evaluate(() => window.releaseWrite());
   await page.waitForFunction(() => typeof window.releaseClose === 'function', null, { timeout: 60_000 });
+  assert.equal(await page.evaluate(() => window.heldWriteBuffer.byteLength), 0);
   assert.equal(await e('export-sidecar').isHidden(), true);
   assert.ok(accepted > 0 && !closed);
   await page.evaluate(() => window.releaseClose());
@@ -154,7 +159,8 @@ try {
   assert.equal(report.decoded.rasterExchange.hostCaptureBytes, width * 2);
   assert.equal(report.decoded.samples.verified, width * height);
   receipt.success = { original, codestream, reconstruction, maxWrite, sidecar: sidecar.filename, report: report.filename,
-    backpressure: 'passed', archiveWaitedForClose: true, physical: report.decoded.rasterExchange.physical };
+    backpressure: 'passed', firstWriteBufferTransferredAfterAcknowledgement: true,
+    archiveWaitedForClose: true, physical: report.decoded.rasterExchange.physical };
 
   for (const [mode, status] of [['deny', 'failed'], ['cancel-picker', 'cancelled'], ['write-failure', 'failed'], ['close-failure', 'failed']]) {
     await choose(small, mode);
