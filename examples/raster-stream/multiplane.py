@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+from time import perf_counter
 from types import SimpleNamespace
 
 from exchange import (
@@ -18,6 +19,9 @@ from exchange import (
 SCHEMA = "moonjls.raster-exchange/v2"
 REQUEST = "moonjls.raster-exchange-request/v2"
 REPORT = "moonjls.raster-restore/v2"
+PLAN = "moonjls.raster-scan-plans/v1"
+COMPARISON = "moonjls.native-raster-scan-comparison/v1"
+COMPARISON_LIMIT = 64 * 1024
 SCAN_FIELDS = ("componentIds", "interleave", "near", "pointTransform")
 
 
@@ -28,7 +32,7 @@ def read_document(path, limits, schema):
     document = json.loads(data, object_pairs_hook=unique_keys)
     require(isinstance(document, dict) and document.get("schema") == schema,
             f"expected exchange schema {schema}")
-    return document, hashlib.sha256(data).hexdigest()
+    return document, data
 
 
 def component_ids(ids, minimum, maximum):
@@ -87,9 +91,8 @@ def component_budgets(args, profile, components):
     return limits, verify
 
 
-def choose_scans(args, profile, ids, components, scans, *, request):
+def normalize_scans(profile, ids, limits, scans, *, request):
     require(type(scans) is list and 1 <= len(scans) <= len(ids), "invalid scan count")
-    limits, verify_budget = component_budgets(args, profile, components)
     remaining = set(ids)
     chosen = []
     # Keep scan order from the request. Core validates JPEG-LS scan order constraints.
@@ -113,7 +116,12 @@ def choose_scans(args, profile, ids, components, scans, *, request):
                 int_field(preset, key, 1, 65535)
             chosen.append({**actual, "preset": preset})
     require(not remaining, "scan sequence omits a frame component")
-    return chosen, verify_budget
+    return chosen
+
+
+def choose_scans(args, profile, ids, components, scans, *, request):
+    limits, verify_budget = component_budgets(args, profile, components)
+    return normalize_scans(profile, ids, limits, scans, request=request), verify_budget
 
 
 def stage_original(args, path, source, profile, disk):
@@ -191,8 +199,8 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals):
     return actual, planes, {"bytes": size, "sha256": digest.hexdigest()}, errors
 
 
-def encode(args):
-    document, request_sha = read_document(args.request, args, REQUEST)
+def read_request(args):
+    document, raw = read_document(args.request, args, REQUEST)
     require(set(document) == {"schema", "width", "height", "bits", "maxval", "sofOrder", "components", "scans"},
             "unsupported request field")
     ids = component_ids(document["sofOrder"], 2, 4)
@@ -200,48 +208,196 @@ def encode(args):
     sources = document["components"]
     require(type(sources) is dict and set(sources) == set(map(str, ids)), "component records must match SOF IDs")
     components = {id: component_metadata(id, sources[str(id)], profile) for id in ids}
-    scans, verify_budget = choose_scans(args, profile, ids, components, document["scans"], request=True)
-    disk = StageBudget(args)
-    with exchange_outputs(args, args.jls, args.sidecar) as ((staged_jls, staged_sidecar), inputs):
-        inputs["requestSha256"] = request_sha
-        staged_planes = {}
-        for id in ids:
-            source = sources[str(id)]
-            require(set(source) == {"path", "format", "name", "calibration"}, "unsupported component field")
-            plane = staged_jls.parent / f"c{id}.raw"
-            path = args.request.parent / source["path"]
-            components[id]["original"] = stage_original(args, path, {**source, "staged": plane}, profile, disk)
-            staged_planes[id] = plane
-        inputs["originals"] = {id: record["original"] for id, record in components.items()}
-        config = staged_jls.parent / "scans.json"
+    return document, raw, profile, ids, components
+
+
+def snapshot_sources(args, sources, profile, components, staging, disk):
+    staged_planes = {}
+    for id, record in components.items():
+        source = sources[str(id)]
+        require(set(source) == {"path", "format", "name", "calibration"}, "unsupported component field")
+        plane = staging / f"c{id}.raw"
+        path = args.request.parent / source["path"]
+        record["original"] = stage_original(args, path, {**source, "staged": plane}, profile, disk)
+        staged_planes[id] = plane
+    return staged_planes
+
+
+def encode_candidate(args, target, profile, ids, components, staged_planes, scans, verify_budget, disk):
+    start = perf_counter()
+    config = target.parent / "scans.json"
+    canonical = target.parent / "canonical.raw"
+    cli = SimpleNamespace(consumer=args.cli, timeout_seconds=args.timeout_seconds)
+    try:
         write_json(config, {"schema": "moonjls.encode-scans/1", "width": profile.width, "height": profile.height,
                             "bits": profile.bits, "components": [{"id": id, "path": str(staged_planes[id])} for id in ids],
                             "scans": [{**scan, "preset": {"maxval": profile.maxval}} for scan in scans]}, disk)
-        cli = SimpleNamespace(consumer=args.cli, timeout_seconds=args.timeout_seconds)
         with consumer_output(cli, "encode-scans", config, "-", args.chunk_bytes,
                              "--max-width", profile.width, "--max-height", profile.height) as output:
-            stream = copy_stream(output, staged_jls, args.chunk_bytes, disk)
+            stream = copy_stream(output, target, args.chunk_bytes, disk)
+        encoded = perf_counter()
         with ExitStack() as files:
             originals = {id: canonical_rows(files.enter_context(path.open("rb")), profile)
                          for id, path in staged_planes.items()}
-            sink = files.enter_context((staged_jls.parent / "canonical.raw").open("x+b"))
+            sink = files.enter_context(canonical.open("x+b"))
             actual, plane_hashes, reconstruction, errors = decode(
-                args, staged_jls, sink, disk, profile, ids, scans, originals)
-        near_by_id = {id: scan["near"] for scan in actual for id in scan["componentIds"]}
-        for id, record in components.items():
-            record["reconstruction"] = plane_hashes[id]
-            record.update(verify_budget(id, near_by_id[id], errors[id]))
-        sidecar = {
-            "schema": SCHEMA, "raster": raster_layout(profile, ids),
-            "codec": {"bits": profile.bits, "maxval": profile.maxval, "sofOrder": ids, "scans": actual},
-            "components": components, "codestream": stream, "reconstruction": reconstruction,
-        }
+                args, target, sink, disk, profile, ids, scans, originals)
+    finally:
+        canonical.unlink(missing_ok=True)
+        config.unlink(missing_ok=True)
+    near_by_id = {id: scan["near"] for scan in actual for id in scan["componentIds"]}
+    verified = {id: {**record, "reconstruction": plane_hashes[id], **verify_budget(id, near_by_id[id], errors[id])}
+                for id, record in components.items()}
+    sidecar = {
+        "schema": SCHEMA, "raster": raster_layout(profile, ids),
+        "codec": {"bits": profile.bits, "maxval": profile.maxval, "sofOrder": ids, "scans": actual},
+        "components": verified, "codestream": stream, "reconstruction": reconstruction,
+    }
+    end = perf_counter()
+    return sidecar, {"encodeMs": (encoded - start) * 1000, "verifyMs": (end - encoded) * 1000,
+                     "totalMs": (end - start) * 1000}
+
+
+def encode(args):
+    document, raw, profile, ids, components = read_request(args)
+    scans, verify_budget = choose_scans(args, profile, ids, components, document["scans"], request=True)
+    disk = StageBudget(args)
+    with exchange_outputs(args, args.jls, args.sidecar) as ((staged_jls, staged_sidecar), inputs):
+        inputs["requestSha256"] = hashlib.sha256(raw).hexdigest()
+        staged_planes = snapshot_sources(args, document["components"], profile, components, staged_jls.parent, disk)
+        inputs["originals"] = {id: record["original"] for id, record in components.items()}
+        sidecar, _ = encode_candidate(args, staged_jls, profile, ids, components, staged_planes, scans, verify_budget, disk)
         write_json(staged_sidecar, sidecar, disk)
     return {"status": "passed", **sidecar, "stagingBytes": disk.filled}
 
 
+def read_plans(args, raw, profile, ids, limits, verify_budget, staging, disk):
+    # The planner reads the same document bytes that the host parsed. The v2
+    # relative source paths are resolved only when the host snapshots each file.
+    config = staging / "scans.json"
+    cli = SimpleNamespace(consumer=args.cli, timeout_seconds=args.timeout_seconds)
+    try:
+        with config.open("xb") as file:
+            disk.write(file, raw, 0)
+        with consumer_output(cli, "plan-raster-scans", config) as output:
+            data = output.read(COMPARISON_LIMIT + 1)
+            require(len(data) <= COMPARISON_LIMIT, "Native planner output exceeds the comparison metadata limit")
+        reply = json.loads(data, object_pairs_hook=unique_keys)
+    finally:
+        config.unlink(missing_ok=True)
+    geometry = {"schema": PLAN, "width": profile.width, "height": profile.height,
+                "bits": profile.bits, "maxval": profile.maxval, "sofOrder": ids}
+    require(isinstance(reply, dict) and all(reply.get(key) == value for key, value in geometry.items()),
+            "Native plan disagrees with the request geometry or component order")
+    plans = reply["plans"]
+    require(type(plans) is list and 3 <= len(plans) <= 6, "invalid Native plan count")
+    results = []
+    plan_ids = set()
+    strategies = set()
+    for plan in plans:
+        require(type(plan) is dict and set(plan) == {"id", "strategy", "scans", "components"},
+                "invalid Native plan fields")
+        strategy = plan["strategy"]
+        require(strategy in ("independent", "line", "sample", "equal-line", "equal-sample", "manual") and
+                strategy not in strategies, "invalid or repeated Native plan strategy")
+        request_scans = [{key: scan[key] for key in ("componentIds", "interleave")} for scan in plan["scans"]]
+        scans = normalize_scans(profile, ids, limits, request_scans, request=True)
+        expected_scans = [{**scan, "limitingComponentIds": [id for id in scan["componentIds"]
+                           if limits[id] == scan["near"]]} for scan in scans]
+        require(plan["scans"] == expected_scans, "Native plan disagrees with exact v2 scan limits")
+        near_by_id = {id: scan["near"] for scan in scans for id in scan["componentIds"]}
+        expected_components = [{"id": id, "nearLimit": limits[id], "actualNear": near_by_id[id],
+                                "physicalErrorBound": verify_budget(id, near_by_id[id], None)["physicalErrorBound"]}
+                               for id in ids]
+        require(plan["components"] == expected_components, "Native plan disagrees with exact component budgets")
+        plan_id = plan["id"]
+        require(type(plan_id) is str and 1 <= len(plan_id) <= 128 and plan_id.isascii() and
+                all(char.isalnum() or char in "-_" for char in plan_id) and plan_id not in plan_ids,
+                "invalid or repeated Native plan ID")
+        if strategy == "independent":
+            require([scan["componentIds"] for scan in scans] == [[id] for id in ids],
+                    "invalid Native independent baseline")
+        plan_ids.add(plan_id)
+        strategies.add(strategy)
+        results.append((plan_id, strategy, scans))
+    require({"independent", "line", "sample"} <= strategies, "missing Native baseline plans")
+    return results
+
+
+def compare(args):
+    start = perf_counter()
+    disk = StageBudget(args)
+    receipt = {"schema": COMPARISON, "status": "running", "maxStagingBytes": args.max_staging_bytes,
+               "stagingAccounting": "cumulative_bytes_written", "candidates": []}
+    current_record = None
+    try:
+        document, raw, profile, ids, components = read_request(args)
+        receipt["requestSha256"] = hashlib.sha256(raw).hexdigest()
+        with exchange_outputs(args, args.jls, args.sidecar) as ((staged_jls, staged_sidecar), inputs):
+            inputs["requestSha256"] = receipt["requestSha256"]
+            staging = staged_jls.parent
+            planning = perf_counter()
+            limits, verify_budget = component_budgets(args, profile, components)
+            plans = read_plans(args, raw, profile, ids, limits, verify_budget, staging, disk)
+            snapshot = perf_counter()
+            receipt["planningMs"] = (snapshot - planning) * 1000
+            receipt["candidates"] = [{"id": id, "strategy": strategy, "status": "not_run"} for id, strategy, _ in plans]
+            before_sources = disk.filled
+            paths = snapshot_sources(args, document["components"], profile, components, staging, disk)
+            receipt["sourceStagedBytes"] = disk.filled - before_sources
+            inputs["originals"] = {id: record["original"] for id, record in components.items()}
+            receipt["originals"] = inputs["originals"]
+            receipt["snapshotMs"] = (perf_counter() - snapshot) * 1000
+            winner = None
+            candidate_jls = staging / "input.jls"
+            for current_record, (id, _, scans) in zip(receipt["candidates"], plans, strict=True):
+                initial_bytes = disk.filled
+                sidecar, timing = encode_candidate(
+                    args, candidate_jls, profile, ids, components, paths, scans, verify_budget, disk)
+                wire = sidecar["codestream"]
+                rank = (wire["bytes"], len(scans), id)
+                current_record.update(
+                    status="passed", timings=timing, stagingBytes=disk.filled - initial_bytes,
+                    codestream=wire, reconstruction=sidecar["reconstruction"], scans=sidecar["codec"]["scans"],
+                    components={key: {field: record[field] for field in (
+                        "nearLimit", "actualNear", "physicalErrorBound", "originalComparison", "reconstruction")}
+                        for key, record in sidecar["components"].items()},
+                )
+                if winner is None or rank < winner[0]:
+                    candidate_jls.replace(staged_jls)
+                    winner = (rank, sidecar)
+                else:
+                    candidate_jls.unlink()
+                current_record = None
+            rank, sidecar = winner
+            write_json(staged_sidecar, sidecar, disk)
+            _, sidecar_raw = read_document(staged_sidecar, args, SCHEMA)
+            inputs["winnerPlanId"] = rank[2]
+            receipt["winner"] = {"id": rank[2], "codestream": sidecar["codestream"],
+                                 "sidecar": {"bytes": len(sidecar_raw), "sha256": hashlib.sha256(sidecar_raw).hexdigest()}}
+            receipt["stagingBytes"] = disk.filled
+            receipt["comparisonMs"] = (perf_counter() - start) * 1000
+            require(len(json.dumps(receipt, indent=2).encode()) <= COMPARISON_LIMIT,
+                    "comparison receipt exceeds the metadata limit")
+        receipt["status"] = "passed"
+    except (ValueError, OSError, KeyError, TypeError, KeyboardInterrupt) as failure:
+        status = "cancelled" if isinstance(failure, KeyboardInterrupt) else "failed"
+        message = (str(failure) or "comparison cancelled")[:512]
+        if current_record is not None:
+            current_record.update(status=status, error=message)
+        receipt.pop("winner", None)
+        receipt.update(status=status, error=message, stagingBytes=disk.filled,
+                       comparisonMs=(perf_counter() - start) * 1000)
+        if len(json.dumps(receipt, indent=2).encode()) > COMPARISON_LIMIT:
+            receipt["candidates"] = [{field: row[field] for field in ("id", "strategy", "status")}
+                                     for row in receipt["candidates"]]
+            receipt["candidateDetailsOmitted"] = "comparison metadata limit"
+    return receipt
+
+
 def read_sidecar(args):
-    sidecar, checksum = read_document(args.sidecar, args, SCHEMA)
+    sidecar, raw = read_document(args.sidecar, args, SCHEMA)
+    checksum = hashlib.sha256(raw).hexdigest()
     codec = sidecar["codec"]
     ids = component_ids(codec["sofOrder"], 2, 4)
     profile = read_profile(sidecar["raster"], codec, ids, args)
@@ -324,18 +480,23 @@ def restore(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="operation", required=True)
-    encoder, decoder = (commands.add_parser(name) for name in ("encode", "restore"))
-    for command in (encoder, decoder):
+    encoder, decoder, comparison = (commands.add_parser(name) for name in ("encode", "restore", "compare"))
+    for command in (encoder, decoder, comparison):
         add_exchange_limits(command)
-    encoder.add_argument("--cli", type=Path, required=True, help="MoonJLS Native CLI 0.9.0 or later")
-    encoder.add_argument("--request", type=Path, required=True)
+    for command in (encoder, comparison):
+        command.add_argument("--cli", type=Path, required=True, help="MoonJLS Native CLI")
+        command.add_argument("--request", type=Path, required=True)
     encoder.set_defaults(execute=encode)
+    comparison.set_defaults(execute=compare)
     decoder.add_argument("--original", action="append", default=[], metavar="ID=PATH")
     decoder.add_argument("--out", type=Path, required=True)
     decoder.add_argument("--report", type=Path, required=True)
     decoder.set_defaults(execute=restore)
     args = parser.parse_args()
-    print(json.dumps(args.execute(args), indent=2))
+    receipt = args.execute(args)
+    print(json.dumps(receipt, indent=2))
+    if args.operation == "compare" and receipt["status"] != "passed":
+        raise SystemExit(130 if receipt["status"] == "cancelled" else 1)
 
 
 if __name__ == "__main__":

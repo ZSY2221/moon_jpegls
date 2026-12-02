@@ -1,5 +1,12 @@
 # MoonJLS 续跑记录
 
+## 2026-12-02 Native 扫描规划与比较
+
+- 专用分支 `codex/moonjls-native-plan-20261202` 以 0.11.0 的公开 `1ef20c923823b0ca6a4cde22721be2acb3042415` 为基线。0.11.0 的正常发布与公众消费已完成。[上一轮发布收据](https://github.com/ZSY2221/moon_jpegls/pull/23)
+- Native 只读的 `plan-raster-scans` 与 SDK 命中相同三个用例，另有 13 个拒绝用例。独立工具的 `compare` 用同一次源暂存比较实际数据。Lily 四候选与浏览器的长度及摘要相同，67,117,056 B 合成原始输入通过完整比较与独立恢复。大图的 CharLS 同流核对 33,558,528 个样本。[本轮收据](../reports/native-plans-20261202/README.md)
+- 审查包重新解包会检查相对链接并应用补丁核对 Git 树。0.10.1 的两份修正版和 0.11.0 交付修正版已独立验证，原包保留。不存在扩大候选搜索的直接实测证据。
+- 本轮本地任务已回收，原始日志存放在 `.evidence/moonjls-native-plan-20261202/`。下一步在冻结 Git 归档内执行 `moon package --frozen`，按交付 PR 完成 0.12.0 CI、发布和仓库外消费。
+
 ## 2026-12-02 用户多分量文件和扫描规划
 
 专用分支 `codex/moonjls-user-planes-20261202` 以公开 0.10.2 的 `54e99411793870860b586b385228f23e6d3fa5aa` 为基线。之前的本机结项仍在 `codex/moonjls-relay-closeout-20261202`。
@@ -13,6 +20,10 @@
 | R3 独立交付 | 两种后端的独立选中和手动选中实际下载均由仓库外 0.10.1 验证。候选 0.11.0 的冻结归档消费、正式 CI、Pages 和新包消费待执行。[本轮实测和复跑](../reports/user-planes-20261202/README.md) |
 
 R1 后的顺序独立扫描哈希探针已退出，证据在 `.evidence/moonjls-next-opt-20261202/` 并保留计量失败与纠正后的收据。该探索未改产品源码。R2-B 原始日志在 `.evidence/moonjls-planner-20261202/`，R3 本地浏览器和独立恢复记录在 `.evidence/moonjls-user-r3-20261202/`，最新浏览器原始目录为 `chrome-06`。下一步在候选 Git 归档内运行 `moon package --frozen`，随后以 `python3 scripts/verify_planner_consumer.py --mode offline --help` 核对独立候选消费参数。当前没有待回收的本地运行。暂无本轮 PR 或发布动作。
+
+- 0.11.0 实际交付 `1ef20c923823b0ca6a4cde22721be2acb3042415`，受测和包源码 `6b95ba02db73732ec6c58c479efdca8f74ff35b8`，三者 Git 树 `63f60b579b6bf79499cae626899482c611d8c2b8`。PR 和主分支验收通过，Pages 的 34 项资源已核对。[正式交付收据](https://github.com/ZSY2221/moon_jpegls/pull/23)
+- 冻结 ZIP 与公网 ZIP 的 SHA-256 为 `7c9331a8a4c4cffb4864a35a4e633b274e6a8014fdc12a4090495e185ebb7f17`，共 968,659 B。候选离线和公开全新安装的三种 Release 后端均通过。另一仓库外 Native 工程使用该公开安装的同一依赖构建，完成两个所选产物的恢复。网络失败原件保留。所有原始会话已回收。
+- 本机交付审查包为 `MoonJLS_Night_Next-Delivery_6b95ba02_Review.zip`。从 origin/main 启动独立的后续分支 `codex/moonjls-native-plan-20261202`，先将规划器接到 v2 请求的 Native 入口，再试验一次输入暂存下的串行候选比较及累计磁盘配额。
 
 ## 2026-12-02 工作台 Worker 中继优化
 

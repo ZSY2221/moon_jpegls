@@ -1,0 +1,811 @@
+{
+  "status": "passed",
+  "cliSha256": "807b5a7d222f959d2f09d34a761d39f25d098d03991581259335b66c225bfb24",
+  "consumerSha256": "1a2ed6327d00d36099abee21d56dd6970c35c6d005c656975c35c4efc9cc535c",
+  "resourceMethod": "10 ms polling of Python host and matching Native decode process VmHWM",
+  "cases": [
+    {
+      "fixture": "lily",
+      "sourceBytes": 95955,
+      "samples": 47952,
+      "input": {
+        "11": {
+          "bytes": 31985,
+          "sha256": "a6d7fb560215723d4338f1c359648f952fbdf02ec06f87e8fc1e56f9cfa0fe02"
+        },
+        "4": {
+          "bytes": 31985,
+          "sha256": "73330db8a5f164c17df814ad5b212b4603492f04e71df586557915e56dbb7c3e"
+        },
+        "19": {
+          "bytes": 31985,
+          "sha256": "20de9adfab84e6d82c5c18329becf376b80602900d8be063714962f44ecb0390"
+        }
+      },
+      "encode": {
+        "exitCode": 0,
+        "wallMs": 1251.847,
+        "stderr": "encoded-scans width=144 height=111 bits=16 components=3 scans=3 input_bytes=95904 output_bytes=48953 core_payload_bytes=9260 host_row_buffer_bytes=576 input_high_water=31968 output_high_water=194\nencoded-scans width=144 height=111 bits=16 components=3 scans=1 input_bytes=95904 output_bytes=58214 core_payload_bytes=11600 host_row_buffer_bytes=1728 input_high_water=31968 output_high_water=232\nencoded-scans width=144 height=111 bits=16 components=3 scans=1 input_bytes=95904 output_bytes=58444 core_payload_bytes=11600 host_row_buffer_bytes=3456 input_high_water=31968 output_high_water=609\nencoded-scans width=144 height=111 bits=16 components=3 scans=2 input_bytes=95904 output_bytes=49721 core_payload_bytes=9268 host_row_buffer_bytes=2304 input_high_water=31968 output_high_water=349\n",
+        "result": {
+          "schema": "moonjls.native-raster-scan-comparison/v1",
+          "status": "passed",
+          "maxStagingBytes": 536870912,
+          "stagingAccounting": "cumulative_bytes_written",
+          "candidates": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "strategy": "independent",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 55.213023999840516,
+                "verifyMs": 183.10476599981484,
+                "totalMs": 238.31778999965536
+              },
+              "stagingBytes": 146106,
+              "codestream": {
+                "bytes": 48953,
+                "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+              },
+              "reconstruction": {
+                "bytes": 95904,
+                "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 24,
+                    "t2": 77,
+                    "t3": 290,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 27,
+                    "t2": 82,
+                    "t3": 297,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "physicalErrorBound": "0.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 2,
+                    "maxPhysicalError": "0.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "36ad4e1245cb9f5c0adb879c578294e8bf58a0e87924d461dcb0ecea7b08b192"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "physicalErrorBound": "1.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 3,
+                    "maxPhysicalError": "1.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "a879aa4c5fd29cf97b7a69e9c56c1b074d16e15d3b712679aad2d8f202d41ae3"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "strategy": "line",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 55.46539200031475,
+                "verifyMs": 189.2805419997785,
+                "totalMs": 244.74593400009326
+              },
+              "stagingBytes": 155043,
+              "codestream": {
+                "bytes": 58214,
+                "sha256": "d2df7309404686dff05f383a3b4431aeb82985aef065f6c8b3cb2fcd2f0712fa"
+              },
+              "reconstruction": {
+                "bytes": 95904,
+                "sha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 1,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "5716f2757e8b0f3bcefd8ce8d7f3f033957acc506a525c5a30f195ac30394153"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "1eb1d8d6d243f0d418d5a2c12cd3b28703064ff7b4b9670d7e7ece90aa39e69c"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "strategy": "sample",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 31.060840999998618,
+                "verifyMs": 176.45214200001647,
+                "totalMs": 207.51298300001508
+              },
+              "stagingBytes": 155273,
+              "codestream": {
+                "bytes": 58444,
+                "sha256": "2d31484ec5be53c84d43ea8f32d968e3327afb01c50aed25228a368b181bd00f"
+              },
+              "reconstruction": {
+                "bytes": 95904,
+                "sha256": "9900a7c6b11bc231de5ccbc26b47b9d7135daac13e647ed793c70489dca6d461"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4,
+                    19
+                  ],
+                  "interleave": 2,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "5716f2757e8b0f3bcefd8ce8d7f3f033957acc506a525c5a30f195ac30394153"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "1eb1d8d6d243f0d418d5a2c12cd3b28703064ff7b4b9670d7e7ece90aa39e69c"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-2-2-11-4_0-0-19",
+              "strategy": "manual",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 41.44180499997674,
+                "verifyMs": 168.41389899991555,
+                "totalMs": 209.85570399989228
+              },
+              "stagingBytes": 146712,
+              "codestream": {
+                "bytes": 49721,
+                "sha256": "25674570c78441d7741c4964c11b3615ea8378374e49d07b158053b5624b7fbe"
+              },
+              "reconstruction": {
+                "bytes": 95904,
+                "sha256": "ac727953b4b57e753adede0a9e2531da3e0a949392313f2ed5a8428ddf034c21"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11,
+                    4
+                  ],
+                  "interleave": 2,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 24,
+                    "t2": 77,
+                    "t3": 290,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "physicalErrorBound": "0.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 2,
+                    "maxPhysicalError": "0.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "2f3153b15d00b147e945e50ca84b8fb910f9a6ee3243bec98897bd89352a7638"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 2,
+                  "physicalErrorBound": "1",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 2,
+                    "maxPhysicalError": "1"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "b70b0786fd1b18740b5c56f2082ee82b5e6ee383c4b8a5e742cdadb2af0b81ef"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+                  }
+                }
+              }
+            }
+          ],
+          "requestSha256": "49c51998fea6f78df3b2fcf8259eab7d06579a271669e44ccf97695b59ab477b",
+          "planningMs": 47.55541799977436,
+          "sourceStagedBytes": 95904,
+          "originals": {
+            "11": {
+              "format": "pgm",
+              "bytes": 31985,
+              "sha256": "a6d7fb560215723d4338f1c359648f952fbdf02ec06f87e8fc1e56f9cfa0fe02",
+              "sampleBytes": 2,
+              "byteOrder": "big"
+            },
+            "4": {
+              "format": "pgm",
+              "bytes": 31985,
+              "sha256": "73330db8a5f164c17df814ad5b212b4603492f04e71df586557915e56dbb7c3e",
+              "sampleBytes": 2,
+              "byteOrder": "big"
+            },
+            "19": {
+              "format": "pgm",
+              "bytes": 31985,
+              "sha256": "20de9adfab84e6d82c5c18329becf376b80602900d8be063714962f44ecb0390",
+              "sampleBytes": 2,
+              "byteOrder": "big"
+            }
+          },
+          "snapshotMs": 38.374893000309385,
+          "winner": {
+            "id": "p-0-2-11_0-3-4_0-0-19",
+            "codestream": {
+              "bytes": 48953,
+              "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+            },
+            "sidecar": {
+              "bytes": 4335,
+              "sha256": "4a809ba2a7304c70eecde466e3e535bfc0f0aa9f9765a5ab6be04642616d2afb"
+            }
+          },
+          "stagingBytes": 704547,
+          "comparisonMs": 1044.4784259998414
+        },
+        "hostObservedVmHwmKiB": 19804,
+        "nativeChildObservedVmHwmKiB": 2512
+      },
+      "restore": {
+        "exitCode": 0,
+        "wallMs": 307.506,
+        "result": {
+          "schema": "moonjls.raster-restore/v2",
+          "status": "passed",
+          "sidecarSha256": "4a809ba2a7304c70eecde466e3e535bfc0f0aa9f9765a5ab6be04642616d2afb",
+          "codestream": {
+            "bytes": 48953,
+            "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+          },
+          "reconstruction": {
+            "bytes": 95904,
+            "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+          },
+          "raster": {
+            "width": 144,
+            "height": 111,
+            "components": 3,
+            "dtype": "uint16",
+            "layout": "planar-sof",
+            "byteOrder": "little",
+            "sampleBytes": 2
+          },
+          "codec": {
+            "bits": 16,
+            "maxval": 65535,
+            "sofOrder": [
+              11,
+              4,
+              19
+            ],
+            "scans": [
+              {
+                "componentIds": [
+                  11
+                ],
+                "interleave": 0,
+                "near": 2,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 24,
+                  "t2": 77,
+                  "t3": 290,
+                  "reset": 64
+                }
+              },
+              {
+                "componentIds": [
+                  4
+                ],
+                "interleave": 0,
+                "near": 3,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 27,
+                  "t2": 82,
+                  "t3": 297,
+                  "reset": 64
+                }
+              },
+              {
+                "componentIds": [
+                  19
+                ],
+                "interleave": 0,
+                "near": 0,
+                "pointTransform": 0,
+                "preset": {
+                  "maxval": 65535,
+                  "t1": 18,
+                  "t2": 67,
+                  "t3": 276,
+                  "reset": 64
+                }
+              }
+            ]
+          },
+          "components": {
+            "11": {
+              "id": 11,
+              "name": "Lily page 0",
+              "width": 144,
+              "height": 111,
+              "samples": 15984,
+              "calibration": {
+                "scale": "-0.25",
+                "offset": "0",
+                "epsilon": "0.74999999999999",
+                "unit": "count",
+                "source": "user_declared"
+              },
+              "nearLimit": 2,
+              "actualNear": 2,
+              "physicalErrorBound": "0.5",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 15984,
+                "maxSampleError": 2,
+                "maxPhysicalError": "0.5"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 31968,
+                "sha256": "36ad4e1245cb9f5c0adb879c578294e8bf58a0e87924d461dcb0ecea7b08b192"
+              }
+            },
+            "4": {
+              "id": 4,
+              "name": "Lily page 1",
+              "width": 144,
+              "height": 111,
+              "samples": 15984,
+              "calibration": {
+                "scale": "0.5",
+                "offset": "0",
+                "epsilon": "1.50",
+                "unit": "count",
+                "source": "user_declared"
+              },
+              "nearLimit": 3,
+              "actualNear": 3,
+              "physicalErrorBound": "1.5",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 15984,
+                "maxSampleError": 3,
+                "maxPhysicalError": "1.5"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 31968,
+                "sha256": "a879aa4c5fd29cf97b7a69e9c56c1b074d16e15d3b712679aad2d8f202d41ae3"
+              }
+            },
+            "19": {
+              "id": 19,
+              "name": "Lily page 2",
+              "width": 144,
+              "height": 111,
+              "samples": 15984,
+              "calibration": {
+                "scale": "1.5",
+                "offset": "0",
+                "epsilon": "0",
+                "unit": "count",
+                "source": "user_declared"
+              },
+              "nearLimit": 0,
+              "actualNear": 0,
+              "physicalErrorBound": "0",
+              "originalComparison": {
+                "status": "passed",
+                "verifiedSamples": 15984,
+                "maxSampleError": 0,
+                "maxPhysicalError": "0"
+              },
+              "reference": {
+                "status": "not_run"
+              },
+              "reconstruction": {
+                "bytes": 31968,
+                "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+              }
+            }
+          },
+          "stagingBytes": 148649
+        },
+        "hostObservedVmHwmKiB": 19096,
+        "nativeChildObservedVmHwmKiB": 2512
+      },
+      "cumulativeQuota": {
+        "status": "passed",
+        "attempt": {
+          "schema": "moonjls.native-raster-scan-comparison/v1",
+          "status": "failed",
+          "maxStagingBytes": 263184,
+          "stagingAccounting": "cumulative_bytes_written",
+          "candidates": [
+            {
+              "id": "p-0-2-11_0-3-4_0-0-19",
+              "strategy": "independent",
+              "status": "passed",
+              "timings": {
+                "encodeMs": 48.31420800019259,
+                "verifyMs": 174.1635349999342,
+                "totalMs": 222.4777430001268
+              },
+              "stagingBytes": 146124,
+              "codestream": {
+                "bytes": 48953,
+                "sha256": "c41fcb3359605966379aefc7c864947e179fb3d1b8135af56180def17dde5d83"
+              },
+              "reconstruction": {
+                "bytes": 95904,
+                "sha256": "03483bcb16d632818a693b24971746f6adcccacd2c5f0024ffa2fc8a3ba88c4f"
+              },
+              "scans": [
+                {
+                  "componentIds": [
+                    11
+                  ],
+                  "interleave": 0,
+                  "near": 2,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 24,
+                    "t2": 77,
+                    "t3": 290,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    4
+                  ],
+                  "interleave": 0,
+                  "near": 3,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 27,
+                    "t2": 82,
+                    "t3": 297,
+                    "reset": 64
+                  }
+                },
+                {
+                  "componentIds": [
+                    19
+                  ],
+                  "interleave": 0,
+                  "near": 0,
+                  "pointTransform": 0,
+                  "preset": {
+                    "maxval": 65535,
+                    "t1": 18,
+                    "t2": 67,
+                    "t3": 276,
+                    "reset": 64
+                  }
+                }
+              ],
+              "components": {
+                "11": {
+                  "nearLimit": 2,
+                  "actualNear": 2,
+                  "physicalErrorBound": "0.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 2,
+                    "maxPhysicalError": "0.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "36ad4e1245cb9f5c0adb879c578294e8bf58a0e87924d461dcb0ecea7b08b192"
+                  }
+                },
+                "4": {
+                  "nearLimit": 3,
+                  "actualNear": 3,
+                  "physicalErrorBound": "1.5",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 3,
+                    "maxPhysicalError": "1.5"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "a879aa4c5fd29cf97b7a69e9c56c1b074d16e15d3b712679aad2d8f202d41ae3"
+                  }
+                },
+                "19": {
+                  "nearLimit": 0,
+                  "actualNear": 0,
+                  "physicalErrorBound": "0",
+                  "originalComparison": {
+                    "status": "passed",
+                    "verifiedSamples": 15984,
+                    "maxSampleError": 0,
+                    "maxPhysicalError": "0"
+                  },
+                  "reconstruction": {
+                    "bytes": 31968,
+                    "sha256": "bff8978e893a1f0ecd318bb9e70c4aadb75f9f7960729dac390177ccf35b8521"
+                  }
+                }
+              }
+            },
+            {
+              "id": "p-1-0-11-4-19",
+              "strategy": "line",
+              "status": "failed",
+              "error": "staging byte limit exceeded"
+            },
+            {
+              "id": "p-2-0-11-4-19",
+              "strategy": "sample",
+              "status": "not_run"
+            },
+            {
+              "id": "p-2-2-11-4_0-0-19",
+              "strategy": "manual",
+              "status": "not_run"
+            }
+          ],
+          "requestSha256": "49c51998fea6f78df3b2fcf8259eab7d06579a271669e44ccf97695b59ab477b",
+          "planningMs": 34.0014160001374,
+          "sourceStagedBytes": 95904,
+          "originals": {
+            "11": {
+              "format": "pgm",
+              "bytes": 31985,
+              "sha256": "a6d7fb560215723d4338f1c359648f952fbdf02ec06f87e8fc1e56f9cfa0fe02",
+              "sampleBytes": 2,
+              "byteOrder": "big"
+            },
+            "4": {
+              "format": "pgm",
+              "bytes": 31985,
+              "sha256": "73330db8a5f164c17df814ad5b212b4603492f04e71df586557915e56dbb7c3e",
+              "sampleBytes": 2,
+              "byteOrder": "big"
+            },
+            "19": {
+              "format": "pgm",
+              "bytes": 31985,
+              "sha256": "20de9adfab84e6d82c5c18329becf376b80602900d8be063714962f44ecb0390",
+              "sampleBytes": 2,
+              "byteOrder": "big"
+            }
+          },
+          "snapshotMs": 36.19617799995467,
+          "error": "staging byte limit exceeded",
+          "stagingBytes": 244145,
+          "comparisonMs": 417.9359810000278
+        }
+      }
+    }
+  ]
+}

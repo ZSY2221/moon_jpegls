@@ -36,33 +36,6 @@ fn planner_group(input : Json) -> @raster.RasterScanGroup raise {
 }
 
 ///|
-fn planner_reply(plan : @raster.RasterScanPlan) -> Json {
-  let scans = plan.scans.map(scan => {
-    Json::object({
-      "componentIds": Json(scan.component_ids),
-      "interleave": Json(scan.interleave),
-      "near": Json(scan.near),
-      "pointTransform": Json(scan.point_transform),
-      "limitingComponentIds": Json(scan.limiting_component_ids),
-    })
-  })
-  let components = plan.components.map(component => {
-    Json::object({
-      "id": Json(component.id),
-      "nearLimit": Json(component.near_limit),
-      "actualNear": Json(component.actual_near),
-      "physicalErrorBound": Json(component.physical_error_bound),
-    })
-  })
-  Json::object({
-    "id": Json(plan.id),
-    "strategy": Json(plan.strategy),
-    "scans": Json::array(scans),
-    "components": Json::array(components),
-  })
-}
-
-///|
 fn planner_failure(code : String, message : String) -> String {
   Json::object({ "code": Json(code), "message": Json(message) }).stringify()
 }
@@ -97,7 +70,7 @@ pub fn raster_scan_plans(request : String) -> String {
       inputs.map(planner_budget),
       manual~,
     )
-    Json::array(result.map(planner_reply)).stringify()
+    Json::array(result.map(plan => plan.to_json())).stringify()
   } catch {
     @jls.InvalidArgument(message) => planner_failure("InvalidArgument", message)
     @jls.ResourceLimit(message) => planner_failure("ResourceLimit", message)

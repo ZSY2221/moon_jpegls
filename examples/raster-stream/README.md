@@ -67,6 +67,21 @@ The host reuses a component's exact MoonBit results within one operation for ide
 
 The producer bounds and snapshots each source on disk, then verifies the JLS by decoding rows. Both sides use a disk-backed canonical file to order interleaved rows by SOF component. They hash each plane during decode and the combined file in a separate bounded pass. Working buffers scale with row width, up to four components and the I/O chunk. The disk budget covers snapshots, encoded or recovered data and generated JSON. The sample cap counts all planes together. DNL height resolution, restarts, mapped samples and special NoData are outside this application profile.
 
+## Compare scan candidates
+
+Use a v2 request from the section above. The Native planner reads bounded metadata and returns the default candidates and the request's manual plan if distinct. It can print plans before the plane files are available.
+
+```sh
+moonjls plan-raster-scans request.json > plans.json
+python3 multiplane.py compare --cli /path/to/moonjls --consumer /path/to/moonjls_raster_stream.exe \
+  --request request.json --jls winner.jls --sidecar winner.raster.json \
+  --max-staging-bytes 536870912 > comparison.json
+```
+
+Comparison freezes the request bytes, stages each source once and validates each candidate by strict decode and full row comparison. It keeps one provisional winner and one active trial in private storage. It chooses the smallest verified JLS, then the fewest scans and canonical ID for ties. The existing two-file transaction publishes the winner JLS and v2 sidecar. Existing restoration accepts those files.
+
+The staging cap counts cumulative writes, including the one source snapshot, planning metadata, each trial's JLS and canonical reconstruction, and the final sidecar. Deleting scratch never restores the budget. Per-file and timeout limits also apply. The comparison result prints to stdout, while the sidecar is the completion record. An explicit `--journal DIR` uses the existing Linux/WSL recovery contract. [Native comparison results](../../reports/native-plans-20261202/README.md)
+
 ## Recover an abruptly terminated task
 
 On Linux or WSL, keep `crash_journal.py` next to `exchange.py` and `multiplane.py` and add `--journal path/to/task` to the existing encode or restore command. Choose a new private journal directory under an existing parent. Use filesystems with hard links, file and directory `fsync`, and advisory locking. Keep the original output directories available during recovery.

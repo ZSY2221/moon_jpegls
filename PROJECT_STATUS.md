@@ -1,5 +1,7 @@
 # MoonJLS 工程状态
 
+0.12.0 把 MoonBit 扫描规划接到 Native v2 请求，并支持有累计暂存配额的实际比较。Lily 和 67,117,056 B 的合成输入都完成试编与独立恢复。[Native 结果](reports/native-plans-20261202/README.md)
+
 0.11.0 工作台可导入用户的 2–4 个整数平面，调用公共 MoonBit 扫描规划器，再实际比较各方案的体积和逐分量误差。旧 v2 消费者可恢复所选 JLS 与 sidecar。[实测和复跑](reports/user-planes-20261202/README.md)
 
 0.10.2 优化工作台编解码 Worker 之间的 JLS 中继。Chrome 实测两种后端均省去 1,538 次整块复制，样本及队列结果一致。[0.10.2 对照](reports/worker-relay-20261202/README.md)

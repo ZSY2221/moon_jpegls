@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.12.0 · 2026-12-02
+
+Native CLI 从 v2 请求生成与 SDK 一致的扫描规划。独立工具使用一次原始输入暂存和累计中间文件限额执行并比较实际候选；仍发布既有 v2 sidecar。[Native 本版实测](../reports/native-plans-20261202/README.md)
+
 ## 0.11.0 · 2026-12-02
 
 新增公共 MoonBit 扫描规划和工作台用户平面导入。浏览器按验证完成的候选实测体积，继续生成既有 v2 sidecar。受测源码、独立归档消费和公开包身份见交付 PR。[本版验收与复现](../reports/user-planes-20261202/README.md)

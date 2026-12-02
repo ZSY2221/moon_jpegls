@@ -116,19 +116,26 @@ async fn config_mappings(
 }
 
 ///|
-async fn read_scan_config(path : String) -> Json {
+async fn read_bounded_config(
+  reader : &@io.BinaryReader,
+  limit : Int32,
+  over_limit : String,
+) -> Json {
   let bytes : Array[Byte] = []
-  with_reader(path, reader => {
-    let source = Source::new(reader, 4096)
-    while true {
-      let value = source.next()
-      if value < 0 { break }
-      guard bytes.length() < 1048576 else { raise Usage("scan config exceeds 1 MiB") }
-      bytes.push(value.to_byte())
-    }
-  })
+  let source = Source::new(reader, 4096)
+  while true {
+    let value = source.next()
+    if value < 0 { break }
+    guard bytes.length() < limit else { raise Usage(over_limit) }
+    bytes.push(value.to_byte())
+  }
   let json = @utf8.decode(Bytes::from_array(bytes[:])[:])
   @json.parse(json[:], reject_duplicate_keys=true, max_nesting_depth=16)
+}
+
+///|
+async fn read_scan_config(path : String) -> Json {
+  with_reader(path, reader => read_bounded_config(reader, 1048576, "scan config exceeds 1 MiB"))
 }
 
 ///|

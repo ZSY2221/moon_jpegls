@@ -30,6 +30,8 @@ moon run --target native cmd/moonjls -- inspect sample.jls --json
 
 Native ILV=1/2 用有界定位窗口读取常规 planar 文件，逐行编码并合并写出。`encode-scans` 可声明同一帧的混合扫描和原始分量文件。独立大文件工具用精确物理误差预算压缩并验收已知高度的 PGM 或 U16 RAW。[混合扫描配置](docs/API.md#native-mixed-scan-configuration) · [大文件栅格交换](examples/raster-stream/README.md)
 
+Native 的 `plan-raster-scans` 从 v2 请求读取元数据并生成候选。独立工具的 `compare` 子命令按累计暂存配额实际试编，发布已测试结果中最小的 JLS 与 v2 sidecar。[命令和大图结果](reports/native-plans-20261202/README.md)
+
 ## 已验收范围
 
 | 阶段 | 交付能力 | 核验记录 |
