@@ -53,6 +53,7 @@
           <span id="selected" hidden>No file selected</span>
         </div>
         <div class="source-actions">
+          <a class="button" href="#user-planes" data-label="planeTitle">Multicomponent physical exchange</a>
           <div class="file-pick">
             <label class="file-button" for="file">
               <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -223,6 +224,7 @@
             <ul id="archive-files"></ul>
             <a id="restore-guide" href="https://github.com/ZSY2221/moon_jpegls/tree/main/examples/raster-restore" data-label="restoreGuide">Prepare the Native consumer</a>
             <pre id="restore-command"></pre>
+            <pre id="restore-command-pwsh" hidden></pre>
             <button id="export-original" type="button" class="button" hidden data-label="downloadExampleOriginal">Download Lily source PGM</button>
           </details>
         </section>
@@ -236,6 +238,42 @@
         <a href="#resource-details" data-label="streamingView">Streaming</a>
         <a href="#compatibility-view" data-label="compatibilityView">Compatibility</a>
       </nav>
+      <details id="user-planes" class="panel plane-panel">
+        <summary data-label="planeTitle">Multicomponent physical exchange</summary>
+        <div class="plane-flow">
+          <p class="microcopy" data-label="planeScope">Choose 2–4 unsigned PGM or U16 RAW planes with matching geometry. Combined input is limited to 4 MiB.</p>
+          <fieldset id="plane-controls">
+            <legend data-label="planeImport">Import and set component budgets</legend>
+            <label for="plane-files" data-label="planeFiles">Add plane files</label>
+            <input id="plane-files" type="file" multiple accept=".pgm,.raw,.u16,.u16le,.u16be">
+            <div id="plane-rows" class="plane-rows"></div>
+            <fieldset id="plane-raw" hidden>
+              <legend data-label="planeGeometry">Common RAW geometry</legend>
+              <div class="plane-fields">
+                <label><span data-label="planeWidth">Width</span><input id="plane-width" type="number" min="1" max="65535" step="1"></label>
+                <label><span data-label="planeHeight">Height</span><input id="plane-height" type="number" min="1" max="65535" step="1"></label>
+                <label><span data-label="planeBits">Precision in bits</span><input id="plane-bits" type="number" min="2" max="16" step="1"></label>
+                <label><span>MAXVAL</span><input id="plane-maxval" type="number" min="1" max="65535" step="1"></label>
+              </div>
+            </fieldset>
+            <label class="plane-manual">
+              <span data-label="planeManual">Optional manual grouping</span>
+              <input id="plane-manual" type="text" inputmode="text" maxlength="64" placeholder="11,4/2 | 19/0" aria-describedby="plane-manual-help">
+            </label>
+            <p class="microcopy" id="plane-manual-help" data-label="planeManualHelp">Each group lists component IDs followed by / and the interleave. Vertical bars separate scans.</p>
+            <div class="plane-actions">
+              <button id="plane-plan" type="button" class="button" data-label="planePlan">Check inputs and plan</button>
+              <button id="plane-compare" type="button" class="primary" disabled data-label="planeCompare">Run candidate comparison</button>
+            </div>
+          </fieldset>
+          <p id="plane-status" role="status" aria-live="polite"></p>
+          <div id="plane-draft" hidden>
+            <h3 data-label="planeDraft">Plans for the edited settings</h3>
+            <ul id="plane-draft-plans"></ul>
+          </div>
+          <ol id="plane-plans" class="plane-plans" aria-label="Scan candidates" data-aria-label="planeCandidates"></ol>
+        </div>
+      </details>
       <section class="workspace-bar panel" aria-label="Task status and view selector" data-aria-label="ariaWorkspaceBar">
         <div class="bar-top">
           <div class="status-lead">

@@ -197,6 +197,7 @@ button:disabled, select:disabled {
 /* Left Sidebar */
 .sidebar {
   padding: 0.85rem;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -377,7 +378,9 @@ summary:hover { color: var(--accent); }
 #archive-status, #archive-files { overflow-wrap: anywhere; }
 #archive-files { padding-inline-start: 1rem; }
 #archive-files li + li { margin-top: 0.35rem; }
-#restore-command {
+#archive-files a[download] { max-width: 100%; white-space: normal; }
+#raster-archive { min-width: 0; }
+#restore-command, #restore-command-pwsh {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 0.55rem;
@@ -1429,3 +1432,20 @@ canvas:focus-visible { outline-offset: -3px; }
   color: var(--error);
   font-size: 0.82rem;
 }
+.plane-panel { padding: 1rem; min-width: 0; }
+.plane-panel > summary { cursor: pointer; font-weight: 600; }
+.plane-flow, .plane-rows, .plane-plans { display: grid; gap: .75rem; min-width: 0; }
+.plane-flow { margin-top: .75rem; }
+.plane-flow fieldset { min-width: 0; padding: .75rem; }
+.plane-rows { margin: .75rem 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.plane-rows legend { max-width: 100%; overflow-wrap: anywhere; }
+.plane-fields { display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plane-fields label, .plane-manual { display: grid; gap: .2rem; min-width: 0; }
+.plane-fields input, .plane-fields select, .plane-manual input, #plane-files { min-width: 0; width: 100%; }
+.plane-manual { margin-top: .75rem; }
+.plane-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.plane-plans { padding-inline-start: 1.4rem; margin: 0; }
+.plane-plans > li { overflow-wrap: anywhere; border-bottom: 1px solid currentColor; padding: 0 0 .6rem; }
+.plane-plans p { margin: .35rem 0; }
+.plane-plans ul { padding-inline-start: 1.2rem; margin: .4rem 0; }
+.plane-plans button { margin-top: .4rem; }

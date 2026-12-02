@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.11.0 · 2026-12-02
+
+新增公共 MoonBit 扫描规划和工作台用户平面导入。浏览器按验证完成的候选实测体积，继续生成既有 v2 sidecar。受测源码、独立归档消费和公开包身份见交付 PR。[本版验收与复现](../reports/user-planes-20261202/README.md)
+
 ## 0.10.2 · 2026-12-02
 
 工作台在输出写入和可选摘要更新完成后，把可独占的整块 JLS 缓冲直接转交给解码 Worker。Chrome 的两种后端均验证 348,756 B 中继复制降至零，码流和完整重建摘要保持一致。[实测和复现](../reports/worker-relay-20261202/README.md) · [包版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.10.2)

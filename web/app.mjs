@@ -1,6 +1,8 @@
 import { RASTER_EXCHANGE_LIMIT, RASTER_FILE_EXCHANGE_LIMIT } from '../sdk/raster-exchange.mjs';
 import { checkRasterProfile, prepareRasterCapture, sealRasterFile, finalizeRasterExport } from './raster-export.mjs';
 import { makeMultiplaneSample, openMultiplaneSample } from './multiplane-sample.mjs';
+import { loadMultiplaneInputs, multiplanePlannerInput, openMultiplane } from './multiplane.mjs';
+import { mountPlaneControls } from './plane-controls.mjs';
 import { CodecError, componentDimensions, loadCore } from '../sdk/index.mjs';
 import { startWorker } from '../sdk/worker-client.mjs';
 import { lunarElevationMeters, lunarErrorMeters } from '../sdk/lunar.mjs';
@@ -50,8 +52,11 @@ let sourceSelection = 0;
 let sourcePgm;
 let active;
 let artifactUrl;
+const originalUrls = new Map();
 let sequence = 0;
 let presented;
+let comparison;
+let planeControls;
 let state = { phase: 'idle', message: 'waiting', args: [] };
 let selectedPixel;
 let viewMode = isNarrow() ? 'reconstruction' : 'compare';
@@ -152,6 +157,7 @@ function channelLabelsFor(job) {
 }
 
 function provenanceKeyFor(job) {
+  if (job?.planePlan) return 'planeUserProvenance';
   if (job?.budgetComponents) return 'provenanceSynthetic';
   const metaKey = job?.file?.moonjlsMeta?.labelKey;
   if (metaKey === 'sampleRgb8Desc') return 'provenanceRgb8';
@@ -407,7 +413,8 @@ function renderIdentity() {
   const mapping = source?.moonjlsMeta?.mappingInput;
   const synthetic = source?.moonjlsMeta?.multiBudgetSource;
   const specLabel = !source ? translate('noSourceSpec')
-    : (synthetic ? 'Planar U16LE · synthetic' : mapping ? 'JLS · LSE2 · Tmi 7' : decodeOnly ? 'JLS'
+    : (source.moonjlsMeta?.planeWorkflow ? translate('planeTitle')
+      : synthetic ? 'Planar U16LE · synthetic' : mapping ? 'JLS · LSE2 · Tmi 7' : decodeOnly ? 'JLS'
       : ((isPpm(source) || sourcePgm?.header?.magic === 'P6') ? 'PPM' : 'PGM'));
   const input = sourcePgm?.header;
   setText('source-spec', input ? `${specLabel} · ${input.width}×${input.height} · 0–${input.maxval}` : specLabel);
@@ -573,6 +580,8 @@ function renderBudgetControls(running = Boolean(active)) {
 }
 
 function lock(running) {
+  running ||= Boolean(comparison?.running);
+  planeControls?.setLocked(running);
   for (const id of controls) {
     const control = get(id);
     const ppm = isPpm(source) || sourcePgm?.header?.magic === 'P6';
@@ -587,9 +596,10 @@ function lock(running) {
   const filePick = get('file')?.parentElement;
   if (filePick?.setAttribute) filePick.setAttribute('data-disabled', String(running));
   const runBtn = get('run');
-  if (runBtn) runBtn.disabled = running || source === undefined || Boolean(sourcePgm?.pending);
+  if (runBtn) runBtn.disabled = running || source === undefined || Boolean(sourcePgm?.pending) ||
+    Boolean(source?.moonjlsMeta?.planeWorkflow);
   const pauseBtn = get('pause');
-  if (pauseBtn) pauseBtn.disabled = !running || Boolean(active?.closing);
+  if (pauseBtn) pauseBtn.disabled = !active || Boolean(active.closing);
   const cancelBtn = get('cancel');
   if (cancelBtn) cancelBtn.disabled = !running;
 }
@@ -672,7 +682,7 @@ function renderPhysicalBudget(job) {
   setHidden('multi-budget-results', !multiple);
   if (multiple) {
     setHidden('physical-budget', true);
-    setText('budget-result-source', translate('provenanceSynthetic'));
+    setText('budget-result-source', translate(provenanceKeyFor(job)));
     const list = get('multi-budget-results');
     if (list) list.replaceChildren(...multiple.map(({ id, budget, near, physical, limiting }, index) => {
       const item = document.createElement('li');
@@ -729,6 +739,8 @@ function clearOutput() {
   }
   if (artifactUrl) URL.revokeObjectURL(artifactUrl);
   artifactUrl = undefined;
+  for (const url of originalUrls.values()) URL.revokeObjectURL(url);
+  originalUrls.clear();
   renderPixel();
   renderErrorLegend();
   setHidden('multicomponent-panel', true);
@@ -736,7 +748,7 @@ function clearOutput() {
 }
 
 function reportName(job) {
-  return `moonjls-${job.runId}.json`;
+  return `moonjls-${job.runId}${job.planePlan ? '-' + job.planePlan.id : ''}.json`;
 }
 
 function downloadBlob(blob, name) {
@@ -760,11 +772,12 @@ function renderArchive(job) {
     item.append(`${name} · ${bytes(size)} · SHA-256 `, digest);
     digest.textContent = sha256;
     if (blob) {
-      const download = document.createElement('button');
-      download.type = 'button';
+      const download = document.createElement('a');
+      if (!originalUrls.has(blob)) originalUrls.set(blob, URL.createObjectURL(blob));
+      download.href = originalUrls.get(blob);
+      download.download = name;
       download.className = 'button';
       download.textContent = translate('downloadPlane', name);
-      download.addEventListener('click', () => downloadBlob(blob, name));
       item.append(' ', download);
     }
     return item;
@@ -787,11 +800,23 @@ function renderArchive(job) {
     `  --jls ${quote(coded.name)} --sidecar ${quote(sidecar.name)}`,
     `  --out ${quote(stem + '.u16le')} --report ${quote(stem + '.restore.json')}${original}`,
   ].join(' \\\n'));
+  setHidden('restore-command-pwsh', !isMulti);
+  if (isMulti) {
+    const psQuote = (value) => "'" + value.replaceAll("'", "''") + "'";
+    const originals = files.filter(({ id }) => id !== undefined)
+      .map(({ id, name }) => ` --original ${psQuote(`${id}=${name}`)}`).join('');
+    setText('restore-command-pwsh', [
+      "python .\\multiplane.py restore --consumer 'C:\\path\\to\\native-consumer.exe'",
+      `--jls ${psQuote(coded.name)} --sidecar ${psQuote(sidecar.name)} --out ${psQuote(stem + '.u16le')}`,
+      `--report ${psQuote(stem + '.restore.json')}${originals}`,
+    ].join(' '));
+  }
   setHidden('export-original', isMulti || !job.file.moonjlsMeta?.lilyBudget);
 }
 
 function setSource(file) {
-  if (active) return;
+  if (active || comparison?.running) return;
+  if (!file?.moonjlsMeta?.planeWorkflow && comparison) planeControls?.changed();
   sourceSelection++;
   source = file;
   const pgm = file && !isJls(file) && !file.moonjlsMeta?.multiBudgetSource ? {} : undefined;
@@ -1083,7 +1108,7 @@ async function decodeFile(job, file, settings, sink) {
 
 async function roundTrip(job, file, near, settings, sink) {
   const isPpmInput = job.pgmHeader?.magic === 'P6' || isPpm(file);
-  job.inputFormat = job.multiBudget ? 'planar-u16le' : isPpmInput ? 'ppm' : 'pgm';
+  job.inputFormat = job.planePlan ? 'multiplane-files' : job.multiBudget ? 'planar-u16le' : isPpmInput ? 'ppm' : 'pgm';
   job.outputFormat = 'jls';
   const input = job.multiBudget ?? (isPpmInput
     ? await openPpm(file, near, job.abort.signal, job.pgmHeader, file.moonjlsMeta?.channelRoles, job.interleave)
@@ -1115,6 +1140,7 @@ async function roundTrip(job, file, near, settings, sink) {
     const reconstructionBound = reconstructionErrorBound(allowedNear, pointTransform);
     const original = await input.row(index, compIdx);
     requireActive(job);
+    const comparisonStarted = job.planePlan ? performance.now() : 0;
     job.stages.compare = 'incomplete';
     const stats = job.componentStats[compIdx];
     let rowMax = 0;
@@ -1136,6 +1162,7 @@ async function roundTrip(job, file, near, settings, sink) {
       job.stages.compare = 'failed';
       throw new Error(`Row ${index}: coded error ${codedRowMax} (NEAR ${allowedNear}), original error ${rowMax} (bound ${reconstructionBound})`);
     }
+    if (job.planePlan) job.planeCompareMs = (job.planeCompareMs ?? 0) + performance.now() - comparisonStarted;
     job.rasterBudget?.capture.append(index, row);
     job.multiBudget?.append(index, row, meta);
     draw(job, index, row, original, meta);
@@ -1205,8 +1232,10 @@ async function roundTrip(job, file, near, settings, sink) {
   }
 }
 
-async function run() {
+async function run(options = {}) {
   if (active || !source) return;
+  const { session, plan } = options;
+  if (source.moonjlsMeta?.planeWorkflow && !session) return;
   const pgm = sourcePgm;
   if (pgm?.pending) {
     await pgm.pending;
@@ -1222,11 +1251,11 @@ async function run() {
     return;
   }
   const near = Number(get('near').value);
-  const sinkMode = get('sink').value;
+  const sinkMode = session ? 'buffered' : get('sink').value;
   const file = source;
   const multiBudgetSource = file.moonjlsMeta?.multiBudgetSource;
   const decodeOnly = isJls(file);
-  const pointTransform = decodeOnly ? 0 : configuredPt();
+  const pointTransform = decodeOnly || session ? 0 : configuredPt();
   if (!Number.isInteger(pointTransform) || pointTransform < 0 || pointTransform > 15) {
     transition('failed', 'invalidPointTransform');
     return;
@@ -1237,14 +1266,16 @@ async function run() {
   const outputFormat = opaqueMapping ? 'mapped-bytes' : decodeOnly ? (sampleFormat === 'u32' ? 'planar-u32le' : 'pgm') : 'jls';
   const defaultOutExt = opaqueMapping ? '.mapped.raw' : outputFormat === 'planar-u32le' ? '.planar-u32le.raw'
     : decodeOnly ? (sinkMode === 'file' ? '.decoded' : '.pgm') : '.jls';
-  const outputName = file.name.replace(/\.[^.]+$/, '') + defaultOutExt;
-  const settings = { backend: get('backend').value, inputChunkSize: chunk, outputChunkSize: Math.min(chunk, 32 * 1024) };
-  const requestedPreset = Object.fromEntries(presetFields.map((field) => [field, Number(get(`preset-${field}`)?.value ?? 0)]));
-  const useBudget = get('budget-enabled').checked && !get('budget-enabled').disabled;
+  const outputName = file.name.replace(/\.[^.]+$/, '') + (plan ? '-' + plan.id : '') + defaultOutExt;
+  const settings = session?.settings ?? { backend: get('backend').value, inputChunkSize: chunk, outputChunkSize: Math.min(chunk, 32 * 1024) };
+  const requestedPreset = session ? undefined
+    : Object.fromEntries(presetFields.map((field) => [field, Number(get(`preset-${field}`)?.value ?? 0)]));
+  const useBudget = !session && get('budget-enabled').checked && !get('budget-enabled').disabled;
   const job = {
-    id: ++sequence, runId: createRunId(), backend: settings.backend, near, decodeOnly, pgmHeader: pgm?.header,
+    id: ++sequence, runId: session?.runId ?? createRunId(), backend: settings.backend, near, decodeOnly, pgmHeader: pgm?.header,
     interleave: Number(get('interleave')?.value ?? 0), pointTransform,
-    inputFormat: multiBudgetSource ? 'planar-u16le' : decodeOnly ? 'jls' : (pgm?.header?.magic === 'P6' || isPpm(file) ? 'ppm' : 'pgm'),
+    inputFormat: session ? 'multiplane-files' : multiBudgetSource ? 'planar-u16le' :
+      decodeOnly ? 'jls' : (pgm?.header?.magic === 'P6' || isPpm(file) ? 'ppm' : 'pgm'),
     outputFormat, sampleFormat, opaqueMapping,
     tableFile: decodeOnly ? get('decode-table')?.files?.[0] : undefined,
     file, outputName, sinkMode, settings, pgm, rowsDelivered: 0,
@@ -1253,6 +1284,9 @@ async function run() {
     requestedPreset, inputBytes: { encode: 0, decode: 0 }, acknowledgedEvents: 0,
     stages: { encode: 'not_run', decode: 'not_run', compare: 'not_run' },
     abort: new AbortController(), paused: false, workers: [],
+    planePlan: plan, planeInputSha: session?.snapshot.inputSha256, planeSourceSampleBytes: session?.snapshot.sourceSampleBytes,
+    planeRetainedJlsBytes: session?.retained?.artifact.size ?? 0,
+    planeRetainedPreviewBytes: session?.retained?.previewBufferBytes ?? 0,
   };
   active = job;
   presented = job;
@@ -1267,6 +1301,7 @@ async function run() {
   renderProgress(job);
   let sink;
   try {
+    session?.abort.signal.throwIfAborted();
     if (pgm?.error) throw pgm.error;
     const type = outputFormat === 'planar-u32le' || opaqueMapping ? 'application/octet-stream'
       : decodeOnly ? 'image/x-portable-graymap' : 'image/jls';
@@ -1277,9 +1312,11 @@ async function run() {
       requireActive(job);
     }
     if (multiBudgetSource) {
-      const core = await loadCore({ backend: job.backend });
+      const core = session?.core ?? await loadCore({ backend: job.backend });
       requireActive(job);
-      job.multiBudget = openMultiplaneSample(file, core);
+      job.multiBudget = session ? openMultiplane(session.snapshot, core, plan)
+        : await openMultiplaneSample(file, core, job.abort.signal);
+      requireActive(job);
       job.budgetComponents = job.multiBudget.entries;
       job.rasterCaptureBytes = job.multiBudget.captureBytes;
       job.near = job.multiBudget.frame.scans[0].near;
@@ -1342,25 +1379,11 @@ async function run() {
         { name: reportName(job), bytes: reportBlob.size, sha256: reportSha },
         ...(rasterExport.files ?? []),
       ] };
-      setHidden('export-sidecar', false);
     }
-    if (artifact instanceof Blob) {
-      job.artifact = artifact;
-      artifactUrl = URL.createObjectURL(artifact);
-      const download = get('download');
-      if (download) {
-        download.href = artifactUrl;
-        download.download = job.outputName;
-        download.hidden = false;
-      }
-    }
+    if (artifact instanceof Blob) job.artifact = artifact;
     finishWorkbenchReport(job, 'passed');
-    setHidden('export-report', false);
-    renderArchive(job);
-    renderPhysicalBudget(job);
-    renderResult(job);
-    transition('complete', decodeOnly ? 'decodeOnly' : 'complete');
-    renderProgress(job);
+    if (session) job.planePreview = preview.snapshot();
+    else presentSuccess(job);
   } catch (error) {
     const cancelled = job.abort.signal.aborted || error.code === 'Cancelled' || error.name === 'AbortError';
     job.abort.abort();
@@ -1369,7 +1392,7 @@ async function run() {
       job.errorLocation = error.location ?? null;
       job.errorMessage = error.message ?? null;
       finishWorkbenchReport(job, cancelled ? 'cancelled' : 'failed', error);
-      setHidden('export-report', false);
+      if (!session) setHidden('export-report', false);
       renderPhysicalBudget(job);
       active = undefined;
       lock(false);
@@ -1393,6 +1416,208 @@ async function run() {
     if (job.rasterBudget) job.rasterBudget.capture = undefined;
     job.multiBudget = undefined;
     job.workers.length = 0;
+  }
+  return job;
+}
+
+function presentSuccess(job) {
+  presented = job;
+  if (job.artifact) {
+    if (artifactUrl) URL.revokeObjectURL(artifactUrl);
+    artifactUrl = URL.createObjectURL(job.artifact);
+    const download = get('download');
+    download.href = artifactUrl;
+    download.download = job.outputName;
+    download.hidden = false;
+  }
+  if (job.planePreview) {
+    preview.restore(job.planePreview);
+    setAttr('workspace-view', 'data-has-image', 'true');
+    renderIdentity();
+    renderMulticomponent(job);
+    renderInspector(job);
+  }
+  setHidden('export-sidecar', !job.archive);
+  setHidden('export-report', false);
+  renderArchive(job);
+  renderPhysicalBudget(job);
+  renderResult(job);
+  transition('complete', job.decodeOnly ? 'decodeOnly' : 'complete');
+  renderProgress(job);
+}
+
+async function inspectPlaneDraft(entries, geometry, manual, signal) {
+  const backend = get('backend').value;
+  const [snapshot, core] = await Promise.all([
+    loadMultiplaneInputs(entries, { ...geometry, signal }),
+    loadCore({ backend }),
+  ]);
+  signal.throwIfAborted();
+  return { snapshot, core, backend, plans: core.planRasterScans(multiplanePlannerInput(snapshot, manual)) };
+}
+
+function invalidateComparison() {
+  if (!comparison || comparison.running) return;
+  comparison = undefined;
+  if (!presented?.planePlan) return;
+  presented = undefined;
+  clearOutput();
+  renderIdentity();
+  renderProgress();
+  transition('ready', 'ready');
+}
+
+function candidateRow(plan, job, elapsedMs) {
+  const details = job?.rasterExport?.report;
+  return {
+    id: plan.id, scans: plan.scans, status: job?.status ?? 'failed', elapsedMs,
+    ...(job?.reportError ? { error: job.reportError.message } : {}),
+    ...(details ? {
+      bytes: job.artifact.size, sidecarBytes: job.rasterExport.blob.size,
+      codestreamSha256: details.codestream.sha256, sidecarSha256: details.sidecar.sha256,
+      reconstructionSha256: details.reconstruction.sha256,
+      timing: { pipelineMs: job.elapsed, encodeWorkerMs: job.encodedStats?.elapsedMs ?? null,
+        decodeWorkerMs: job.stats?.elapsedMs ?? null, sampleComparisonMs: job.planeCompareMs ?? null },
+      memory: { sourceSampleBytes: job.planeSourceSampleBytes, canonicalCaptureBytes: job.rasterCaptureBytes,
+        hostConversionBufferBytes: job.hostConversionBufferBytes, previewBufferBytes: job.previewBufferBytes,
+        encodeOutputPeak: job.encodedStats?.outputPeakBytes ?? null, decodeOutputPeak: job.stats?.outputPeakBytes ?? null,
+        otherRetainedJlsBytes: job.planeRetainedJlsBytes, otherRetainedPreviewBytes: job.planeRetainedPreviewBytes },
+      components: Object.values(details.components).map((c) => ({
+        id: c.id, nearLimit: c.nearLimit, actualNear: c.actualNear, unit: c.calibration.unit,
+        physicalErrorBound: c.physicalErrorBound, verifiedSamples: c.originalComparison.verifiedSamples,
+        maxSampleError: c.originalComparison.maxSampleError, maxPhysicalError: c.originalComparison.maxPhysicalError,
+      })).sort((a, b) => details.codec.sofOrder.indexOf(a.id) - details.codec.sofOrder.indexOf(b.id)),
+    } : {}),
+  };
+}
+
+function smallerCandidate(candidate, best) {
+  return !best || candidate.bytes < best.bytes || (candidate.bytes === best.bytes &&
+    (candidate.scans.length < best.scans.length ||
+      (candidate.scans.length === best.scans.length && candidate.id < best.id)));
+}
+
+function compareSummary(session) {
+  return {
+    schema: 'moonjls.raster-scan-comparison/v1', runId: session.runId, backend: session.settings.backend,
+    inputSha256: session.snapshot.inputSha256, state: session.state, recommended: session.recommended ?? null,
+    selected: session.selected ?? null, rows: session.rows, searchElapsedMs: session.elapsedMs ?? null,
+    selectionElapsedMs: session.selectionElapsedMs ?? null,
+    timingBoundary: 'Candidate elapsed covers setup through report hashing. Worker times overlap. Sample comparison excludes reading originals and preview. Search elapsed covers serial candidate runs.',
+    tieBreak: 'JLS bytes, number of scans, canonical plan ID',
+  };
+}
+
+async function selectCandidateArchive(session, job) {
+  session.selected = job.planePlan.id;
+  job.planeComparison = compareSummary(session);
+  const report = await workbenchReport(job);
+  const blob = new Blob([serializeVerificationReport(report)], { type: 'application/json' });
+  const sha256 = await boundedSha256(blob);
+  session.abort.signal.throwIfAborted();
+  if (comparison !== session || !sha256) throw new Error('Candidate report identity is unavailable');
+  job.archive.reportBlob = blob;
+  Object.assign(job.archive.files[2], { bytes: blob.size, sha256 });
+  presentSuccess(job);
+}
+
+async function runPlaneComparison(prepared) {
+  if (active || comparison?.running) return;
+  const chunk = Number(get('chunk').value);
+  if (!Number.isInteger(chunk) || chunk < 1 || chunk > 1024 * 1024) {
+    transition('failed', 'invalidChunk');
+    return;
+  }
+  const file = new File(prepared.snapshot.originals, 'user-planes.raw');
+  file.moonjlsMeta = { planeWorkflow: true, multiBudgetSource: true, composite: false,
+    channelRoles: prepared.snapshot.entries.map(({ id, name }) => `${name} · ID ${id}`) };
+  get('sink').value = 'buffered';
+  setSource(file);
+  const session = {
+    ...prepared, runId: createRunId(), abort: new AbortController(), running: true, state: 'running',
+    settings: { backend: prepared.backend, inputChunkSize: chunk, outputChunkSize: Math.min(chunk, 32 * 1024) },
+    rows: prepared.plans.map(({ id, scans }) => ({ id, scans, status: 'not_run' })),
+  };
+  comparison = session;
+  lock(true);
+  const started = performance.now();
+  let winner;
+  try {
+    for (const [index, plan] of session.plans.entries()) {
+      session.abort.signal.throwIfAborted();
+      session.rows[index].status = 'running';
+      planeControls.update(compareSummary(session));
+      const candidateStarted = performance.now();
+      const job = await run({ session, plan });
+      session.abort.signal.throwIfAborted();
+      const candidate = candidateRow(plan, job, performance.now() - candidateStarted);
+      session.rows[index] = candidate;
+      if (candidate.status === 'passed' && smallerCandidate(candidate, winner)) {
+        winner = candidate;
+        session.retained = job;
+      }
+      if (session.retained !== job) presented = undefined;
+      planeControls.update(compareSummary(session));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    session.abort.signal.throwIfAborted();
+    session.elapsedMs = performance.now() - started;
+    session.state = session.retained ? 'complete' : 'failed';
+    if (session.retained) {
+      session.recommended = winner.id;
+      await selectCandidateArchive(session, session.retained);
+    }
+  } catch (error) {
+    if (session.abort.signal.aborted || comparison !== session) return;
+    session.state = 'failed';
+    session.retained = undefined;
+    session.selected = undefined;
+    presented = undefined;
+    clearOutput();
+    transition('failed', 'failure', error.code ?? error.name, error.message);
+  } finally {
+    if (comparison === session) {
+      session.running = false;
+      planeControls.update(compareSummary(session));
+      lock(false);
+    }
+  }
+}
+
+async function pickPlaneCandidate(id) {
+  const session = comparison;
+  if (!session || session.state !== 'complete' || session.running || active || id === session.selected) return;
+  const plan = session.plans.find((value) => value.id === id);
+  const row = session.rows.find((value) => value.id === id);
+  if (!plan || row.status !== 'passed') return;
+  session.running = true;
+  lock(true);
+  const started = performance.now();
+  try {
+    const job = await run({ session, plan });
+    session.abort.signal.throwIfAborted();
+    const check = candidateRow(plan, job, performance.now() - started);
+    if (check.status !== 'passed' || check.codestreamSha256 !== row.codestreamSha256 ||
+      check.sidecarSha256 !== row.sidecarSha256 || check.reconstructionSha256 !== row.reconstructionSha256) {
+      throw new Error(check.error ?? 'Repeated candidate does not match the verified result');
+    }
+    session.selectionElapsedMs = performance.now() - started;
+    await selectCandidateArchive(session, job);
+    session.retained = job;
+  } catch (error) {
+    if (session.abort.signal.aborted || comparison !== session) return;
+    session.state = 'failed';
+    session.retained = undefined;
+    session.selected = undefined;
+    presented = undefined;
+    clearOutput();
+    transition('failed', 'failure', error.code ?? error.name, error.message);
+  } finally {
+    if (comparison === session) {
+      session.running = false;
+      planeControls.update(compareSummary(session));
+      lock(false);
+    }
   }
 }
 
@@ -1526,7 +1751,7 @@ document.body?.addEventListener?.('drop', (event) => {
   if (fileInput) fileInput.value = '';
   setSource(file);
 });
-get('run').addEventListener('click', run);
+get('run').addEventListener('click', () => void run());
 get('pause').addEventListener('click', () => {
   const job = active;
   if (!job || job.closing) return;
@@ -1539,10 +1764,28 @@ get('pause').addEventListener('click', () => {
 });
 get('cancel').addEventListener('click', () => {
   const job = active;
-  if (!job) return;
+  const session = comparison?.running ? comparison : undefined;
+  if (session) {
+    session.abort.abort();
+    session.running = false;
+    session.state = 'cancelled';
+    session.retained = undefined;
+    session.selected = undefined;
+    for (const row of session.rows) if (row.status === 'running') row.status = 'cancelled';
+    planeControls.update(compareSummary(session));
+    presented = undefined;
+    clearOutput();
+  }
+  if (!job) {
+    if (session) {
+      lock(false);
+      transition('cancelled');
+    }
+    return;
+  }
   job.abort.abort();
   finishWorkbenchReport(job, 'cancelled', new CodecError('Cancelled', 'Operation cancelled'));
-  setHidden('export-report', false);
+  if (!session) setHidden('export-report', false);
   renderPhysicalBudget(job);
   active = undefined;
   lock(false);
@@ -1598,6 +1841,7 @@ get('sink')?.addEventListener('change', () => {
 for (const id of ['near', 'interleave', 'decode-sample-format', 'backend', 'sink']) {
   get(id)?.addEventListener?.('change', renderIdentity);
 }
+for (const id of ['backend', 'chunk']) get(id)?.addEventListener('change', () => planeControls?.changed());
 for (const tab of document.querySelectorAll?.('.view-tab') ?? []) {
   tab.addEventListener('click', () => setViewMode(tab.dataset.view));
   tab.addEventListener('focus', () => { focusedViewTab = tab; });
@@ -1693,6 +1937,7 @@ function applyLocale() {
   renderPixel();
   renderMulticomponent(presented);
   renderInspector(presented);
+  planeControls?.renderLocale();
   get('progress').setAttribute('aria-label', translate('reconstruction'));
 }
 
@@ -1704,6 +1949,8 @@ get('language').addEventListener('change', (event) => {
 const fileSinkOption = get('sink').querySelector?.('[value="file"]');
 if (!globalThis.showSaveFilePicker && fileSinkOption) fileSinkOption.disabled = true;
 
+planeControls = mountPlaneControls({ get, translate, inspect: inspectPlaneDraft, run: runPlaneComparison,
+  pick: pickPlaneCandidate, invalidate: invalidateComparison });
 setNearOptions(255);
 setViewMode(viewMode);
 applyLocale();

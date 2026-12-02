@@ -284,6 +284,42 @@ export interface PhysicalBudgetCapableCore extends TableCapableCore {
   createPhysicalBudget(maxval: number, scale: string, offset: string, epsilon: string): PhysicalBudget;
 }
 
+export interface RasterScanBudget {
+  id: number;
+  scale: string;
+  offset: string;
+  epsilon: string;
+}
+
+export interface RasterScanGroup {
+  componentIds: readonly number[];
+  interleave: 0 | 1 | 2;
+}
+
+export interface RasterScanRequest {
+  width: number;
+  height: number;
+  bits: number;
+  maxval: number;
+  /** Two to four unsigned components in SOF order, with H=V=1. */
+  components: readonly RasterScanBudget[];
+  /** Optional additional complete grouping, with NEAR computed by the planner. */
+  manual?: readonly RasterScanGroup[];
+}
+
+export interface RasterScanPlan {
+  /** Identifies ordered scan settings within a fixed input snapshot. */
+  id: string;
+  strategy: 'independent' | 'line' | 'sample' | 'equal-line' | 'equal-sample' | 'manual';
+  scans: (RasterScanGroup & { near: number; pointTransform: 0; limitingComponentIds: number[] })[];
+  /** Exact bounds in SOF order and in the respective component's own unit. */
+  components: { id: number; nearLimit: number; actualNear: number; physicalErrorBound: string }[];
+}
+
+export interface RasterPlannerCore extends PhysicalBudgetCapableCore {
+  planRasterScans(request: RasterScanRequest): RasterScanPlan[];
+}
+
 export type DeferredHeightStage = 'awaiting-height' | 'caching-first-scan' | 'replaying-first-scan';
 
 export interface Stats {
@@ -346,7 +382,7 @@ export function loadCore(options?: {
   url?: string | URL;
   module?: WebAssembly.Module;
   bytes?: BufferSource;
-}): Promise<PhysicalBudgetCapableCore>;
+}): Promise<RasterPlannerCore>;
 export interface StreamResult {
   frame: Frame;
   frameInfo?: FrameInfo;

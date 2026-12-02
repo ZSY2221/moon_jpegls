@@ -1,0 +1,68 @@
+{
+  "schema": "moonjls.lily-plane-sources/1",
+  "source": "Lily of the Valley confocal fluorescence microscopy, uint16 counts",
+  "license": "CC0",
+  "acquisition": {
+    "by": "Genevieve Buckley",
+    "at": "Monash Micro Imaging",
+    "year": 2018
+  },
+  "sourceTiff": {
+    "sha256": "395c2f0194c25b9824a8cd79266920362a0816bc9e906dd392adce2d8309af03",
+    "url": "https://gitlab.com/scikit-image/data/-/blob/2cdc5ce89b334d28f06a58c9f0ca21aa6992a5ba/lily-of-the-valley-fluorescence.tif",
+    "verifiedInThisRun": false
+  },
+  "pinnedPpm": {
+    "path": "web/samples/lily-16.ppm",
+    "sha256": "364565515c9623b242a02f92ce3dd6057fff898309c00acf6b9334cbca088239",
+    "bytes": 95921
+  },
+  "cropOrigin": [
+    395,
+    344
+  ],
+  "width": 144,
+  "height": 111,
+  "bits": 16,
+  "maxval": 65535,
+  "unit": "count",
+  "cropExtractor": {
+    "path": "web/samples/extract_lily.py",
+    "bytes": 2362,
+    "sha256": "59d253a3bb2a1bf116869ac75a593fbcde973a69bf114acc99b8174858852cec"
+  },
+  "planeExtractor": {
+    "path": "scripts/verify_user_raster.py",
+    "bytes": 13266,
+    "sha256": "03212f9d9d74a22efc4d1ee8c559c3d27a52ba5b143a35743dcd451b1dfbffd5"
+  },
+  "planes": [
+    {
+      "page": 0,
+      "name": "lily-page-0.pgm",
+      "format": "pgm",
+      "byteOrder": "big",
+      "sampleBytes": 2,
+      "bytes": 31985,
+      "sha256": "a6d7fb560215723d4338f1c359648f952fbdf02ec06f87e8fc1e56f9cfa0fe02"
+    },
+    {
+      "page": 1,
+      "name": "lily-page-1.pgm",
+      "format": "pgm",
+      "byteOrder": "big",
+      "sampleBytes": 2,
+      "bytes": 31985,
+      "sha256": "73330db8a5f164c17df814ad5b212b4603492f04e71df586557915e56dbb7c3e"
+    },
+    {
+      "page": 2,
+      "name": "lily-page-2.pgm",
+      "format": "pgm",
+      "byteOrder": "big",
+      "sampleBytes": 2,
+      "bytes": 31985,
+      "sha256": "20de9adfab84e6d82c5c18329becf376b80602900d8be063714962f44ecb0390"
+    }
+  ]
+}

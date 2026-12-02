@@ -46,7 +46,8 @@ export function finishWorkbenchReport(job, status, error = null) {
 
 export async function workbenchReport(job) {
   const [inputSha, outputSha, build] = await Promise.all([
-    job.rasterExport?.originalSha256 ?? job.pgm?.lunar?.pgmSha256 ?? (job.sinkMode === 'file' ? null : boundedSha256(job.file)),
+    job.planeInputSha ?? job.rasterExport?.originalSha256 ?? job.pgm?.lunar?.pgmSha256 ??
+      (job.sinkMode === 'file' ? null : boundedSha256(job.file)),
     job.rasterExport?.codestreamSha256 ?? boundedSha256(job.artifact),
     deployedBuild(),
   ]);
@@ -136,5 +137,7 @@ export async function workbenchReport(job) {
       unverified: component.total - component.verified,
     }));
   }
+  if (job.planePlan) report.planePlan = job.planePlan;
+  if (job.planeComparison) report.planeComparison = job.planeComparison;
   return report;
 }

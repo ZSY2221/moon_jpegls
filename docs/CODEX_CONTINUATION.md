@@ -1,5 +1,19 @@
 # MoonJLS 续跑记录
 
+## 2026-12-02 用户多分量文件和扫描规划
+
+专用分支 `codex/moonjls-user-planes-20261202` 以公开 0.10.2 的 `54e99411793870860b586b385228f23e6d3fa5aa` 为基线。之前的本机结项仍在 `codex/moonjls-relay-closeout-20261202`。
+
+| 阶段 | 已执行和下一步 |
+| --- | --- |
+| R1 中继 | 已由 0.10.2 发布和验证，保留两后端每次 348,756 B 的复制载荷节省。已回收原结果。[PR #22](https://github.com/ZSY2221/moon_jpegls/pull/22) |
+| R2-A 导入 | 通用 PGM/RAW 输入模型已接入真实文件选择。Node 定向测试覆盖 2/3/4 分量和非法文件。 |
+| R2-B MoonBit 规划 | Native、JS、Wasm GC 的 raster 单元测试各 7/7，SDK 跨后端 3/3。源码提交 `fa9cbe3`，冻结公共候选后进行仓库外消费。 |
+| R2-C 实测比较 | Chrome 双后端的 Lily 四方案已实际通过，JLS 实测 48,953、58,214、58,444、49,721 B。历史失败保留。报告汇总错误已在 `bd276d0` 修复。 |
+| R3 独立交付 | 两种后端的独立选中和手动选中实际下载均由仓库外 0.10.1 验证。候选 0.11.0 的冻结归档消费、正式 CI、Pages 和新包消费待执行。[本轮实测和复跑](../reports/user-planes-20261202/README.md) |
+
+R1 后的顺序独立扫描哈希探针已退出，证据在 `.evidence/moonjls-next-opt-20261202/` 并保留计量失败与纠正后的收据。该探索未改产品源码。R2-B 原始日志在 `.evidence/moonjls-planner-20261202/`，R3 本地浏览器和独立恢复记录在 `.evidence/moonjls-user-r3-20261202/`，最新浏览器原始目录为 `chrome-06`。下一步在候选 Git 归档内运行 `moon package --frozen`，随后以 `python3 scripts/verify_planner_consumer.py --mode offline --help` 核对独立候选消费参数。当前没有待回收的本地运行。暂无本轮 PR 或发布动作。
+
 ## 2026-12-02 工作台 Worker 中继优化
 
 - 从公开 0.10.1 主分支 `dfdfaa9e` 接续，分支 `codex/moonjls-worker-relay-20261202`。0.10.1 的本机交付检查点保留在 `codex/moonjls-budget-closeout-20261202`。

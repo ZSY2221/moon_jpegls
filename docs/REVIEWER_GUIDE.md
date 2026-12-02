@@ -2,7 +2,7 @@
 
 MoonJLS 面向科研栅格、高程数据等整数图像的 JPEG-LS 无损和有界近无损交换。一个 MoonBit 内核驱动 Native CLI、JS 与 Wasm GC SDK。流式解码允许下游在收到完整帧之前逐行接收重建。[源码地图](MOONBIT_IMPLEMENTATION_MAP.md)
 
-0.10.0 支持 stdin/FIFO 显式暂存、逐分量物理交换和进程中断后的检查与恢复。工作台的合成平面演示三分量混合扫描，可下载实际 JLS、sidecar、报告和原始平面。单分量 PGM 还可用兼容浏览器流式写出文件。历史采样重启归因的参考边界保持公开。[当前验收与发布入口](../reports/overnight-20261201/README.md) · [项目说明书](PROJECT_OVERVIEW.zh-CN.md)
+0.11.0 工作台允许导入自己的 2–4 个 PGM 或 U16 RAW 平面。逐分量预算决定 MoonBit 扫描计划，实际试编决定推荐，选中的文件可交给仓库外 Native 消费者。单分量文件输出、Native 大图与中断恢复继续沿用已有入口。[本版验收与发布入口](../reports/user-planes-20261202/README.md) · [项目说明书](PROJECT_OVERVIEW.zh-CN.md)
 
 0.10.1 减少了多分量交换的预算进程启动，六组恢复文件和报告与 0.10.0 逐字节一致。[对照和当前交付入口](../reports/multiplane-budget-20261202/README.md)
 
@@ -18,7 +18,16 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 
 打开本机工作台的 `/web/`。选 16 位显微样例，设置 ILV=2 和 NEAR 后运行，检查扫描次序、分量尺寸、原始整数、重建整数和误差，再下载码流或运行报告。选择「采样 JPEG-LS」可观察 H/V、实际分量尺寸和末组补行。兼容证据区提供当前构建、固定源码和支持范围。[工作台说明](../web/README.md) · [16 位实跑截图](../reports/t87-m3b-20261126/public-delivery/microscopy-16-ilv2.png) · [采样结构截图](../reports/t87-m3b-20261126/public-delivery/microscopy-sampled-structure.png)
 
-## 90–120 秒演示
+## 两分钟多分量演示
+
+提前运行 `python scripts/verify_user_raster.py prepare lily-planes`，并在下载目录准备独立 Native 消费者。[Lily 来源与恢复](../reports/user-planes-20261202/README.md)
+
+1. 导入三个 Lily PGM，填写分量 ID 11、4、19。按 [复跑参数](../reports/user-planes-20261202/README.md) 填标定。
+2. 将 ID 19 的 epsilon 从 `1.50` 调到 `0`。确认共享 NEAR 从 1 到 0，独立扫描仍保留前两项的 2 和 3。
+3. 使用「实际比较候选」。查看各行的真实 JLS 字节、sidecar 字节和逐分量误差。推荐标为「已测试候选中最小」。
+4. 下载选中方案的 JLS 与 v2 sidecar。展开文件哈希，复制对应 Bash 或 PowerShell 命令，替换消费者路径后恢复并核对摘要。
+
+## 单分量 90–120 秒演示
 
 提前在仓库外构建 Native 恢复示例，记下可执行文件路径。[独立工程](../examples/raster-restore/README.md)
 

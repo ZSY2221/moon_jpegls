@@ -75,7 +75,7 @@ try {
     const verification = await download(e('export-report'), folder);
     await e('raster-archive').locator('summary').click();
     const planeFiles = [];
-    const buttons = e('archive-files').locator('button');
+    const buttons = e('archive-files').locator('a[download]');
     assert.equal(await buttons.count(), 3);
     for (let index = 0; index < 3; index++) planeFiles.push(await download(buttons.nth(index), folder));
     const record = JSON.parse(json.content);
