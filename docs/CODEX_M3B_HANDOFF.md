@@ -1,6 +1,10 @@
 # MoonJLS M3-B 接力交接
 
-## 2026-12-01 · 0.9.0 工程交接
+## 2026-12-02 · 0.10.0 工程交接
+
+Native 的 stdin/FIFO 显式暂存、三档 RAM 实测、多分量 v2 独立交换、真实工作台下载、SIGKILL 续跑和单分量浏览器出文件分别有定向收据。采样 DNL/RST 和 0.8.1 C.4 修复继续使用历史固定证据。原始记录、失败实验和具体续跑位置见验收索引。[现行证据](../reports/overnight-20261201/README.md) · [续跑记录](CODEX_CONTINUATION.md)
+
+## 2026-12-01 · 0.9.0 历史工程交接
 
 从 PR #15 的 main 接续。Native 常规 planar 文件的 ILV=1/2 已改为定位行读取，`encode-scans` 覆盖 ILV=2 及 ILV=0 混合扫描。大栅格工具在独立 Native 工程通过 64 MiB 实测。完整采样 DNL/RST 由 Annex E 校准的独立参考核对，HP 的旧整流差异保留。当前可定位输入、顺序输入与 DNL 解码缓存分别计量。[技术说明书](PROJECT_OVERVIEW.zh-CN.md) · [需求对照](PROJECT_REQUIREMENTS.zh-CN.md) · [构建、测试与发布](../reports/host-streaming-20261201/README.md)
 

@@ -1,6 +1,6 @@
 # MoonJLS
 
-[简体中文](README.zh-CN.md) · [Two-minute review](docs/REVIEWER_GUIDE.md) · [Project overview](docs/PROJECT_OVERVIEW.zh-CN.md) · [0.9.2 verification](reports/native-output-batch-20261201/README.md) · [Workbench](https://zsy2221.github.io/moon_jpegls/web/)
+[简体中文](README.zh-CN.md) · [Two-minute review](docs/REVIEWER_GUIDE.md) · [Project overview](docs/PROJECT_OVERVIEW.zh-CN.md) · [0.10.0 evidence](reports/overnight-20261201/README.md) · [Workbench](https://zsy2221.github.io/moon_jpegls/web/)
 
 MoonJLS preserves high-precision integer images through lossless or bounded near-lossless JPEG-LS exchange. The same MoonBit codec runs as a Native CLI and drives the JavaScript and Wasm GC SDKs. It keeps prediction rows in core memory and lets a pipe or Worker deliver reconstructed rows while the input is still arriving.
 
@@ -16,7 +16,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web/dist
 
 Open [the local workbench](http://127.0.0.1:8000/web/). Load the 8-bit or 16-bit microscopy example, choose ILV and NEAR, and run. The scan inspector shows the coded component order and geometry. The comparison uses the original integer samples. Download the JPEG-LS stream or the run report. [Browser checks](web/README.md)
 
-For a PGM with a physical error budget, enable the setting under Advanced. Enter scale, offset, unit, and the maximum allowed codec error. The workbench chooses a conservative integer NEAR and exports the JLS, a raster sidecar and the verification report. The independent file example can recover canonical unsigned samples from the download. [Raster exchange](docs/RASTER_EXCHANGE.md) · [Restore a real file](examples/raster-restore/README.md)
+For a PGM with a physical error budget, enable the setting under Advanced and enter scale, offset, unit and the maximum codec error. Select buffered output for up to 4 MiB per artifact or stream to a file for up to 128 MiB where supported. The synthetic-plane example verifies separate component budgets and downloads a v2 sidecar. An independent Native consumer can recover the canonical sample files. [Raster exchange](docs/RASTER_EXCHANGE.md) · [Independent Native commands](examples/raster-stream/README.md)
 
 The Native CLI can encode and inspect a tiny 8-bit image from a pipe.
 
@@ -28,7 +28,7 @@ moon run --target native cmd/moonjls -- inspect sample.jls --json
 
 For sampled images, encode from separate component PGMs with explicit H/V factors and decode to separate PGMs. [CLI and SDK API](docs/API.md) · [Streaming pipe example](examples/stream_pipeline.sh) · [MoonBit consumer](examples/consumer/README.md)
 
-Native ILV=1/2 reads regular planar files through bounded positioned windows, supplies rows to the encoder, and batches output writes. Use `encode-scans` to declare mixed scans with separate raw component files. The independent raster exchange tool provides exact-budget compression and verified recovery for longer known-height PGM or U16 files. [Mixed-scan configuration](docs/API.md#native-mixed-scan-configuration) · [Large raster exchange](examples/raster-stream/README.md)
+Native ILV=1/2 reads regular planar files through bounded positioned windows. For stdin or a FIFO, `--input-policy spool` bounds RAM under explicit disk and time limits. Use `encode-scans` to declare mixed scans with separate component files. The independent raster exchange tools verify single- and multicomponent files by row and offer opt-in task recovery on Linux/WSL. [Native CLI](docs/API.md) · [Large file exchange](examples/raster-stream/README.md)
 
 ## Verified scope
 

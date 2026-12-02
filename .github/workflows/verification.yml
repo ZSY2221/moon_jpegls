@@ -39,6 +39,8 @@ jobs:
         run: node scripts/verify_081_evidence.mjs | tee .evidence/ci/committed-081-evidence.log
       - name: Check host streaming evidence
         run: node scripts/verify_host_streaming_evidence.mjs | tee .evidence/ci/host-streaming-evidence.log
+      - name: Check current exchange evidence
+        run: node scripts/verify_overnight_evidence.mjs | tee .evidence/ci/overnight-evidence.log
       - uses: actions/cache@v4
         id: moonbit-cache
         with:

@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.10.0 · 2026-12-02
+
+本版增加 Native 明示暂存策略、逐分量精确预算与 v2 sidecar 示例、Linux/WSL 交换任务恢复及工作台文件输出。受测源码、打包源码、合并提交和部署分别核对，公开注册表与独立安装见交付 PR 的发布记录。[0.10.0 验收](../reports/overnight-20261201/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-overnight-20261201) · [包版本元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.10.0) · [Pages 构建](https://zsy2221.github.io/moon_jpegls/web/build-info.json)
+
 ## 0.9.2 · 2026-12-01
 
 `ZSY2221/moon_jpegls@0.9.2` 优化 Native 常规 planar 文件的输出写入。完整码流一致性、系统调用实测、管道与最终刷新回归随 0.9.2 记录。[0.9.2 实测](../reports/native-output-batch-20261201/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-planar-output-batch-20261201) · [匿名包元数据](https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.9.2) · [公开 ZIP](https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.9.2.zip)
