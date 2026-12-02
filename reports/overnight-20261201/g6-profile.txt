@@ -1,0 +1,33 @@
+Wed Dec  2 02:35:03 2026    /tmp/moonjls-g2-consumer.M8vmMvcn/g6-profile-01/stats.prof
+
+         3195756 function calls (3193254 primitive calls) in 0.583 seconds
+
+   Ordered by: cumulative time
+   List reduced from 879 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     32/1    0.000    0.000    0.583    0.583 {built-in method builtins.exec}
+        1    0.000    0.000    0.583    0.583 multiplane.py:1(<module>)
+        1    0.000    0.000    0.488    0.488 multiplane.py:312(main)
+        1    0.000    0.000    0.484    0.484 multiplane.py:269(restore)
+        1    0.007    0.007    0.436    0.436 multiplane.py:118(decode)
+     1241    0.114    0.000    0.392    0.000 {built-in method builtins.max}
+  1573248    0.217    0.000    0.278    0.000 multiplane.py:149(<genexpr>)
+     47/7    0.000    0.000    0.095    0.014 <frozen importlib._bootstrap>:1022(_find_and_load)
+     47/7    0.000    0.000    0.095    0.014 <frozen importlib._bootstrap>:987(_find_and_load_unlocked)
+     41/7    0.000    0.000    0.081    0.012 <frozen importlib._bootstrap>:664(_load_unlocked)
+     25/6    0.000    0.000    0.080    0.013 <frozen importlib._bootstrap_external>:877(exec_module)
+     59/8    0.000    0.000    0.071    0.009 <frozen importlib._bootstrap>:233(_call_with_frames_removed)
+  1572864    0.061    0.000    0.061    0.000 {built-in method builtins.abs}
+       47    0.000    0.000    0.055    0.001 <frozen importlib._bootstrap>:921(_find_spec)
+       35    0.000    0.000    0.054    0.002 <frozen importlib._bootstrap_external>:1431(find_spec)
+       35    0.000    0.000    0.054    0.002 <frozen importlib._bootstrap_external>:1399(_get_spec)
+      115    0.001    0.000    0.051    0.000 <frozen importlib._bootstrap_external>:1536(find_spec)
+      259    0.051    0.000    0.051    0.000 {built-in method posix.stat}
+      181    0.000    0.000    0.050    0.000 <frozen importlib._bootstrap_external>:140(_path_stat)
+  437/431    0.000    0.000    0.050    0.000 {built-in method builtins.next}
+     1606    0.049    0.000    0.049    0.000 {method 'read' of '_io.BufferedReader' objects}
+       15    0.000    0.000    0.038    0.003 exchange.py:210(budget)
+        1    0.000    0.000    0.035    0.035 exchange.py:1(<module>)
+      387    0.001    0.000    0.030    0.000 exchange.py:153(rows)
+        6    0.000    0.000    0.027    0.004 multiplane.py:170(component_verification)

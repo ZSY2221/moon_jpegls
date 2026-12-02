@@ -9,7 +9,8 @@
 - G2 小矩阵提交 `a593d0e8`，阶段包为 `MoonJLS_Night_G2-small_a593d0e8_Review.zip`。余量恢复后，三档资源验收与 CharLS 同流验收均通过。最大档合成输入 67,117,056 B，CharLS 逐样本匹配 33,558,528 个样本。原始日志为 `g2-large-01.json`。[大档收据](../reports/overnight-20261201/g2-large.json)
 - G3 `eb9b43d5` 已完成本机 Chrome 1440 px 英文 Wasm GC 与 390 px 中文 JS、键盘、实际下载、取消即重启、注入写失败及仓库外消费者恢复。阶段包 `MoonJLS_Night_G3_eb9b43d5_Review.zip`。[G3 实测](../reports/overnight-20261201/G3.md)
 - G4 `0e373dd3` 已通过真实 SIGKILL 的四个故障点、替换和原地修改冲突，以及相同参数重试。使用 12 MiB 规范重建夹具。断电恢复为 `not_run`。包为 `MoonJLS_Night_G4_0e373dd3_Review.zip`。[G4 实测](../reports/overnight-20261201/G4.md)
-- G5 已通过 4,608,059 B PGM 的真实 Chrome、注入且实际写盘的 writable、背压、完整性、取消和独立 Native 同哈希恢复。真实系统保存对话框为 `not_run`。当前 G6 已采集 `g6-profile.txt`，计划只比较零 NEAR 的逐行原图比较。同一时间不运行多个重型阶段。无新 PR、CI 或包发布正在运行。[G5 实测](../reports/overnight-20261201/G5.md)
+- G5 `fbc9d955` 已通过 4,608,059 B PGM 的真实 Chrome、注入且实际写盘的 writable、背压、完整性、取消和独立 Native 同哈希恢复。真实系统保存对话框为 `not_run`。阶段包 `MoonJLS_Night_G5_fbc9d955_Review.zip`。[G5 实测](../reports/overnight-20261201/G5.md)
+- G6 比较了零 NEAR 的逐行字节快路径。固定码流和所有样本通过，匹配文件系统后的候选端到端更慢，保留现有实现、补丁和两轮完整收据。下一步冻结候选、推 PR，等待必要 CI，按注册表及 GitHub 实际状态只发布一次。无新 PR、CI 或包发布正在运行。[热点证据](../reports/overnight-20261201/G6.md)
 
 ```powershell
 $stage=(Get-Content .evidence/moonjls-overnight-20261201/g2-consumer-stage.txt).Trim()

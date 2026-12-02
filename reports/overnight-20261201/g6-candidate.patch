@@ -1,0 +1,20 @@
+diff --git a/examples/raster-stream/multiplane.py b/examples/raster-stream/multiplane.py
+index fb6e17a..e9797db 100644
+--- a/examples/raster-stream/multiplane.py
++++ b/examples/raster-stream/multiplane.py
+@@ -146,7 +146,14 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals):
+             if id in originals:
+                 expected = next(originals[id], None)
+                 require(expected is not None, f"missing original row for component {id}")
+-                error = max(abs(a - b) for a, b in zip(expected, values(raw, 2, "little"), strict=True))
++                if scan["near"] == 0:
++                    # The original reader yields an owned native-endian unsigned row.
++                    # Equality in canonical byte order proves equality for every sample.
++                    if sys.byteorder != "little":
++                        expected.byteswap()
++                    error = int(expected.tobytes() != raw)
++                else:
++                    error = max(abs(a - b) for a, b in zip(expected, values(raw, 2, "little"), strict=True))
+                 require(error <= scan["near"], f"component {id} row {y} exceeds NEAR")
+                 errors[id] = max(errors[id], error)
+             digests[id].update(raw)
