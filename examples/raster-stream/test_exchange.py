@@ -3,6 +3,7 @@
 from argparse import Namespace
 from contextlib import contextmanager
 from decimal import Decimal
+import errno
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -176,7 +177,7 @@ class NativeComparisonHostTests(unittest.TestCase):
         self.args.request.write_text("{}")
         yield BytesIO(json.dumps(self.plans).encode())
 
-    def encode_fixture(self, args, target, profile, ids, components, paths, scans, verify_budget, disk):
+    def encode_fixture(self, args, target, profile, ids, components, paths, scans, verify_budget, disk, frozen=None):
         self.assertFalse(args.jls.exists())
         self.assertFalse(args.sidecar.exists())
         self.assertEqual(paths[11].read_bytes(), self.originals[11])
@@ -187,13 +188,13 @@ class NativeComparisonHostTests(unittest.TestCase):
             (args.request.parent / "inputs" / "c11.raw").write_bytes(b"\x20\x00\x21\x00")
         # Line and sample tie. Their plan IDs decide the winner after scan count.
         wire = bytes([first]) * (100 if first == 0 else 60)
-        with target.open("xb") as file:
+        with target.open("xb") as file, disk.measure("candidateJlsWrittenBytes"):
             disk.write(file, wire, 0)
         summary = {"bytes": len(wire), "sha256": sha256(wire).hexdigest()}
         records = {id: {**record, **verify_budget(id, 0, 0), "reconstruction": summary}
                    for id, record in components.items()}
         return {"schema": multiplane.SCHEMA, "codec": {"scans": scans}, "components": records,
-                "codestream": summary, "reconstruction": summary}, {"encodeMs": 1, "verifyMs": 2, "totalMs": 3}
+                "codestream": summary, "reconstruction": summary}, {"encodeMs": 1, "verifyMs": 2, "totalMs": 3}, {}
 
     def compare(self):
         with patch.object(multiplane, "budget", return_value=(0, "0", None)), \
@@ -215,6 +216,10 @@ class NativeComparisonHostTests(unittest.TestCase):
         self.assertEqual(receipt["winner"]["sidecar"]["sha256"], sha256(raw_sidecar).hexdigest())
         self.assertEqual(self.args.jls.read_bytes(), b"\x01" * 60)
         self.assertEqual(receipt["stagingBytes"], len(self.raw) + 8 + 100 + 60 + 60 + len(raw_sidecar))
+        ledger = receipt["writeLedger"]
+        self.assertEqual(ledger, {"inputSnapshotWrittenBytes": 8, "candidateJlsWrittenBytes": 220,
+                                  "canonicalWrittenBytes": 0, "metadataWrittenBytes": len(self.raw) + len(raw_sidecar),
+                                  "cumulativeWrittenBytes": receipt["stagingBytes"]})
         self.assertEqual([row["status"] for row in receipt["candidates"]], ["passed"] * 3)
 
     def test_cumulative_quota_cleans_up_a_verified_provisional_winner(self):
@@ -222,6 +227,8 @@ class NativeComparisonHostTests(unittest.TestCase):
         receipt = self.compare()
         self.assertEqual(receipt["status"], "failed")
         self.assertIn("staging byte limit", receipt["error"])
+        self.assertEqual(receipt["errorKind"], "quota_exceeded")
+        self.assertEqual(receipt["candidates"][2]["notRunReason"], "quota_exceeded")
         self.assertEqual([row["status"] for row in receipt["candidates"]], ["passed", "failed", "not_run"])
         self.assertNotIn("winner", receipt)
         self.assertFalse(self.args.jls.exists())
@@ -235,6 +242,35 @@ class NativeComparisonHostTests(unittest.TestCase):
         self.assertEqual(self.trials, [])
         self.assertFalse(self.args.jls.exists())
         self.assertFalse(self.args.sidecar.exists())
+
+    def test_preflight_refuses_only_known_required_writes(self):
+        self.args.max_staging_bytes = len(self.raw) + 8 - 1
+        receipt = self.compare()
+        self.assertEqual(receipt["errorKind"], "quota_exceeded")
+        self.assertEqual(receipt["resourcePreflight"]["knownWriteLowerBoundBytes"], len(self.raw) + 8)
+        self.assertIsNone(receipt["resourcePreflight"]["candidateJlsBytes"])
+        self.assertEqual(receipt["writeLedger"]["inputSnapshotWrittenBytes"], 0)
+        self.assertEqual(receipt["writeLedger"]["cumulativeWrittenBytes"], len(self.raw))
+        self.assertEqual([row["status"] for row in receipt["candidates"]], ["not_run"] * 3)
+        self.assertEqual(self.trials, [])
+
+    def test_write_failures_report_distinct_reasons_and_rollback(self):
+        for error, kind in ((OSError(errno.ENOSPC, "filesystem full"), "enospc"),
+                            (exchange.StagingWriteError("short_write", "short staged write", partial_bytes=1),
+                             "short_write"), (KeyboardInterrupt(), "cancelled")):
+            with self.subTest(kind=kind), patch.object(multiplane, "snapshot_sources", side_effect=error):
+                self.args.request.write_bytes(self.raw)
+                receipt = self.compare()
+                self.assertEqual(receipt["errorKind"], kind)
+                self.assertEqual([row["notRunReason"] for row in receipt["candidates"]], [kind] * 3)
+                self.assertFalse(self.args.jls.exists())
+                self.assertFalse(self.args.sidecar.exists())
+                if kind == "short_write":
+                    self.assertEqual(receipt["partialFailedWriteBytes"], 1)
+        self.args.request.write_bytes(self.raw)
+        self.args.jls.write_bytes(b"existing")
+        self.assertEqual(self.compare()["errorKind"], "output_conflict")
+        self.assertEqual(self.args.jls.read_bytes(), b"existing")
 
 
 if __name__ == "__main__":

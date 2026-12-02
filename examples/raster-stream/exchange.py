@@ -7,6 +7,7 @@ from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 import hashlib
 import json
+from operator import sub
 import os
 from pathlib import Path
 import stat
@@ -129,6 +130,14 @@ def values(data, stride, endian):
     return result
 
 
+def max_abs_error(expected, reconstructed):
+    """Return the largest exact absolute difference between two sample rows."""
+    width = len(expected)
+    require(width > 0 and len(reconstructed) == width,
+            "sample rows must be nonempty and have equal widths")
+    return max(map(abs, map(sub, expected, reconstructed)))
+
+
 class RasterReader:
     def __init__(self, file, size, fmt, profile, limits):
         self.file = file
@@ -224,16 +233,44 @@ def open_codec(args, verb, filename, profile, near):
                            profile.maxval, near, args.chunk_bytes, args.max_pixels, args.max_metadata_bytes)
 
 
+class StagingWriteError(ValueError):
+    def __init__(self, code, message, *, partial_bytes=0):
+        super().__init__(message)
+        self.code = code
+        self.partial_bytes = partial_bytes
+
+
+class OutputConflict(ValueError):
+    pass
+
+
 class StageBudget:
     def __init__(self, limits):
         self.file_limit = limits.max_file_bytes
         self.total_limit = limits.max_staging_bytes
         self.filled = 0
+        self.write_counts = dict.fromkeys(("inputSnapshotWrittenBytes", "candidateJlsWrittenBytes",
+                                            "canonicalWrittenBytes", "metadataWrittenBytes"), 0)
+
+    @contextmanager
+    def measure(self, field):
+        start = self.filled
+        try:
+            yield
+        finally:
+            self.write_counts[field] += self.filled - start
+
+    def check_total(self, projected):
+        if projected > self.total_limit:
+            raise StagingWriteError("quota_exceeded", "staging byte limit exceeded")
 
     def write(self, file, data, position):
-        require(position + len(data) <= self.file_limit, "staged file byte limit exceeded")
-        require(self.filled + len(data) <= self.total_limit, "staging byte limit exceeded")
-        require(file.write(data) == len(data), "short staged write")
+        if position + len(data) > self.file_limit:
+            raise StagingWriteError("file_limit", "staged file byte limit exceeded")
+        self.check_total(self.filled + len(data))
+        count = file.write(data)
+        if count != len(data):
+            raise StagingWriteError("short_write", "short staged write", partial_bytes=count or 0)
         self.filled += len(data)
 
 
@@ -245,7 +282,7 @@ def new_target(path):
         target.lstat()
     except FileNotFoundError:
         return target
-    raise ValueError(f"choose a new output path: {target}")
+    raise OutputConflict(f"choose a new output path: {target}")
 
 
 def unlink_if_ours(target, staged_stat):
@@ -260,7 +297,8 @@ def unlink_if_ours(target, staged_stat):
 @contextmanager
 def stage_pair(first, last):
     first, last = new_target(first), new_target(last)
-    require(first != last, "output and completion record paths must be distinct")
+    if first == last:
+        raise OutputConflict("output and completion record paths must be distinct")
     with ExitStack() as rollback:
         with ExitStack() as temps:
             stages = []
@@ -324,7 +362,7 @@ def compare_rows(output, profile, near, *, original=None, sink=None, disk=None):
             expected = next(original, None)
             require(expected is not None and len(expected) == profile.width, "missing original row")
             reconstructed = values(raw, 2, "little")
-            error = max(abs(a - b) for a, b in zip(expected, reconstructed, strict=True))
+            error = max_abs_error(expected, reconstructed)
             require(error <= near, f"compression error exceeds NEAR on row {y}")
             max_error = max(max_error, error)
         digest.update(raw)
