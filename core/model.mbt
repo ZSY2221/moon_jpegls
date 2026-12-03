@@ -314,10 +314,10 @@ fn Scan::neighbors(self : Scan) -> (Int32, Int32, Int32, Int32) {
 }
 
 ///|
-fn Scan::joint_run_context(self : Scan) -> Bool {
-  // Called at a vector boundary. Scan each component's independent neighborhood.
+fn Scan::other_components_in_run_context(self : Scan) -> Bool {
+  // At a vector boundary, the caller has already checked the context of slot 0.
   let mut joint = true
-  for slot in 0..<self.comp_indices.length() {
+  for slot in 1..<self.comp_indices.length() {
     self.select_component(slot)
     let (a, b, c, d) = self.neighbors()
     if self.context_id(a, b, c, d) != 0 {
