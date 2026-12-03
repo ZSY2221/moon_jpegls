@@ -1057,7 +1057,8 @@ fn Decoder::step_known(
               }
               let id = (q1 * 9 + q2) * 9 + q3
               if id != 0 {
-                let (index, sign) = if id < 0 { (-id, -1) } else { (id, 1) }
+                let sign_mask = id >> 31
+                let index = apply_sign_mask(id, sign_mask)
                 let (low, high) = if a < b { (a, b) } else { (b, a) }
                 let edge = if c >= high {
                   low
@@ -1068,7 +1069,7 @@ fn Decoder::step_known(
                 }
                 // Check the index once for all four fixed-length context arrays.
                 let cc = ctx_c[index]
-                let raw_pred = edge + cc * sign
+                let raw_pred = edge + apply_sign_mask(cc, sign_mask)
                 let predicted = if raw_pred < 0 {
                   0
                 } else if raw_pred > maxval {
@@ -1139,8 +1140,9 @@ fn Decoder::step_known(
                   ctx_b.unsafe_set(index, cb)
                   ctx_c.unsafe_set(index, uc)
                   ctx_n.unsafe_set(index, cn)
+                  let signed_error = apply_sign_mask(error, sign_mask)
                   let recon = if near == 0 {
-                    let corr = predicted + sign * error
+                    let corr = predicted + signed_error
                     if corr < 0 {
                       corr + range
                     } else if corr > maxval {
@@ -1149,7 +1151,7 @@ fn Decoder::step_known(
                       corr
                     }
                   } else {
-                    let corr = predicted + sign * error * step
+                    let corr = predicted + signed_error * step
                     let in_r = if corr < neg_near {
                       corr + wrap
                     } else if corr > maxval_plus_near {
@@ -1169,7 +1171,7 @@ fn Decoder::step_known(
                   self.golomb.start(k, limit, qbpp)
                   self.phase = Regular
                   self.phase_index = index
-                  self.phase_sign = sign
+                  self.phase_sign = sign_mask | 1
                   self.phase_pred = predicted
                   self.phase_flag = if near == 0 && k == 0 && cb << 1 <= -cn {
                     1

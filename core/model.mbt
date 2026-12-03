@@ -397,6 +397,13 @@ fn sign_of(value : Int32) -> Int32 {
 }
 
 ///|
+#inline
+fn apply_sign_mask(value : Int32, sign_mask : Int32) -> Int32 {
+  // A zero mask preserves the value. An all-ones mask negates it.
+  (value ^ sign_mask) - sign_mask
+}
+
+///|
 fn abs_i32(value : Int32) -> Int32 {
   if value < 0 {
     -value
