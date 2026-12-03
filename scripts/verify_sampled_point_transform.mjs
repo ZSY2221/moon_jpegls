@@ -368,27 +368,31 @@ async function checkNativeConfigSink(native, temp) {
     schema: 'moonjls.encode-scans/1', width, height, bits: 8, components,
     scans: [{ componentIds: [3, 7], interleave: 2 }, { componentIds: [11], interleave: 0 }],
   }));
-  const process = native.open(['encode-scans', native.path(config), '-', '7']);
-  const diagnostics = [];
-  const fragments = [];
-  let prefixBytes = 0;
-  process.stdout.on('data', (data) => {
-    fragments.push(data);
-    prefixBytes += data.length;
-    if (prefixBytes >= 128) process.stdout.destroy();
-  });
-  process.stderr.on('data', (data) => diagnostics.push(data));
-  const exitCode = await new Promise((resolve, reject) => {
-    process.once('error', reject);
-    process.once('close', resolve);
-  });
-  assert.ok(prefixBytes >= 128, 'mixed scan reached the sink before failure');
-  assert.deepEqual(Buffer.concat(fragments).subarray(0, 2), Buffer.of(0xff, 0xd8));
-  const stderr = Buffer.concat(diagnostics).toString();
-  assert.equal(exitCode, 1, stderr);
-  assert.match(stderr, /TransportError|broken pipe/i);
-  assert.doesNotMatch(stderr, /encoded-scans width=/);
-  return { prefixBytes, exitCode, successTerminal: false };
+  async function interrupt(chunkBytes) {
+    const process = native.open(['encode-scans', native.path(config), '-', String(chunkBytes)]);
+    const diagnostics = [];
+    const fragments = [];
+    let prefixBytes = 0;
+    process.stdout.on('data', (data) => {
+      fragments.push(data);
+      prefixBytes += data.length;
+      if (prefixBytes >= 128) process.stdout.destroy();
+    });
+    process.stderr.on('data', (data) => diagnostics.push(data));
+    const exitCode = await new Promise((resolve, reject) => {
+      process.once('error', reject);
+      process.once('close', resolve);
+    });
+    assert.ok(prefixBytes >= 128, 'mixed scan reached the sink before failure');
+    assert.deepEqual(Buffer.concat(fragments).subarray(0, 2), Buffer.of(0xff, 0xd8));
+    const stderr = Buffer.concat(diagnostics).toString();
+    assert.equal(exitCode, 1, stderr);
+    assert.match(stderr, /TransportError|broken pipe/i);
+    assert.doesNotMatch(stderr, /encoded-scans width=/);
+    return { chunkBytes, prefixBytes, exitCode, successTerminal: false };
+  }
+  const direct = await interrupt(7);
+  return { ...direct, batched: await interrupt(65536) };
 }
 
 function assertNativeDecode(native, caseSpec, stream, expected, plan, chunk) {

@@ -156,6 +156,7 @@ async fn encode_config_scan(
   writer : &@io.BinaryWriter,
   output : FixedArray[Byte],
   chunk : Int32,
+  batch : @io.BufferedWriter[&@io.BinaryWriter]?,
 ) -> ScanIoStats {
   let indices = scan.component_ids.map(id => frame.find_component(id).unwrap())
   let wide = frame.bits > 8
@@ -181,6 +182,22 @@ async fn encode_config_scan(
   }
   let mut output_bytes = 0L
   let mut output_peak = 0
+  let mut input_since_flush = 0L
+  let encode_row : async (FixedArray[Int32]) -> Unit = samples => {
+    let (written, peak) = encode_input(encoder, writer, samples, output, false)
+    if batch is Some(buffered) {
+      input_since_flush += samples.length().to_int64() * sample_bytes
+      // Deliver the first output promptly and retain progress for very small
+      // compressed rows, which may take many input chunks to fill the sink.
+      if (output_bytes == 0L && written > 0L) ||
+        input_since_flush >= buffered.capacity().to_int64() {
+        buffered.flush()
+        input_since_flush = 0L
+      }
+    }
+    output_bytes += written
+    output_peak = output_peak.max(peak)
+  }
   let packed = if scan.interleave == 2 {
     FixedArray::make(rows[0].length() * rows.length(), 0)
   } else { [] }
@@ -193,9 +210,7 @@ async fn encode_config_scan(
         }
         for x in 0..<row.length() { packed[x * rows.length() + slot] = row[x] }
       }
-      let (written, peak) = encode_input(encoder, writer, packed, output, false)
-      output_bytes += written
-      output_peak = output_peak.max(peak)
+      encode_row(packed)
     }
   } else {
     let grouped = scan.interleave == 1
@@ -209,9 +224,7 @@ async fn encode_config_scan(
           guard readers[slot].samples(row, wide, planes[indices[slot]].big_endian) == row.length() else {
             raise Input("truncated scan plane")
           }
-          let (written, peak) = encode_input(encoder, writer, row, output, false)
-          output_bytes += written
-          output_peak = output_peak.max(peak)
+          encode_row(row)
         }
       }
     }
@@ -303,24 +316,40 @@ async fn encode_scans_config(
   )
   with_writer(output_path, writer => {
     let output = FixedArray::make(chunk, b'\x00')
+    let batch = if chunk >= 1024 {
+      Some(@io.BufferedWriter(writer, size=chunk.min(65536)))
+    } else {
+      None
+    }
+    let sink : &@io.BinaryWriter = match batch {
+      Some(buffered) => buffered as &@io.BinaryWriter
+      None => writer
+    }
     let mut input_bytes = 0L
     let mut output_bytes = 0L
     let mut row_bytes = 0L
     let mut input_peak = 0
     let mut output_peak = 0
     for scan in scans {
-      let stats = encode_config_scan(frame, scan, planes, encoder, writer, output, chunk)
+      let stats = encode_config_scan(frame, scan, planes, encoder, sink, output, chunk, batch)
       input_bytes += stats.input_bytes
       output_bytes += stats.output_bytes
       row_bytes = row_bytes.max(stats.row_bytes)
       input_peak = input_peak.max(stats.input_peak)
       output_peak = output_peak.max(stats.output_peak)
     }
-    let (written, peak) = encode_input(encoder, writer, [], output, true)
+    let (written, peak) = encode_input(encoder, sink, [], output, true)
     output_bytes += written
     output_peak = output_peak.max(peak)
+    let output_buffer_bytes = match batch {
+      Some(buffered) => {
+        buffered.flush()
+        buffered.capacity()
+      }
+      None => 0
+    }
     log_line(
-      "encoded-scans width=\{frame.width} height=\{frame.height} bits=\{frame.bits} components=\{components.length()} scans=\{scans.length()} input_bytes=\{input_bytes} output_bytes=\{output_bytes} core_payload_bytes=\{encoder.workspace_bytes()} host_row_buffer_bytes=\{row_bytes} input_high_water=\{input_peak} output_high_water=\{output_peak}",
+      "encoded-scans width=\{frame.width} height=\{frame.height} bits=\{frame.bits} components=\{components.length()} scans=\{scans.length()} input_bytes=\{input_bytes} output_bytes=\{output_bytes} core_payload_bytes=\{encoder.workspace_bytes()} host_row_buffer_bytes=\{row_bytes} input_high_water=\{input_peak} output_high_water=\{output_peak} host_output_buffer_bytes=\{output_buffer_bytes}",
     )
   })
 }
