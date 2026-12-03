@@ -304,13 +304,22 @@ fn Scan::select_component(self : Scan, slot : Int32) -> Unit {
 }
 
 ///|
-fn Scan::neighbors(self : Scan) -> (Int32, Int32, Int32, Int32) {
+#valtype
+priv struct ScanNeighbors {
+  a : Int32
+  b : Int32
+  c : Int32
+  d : Int32
+}
+
+///|
+fn Scan::neighbors(self : Scan) -> ScanNeighbors {
   let x = self.x
   let a = self.left()
   let b = self.previous[x]
   let c = if x == 0 { self.previous_left } else { self.previous[x - 1] }
   let d = self.previous[min(x + 1, self.active_width - 1)]
-  (a, b, c, d)
+  { a, b, c, d }
 }
 
 ///|
@@ -319,7 +328,7 @@ fn Scan::other_components_in_run_context(self : Scan) -> Bool {
   let mut joint = true
   for slot in 1..<self.comp_indices.length() {
     self.select_component(slot)
-    let (a, b, c, d) = self.neighbors()
+    let { a, b, c, d } = self.neighbors()
     if self.context_id(a, b, c, d) != 0 {
       joint = false
       break

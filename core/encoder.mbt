@@ -540,14 +540,14 @@ fn Encoder::sample_vector(self : Encoder, value : Int32) -> Unit {
   }
   self.vector_size = 0
   if self.run < 0 {
-    let (a, b, c, d) = scan.neighbors()
+    let { a, b, c, d } = scan.neighbors()
     let first_id = scan.context_id(a, b, c, d)
     if first_id == 0 && scan.other_components_in_run_context() {
       self.run = 0
     } else {
       self.regular(self.vector[0], a, b, c, first_id)
       for slot in 1..<count {
-        let (a, b, c, d) = scan.neighbors()
+        let { a, b, c, d } = scan.neighbors()
         self.regular(self.vector[slot], a, b, c, scan.context_id(a, b, c, d))
       }
       return
@@ -600,7 +600,7 @@ fn Encoder::sample(self : Encoder, value : Int32) -> Unit {
   if self.run >= 0 {
     self.run_sample(value, scan.left())
   } else {
-    let (a, b, c, d) = scan.neighbors()
+    let { a, b, c, d } = scan.neighbors()
     let id = scan.context_id(a, b, c, d)
     if id == 0 {
       self.run = 0
