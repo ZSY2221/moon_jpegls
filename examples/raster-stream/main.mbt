@@ -164,10 +164,14 @@ async fn decode_rows(
   limits : @jls.Limits,
   chunk : Int,
   consume : async (@jls.Decoder) -> Unit,
+  file_opened? : (Bool) -> Unit,
 ) -> @jls.Decoder {
   let decoder = @jls.Decoder::new(limits)
   let file = @fs.open(path[:], mode=ReadOnly)
   defer file.close()
+  if file_opened is Some(on_open) {
+    on_open(file.kind() is Regular)
+  }
   let read_buffer = FixedArray::make(chunk, b'\x00')
   let mut input = b""
   let mut position = 0

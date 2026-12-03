@@ -191,9 +191,18 @@ def calibration(data):
     return {**numeric, "unit": unit, "source": source}
 
 
+COMPARE_ROW_BATCH_ENV = "MOONJLS_INTERNAL_COMPARE_ROW_BATCH"
+
+
 @contextmanager
 def consumer_output(args, *command):
-    with subprocess.Popen([args.consumer.resolve(strict=True), *map(str, command)],
+    environment = None
+    if command[0] == "decode-multi":
+        environment = os.environ.copy()
+        environment.pop(COMPARE_ROW_BATCH_ENV, None)
+        if getattr(args, "batch_decoded_rows", False):
+            environment[COMPARE_ROW_BATCH_ENV] = "1"
+    with subprocess.Popen([args.consumer.resolve(strict=True), *map(str, command)], env=environment,
                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE) as proc:
         expired = Event()
 

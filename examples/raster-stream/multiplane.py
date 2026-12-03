@@ -661,7 +661,7 @@ def main():
         command.add_argument("--cli", type=Path, required=True, help="MoonJLS Native CLI")
         command.add_argument("--request", type=Path, required=True)
     encoder.set_defaults(execute=encode)
-    comparison.set_defaults(execute=compare)
+    comparison.set_defaults(execute=compare, batch_decoded_rows=True)
     decoder.add_argument("--original", action="append", default=[], metavar="ID=PATH")
     decoder.add_argument("--out", type=Path, required=True)
     decoder.add_argument("--report", type=Path, required=True)
