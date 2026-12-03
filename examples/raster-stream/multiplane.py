@@ -204,7 +204,36 @@ def digest_method(ids, scans):
     return "canonical_file_readback"
 
 
-def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None, exact_ids=frozenset()):
+class PackedRowError:
+    """Compare every U16LE sample against the component's measured maximum."""
+
+    def __init__(self, width):
+        self.row_bytes = width * 2
+        self.lane_units = int.from_bytes(b"\x01\x00\x00\x00" * ((width + 1) // 2), "little")
+        self.sample_mask = self.lane_units * 65535
+        self.guard = self.lane_units << 17
+
+    def extend(self, expected, reconstructed, previous):
+        require(len(expected) == len(reconstructed) == self.row_bytes, "mismatched canonical row widths")
+        if previous == 0:
+            within_previous = expected == reconstructed
+        else:
+            left = int.from_bytes(expected, "little")
+            right = int.from_bytes(reconstructed, "little")
+            # Give even and odd samples separate, padded 32-bit lanes. Each
+            # biased signed difference stays in [1, 196606], so no lane can
+            # carry or borrow across its neighbours. The guard then detects
+            # a difference greater than the previous maximum in either sign.
+            even = (left & self.sample_mask) - (right & self.sample_mask)
+            odd = ((left >> 16) & self.sample_mask) - ((right >> 16) & self.sample_mask)
+            bias = self.guard - self.lane_units * (previous + 1)
+            within_previous = not (self.guard & ((bias + even) | (bias - even) | (bias + odd) | (bias - odd)))
+        if within_previous:
+            return previous
+        return max_abs_error(values(expected, 2, "little"), values(reconstructed, 2, "little"))
+
+
+def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None, exact_ids=frozenset(), row_error=None):
     if frozen is not None:
         require(sink is None and can_prove_lossless(ids, scans) and set(originals) == set(ids),
                 "lossless proof requires all original planes and zero NEAR")
@@ -254,7 +283,8 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None
                 elif id in exact_ids:
                     require(scan["near"] == 0 and raw == expected, f"component {id} row {y} exceeds NEAR")
                 else:
-                    error = max_abs_error(expected, values(raw, 2, "little"))
+                    error = (max_abs_error(expected, values(raw, 2, "little")) if row_error is None
+                             else row_error.extend(expected, raw, errors[id]))
                     require(error <= scan["near"], f"component {id} row {y} exceeds NEAR")
                     errors[id] = max(errors[id], error)
             digests[id].update(raw)
@@ -328,6 +358,7 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
     ordered = scans_in_sof_order(ids, scans)
     proof = frozen if can_prove_lossless(ids, scans) else None
     exact_ids = {id for scan in scans if scan["near"] == 0 for id in scan["componentIds"]}
+    row_error = PackedRowError(profile.width) if profile.bits > 8 and profile.width >= 256 and len(exact_ids) < len(ids) else None
     if proof is not None:
         require(list(proof.planes) == ids and set(proof.identities) == set(ids), "invalid frozen source component order")
         for id, path in staged_planes.items():
@@ -353,13 +384,14 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
                                 f"staged source changed for component {id}")
 
             check_snapshot_files()
-            originals = {id: canonical_rows(file, profile, as_bytes=id in exact_ids)
+            originals = {id: canonical_rows(file, profile, as_bytes=id in exact_ids or row_error is not None)
                          for id, file in original_files.items()}
             sink = None if ordered or proof is not None else files.enter_context(canonical.open("x+b"))
             before_canonical = disk.filled
             with disk.measure("canonicalWrittenBytes"):
                 actual, plane_hashes, reconstruction, errors = decode(
-                    args, target, sink, disk, profile, ids, scans, originals, frozen=proof, exact_ids=exact_ids)
+                    args, target, sink, disk, profile, ids, scans, originals, frozen=proof,
+                    exact_ids=exact_ids, row_error=row_error)
             check_snapshot_files()
             canonical_written = disk.filled - before_canonical
     finally:

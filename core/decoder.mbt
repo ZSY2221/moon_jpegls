@@ -446,7 +446,7 @@ pub fn Decoder::cancel(self : Decoder) -> Unit {
 fn Decoder::start_sample(self : Decoder, scan : Scan) -> Unit {
   let (a, b, c, d) = scan.neighbors()
   let id = scan.context_id(a, b, c, d)
-  let run = if scan.ilv == 2 { scan.joint_run_context() } else { id == 0 }
+  let run = id == 0 && (scan.ilv != 2 || scan.other_components_in_run_context())
   if run {
     self.phase = RunBits
     self.phase_pred = a

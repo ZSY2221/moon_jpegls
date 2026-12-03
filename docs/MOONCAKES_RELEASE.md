@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.12.3 · 2026-12-03
+
+在适用的正 NEAR 规范行上用已实测最大误差进行快速证明，保留超界时的精确归约。ILV2 复用首分量上下文。固定三候选四对实测、文件一致性和仓库外恢复均已验证。包身份和线上状态见交付 PR。[性能与正确性](../reports/positive-near-ilv2-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-positive-near-20261203)
+
 ## 0.12.2 · 2026-12-03
 
 Native `encode-scans` 和支持私有比较路径的独立消费者使用有界写缓冲，宿主在实际存储类型保证范围时省略冗余遍历，NEAR=0 候选分量使用规范字节比较。四对完整对照核对原三个候选、配额和独立恢复。归档、受测源码和线上构建由交付 PR 对应。[性能证据](../reports/native-compare-performance-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-native-compare-performance-20261202)

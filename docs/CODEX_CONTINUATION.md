@@ -1,5 +1,10 @@
 # MoonJLS 续跑记录
 
+## 2026-12-03 正 NEAR 归约和 ILV2 上下文
+
+- 从公开 0.12.2 `3c95067b52b88a140dc7d13c7049d6b779fb4cd8` 接续。宿主 `f3c1b3c` 与核心 `b901c1f` 分开筛查，随后与公开基线跑四对。固定大图完整墙钟中位数 7,255 → 6,129 ms，CPU 7,977 → 6,710 ms，旧版独立消费者重新核对全部 33,558,528 个样本。[结果与原始观测](../reports/positive-near-ilv2-20261203/README.md)
+- 本机复跑脚本、收据及交付检查点在 `.evidence/moonjls-next-positive-near/`。恢复前查看 `progress.txt` 与活动进程。归档身份、CI 与部署状态见[交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-positive-near-20261203)。
+
 ## 2026-12-03 Native 多候选比较性能
 
 - 分支 `codex/moonjls-native-compare-performance-20261202` 从公开 `d4a0ba28f7ee10b63895863da4cb9f20de1558f7` 接续。宿主 `112a887`、Native 编码写出 `2b2b550`、私有验证写出 `3cede56` 通过最终四对固定大图对照。完整比较墙钟中位数 14,167 → 10,848 ms，CPU 16,173 → 12,020 ms。实际重跑全部三个候选与独立恢复。[性能数据](../reports/native-compare-performance-20261203/README.md)

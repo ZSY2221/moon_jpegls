@@ -8,9 +8,27 @@ from struct import pack
 import unittest
 
 from exchange import Profile, StageBudget, compare_rows, max_abs_error
+from multiplane import PackedRowError
 
 
 class RowErrorTests(unittest.TestCase):
+    def test_packed_row_preserves_the_measured_maximum_and_late_outliers(self):
+        for width in (1, 2, 257, 4096, 65535):
+            check = PackedRowError(width)
+            for previous in (0, 1, 2, 255, 65534, 65535):
+                original = [65535 if slot % 2 else 0 for slot in range(width)]
+                for magnitude in (max(0, previous - 1), previous, min(65535, previous + 1)):
+                    output = [sample - previous if sample else previous for sample in original]
+                    output[-1] = 65535 - magnitude if original[-1] else magnitude
+                    expected = max(previous, max(abs(a-b) for a, b in zip(original, output, strict=True)))
+                    with self.subTest(width=width, previous=previous, magnitude=magnitude):
+                        self.assertEqual(check.extend(pack(f"<{width}H", *original),
+                                                      pack(f"<{width}H", *output), previous), expected)
+                        self.assertEqual(check.extend(pack(f"<{width}H", *output),
+                                                      pack(f"<{width}H", *original), previous), expected)
+        with self.assertRaisesRegex(ValueError, "mismatched canonical row widths"):
+            PackedRowError(2).extend(b"\0\0", b"\0\0", 0)
+
     def test_unsigned_extremes_in_both_directions(self):
         low, high = array("H", [0]), array("H", [65535])
         self.assertEqual(max_abs_error(low, high), 65535)
