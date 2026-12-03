@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.12.4 · 2026-12-03
+
+核心以值传递预测邻域，按可用位批量读取 Golomb 前缀，并合并可安全打包的短码写入。固定三候选四对对照核对所有产物和累计写入，旧消费者重新比对全部样本。包身份、CI 与线上构建见交付 PR。[性能与正确性](../reports/native-entropy-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%3Fmoonjls-native-entropy-20261203)
+
 ## 0.12.3 · 2026-12-03
 
 在适用的正 NEAR 规范行上用已实测最大误差进行快速证明，保留超界时的精确归约。ILV2 复用首分量上下文。固定三候选四对实测、文件一致性和仓库外恢复均已验证。包身份和线上状态见交付 PR。[性能与正确性](../reports/positive-near-ilv2-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-positive-near-20261203)
