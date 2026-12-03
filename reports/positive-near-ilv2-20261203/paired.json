@@ -1,0 +1,1655 @@
+{
+  "schema": "moonjls.native-compare-performance/1",
+  "status": "passed",
+  "final": {
+    "rawReceiptSha256": "83e61950d598a32207016d90d411159c809ab2cedc835a65f7f2032f61e759c8",
+    "environment": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "vmHwm": "10 ms Linux /proc sampling; CPU excludes the measurement driver"
+    },
+    "design": {
+      "quotaBytes": 167772160,
+      "samplesPerCandidate": 33558528,
+      "pairCount": 4,
+      "screening": false,
+      "warmupPerVariant": 1,
+      "fixtureAndOutputChecksOutsideTiming": true
+    },
+    "variants": {
+      "A": {
+        "sourceId": "5dc203f320bc08f232e79d89b5a7728d9128c724",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 37792,
+            "sha256": "2eeb09a168792c14167f6dba51939cc8b6d3db584bb17685766eac615f00116b"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2264976,
+            "sha256": "cab19cc79d796a5488848ce58d55adb13cef2d4c8ac69493f3ce87027e623299"
+          },
+          "consumer": {
+            "bytes": 1177952,
+            "sha256": "f8fcf77b53ec1d65ce81c3f5dad07fbb1f39314d8e7d33bd407e0ddcd35e3bbe"
+          }
+        }
+      },
+      "B": {
+        "sourceId": "b901c1fcd84343c5a5bf6af74df505048b5d850b",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 39633,
+            "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2265000,
+            "sha256": "a6e1b7d647ba0dff3d70c56e6db36580f357395141f27d7d10e9d8619d39b3c6"
+          },
+          "consumer": {
+            "bytes": 1177968,
+            "sha256": "6edcb30222ff87ce85639905853ee832e7a6ac162fc9a1ef3c9c031d9ffca000"
+          }
+        }
+      }
+    },
+    "input": {
+      "request": {
+        "bytes": 799,
+        "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+      },
+      "originals": {
+        "11": {
+          "bytes": 22372352,
+          "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+        },
+        "4": {
+          "bytes": 22372352,
+          "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+        },
+        "19": {
+          "bytes": 22372352,
+          "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+        }
+      },
+      "frozenReport": {
+        "bytes": 18852,
+        "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+      }
+    },
+    "stats": {
+      "compareWallMs": {
+        "scope": "complete comparison subprocess through publication and exit",
+        "mediansMs": {
+          "A": 7254.811559000007,
+          "B": 6128.846969500003
+        },
+        "pairedGainPercent": [
+          14.23056597949668,
+          15.17477802012328,
+          16.77710221735064,
+          15.96688131698618
+        ],
+        "medianPairedGainPercent": 15.57082966855473,
+        "positivePairs": 4
+      },
+      "compareCpuMs": {
+        "scope": "user and system CPU of the waited Python and Native subprocess tree",
+        "mediansMs": {
+          "A": 7976.925,
+          "B": 6709.674500000001
+        },
+        "pairedGainPercent": [
+          14.832824666650312,
+          15.442364256862607,
+          17.38275442660482,
+          16.4145058749677
+        ],
+        "medianPairedGainPercent": 15.928435065915153,
+        "positivePairs": 4
+      },
+      "compareReportedMs": {
+        "scope": "product comparison through private completion before public exit",
+        "mediansMs": {
+          "A": 7202.471268500006,
+          "B": 6072.847033000002
+        },
+        "pairedGainPercent": [
+          14.345573749119634,
+          15.201746076111961,
+          16.937555154841178,
+          16.146130056435855
+        ],
+        "medianPairedGainPercent": 15.673938066273909,
+        "positivePairs": 4
+      },
+      "candidateEncodeMs": {
+        "scope": "sum of the three internal candidate encoding intervals",
+        "mediansMs": {
+          "A": 3519.5542980000027,
+          "B": 3288.935323499999
+        },
+        "pairedGainPercent": [
+          4.05500223171422,
+          8.836857500823076,
+          5.873307707449108,
+          7.244865486843301
+        ],
+        "medianPairedGainPercent": 6.559086597146204,
+        "positivePairs": 4
+      },
+      "candidateVerifyMs": {
+        "scope": "sum of the three internal candidate verification intervals",
+        "mediansMs": {
+          "A": 3522.6751324999946,
+          "B": 2626.439593000001
+        },
+        "pairedGainPercent": [
+          25.272603745530887,
+          22.373655931605516,
+          28.28041293139243,
+          25.984804482201824
+        ],
+        "medianPairedGainPercent": 25.628704113866355,
+        "positivePairs": 4
+      }
+    },
+    "restoreOutsideTiming": {
+      "status": "passed",
+      "withOriginals": true,
+      "reconstruction": {
+        "bytes": 67117056,
+        "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+      },
+      "script": {
+        "bytes": 19146,
+        "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+      },
+      "consumer": {
+        "bytes": 1159944,
+        "sha256": "1a2ed6327d00d36099abee21d56dd6970c35c6d005c656975c35c4efc9cc535c"
+      },
+      "samples": 33558528
+    },
+    "baselineArchive": {
+      "bytes": 1007610,
+      "sha256": "dd54f25ffd06b27c786009f93dfe94b9b7189d9dc10ebfa356cf1de2a2e77e05"
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "A",
+          "B"
+        ],
+        "trials": {
+          "A": {
+            "exitCode": 0,
+            "wallMs": 7334.487142000007,
+            "userCpuMs": 7070.385,
+            "systemCpuMs": 991.8689999999999,
+            "hostObservedVmHwmKiB": 21464,
+            "nativeChildObservedVmHwmKiB": 2792,
+            "timing": {
+              "compareWallMs": 7334.487142000007,
+              "compareCpuMs": 8062.254,
+              "compareReportedMs": 7285.67029300001,
+              "candidateEncodeMs": 3565.3869649999947,
+              "candidateVerifyMs": 3561.7979060000025
+            },
+            "stdout": {
+              "bytes": 10656,
+              "sha256": "05db4cd3a5e2ccd945981bb5e3369ce0d3048728b51ded93176fa3f61a7f1b3f"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 144.2629040000014,
+            "candidateTimings": [
+              {
+                "encodeMs": 824.1873300000009,
+                "verifyMs": 1200.5972729999996,
+                "totalMs": 2024.7846030000005
+              },
+              {
+                "encodeMs": 773.7644979999984,
+                "verifyMs": 593.3790220000005,
+                "totalMs": 1367.1435199999992
+              },
+              {
+                "encodeMs": 1967.4351369999954,
+                "verifyMs": 1767.8216110000021,
+                "totalMs": 3735.2567479999975
+              }
+            ]
+          },
+          "B": {
+            "exitCode": 0,
+            "wallMs": 6290.748109999996,
+            "userCpuMs": 5993.728999999998,
+            "systemCpuMs": 872.6650000000001,
+            "hostObservedVmHwmKiB": 21708,
+            "nativeChildObservedVmHwmKiB": 2796,
+            "timing": {
+              "compareWallMs": 6290.748109999996,
+              "compareCpuMs": 6866.393999999998,
+              "compareReportedMs": 6240.499087999993,
+              "candidateEncodeMs": 3420.810443999997,
+              "candidateVerifyMs": 2661.638835000005
+            },
+            "stdout": {
+              "bytes": 10654,
+              "sha256": "6f9e3527f3fc399f3d3c24652283087416a95cbd9bc0d20f0388a32eed1913ee"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 144.8615879999977,
+            "candidateTimings": [
+              {
+                "encodeMs": 857.6373629999949,
+                "verifyMs": 597.1120079999963,
+                "totalMs": 1454.7493709999912
+              },
+              {
+                "encodeMs": 777.2909000000112,
+                "verifyMs": 597.0805059999975,
+                "totalMs": 1374.3714060000088
+              },
+              {
+                "encodeMs": 1785.8821809999909,
+                "verifyMs": 1467.4463210000113,
+                "totalMs": 3253.328502000002
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pair": 2,
+        "order": [
+          "B",
+          "A"
+        ],
+        "trials": {
+          "B": {
+            "exitCode": 0,
+            "wallMs": 6086.325019,
+            "userCpuMs": 5739.405000000002,
+            "systemCpuMs": 933.5419999999997,
+            "hostObservedVmHwmKiB": 21776,
+            "nativeChildObservedVmHwmKiB": 2800,
+            "timing": {
+              "compareWallMs": 6086.325019,
+              "compareCpuMs": 6672.947000000001,
+              "compareReportedMs": 6037.018555000003,
+              "candidateEncodeMs": 3175.600394,
+              "candidateVerifyMs": 2704.1543400000023
+            },
+            "stdout": {
+              "bytes": 10655,
+              "sha256": "7ddedceee77f57e975170a9cdad30bed5cf20411b73c4a6681e17a7c11958b93"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 142.3767059999932,
+            "candidateTimings": [
+              {
+                "encodeMs": 796.7750070000079,
+                "verifyMs": 617.525624999999,
+                "totalMs": 1414.3006320000068
+              },
+              {
+                "encodeMs": 738.4250409999993,
+                "verifyMs": 597.2931360000047,
+                "totalMs": 1335.7181770000038
+              },
+              {
+                "encodeMs": 1640.4003459999926,
+                "verifyMs": 1489.3355789999987,
+                "totalMs": 3129.7359249999913
+              }
+            ]
+          },
+          "A": {
+            "exitCode": 0,
+            "wallMs": 7175.135976000007,
+            "userCpuMs": 6874.391,
+            "systemCpuMs": 1017.2050000000006,
+            "hostObservedVmHwmKiB": 21392,
+            "nativeChildObservedVmHwmKiB": 2852,
+            "timing": {
+              "compareWallMs": 7175.135976000007,
+              "compareCpuMs": 7891.5960000000005,
+              "compareReportedMs": 7119.272244000002,
+              "candidateEncodeMs": 3483.425765000007,
+              "candidateVerifyMs": 3483.5523589999866
+            },
+            "stdout": {
+              "bytes": 10656,
+              "sha256": "fbfebb06018743b48d3b502778d7f4b971a014f7fff1cbc73ef5382e179bd0da"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 139.91264099999512,
+            "candidateTimings": [
+              {
+                "encodeMs": 824.7222579999942,
+                "verifyMs": 1202.2456079999984,
+                "totalMs": 2026.9678659999927
+              },
+              {
+                "encodeMs": 758.564124000003,
+                "verifyMs": 585.2965019999914,
+                "totalMs": 1343.8606259999942
+              },
+              {
+                "encodeMs": 1900.1393830000097,
+                "verifyMs": 1696.0102489999967,
+                "totalMs": 3596.1496320000065
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pair": 3,
+        "order": [
+          "A",
+          "B"
+        ],
+        "trials": {
+          "A": {
+            "exitCode": 0,
+            "wallMs": 7415.469881999997,
+            "userCpuMs": 7045.062999999999,
+            "systemCpuMs": 1120.7889999999993,
+            "hostObservedVmHwmKiB": 21384,
+            "nativeChildObservedVmHwmKiB": 2796,
+            "timing": {
+              "compareWallMs": 7415.469881999997,
+              "compareCpuMs": 8165.851999999999,
+              "compareReportedMs": 7354.317010999992,
+              "candidateEncodeMs": 3553.331911000001,
+              "candidateVerifyMs": 3613.0162719999958
+            },
+            "stdout": {
+              "bytes": 10654,
+              "sha256": "ccccc849d21b2584f0bc0ca422da7cf8c3fd65276f533135394e1abc167babee"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 173.83657300000266,
+            "candidateTimings": [
+              {
+                "encodeMs": 860.3967980000107,
+                "verifyMs": 1240.0955479999993,
+                "totalMs": 2100.49234600001
+              },
+              {
+                "encodeMs": 772.5075369999956,
+                "verifyMs": 613.3023369999933,
+                "totalMs": 1385.809873999989
+              },
+              {
+                "encodeMs": 1920.4275759999946,
+                "verifyMs": 1759.6183870000032,
+                "totalMs": 3680.0459629999978
+              }
+            ]
+          },
+          "B": {
+            "exitCode": 0,
+            "wallMs": 6171.368920000006,
+            "userCpuMs": 5786.363000000001,
+            "systemCpuMs": 960.0390000000001,
+            "hostObservedVmHwmKiB": 21656,
+            "nativeChildObservedVmHwmKiB": 2804,
+            "timing": {
+              "compareWallMs": 6171.368920000006,
+              "compareCpuMs": 6746.402000000001,
+              "compareReportedMs": 6108.675511000001,
+              "candidateEncodeMs": 3344.6337939999894,
+              "candidateVerifyMs": 2591.2403509999963
+            },
+            "stdout": {
+              "bytes": 10655,
+              "sha256": "1282d888ebf90044fc7cc26b2c6105f361c80bee086623f1950c2e35b3951544"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 158.23401299999773,
+            "candidateTimings": [
+              {
+                "encodeMs": 876.3185170000014,
+                "verifyMs": 601.0421959999945,
+                "totalMs": 1477.360712999996
+              },
+              {
+                "encodeMs": 768.1321949999926,
+                "verifyMs": 579.6657639999978,
+                "totalMs": 1347.7979589999904
+              },
+              {
+                "encodeMs": 1700.1830819999952,
+                "verifyMs": 1410.5323910000038,
+                "totalMs": 3110.7154729999993
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pair": 4,
+        "order": [
+          "B",
+          "A"
+        ],
+        "trials": {
+          "B": {
+            "exitCode": 0,
+            "wallMs": 5988.780702,
+            "userCpuMs": 5543.295,
+            "systemCpuMs": 1022.4349999999997,
+            "hostObservedVmHwmKiB": 21660,
+            "nativeChildObservedVmHwmKiB": 2792,
+            "timing": {
+              "compareWallMs": 5988.780702,
+              "compareCpuMs": 6565.73,
+              "compareReportedMs": 5932.750165999991,
+              "candidateEncodeMs": 3233.2368530000085,
+              "candidateVerifyMs": 2541.292919
+            },
+            "stdout": {
+              "bytes": 10653,
+              "sha256": "1696b14d9ee3d59cb940de58ce11df88db9c11e22f2b608839a4ee53830872b7"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 145.35952699999655,
+            "candidateTimings": [
+              {
+                "encodeMs": 836.8519290000052,
+                "verifyMs": 579.3082849999962,
+                "totalMs": 1416.1602140000014
+              },
+              {
+                "encodeMs": 752.9820400000062,
+                "verifyMs": 564.2382810000015,
+                "totalMs": 1317.2203210000077
+              },
+              {
+                "encodeMs": 1643.402883999997,
+                "verifyMs": 1397.7463530000023,
+                "totalMs": 3041.149236999999
+              }
+            ]
+          },
+          "A": {
+            "exitCode": 0,
+            "wallMs": 7126.69099499999,
+            "userCpuMs": 6705.002999999998,
+            "systemCpuMs": 1150.1040000000007,
+            "hostObservedVmHwmKiB": 21324,
+            "nativeChildObservedVmHwmKiB": 2796,
+            "timing": {
+              "compareWallMs": 7126.69099499999,
+              "compareCpuMs": 7855.106999999998,
+              "compareReportedMs": 7075.105979,
+              "candidateEncodeMs": 3485.7766850000044,
+              "candidateVerifyMs": 3433.474574000016
+            },
+            "stdout": {
+              "bytes": 10648,
+              "sha256": "b1345256455e01f4f9383500fee6ff1bf58f9c913a781c572fd24765236a9347"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 142.84647499999892,
+            "candidateTimings": [
+              {
+                "encodeMs": 822.4305460000068,
+                "verifyMs": 1195.3164610000044,
+                "totalMs": 2017.7470070000113
+              },
+              {
+                "encodeMs": 761.1349740000009,
+                "verifyMs": 594.7784350000092,
+                "totalMs": 1355.91340900001
+              },
+              {
+                "encodeMs": 1902.211164999997,
+                "verifyMs": 1643.3796780000023,
+                "totalMs": 3545.5908429999995
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "hostScreening": {
+    "rawReceiptSha256": "26f727a25f8988af9c240043f523762e4108284402415d3db2aecf19af9a0990",
+    "environment": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "vmHwm": "10 ms Linux /proc sampling; CPU excludes the measurement driver"
+    },
+    "design": {
+      "quotaBytes": 167772160,
+      "samplesPerCandidate": 33558528,
+      "pairCount": 2,
+      "screening": true,
+      "warmupPerVariant": 1,
+      "fixtureAndOutputChecksOutsideTiming": true
+    },
+    "variants": {
+      "A": {
+        "sourceId": "5dc203f320bc08f232e79d89b5a7728d9128c724",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 37792,
+            "sha256": "2eeb09a168792c14167f6dba51939cc8b6d3db584bb17685766eac615f00116b"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2264976,
+            "sha256": "cab19cc79d796a5488848ce58d55adb13cef2d4c8ac69493f3ce87027e623299"
+          },
+          "consumer": {
+            "bytes": 1177952,
+            "sha256": "f8fcf77b53ec1d65ce81c3f5dad07fbb1f39314d8e7d33bd407e0ddcd35e3bbe"
+          }
+        }
+      },
+      "B": {
+        "sourceId": "f3c1b3c817b6cbf3f06601b1b8a6587d870fcf80",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 39633,
+            "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2264976,
+            "sha256": "cab19cc79d796a5488848ce58d55adb13cef2d4c8ac69493f3ce87027e623299"
+          },
+          "consumer": {
+            "bytes": 1177952,
+            "sha256": "f8fcf77b53ec1d65ce81c3f5dad07fbb1f39314d8e7d33bd407e0ddcd35e3bbe"
+          }
+        }
+      }
+    },
+    "input": {
+      "request": {
+        "bytes": 799,
+        "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+      },
+      "originals": {
+        "11": {
+          "bytes": 22372352,
+          "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+        },
+        "4": {
+          "bytes": 22372352,
+          "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+        },
+        "19": {
+          "bytes": 22372352,
+          "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+        }
+      },
+      "frozenReport": {
+        "bytes": 18852,
+        "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+      }
+    },
+    "stats": {
+      "compareWallMs": {
+        "scope": "complete comparison subprocess through publication and exit",
+        "mediansMs": {
+          "A": 6576.9067650000015,
+          "B": 5989.610190999999
+        },
+        "pairedGainPercent": [
+          9.29083037267599,
+          8.572267345721674
+        ],
+        "medianPairedGainPercent": 8.93154885919883,
+        "positivePairs": 2
+      },
+      "compareCpuMs": {
+        "scope": "user and system CPU of the waited Python and Native subprocess tree",
+        "mediansMs": {
+          "A": 7242.430999999999,
+          "B": 6530.235500000001
+        },
+        "pairedGainPercent": [
+          10.14187131737369,
+          9.528836487802266
+        ],
+        "medianPairedGainPercent": 9.835353902587979,
+        "positivePairs": 2
+      },
+      "compareReportedMs": {
+        "scope": "product comparison through private completion before public exit",
+        "mediansMs": {
+          "A": 6525.620082999998,
+          "B": 5942.3527745
+        },
+        "pairedGainPercent": [
+          9.294815983741868,
+          8.585200998883206
+        ],
+        "medianPairedGainPercent": 8.940008491312536,
+        "positivePairs": 2
+      },
+      "candidateEncodeMs": {
+        "scope": "sum of the three internal candidate encoding intervals",
+        "mediansMs": {
+          "A": 3160.796384500004,
+          "B": 3162.0616474999997
+        },
+        "pairedGainPercent": [
+          1.072759819040876,
+          -1.1454272100356164
+        ],
+        "medianPairedGainPercent": -0.0363336954973702,
+        "positivePairs": 1
+      },
+      "candidateVerifyMs": {
+        "scope": "sum of the three internal candidate verification intervals",
+        "mediansMs": {
+          "A": 3208.3657989999974,
+          "B": 2623.7005040000004
+        },
+        "pairedGainPercent": [
+          17.801667035715877,
+          18.639511371783712
+        ],
+        "medianPairedGainPercent": 18.220589203749796,
+        "positivePairs": 2
+      }
+    },
+    "restoreOutsideTiming": {
+      "status": "not_run",
+      "reason": "no independent older restore script supplied"
+    },
+    "baselineArchive": {
+      "bytes": 1007610,
+      "sha256": "dd54f25ffd06b27c786009f93dfe94b9b7189d9dc10ebfa356cf1de2a2e77e05"
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "A",
+          "B"
+        ],
+        "trials": {
+          "A": {
+            "exitCode": 0,
+            "wallMs": 6542.653085,
+            "userCpuMs": 6345.642999999999,
+            "systemCpuMs": 856.5879999999999,
+            "hostObservedVmHwmKiB": 21520,
+            "nativeChildObservedVmHwmKiB": 2868,
+            "timing": {
+              "compareWallMs": 6542.653085,
+              "compareCpuMs": 7202.230999999999,
+              "compareReportedMs": 6490.761453000001,
+              "candidateEncodeMs": 3150.262659000001,
+              "candidateVerifyMs": 3188.757714999998
+            },
+            "stdout": {
+              "bytes": 10650,
+              "sha256": "9b3c6065c1928efe0a5b012d527ed4710e8c9fac81cb292df5303b2e85c4c8a7"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 138.53868300000016,
+            "candidateTimings": [
+              {
+                "encodeMs": 744.0079639999997,
+                "verifyMs": 1103.9159020000006,
+                "totalMs": 1847.9238660000003
+              },
+              {
+                "encodeMs": 688.6443419999999,
+                "verifyMs": 541.7692119999983,
+                "totalMs": 1230.4135539999984
+              },
+              {
+                "encodeMs": 1717.6103530000014,
+                "verifyMs": 1543.0726009999987,
+                "totalMs": 3260.682954
+              }
+            ]
+          },
+          "B": {
+            "exitCode": 0,
+            "wallMs": 5934.786284999997,
+            "userCpuMs": 5622.313000000002,
+            "systemCpuMs": 849.4770000000003,
+            "hostObservedVmHwmKiB": 21668,
+            "nativeChildObservedVmHwmKiB": 2788,
+            "timing": {
+              "compareWallMs": 5934.786284999997,
+              "compareCpuMs": 6471.790000000003,
+              "compareReportedMs": 5887.457120000001,
+              "candidateEncodeMs": 3116.467907,
+              "candidateVerifyMs": 2621.1056839999965
+            },
+            "stdout": {
+              "bytes": 10654,
+              "sha256": "57c61999f42de5f4574ba28a19c50b848fa738f8a926c604b4bef433c2e6bfaf"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 137.01632999999802,
+            "candidateTimings": [
+              {
+                "encodeMs": 736.1338149999988,
+                "verifyMs": 547.2655999999994,
+                "totalMs": 1283.399414999998
+              },
+              {
+                "encodeMs": 685.3230480000008,
+                "verifyMs": 534.0608409999987,
+                "totalMs": 1219.3838889999995
+              },
+              {
+                "encodeMs": 1695.011044000001,
+                "verifyMs": 1539.7792429999981,
+                "totalMs": 3234.7902869999994
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pair": 2,
+        "order": [
+          "B",
+          "A"
+        ],
+        "trials": {
+          "B": {
+            "exitCode": 0,
+            "wallMs": 6044.434097,
+            "userCpuMs": 5648.268999999999,
+            "systemCpuMs": 940.4119999999998,
+            "hostObservedVmHwmKiB": 21672,
+            "nativeChildObservedVmHwmKiB": 2804,
+            "timing": {
+              "compareWallMs": 6044.434097,
+              "compareCpuMs": 6588.680999999999,
+              "compareReportedMs": 5997.248428999999,
+              "candidateEncodeMs": 3207.655387999999,
+              "candidateVerifyMs": 2626.2953240000043
+            },
+            "stdout": {
+              "bytes": 10654,
+              "sha256": "693be47037c88dad547afa1b74c4a7ba89f91d73ff02a8f8fca8c26a23c02278"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 148.57446499999938,
+            "candidateTimings": [
+              {
+                "encodeMs": 797.4291750000014,
+                "verifyMs": 553.3020079999993,
+                "totalMs": 1350.7311830000006
+              },
+              {
+                "encodeMs": 700.9187590000004,
+                "verifyMs": 550.897084999999,
+                "totalMs": 1251.8158439999993
+              },
+              {
+                "encodeMs": 1709.3074539999975,
+                "verifyMs": 1522.0962310000061,
+                "totalMs": 3231.403685000004
+              }
+            ]
+          },
+          "A": {
+            "exitCode": 0,
+            "wallMs": 6611.160445000003,
+            "userCpuMs": 6340.405999999998,
+            "systemCpuMs": 942.2249999999997,
+            "hostObservedVmHwmKiB": 21488,
+            "nativeChildObservedVmHwmKiB": 2868,
+            "timing": {
+              "compareWallMs": 6611.160445000003,
+              "compareCpuMs": 7282.630999999998,
+              "compareReportedMs": 6560.478712999995,
+              "candidateEncodeMs": 3171.3301100000067,
+              "candidateVerifyMs": 3227.973882999997
+            },
+            "stdout": {
+              "bytes": 10655,
+              "sha256": "3a0e510add5df36e21e9ba9d9ea0818994e73c0cd9797b85abeaf313d2a01cf8"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 147.85762300000016,
+            "candidateTimings": [
+              {
+                "encodeMs": 746.3007380000022,
+                "verifyMs": 1144.6340839999962,
+                "totalMs": 1890.9348219999983
+              },
+              {
+                "encodeMs": 682.1091119999992,
+                "verifyMs": 539.361405000001,
+                "totalMs": 1221.4705170000002
+              },
+              {
+                "encodeMs": 1742.9202600000053,
+                "verifyMs": 1543.9783939999998,
+                "totalMs": 3286.898654000005
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "coreScreening": {
+    "rawReceiptSha256": "f178dcb9df39e50311b9bc7907dff8969912a7feb274557ec8ece9c81379388d",
+    "environment": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "vmHwm": "10 ms Linux /proc sampling; CPU excludes the measurement driver"
+    },
+    "design": {
+      "quotaBytes": 167772160,
+      "samplesPerCandidate": 33558528,
+      "pairCount": 2,
+      "screening": true,
+      "warmupPerVariant": 1,
+      "fixtureAndOutputChecksOutsideTiming": true
+    },
+    "variants": {
+      "A": {
+        "sourceId": "f3c1b3c817b6cbf3f06601b1b8a6587d870fcf80",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 39633,
+            "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2264976,
+            "sha256": "cab19cc79d796a5488848ce58d55adb13cef2d4c8ac69493f3ce87027e623299"
+          },
+          "consumer": {
+            "bytes": 1177952,
+            "sha256": "f8fcf77b53ec1d65ce81c3f5dad07fbb1f39314d8e7d33bd407e0ddcd35e3bbe"
+          }
+        }
+      },
+      "B": {
+        "sourceId": "b901c1fcd84343c5a5bf6af74df505048b5d850b",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 39633,
+            "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2265000,
+            "sha256": "a6e1b7d647ba0dff3d70c56e6db36580f357395141f27d7d10e9d8619d39b3c6"
+          },
+          "consumer": {
+            "bytes": 1177968,
+            "sha256": "6edcb30222ff87ce85639905853ee832e7a6ac162fc9a1ef3c9c031d9ffca000"
+          }
+        }
+      }
+    },
+    "input": {
+      "request": {
+        "bytes": 799,
+        "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+      },
+      "originals": {
+        "11": {
+          "bytes": 22372352,
+          "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+        },
+        "4": {
+          "bytes": 22372352,
+          "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+        },
+        "19": {
+          "bytes": 22372352,
+          "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+        }
+      },
+      "frozenReport": {
+        "bytes": 18852,
+        "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+      }
+    },
+    "stats": {
+      "compareWallMs": {
+        "scope": "complete comparison subprocess through publication and exit",
+        "mediansMs": {
+          "A": 6886.3566625,
+          "B": 6406.943464
+        },
+        "pairedGainPercent": [
+          10.025757686631188,
+          3.6927315200210495
+        ],
+        "medianPairedGainPercent": 6.859244603326118,
+        "positivePairs": 2
+      },
+      "compareCpuMs": {
+        "scope": "user and system CPU of the waited Python and Native subprocess tree",
+        "mediansMs": {
+          "A": 7502.3685000000005,
+          "B": 7043.900999999998
+        },
+        "pairedGainPercent": [
+          9.320830045030464,
+          2.6776222876293074
+        ],
+        "medianPairedGainPercent": 5.999226166329885,
+        "positivePairs": 2
+      },
+      "compareReportedMs": {
+        "scope": "product comparison through private completion before public exit",
+        "mediansMs": {
+          "A": 6825.846831499997,
+          "B": 6351.934542500001
+        },
+        "pairedGainPercent": [
+          10.014081505440899,
+          3.66374994690692
+        ],
+        "medianPairedGainPercent": 6.8389157261739095,
+        "positivePairs": 2
+      },
+      "candidateEncodeMs": {
+        "scope": "sum of the three internal candidate encoding intervals",
+        "mediansMs": {
+          "A": 3624.5992319999996,
+          "B": 3433.9211214999937
+        },
+        "pairedGainPercent": [
+          6.661069489741486,
+          3.802410195362127
+        ],
+        "medianPairedGainPercent": 5.231739842551806,
+        "positivePairs": 2
+      },
+      "candidateVerifyMs": {
+        "scope": "sum of the three internal candidate verification intervals",
+        "mediansMs": {
+          "A": 3023.76321,
+          "B": 2740.416780500004
+        },
+        "pairedGainPercent": [
+          13.94244234134789,
+          4.3724131335166145
+        ],
+        "medianPairedGainPercent": 9.157427737432252,
+        "positivePairs": 2
+      }
+    },
+    "restoreOutsideTiming": {
+      "status": "not_run",
+      "reason": "no independent older restore script supplied"
+    },
+    "baselineArchive": null,
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "A",
+          "B"
+        ],
+        "trials": {
+          "A": {
+            "exitCode": 0,
+            "wallMs": 7109.351186000002,
+            "userCpuMs": 6749.819000000002,
+            "systemCpuMs": 1004.9409999999997,
+            "hostObservedVmHwmKiB": 21696,
+            "nativeChildObservedVmHwmKiB": 2800,
+            "timing": {
+              "compareWallMs": 7109.351186000002,
+              "compareCpuMs": 7754.760000000002,
+              "compareReportedMs": 7049.406075,
+              "candidateEncodeMs": 3697.955881999999,
+              "candidateVerifyMs": 3158.506761000002
+            },
+            "stdout": {
+              "bytes": 10644,
+              "sha256": "28e578a3981475cd033e3a990f6368c692652df13aef0bfdf963f9004a2dcdf8"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 178.40480999999997,
+            "candidateTimings": [
+              {
+                "encodeMs": 865.5433359999982,
+                "verifyMs": 657.4215530000025,
+                "totalMs": 1522.9648890000008
+              },
+              {
+                "encodeMs": 781.5156670000008,
+                "verifyMs": 623.9128359999988,
+                "totalMs": 1405.4285029999996
+              },
+              {
+                "encodeMs": 2050.896879,
+                "verifyMs": 1877.1723720000005,
+                "totalMs": 3928.0692510000003
+              }
+            ]
+          },
+          "B": {
+            "exitCode": 0,
+            "wallMs": 6396.584863000001,
+            "userCpuMs": 6052.522999999997,
+            "systemCpuMs": 979.4290000000005,
+            "hostObservedVmHwmKiB": 21632,
+            "nativeChildObservedVmHwmKiB": 2804,
+            "timing": {
+              "compareWallMs": 6396.584863000001,
+              "compareCpuMs": 7031.9519999999975,
+              "compareReportedMs": 6343.472804999998,
+              "candidateEncodeMs": 3451.6324709999963,
+              "candidateVerifyMs": 2718.133777000002
+            },
+            "stdout": {
+              "bytes": 10646,
+              "sha256": "28d476547aa0d9619762c483114ec3706bdfe3cc5a012f8dfd1b490b7bcc4af3"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 159.3631980000012,
+            "candidateTimings": [
+              {
+                "encodeMs": 873.8611250000013,
+                "verifyMs": 617.857408999999,
+                "totalMs": 1491.7185340000003
+              },
+              {
+                "encodeMs": 770.0796719999978,
+                "verifyMs": 600.7938670000001,
+                "totalMs": 1370.873538999998
+              },
+              {
+                "encodeMs": 1807.6916739999974,
+                "verifyMs": 1499.4825010000027,
+                "totalMs": 3307.174175
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pair": 2,
+        "order": [
+          "B",
+          "A"
+        ],
+        "trials": {
+          "B": {
+            "exitCode": 0,
+            "wallMs": 6417.302064999998,
+            "userCpuMs": 6023.246,
+            "systemCpuMs": 1032.6039999999991,
+            "hostObservedVmHwmKiB": 21596,
+            "nativeChildObservedVmHwmKiB": 2792,
+            "timing": {
+              "compareWallMs": 6417.302064999998,
+              "compareCpuMs": 7055.849999999999,
+              "compareReportedMs": 6360.396280000004,
+              "candidateEncodeMs": 3416.209771999991,
+              "candidateVerifyMs": 2762.699784000006
+            },
+            "stdout": {
+              "bytes": 10653,
+              "sha256": "271fca81e5af27561869487390d738863fbf73211a73d597bab10feb69f24fa3"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 167.4910799999978,
+            "candidateTimings": [
+              {
+                "encodeMs": 839.165230999999,
+                "verifyMs": 621.8757470000043,
+                "totalMs": 1461.0409780000034
+              },
+              {
+                "encodeMs": 764.7319419999974,
+                "verifyMs": 623.3218530000001,
+                "totalMs": 1388.0537949999975
+              },
+              {
+                "encodeMs": 1812.3125989999949,
+                "verifyMs": 1517.5021840000013,
+                "totalMs": 3329.814782999996
+              }
+            ]
+          },
+          "A": {
+            "exitCode": 0,
+            "wallMs": 6663.362139,
+            "userCpuMs": 6362.431999999998,
+            "systemCpuMs": 887.5450000000003,
+            "hostObservedVmHwmKiB": 21748,
+            "nativeChildObservedVmHwmKiB": 2804,
+            "timing": {
+              "compareWallMs": 6663.362139,
+              "compareCpuMs": 7249.976999999998,
+              "compareReportedMs": 6602.287587999996,
+              "candidateEncodeMs": 3551.2425820000003,
+              "candidateVerifyMs": 2889.0196589999987
+            },
+            "stdout": {
+              "bytes": 10649,
+              "sha256": "24bd97366f884dd19e4a73cfae3385f74ba3ca184e3c3129a10643dd3d25556f"
+            },
+            "stderr": {
+              "bytes": 720,
+              "sha256": "1134f840da2a795e03bcc4ae826ef2eab793e4c8a42ee727582437c15e497caf"
+            },
+            "stagingBytes": 155499899,
+            "snapshotMs": 148.29472599999605,
+            "candidateTimings": [
+              {
+                "encodeMs": 843.6704149999982,
+                "verifyMs": 597.4862130000033,
+                "totalMs": 1441.1566280000015
+              },
+              {
+                "encodeMs": 764.0778060000031,
+                "verifyMs": 603.5678999999946,
+                "totalMs": 1367.6457059999975
+              },
+              {
+                "encodeMs": 1943.4943609999991,
+                "verifyMs": 1687.9655460000008,
+                "totalMs": 3631.459907
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "reducerMicrobenchmark": {
+    "status": "passed",
+    "runtime": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "adversarialChecks": 1649,
+    "rowCount": 322,
+    "width": 4096,
+    "near": [
+      2,
+      3
+    ],
+    "observedSamplePairsSha256": "7875de2e9fb3fc49d4c47a043eb42e3ab28d23fc5d9c8ddc34204cec27ad0471",
+    "measurement": {
+      "samplesMs": {
+        "scalar": [
+          57.459759,
+          59.194525,
+          59.447454,
+          60.370341,
+          61.302843,
+          57.36499
+        ],
+        "packedExactRow": [
+          19.657922,
+          18.906739,
+          20.374319,
+          20.08429,
+          19.921677,
+          19.600734
+        ],
+        "packedCumulativeMaximum": [
+          11.957187,
+          11.933292,
+          12.810513,
+          13.88058,
+          12.2706,
+          13.22635
+        ],
+        "packedThresholdThenScalar": [
+          12.077725,
+          12.444069,
+          12.649899,
+          12.964114,
+          11.820569,
+          11.961475
+        ]
+      },
+      "medianMs": {
+        "scalar": 59.320989499999996,
+        "packedExactRow": 19.7897995,
+        "packedCumulativeMaximum": 12.540556500000001,
+        "packedThresholdThenScalar": 12.260897
+      },
+      "expectedComponentMaxima": [
+        2,
+        3
+      ]
+    }
+  },
+  "winner": {
+    "id": "p-0-2-11_0-3-4_0-0-19",
+    "codestream": {
+      "bytes": 26115505,
+      "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+    },
+    "sidecar": {
+      "bytes": 4436,
+      "sha256": "8738dcdeebf3e05508b230aa26cd55f2b50023c69c65f5525afb79205b31dfa4"
+    }
+  },
+  "writeLedger": {
+    "inputSnapshotWrittenBytes": 67117056,
+    "candidateJlsWrittenBytes": 88375250,
+    "canonicalWrittenBytes": 0,
+    "metadataWrittenBytes": 7593,
+    "cumulativeWrittenBytes": 155499899
+  },
+  "candidates": [
+    {
+      "id": "p-0-2-11_0-3-4_0-0-19",
+      "strategy": "independent",
+      "status": "passed",
+      "stagingBytes": 26116507,
+      "digestMethod": "canonical_decoded_order",
+      "logicalCanonicalBytes": 67117056,
+      "canonicalWrittenBytes": 0,
+      "perPlaneDigestMethod": "decoded_bytes_sha256",
+      "codestream": {
+        "bytes": 26115505,
+        "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+      },
+      "reconstruction": {
+        "bytes": 67117056,
+        "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+      },
+      "scans": [
+        {
+          "componentIds": [
+            11
+          ],
+          "interleave": 0,
+          "near": 2,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 65535,
+            "t1": 24,
+            "t2": 77,
+            "t3": 290,
+            "reset": 64
+          }
+        },
+        {
+          "componentIds": [
+            4
+          ],
+          "interleave": 0,
+          "near": 3,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 65535,
+            "t1": 27,
+            "t2": 82,
+            "t3": 297,
+            "reset": 64
+          }
+        },
+        {
+          "componentIds": [
+            19
+          ],
+          "interleave": 0,
+          "near": 0,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 65535,
+            "t1": 18,
+            "t2": 67,
+            "t3": 276,
+            "reset": 64
+          }
+        }
+      ],
+      "components": {
+        "11": {
+          "nearLimit": 2,
+          "actualNear": 2,
+          "physicalErrorBound": "0.5",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 2,
+            "maxPhysicalError": "0.5"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+          }
+        },
+        "4": {
+          "nearLimit": 3,
+          "actualNear": 3,
+          "physicalErrorBound": "1.5",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 3,
+            "maxPhysicalError": "1.5"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+          }
+        },
+        "19": {
+          "nearLimit": 0,
+          "actualNear": 0,
+          "physicalErrorBound": "0",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+          }
+        }
+      }
+    },
+    {
+      "id": "p-1-0-11-4-19",
+      "strategy": "line",
+      "status": "passed",
+      "stagingBytes": 31131517,
+      "digestMethod": "frozen_input_lossless_proof",
+      "logicalCanonicalBytes": 67117056,
+      "canonicalWrittenBytes": 0,
+      "perPlaneDigestMethod": "decoded_bytes_sha256",
+      "codestream": {
+        "bytes": 31130839,
+        "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+      },
+      "reconstruction": {
+        "bytes": 67117056,
+        "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+      },
+      "scans": [
+        {
+          "componentIds": [
+            11,
+            4,
+            19
+          ],
+          "interleave": 1,
+          "near": 0,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 65535,
+            "t1": 18,
+            "t2": 67,
+            "t3": 276,
+            "reset": 64
+          }
+        }
+      ],
+      "components": {
+        "11": {
+          "nearLimit": 2,
+          "actualNear": 0,
+          "physicalErrorBound": "0",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+          }
+        },
+        "4": {
+          "nearLimit": 3,
+          "actualNear": 0,
+          "physicalErrorBound": "0",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+          }
+        },
+        "19": {
+          "nearLimit": 0,
+          "actualNear": 0,
+          "physicalErrorBound": "0",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+          }
+        }
+      }
+    },
+    {
+      "id": "p-2-0-11-4-19",
+      "strategy": "sample",
+      "status": "passed",
+      "stagingBytes": 31129584,
+      "digestMethod": "frozen_input_lossless_proof",
+      "logicalCanonicalBytes": 67117056,
+      "canonicalWrittenBytes": 0,
+      "perPlaneDigestMethod": "decoded_bytes_sha256",
+      "codestream": {
+        "bytes": 31128906,
+        "sha256": "e3691ef764588491604c3de7d70bcd603bacf1dc25651225f17723e76231a3ac"
+      },
+      "reconstruction": {
+        "bytes": 67117056,
+        "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+      },
+      "scans": [
+        {
+          "componentIds": [
+            11,
+            4,
+            19
+          ],
+          "interleave": 2,
+          "near": 0,
+          "pointTransform": 0,
+          "preset": {
+            "maxval": 65535,
+            "t1": 18,
+            "t2": 67,
+            "t3": 276,
+            "reset": 64
+          }
+        }
+      ],
+      "components": {
+        "11": {
+          "nearLimit": 2,
+          "actualNear": 0,
+          "physicalErrorBound": "0",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+          }
+        },
+        "4": {
+          "nearLimit": 3,
+          "actualNear": 0,
+          "physicalErrorBound": "0",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+          }
+        },
+        "19": {
+          "nearLimit": 0,
+          "actualNear": 0,
+          "physicalErrorBound": "0",
+          "originalComparison": {
+            "status": "passed",
+            "verifiedSamples": 11186176,
+            "maxSampleError": 0,
+            "maxPhysicalError": "0"
+          },
+          "reconstruction": {
+            "bytes": 22372352,
+            "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+          }
+        }
+      }
+    }
+  ],
+  "directedTests": {
+    "nativeCore": {
+      "passed": 68,
+      "total": 68
+    },
+    "pythonHost": {
+      "passed": 35,
+      "total": 35
+    }
+  }
+}
