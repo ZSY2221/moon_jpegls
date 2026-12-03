@@ -159,17 +159,25 @@ class RasterReader:
         require(size == self.size, "original file length disagrees with raster geometry")
         self.checksum.update(header)
 
-    def rows(self):
+    def rows(self, *, u16le=False):
         length = self.profile.width * self.stride
         has_restricted_range = self.profile.maxval < (1 << (8 * self.stride)) - 1
         for _ in range(self.profile.height):
             data = self.file.read(length)
             require(len(data) == length, "truncated original raster row")
             self.checksum.update(data)
+            if u16le and self.stride == 2 and self.endian == "little" and not has_restricted_range:
+                yield data
+                continue
             row = values(data, self.stride, self.endian)
             if has_restricted_range:
                 require(max(row) <= self.profile.maxval, "original sample exceeds MAXVAL")
-            yield row
+            if u16le:
+                if sys.byteorder != "little":
+                    row.byteswap()
+                yield row.tobytes()
+            else:
+                yield row
         require(not self.file.read(1), "trailing bytes after original raster")
 
     def fingerprint(self):

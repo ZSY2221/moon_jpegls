@@ -243,6 +243,7 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None
     digests = {id: hashlib.sha256() for id in ids}
     actual = []
     ordered_digest = hashlib.sha256() if sink is None and frozen is None else None
+    sequential_sink = sink is not None and scans_in_sof_order(ids, scans)
     ordered_size = 0
     with consumer_output(args, "decode-multi", stream, profile.width, profile.height, profile.bits,
                          profile.maxval, ",".join(map(str, ids)), args.chunk_bytes,
@@ -294,7 +295,11 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None
                 ordered_digest.update(raw)
                 ordered_size += len(raw)
             elif sink is not None:
-                sink.seek(position)
+                if sequential_sink:
+                    require(position == ordered_size, "Native row arrived outside canonical SOF order")
+                    ordered_size += len(raw)
+                else:
+                    sink.seek(position)
                 disk.write(sink, raw, position)
             rows[id] += 1
     require(len(actual) == len(scans) and all(count == profile.height for count in rows.values()),
@@ -662,8 +667,13 @@ def restore(args):
                 file, size = files.enter_context(regular_reader(path, args.max_file_bytes))
                 originals[id] = RasterReader(file, size, components[id]["original"]["format"], profile, args)
             sink = files.enter_context(staged_raw.open("x+b"))
+            wide_positive = profile.bits > 8 and profile.width >= 256 and any(near_by_id[id] > 0 for id in originals)
+            row_error = PackedRowError(profile.width) if wide_positive else None
+            exact_ids = {id for id in originals if near_by_id[id] == 0} if wide_positive else set()
             _, planes, reconstruction, errors = decode(
-                args, staged_jls, sink, disk, profile, ids, scans, {id: reader.rows() for id, reader in originals.items()})
+                args, staged_jls, sink, disk, profile, ids, scans,
+                {id: reader.rows(u16le=wide_positive) for id, reader in originals.items()},
+                exact_ids=exact_ids, row_error=row_error)
         match_fingerprint(reconstruction, sidecar["reconstruction"], "combined reconstruction")
         verified = {}
         for id, record in components.items():
