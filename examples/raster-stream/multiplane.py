@@ -204,7 +204,7 @@ def digest_method(ids, scans):
     return "canonical_file_readback"
 
 
-def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None):
+def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None, exact_ids=frozenset()):
     if frozen is not None:
         require(sink is None and can_prove_lossless(ids, scans) and set(originals) == set(ids),
                 "lossless proof requires all original planes and zero NEAR")
@@ -251,6 +251,8 @@ def decode(args, stream, sink, disk, profile, ids, scans, originals, frozen=None
                 require(expected is not None, f"missing original row for component {id}")
                 if frozen is not None:
                     require(raw == expected, f"component {id} row {y} differs from the frozen lossless source")
+                elif id in exact_ids:
+                    require(scan["near"] == 0 and raw == expected, f"component {id} row {y} exceeds NEAR")
                 else:
                     error = max_abs_error(expected, values(raw, 2, "little"))
                     require(error <= scan["near"], f"component {id} row {y} exceeds NEAR")
@@ -325,6 +327,7 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
     cli = SimpleNamespace(consumer=args.cli, timeout_seconds=args.timeout_seconds)
     ordered = scans_in_sof_order(ids, scans)
     proof = frozen if can_prove_lossless(ids, scans) else None
+    exact_ids = {id for scan in scans if scan["near"] == 0 for id in scan["componentIds"]}
     if proof is not None:
         require(list(proof.planes) == ids and set(proof.identities) == set(ids), "invalid frozen source component order")
         for id, path in staged_planes.items():
@@ -350,13 +353,13 @@ def encode_candidate(args, target, profile, ids, components, staged_planes, scan
                                 f"staged source changed for component {id}")
 
             check_snapshot_files()
-            originals = {id: canonical_rows(file, profile, as_bytes=proof is not None)
+            originals = {id: canonical_rows(file, profile, as_bytes=id in exact_ids)
                          for id, file in original_files.items()}
             sink = None if ordered or proof is not None else files.enter_context(canonical.open("x+b"))
             before_canonical = disk.filled
             with disk.measure("canonicalWrittenBytes"):
                 actual, plane_hashes, reconstruction, errors = decode(
-                    args, target, sink, disk, profile, ids, scans, originals, frozen=proof)
+                    args, target, sink, disk, profile, ids, scans, originals, frozen=proof, exact_ids=exact_ids)
             check_snapshot_files()
             canonical_written = disk.filled - before_canonical
     finally:
@@ -658,7 +661,7 @@ def main():
         command.add_argument("--cli", type=Path, required=True, help="MoonJLS Native CLI")
         command.add_argument("--request", type=Path, required=True)
     encoder.set_defaults(execute=encode)
-    comparison.set_defaults(execute=compare)
+    comparison.set_defaults(execute=compare, batch_decoded_rows=True)
     decoder.add_argument("--original", action="append", default=[], metavar="ID=PATH")
     decoder.add_argument("--out", type=Path, required=True)
     decoder.add_argument("--report", type=Path, required=True)

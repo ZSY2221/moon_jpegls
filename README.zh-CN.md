@@ -32,6 +32,8 @@ Native ILV=1/2 用有界定位窗口读取常规 planar 文件，逐行编码并
 
 Native 的 `plan-raster-scans` 从 v2 请求生成候选。独立工具的 `compare` 子命令按累计暂存配额实际试编。固定的 67,117,056 B 输入在 160 MiB 下完成原来的三个候选并发布赢家。[写量、验证与独立恢复](reports/native-resource-proof-20261202/README.md)
 
+Native 写出批处理与宿主校验优化把该固定用例的完整比较墙钟中位数从 14.17 s 降至 10.85 s。[四对原始观测与适用范围](reports/native-compare-performance-20261203/README.md)
+
 ## 已验收范围
 
 | 阶段 | 交付能力 | 核验记录 |

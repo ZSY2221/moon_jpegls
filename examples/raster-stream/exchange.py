@@ -161,12 +161,14 @@ class RasterReader:
 
     def rows(self):
         length = self.profile.width * self.stride
+        has_restricted_range = self.profile.maxval < (1 << (8 * self.stride)) - 1
         for _ in range(self.profile.height):
             data = self.file.read(length)
             require(len(data) == length, "truncated original raster row")
             self.checksum.update(data)
             row = values(data, self.stride, self.endian)
-            require(max(row) <= self.profile.maxval, "original sample exceeds MAXVAL")
+            if has_restricted_range:
+                require(max(row) <= self.profile.maxval, "original sample exceeds MAXVAL")
             yield row
         require(not self.file.read(1), "trailing bytes after original raster")
 
@@ -189,9 +191,18 @@ def calibration(data):
     return {**numeric, "unit": unit, "source": source}
 
 
+COMPARE_ROW_BATCH_ENV = "MOONJLS_INTERNAL_COMPARE_ROW_BATCH"
+
+
 @contextmanager
 def consumer_output(args, *command):
-    with subprocess.Popen([args.consumer.resolve(strict=True), *map(str, command)],
+    environment = None
+    if command[0] == "decode-multi":
+        environment = os.environ.copy()
+        environment.pop(COMPARE_ROW_BATCH_ENV, None)
+        if getattr(args, "batch_decoded_rows", False):
+            environment[COMPARE_ROW_BATCH_ENV] = "1"
+    with subprocess.Popen([args.consumer.resolve(strict=True), *map(str, command)], env=environment,
                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE) as proc:
         expired = Event()
 

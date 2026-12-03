@@ -7,10 +7,11 @@ import errno
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import exchange
 import multiplane
@@ -57,6 +58,32 @@ class ExchangeHostTests(unittest.TestCase):
         profile = exchange.Profile(2, 1, 12, 4095)
         with self.assertRaisesRegex(ValueError, "sample exceeds MAXVAL"):
             self.read_rows(b"\x14\x00\xff\xff", "raw-u16le", profile)
+
+    def test_native_raw_storage_width_controls_range_check(self):
+        full = exchange.Profile(2, 1, 16, 65535)
+        for fmt in ("raw-u16le", "raw-u16be"):
+            with self.subTest(fmt=fmt):
+                self.assertEqual(self.read_rows(b"\0\0\xff\xff", fmt, full), [[0, 65535]])
+                narrowed = exchange.Profile(2, 1, 8, 255)
+                with self.assertRaisesRegex(ValueError, "sample exceeds MAXVAL"):
+                    self.read_rows(b"\0\0\xff\xff", fmt, narrowed)
+        with self.assertRaisesRegex(ValueError, "sample exceeds MAXVAL"):
+            self.read_rows(b"P5\n2 1\n254\n\0\xff", "pgm", None)
+
+    def test_compare_row_batch_marker_is_confined_to_decoder_children(self):
+        marker = exchange.COMPARE_ROW_BATCH_ENV
+        child = MagicMock()
+        child.wait.return_value = 0
+        child.__enter__.return_value = child
+        with patch.dict(os.environ, {marker: "inherited"}), patch.object(exchange.subprocess, "Popen", return_value=child) as proc:
+            for verb, enabled, value in (("decode-multi", False, None), ("decode-multi", True, "1"),
+                                         ("budget", True, "inherited")):
+                with self.subTest(verb=verb, enabled=enabled):
+                    args = Namespace(consumer=Path(__file__), timeout_seconds=20, batch_decoded_rows=enabled)
+                    with exchange.consumer_output(args, verb):
+                        pass
+                    environment = proc.call_args.kwargs["env"]
+                    self.assertEqual((environment if environment is not None else os.environ).get(marker), value)
 
     def test_staging_quota_is_checked_before_a_write(self):
         self.limits.max_staging_bytes = 4

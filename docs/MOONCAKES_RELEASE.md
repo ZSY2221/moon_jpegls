@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.12.2 · 2026-12-03
+
+Native `encode-scans` 和支持私有比较路径的独立消费者使用有界写缓冲，宿主在实际存储类型保证范围时省略冗余遍历，NEAR=0 候选分量使用规范字节比较。四对完整对照核对原三个候选、配额和独立恢复。归档、受测源码和线上构建由交付 PR 对应。[性能证据](../reports/native-compare-performance-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-native-compare-performance-20261202)
+
 ## 0.12.1 · 2026-12-02
 
 Native v2 保留原扫描候选、预算和恢复格式。顺序独立扫描直接计算重建摘要，全无损候选在逐行相等和逐分量摘要核对后复用冻结输入的规范摘要。其他布局继续重排暂存。实测 160 MiB 配额和旧消费者恢复记录见本版报告，包源码与交付记录由对应 PR 绑定。[本版验收](../reports/native-resource-proof-20261202/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-resource-proof-20261202)

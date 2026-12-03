@@ -65,11 +65,18 @@ async fn decode_multi(
   let rows = FixedArray::make(ids.length(), 0)
   let row_bytes = FixedArray::make(4 + expected.width * 2, b'\x00')
   row_bytes[0] = b'R'
+  let capacity = chunk.min(65536)
+  let enable_batch = capacity >= 1024 && row_bytes.length() <= capacity / 2 &&
+    @env.get_env_var("MOONJLS_INTERNAL_COMPARE_ROW_BATCH") == Some("1")
+  let mut batch : @io.BufferedWriter[@stdio.Output]? = None
   let mut scan_index = -1
   let decoder = decode_rows(path, limits, chunk, decoder => {
     let active_scan = decoder.current_scan_index()
-    if active_scan != scan_index {
+    let starts_scan = active_scan != scan_index
+    if starts_scan {
       guard active_scan == scan_index + 1 else { raise InvalidExchange("unexpected scan index") }
+      // Headers use the direct writer; preceding rows must reach it first.
+      if batch is Some(writer) { writer.flush() }
       emit_scan(decoder, expected, ids, active_scan)
       scan_index = active_scan
     }
@@ -86,10 +93,21 @@ async fn decode_multi(
     row_bytes[2] = (y & 255).to_byte()
     row_bytes[3] = (y >> 8).to_byte()
     put_samples(decoder.row(), row_bytes, 4, expected.maxval)
-    @stdio.stdout.write(Bytes::from_array(row_bytes[:])[:])
+    let part = Bytes::from_array(row_bytes[:])
+    if batch is Some(writer) {
+      writer.write(part[:])
+      if starts_scan { writer.flush() }
+    } else {
+      @stdio.stdout.write(part[:])
+    }
     rows[slot] += 1
+  }, file_opened=regular => {
+    if enable_batch && regular {
+      batch = Some(@io.BufferedWriter(@stdio.stdout, size=capacity))
+    }
   })
   guard decoder.scans().length() == scan_index + 1 && rows.all(count => count == expected.height) else {
     raise InvalidExchange("decoded scan or component count disagrees with exchange")
   }
+  if batch is Some(writer) { writer.flush() }
 }
