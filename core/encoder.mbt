@@ -1077,8 +1077,7 @@ pub fn Encoder::step(
               run = 0
               continue
             }
-            let sign_mask = id >> 31
-            let index = apply_sign_mask(id, sign_mask)
+            let (index, sign) = if id < 0 { (-id, -1) } else { (id, 1) }
             let (low, high) = if a < b { (a, b) } else { (b, a) }
             let edge = if c >= high {
               low
@@ -1089,7 +1088,7 @@ pub fn Encoder::step(
             }
             // Check the index once for all four fixed-length context arrays.
             let cc = ctx_c[index]
-            let raw_pred = edge + apply_sign_mask(cc, sign_mask)
+            let raw_pred = edge + cc * sign
             let predicted = if raw_pred < 0 {
               0
             } else if raw_pred > maxval {
@@ -1097,7 +1096,7 @@ pub fn Encoder::step(
             } else {
               raw_pred
             }
-            let delta = apply_sign_mask(sample - predicted, sign_mask)
+            let delta = sign * (sample - predicted)
             let ca = ctx_a.unsafe_get(index)
             let mut cn = ctx_n.unsafe_get(index)
             let mut cb = ctx_b.unsafe_get(index)
@@ -1278,7 +1277,7 @@ pub fn Encoder::step(
             let recon = if near == 0 {
               sample
             } else {
-              p.reconstruct(predicted, apply_sign_mask(error, sign_mask))
+              p.reconstruct(predicted, sign * error)
             }
             curr[x] = recon
             a = recon
