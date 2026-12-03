@@ -1,0 +1,1350 @@
+{
+  "schema": "moonjls.native-entropy-evidence/1",
+  "status": "passed",
+  "baseline": {
+    "version": "0.12.3",
+    "packageSource": "63038d2719f797839367bbf01dca6bd715a95c8e",
+    "delivery": "a2eb2a8bfd64ff334ac462a1e748bcba7e35cd10",
+    "registryArchive": {
+      "bytes": 1009198,
+      "sha256": "32377f7041e69a05c433bf809b6e68ec5bda2d24ace61a675e34142c86eb5a8f"
+    }
+  },
+  "input": {
+    "request": {
+      "bytes": 799,
+      "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+    },
+    "originals": {
+      "11": {
+        "bytes": 22372352,
+        "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+      },
+      "4": {
+        "bytes": 22372352,
+        "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+      },
+      "19": {
+        "bytes": 22372352,
+        "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+      }
+    },
+    "frozenReport": {
+      "bytes": 18852,
+      "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+    }
+  },
+  "final": {
+    "environment": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "vmHwm": "10 ms Linux /proc sampling; CPU excludes the measurement driver"
+    },
+    "design": {
+      "quotaBytes": 167772160,
+      "samplesPerCandidate": 33558528,
+      "pairCount": 4,
+      "screening": false,
+      "warmupPerVariant": 1,
+      "fixtureAndOutputChecksOutsideTiming": true
+    },
+    "variants": {
+      "A": {
+        "sourceId": "a2eb2a8bfd64ff334ac462a1e748bcba7e35cd10",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 39633,
+            "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2264992,
+            "sha256": "f92bba83409f462a6d96205753dfe1845f9cb7250d32164e228db44495df3859"
+          },
+          "consumer": {
+            "bytes": 1177968,
+            "sha256": "7049dfdc8d30deed04ab5f47f5d53cab0ff4efbc1d18c4937c79df37c5e46bd8"
+          }
+        }
+      },
+      "B": {
+        "sourceId": "2943ce9d62b66fae104a26db9aeb4585edc168a3",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 39633,
+            "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2265000,
+            "sha256": "3c3aff3966f6c5f005e67c54dd526b04c9591f861c2a6726ecc78aacb1481778"
+          },
+          "consumer": {
+            "bytes": 1177968,
+            "sha256": "dbda87a850cb223cda7f64e4b4808af1d2ab2c471917349106ee2bfa55549754"
+          }
+        }
+      }
+    },
+    "stats": {
+      "compareWallMs": {
+        "scope": "complete comparison subprocess through publication and exit",
+        "mediansMs": {
+          "A": 7351.380797000018,
+          "B": 6438.599541999991
+        },
+        "pairedGainPercent": [
+          6.669229324030278,
+          0.6438596742363961,
+          21.040072639121806,
+          11.127640950936575
+        ],
+        "medianPairedGainPercent": 8.898435137483427,
+        "positivePairs": 4
+      },
+      "compareCpuMs": {
+        "scope": "user and system CPU of the waited Python and Native subprocess tree",
+        "mediansMs": {
+          "A": 8088.533500000001,
+          "B": 7121.680500000001
+        },
+        "pairedGainPercent": [
+          5.7566641421709095,
+          -0.13720682183416624,
+          20.683337199080288,
+          10.52510591498951
+        ],
+        "medianPairedGainPercent": 8.14088502858021,
+        "positivePairs": 3
+      },
+      "compareReportedMs": {
+        "scope": "product comparison through private completion before public exit",
+        "mediansMs": {
+          "A": 7284.922379000022,
+          "B": 6369.950434000003
+        },
+        "pairedGainPercent": [
+          6.787123821856332,
+          0.8246663607451821,
+          21.307327687391542,
+          11.226103226821948
+        ],
+        "medianPairedGainPercent": 9.00661352433914,
+        "positivePairs": 4
+      },
+      "candidateEncodeMs": {
+        "scope": "sum of the three internal candidate encoding intervals",
+        "mediansMs": {
+          "A": 3957.079749000002,
+          "B": 3405.6973350000135
+        },
+        "pairedGainPercent": [
+          7.600284410547779,
+          -1.1527399203892903,
+          21.75132410336623,
+          14.08443200444719
+        ],
+        "medianPairedGainPercent": 10.842358207497485,
+        "positivePairs": 3
+      },
+      "candidateVerifyMs": {
+        "scope": "sum of the three internal candidate verification intervals",
+        "mediansMs": {
+          "A": 3103.1157404999876,
+          "B": 2752.123144000024
+        },
+        "pairedGainPercent": [
+          5.138081779344134,
+          5.482019994191146,
+          21.68951899684588,
+          7.485871154032228
+        ],
+        "medianPairedGainPercent": 6.4839455741116865,
+        "positivePairs": 4
+      }
+    },
+    "warmup": {
+      "A": {
+        "compareWallMs": 7695.656214000024,
+        "compareCpuMs": 8464.612,
+        "compareReportedMs": 7617.432108000031,
+        "candidateEncodeMs": 3997.3935069999984,
+        "candidateVerifyMs": 3352.244711999987,
+        "userCpuMs": 6910.378,
+        "systemCpuMs": 1554.2340000000002,
+        "hostObservedVmHwmKiB": 21708,
+        "nativeChildObservedVmHwmKiB": 2852
+      },
+      "B": {
+        "compareWallMs": 7956.005694000055,
+        "compareCpuMs": 8815.928,
+        "compareReportedMs": 7880.563635999977,
+        "candidateEncodeMs": 3982.004778999965,
+        "candidateVerifyMs": 3686.4363280000134,
+        "userCpuMs": 6892.517,
+        "systemCpuMs": 1923.4109999999998,
+        "hostObservedVmHwmKiB": 21692,
+        "nativeChildObservedVmHwmKiB": 2804
+      }
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "A",
+          "B"
+        ],
+        "trials": {
+          "A": {
+            "compareWallMs": 7577.106071000003,
+            "compareCpuMs": 8355.464,
+            "compareReportedMs": 7506.1580630000435,
+            "candidateEncodeMs": 4034.875662999923,
+            "candidateVerifyMs": 3222.2517490000087,
+            "userCpuMs": 6979.229,
+            "systemCpuMs": 1376.2350000000004,
+            "hostObservedVmHwmKiB": 21692,
+            "nativeChildObservedVmHwmKiB": 2872
+          },
+          "B": {
+            "compareWallMs": 7071.771490999992,
+            "compareCpuMs": 7874.468000000001,
+            "compareReportedMs": 6996.705820999978,
+            "candidateEncodeMs": 3728.2136369999535,
+            "candidateVerifyMs": 3056.6898190000416,
+            "userCpuMs": 6362.8730000000005,
+            "systemCpuMs": 1511.5949999999998,
+            "hostObservedVmHwmKiB": 21564,
+            "nativeChildObservedVmHwmKiB": 2792
+          }
+        }
+      },
+      {
+        "pair": 2,
+        "order": [
+          "B",
+          "A"
+        ],
+        "trials": {
+          "B": {
+            "compareWallMs": 6544.460922999974,
+            "compareCpuMs": 7244.989999999998,
+            "compareReportedMs": 6469.190932999993,
+            "candidateEncodeMs": 3478.485929000044,
+            "candidateVerifyMs": 2743.6434340000346,
+            "userCpuMs": 6014.903999999998,
+            "systemCpuMs": 1230.086,
+            "hostObservedVmHwmKiB": 21696,
+            "nativeChildObservedVmHwmKiB": 2800
+          },
+          "A": {
+            "compareWallMs": 6586.871129999963,
+            "compareCpuMs": 7235.062999999998,
+            "compareReportedMs": 6522.983785999997,
+            "candidateEncodeMs": 3438.844990000007,
+            "candidateVerifyMs": 2902.7740900000367,
+            "userCpuMs": 6047.834999999999,
+            "systemCpuMs": 1187.2279999999994,
+            "hostObservedVmHwmKiB": 21752,
+            "nativeChildObservedVmHwmKiB": 2804
+          }
+        }
+      },
+      {
+        "pair": 3,
+        "order": [
+          "A",
+          "B"
+        ],
+        "trials": {
+          "A": {
+            "compareWallMs": 7807.945767000036,
+            "compareCpuMs": 8566.693000000005,
+            "compareReportedMs": 7747.830981999982,
+            "candidateEncodeMs": 4148.29395999999,
+            "candidateVerifyMs": 3396.051272999955,
+            "userCpuMs": 7232.409000000004,
+            "systemCpuMs": 1334.2840000000003,
+            "hostObservedVmHwmKiB": 21756,
+            "nativeChildObservedVmHwmKiB": 2872
+          },
+          "B": {
+            "compareWallMs": 6165.148305999992,
+            "compareCpuMs": 6794.814999999997,
+            "compareReportedMs": 6096.975246,
+            "candidateEncodeMs": 3245.9850960000267,
+            "candidateVerifyMs": 2659.4640870000035,
+            "userCpuMs": 5647.656999999996,
+            "systemCpuMs": 1147.158000000001,
+            "hostObservedVmHwmKiB": 21768,
+            "nativeChildObservedVmHwmKiB": 2800
+          }
+        }
+      },
+      {
+        "pair": 4,
+        "order": [
+          "B",
+          "A"
+        ],
+        "trials": {
+          "B": {
+            "compareWallMs": 6332.738161000008,
+            "compareCpuMs": 6998.371000000005,
+            "compareReportedMs": 6270.7099350000135,
+            "candidateEncodeMs": 3332.908740999983,
+            "candidateVerifyMs": 2760.6028540000125,
+            "userCpuMs": 5834.177000000004,
+            "systemCpuMs": 1164.1940000000002,
+            "hostObservedVmHwmKiB": 21644,
+            "nativeChildObservedVmHwmKiB": 2792
+          },
+          "A": {
+            "compareWallMs": 7125.655523000034,
+            "compareCpuMs": 7821.603000000002,
+            "compareReportedMs": 7063.686695000001,
+            "candidateEncodeMs": 3879.2838350000807,
+            "candidateVerifyMs": 2983.979731999966,
+            "userCpuMs": 6523.718000000003,
+            "systemCpuMs": 1297.884999999999,
+            "hostObservedVmHwmKiB": 21644,
+            "nativeChildObservedVmHwmKiB": 2788
+          }
+        }
+      }
+    ],
+    "independentRestoreOutsideTiming": {
+      "status": "passed",
+      "withOriginals": true,
+      "reconstruction": {
+        "bytes": 67117056,
+        "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+      },
+      "script": {
+        "bytes": 19146,
+        "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+      },
+      "consumer": {
+        "bytes": 1159944,
+        "sha256": "1a2ed6327d00d36099abee21d56dd6970c35c6d005c656975c35c4efc9cc535c"
+      },
+      "samples": 33558528
+    }
+  },
+  "screening": {
+    "valueNeighborsAndGolombPrefix": {
+      "environment": {
+        "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "vmHwm": "10 ms Linux /proc sampling; CPU excludes the measurement driver"
+      },
+      "design": {
+        "quotaBytes": 167772160,
+        "samplesPerCandidate": 33558528,
+        "pairCount": 2,
+        "screening": true,
+        "warmupPerVariant": 1,
+        "fixtureAndOutputChecksOutsideTiming": true
+      },
+      "variants": {
+        "A": {
+          "sourceId": "63038d2719f797839367bbf01dca6bd715a95c8e",
+          "host": {
+            "exchange.py": {
+              "bytes": 24527,
+              "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+            },
+            "multiplane.py": {
+              "bytes": 39633,
+              "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+            },
+            "crash_journal.py": {
+              "bytes": 12088,
+              "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+            }
+          },
+          "executables": {
+            "cli": {
+              "bytes": 2264992,
+              "sha256": "f92bba83409f462a6d96205753dfe1845f9cb7250d32164e228db44495df3859"
+            },
+            "consumer": {
+              "bytes": 1177968,
+              "sha256": "7049dfdc8d30deed04ab5f47f5d53cab0ff4efbc1d18c4937c79df37c5e46bd8"
+            }
+          }
+        },
+        "B": {
+          "sourceId": "cc1862591080332c32a6d9b29a479ad6f3319222",
+          "host": {
+            "exchange.py": {
+              "bytes": 24527,
+              "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+            },
+            "multiplane.py": {
+              "bytes": 39633,
+              "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+            },
+            "crash_journal.py": {
+              "bytes": 12088,
+              "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+            }
+          },
+          "executables": {
+            "cli": {
+              "bytes": 2265000,
+              "sha256": "5ec34c9c6297a9da3818f8e51f83cd7f11273aa053bdeade7628dcc35e5a54fa"
+            },
+            "consumer": {
+              "bytes": 1177968,
+              "sha256": "808f63f877d790ce064f6ee90e047b10e377c14a234146d6ff89bc1e92804ea9"
+            }
+          }
+        }
+      },
+      "stats": {
+        "compareWallMs": {
+          "scope": "complete comparison subprocess through publication and exit",
+          "mediansMs": {
+            "A": 7665.874230000001,
+            "B": 7383.843858499997
+          },
+          "pairedGainPercent": [
+            0.37559583508359456,
+            7.074409209629858
+          ],
+          "medianPairedGainPercent": 3.7250025223567262,
+          "positivePairs": 2
+        },
+        "compareCpuMs": {
+          "scope": "user and system CPU of the waited Python and Native subprocess tree",
+          "mediansMs": {
+            "A": 8424.0765,
+            "B": 8147.8925
+          },
+          "pairedGainPercent": [
+            0.019746060982172905,
+            6.643091415581443
+          ],
+          "medianPairedGainPercent": 3.331418738281808,
+          "positivePairs": 2
+        },
+        "compareReportedMs": {
+          "scope": "product comparison through private completion before public exit",
+          "mediansMs": {
+            "A": 7595.560687500001,
+            "B": 7303.266863000001
+          },
+          "pairedGainPercent": [
+            0.4037105734469107,
+            7.382164257035483
+          ],
+          "medianPairedGainPercent": 3.892937415241197,
+          "positivePairs": 2
+        },
+        "candidateEncodeMs": {
+          "scope": "sum of the three internal candidate encoding intervals",
+          "mediansMs": {
+            "A": 4145.255018499996,
+            "B": 3832.9012810000017
+          },
+          "pairedGainPercent": [
+            4.534839609532698,
+            10.606563341117853
+          ],
+          "medianPairedGainPercent": 7.570701475325276,
+          "positivePairs": 2
+        },
+        "candidateVerifyMs": {
+          "scope": "sum of the three internal candidate verification intervals",
+          "mediansMs": {
+            "A": 3243.808303500002,
+            "B": 3237.113573499999
+          },
+          "pairedGainPercent": [
+            -4.000064590893049,
+            4.524292130563208
+          ],
+          "medianPairedGainPercent": 0.2621137698350795,
+          "positivePairs": 1
+        }
+      },
+      "warmup": {
+        "A": {
+          "compareWallMs": 8280.626386000002,
+          "compareCpuMs": 9094.132,
+          "compareReportedMs": 8159.634501,
+          "candidateEncodeMs": 4320.877287,
+          "candidateVerifyMs": 3531.6160970000014,
+          "userCpuMs": 7272.652,
+          "systemCpuMs": 1821.48,
+          "hostObservedVmHwmKiB": 21596,
+          "nativeChildObservedVmHwmKiB": 2788
+        },
+        "B": {
+          "compareWallMs": 6725.395208,
+          "compareCpuMs": 7521.192,
+          "compareReportedMs": 6628.247095000001,
+          "candidateEncodeMs": 3440.765991999999,
+          "candidateVerifyMs": 2945.441157000001,
+          "userCpuMs": 6133.066,
+          "systemCpuMs": 1388.126,
+          "hostObservedVmHwmKiB": 21556,
+          "nativeChildObservedVmHwmKiB": 2980
+        }
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "order": [
+            "A",
+            "B"
+          ],
+          "trials": {
+            "A": {
+              "compareWallMs": 7771.076054000002,
+              "compareCpuMs": 8558.669000000002,
+              "compareReportedMs": 7692.906018000002,
+              "candidateEncodeMs": 4193.7139210000005,
+              "candidateVerifyMs": 3286.2217849999984,
+              "userCpuMs": 7091.835000000002,
+              "systemCpuMs": 1466.8339999999996,
+              "hostObservedVmHwmKiB": 21592,
+              "nativeChildObservedVmHwmKiB": 2868
+            },
+            "B": {
+              "compareWallMs": 7741.888215999999,
+              "compareCpuMs": 8556.979,
+              "compareReportedMs": 7661.848943000003,
+              "candidateEncodeMs": 4003.5357210000057,
+              "candidateVerifyMs": 3417.672778999997,
+              "userCpuMs": 7101.873999999999,
+              "systemCpuMs": 1455.1050000000005,
+              "hostObservedVmHwmKiB": 21712,
+              "nativeChildObservedVmHwmKiB": 2868
+            }
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "B",
+            "A"
+          ],
+          "trials": {
+            "B": {
+              "compareWallMs": 7025.799500999994,
+              "compareCpuMs": 7738.806000000001,
+              "compareReportedMs": 6944.684783,
+              "candidateEncodeMs": 3662.266840999998,
+              "candidateVerifyMs": 3056.5543680000005,
+              "userCpuMs": 6470.915000000002,
+              "systemCpuMs": 1267.8909999999996,
+              "hostObservedVmHwmKiB": 21652,
+              "nativeChildObservedVmHwmKiB": 2796
+            },
+            "A": {
+              "compareWallMs": 7560.6724060000015,
+              "compareCpuMs": 8289.483999999999,
+              "compareReportedMs": 7498.215356999999,
+              "candidateEncodeMs": 4096.796115999993,
+              "candidateVerifyMs": 3201.3948220000048,
+              "userCpuMs": 6858.080999999998,
+              "systemCpuMs": 1431.4029999999996,
+              "hostObservedVmHwmKiB": 21616,
+              "nativeChildObservedVmHwmKiB": 2872
+            }
+          }
+        }
+      ],
+      "independentRestoreOutsideTiming": {
+        "status": "not_run",
+        "reason": "no independent older restore script supplied"
+      }
+    },
+    "groupedGolombWrite": {
+      "environment": {
+        "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "vmHwm": "10 ms Linux /proc sampling; CPU excludes the measurement driver"
+      },
+      "design": {
+        "quotaBytes": 167772160,
+        "samplesPerCandidate": 33558528,
+        "pairCount": 2,
+        "screening": true,
+        "warmupPerVariant": 1,
+        "fixtureAndOutputChecksOutsideTiming": true
+      },
+      "variants": {
+        "A": {
+          "sourceId": "cc1862591080332c32a6d9b29a479ad6f3319222",
+          "host": {
+            "exchange.py": {
+              "bytes": 24527,
+              "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+            },
+            "multiplane.py": {
+              "bytes": 39633,
+              "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+            },
+            "crash_journal.py": {
+              "bytes": 12088,
+              "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+            }
+          },
+          "executables": {
+            "cli": {
+              "bytes": 2265000,
+              "sha256": "5ec34c9c6297a9da3818f8e51f83cd7f11273aa053bdeade7628dcc35e5a54fa"
+            },
+            "consumer": {
+              "bytes": 1177968,
+              "sha256": "808f63f877d790ce064f6ee90e047b10e377c14a234146d6ff89bc1e92804ea9"
+            }
+          }
+        },
+        "B": {
+          "sourceId": "2943ce9d62b66fae104a26db9aeb4585edc168a3",
+          "host": {
+            "exchange.py": {
+              "bytes": 24527,
+              "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+            },
+            "multiplane.py": {
+              "bytes": 39633,
+              "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+            },
+            "crash_journal.py": {
+              "bytes": 12088,
+              "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+            }
+          },
+          "executables": {
+            "cli": {
+              "bytes": 2265000,
+              "sha256": "3c3aff3966f6c5f005e67c54dd526b04c9591f861c2a6726ecc78aacb1481778"
+            },
+            "consumer": {
+              "bytes": 1177968,
+              "sha256": "dbda87a850cb223cda7f64e4b4808af1d2ab2c471917349106ee2bfa55549754"
+            }
+          }
+        }
+      },
+      "stats": {
+        "compareWallMs": {
+          "scope": "complete comparison subprocess through publication and exit",
+          "mediansMs": {
+            "A": 5758.236400999991,
+            "B": 5687.954652499997
+          },
+          "pairedGainPercent": [
+            1.8526804843793963,
+            0.6090179183123664
+          ],
+          "medianPairedGainPercent": 1.2308492013458814,
+          "positivePairs": 2
+        },
+        "compareCpuMs": {
+          "scope": "user and system CPU of the waited Python and Native subprocess tree",
+          "mediansMs": {
+            "A": 6343.0445,
+            "B": 6278.8775000000005
+          },
+          "pairedGainPercent": [
+            1.4179777669371376,
+            0.6185077467385474
+          ],
+          "medianPairedGainPercent": 1.0182427568378425,
+          "positivePairs": 2
+        },
+        "compareReportedMs": {
+          "scope": "product comparison through private completion before public exit",
+          "mediansMs": {
+            "A": 5706.405907500013,
+            "B": 5628.963243999991
+          },
+          "pairedGainPercent": [
+            1.9862747310755364,
+            0.7487472862588618
+          ],
+          "medianPairedGainPercent": 1.367511008667199,
+          "positivePairs": 2
+        },
+        "candidateEncodeMs": {
+          "scope": "sum of the three internal candidate encoding intervals",
+          "mediansMs": {
+            "A": 3036.4816794999856,
+            "B": 2983.576436999996
+          },
+          "pairedGainPercent": [
+            2.383878868472121,
+            1.137824037659291
+          ],
+          "medianPairedGainPercent": 1.760851453065706,
+          "positivePairs": 2
+        },
+        "candidateVerifyMs": {
+          "scope": "sum of the three internal candidate verification intervals",
+          "mediansMs": {
+            "A": 2502.98186400002,
+            "B": 2476.4480320000075
+          },
+          "pairedGainPercent": [
+            1.500618554061889,
+            0.6196704698962987
+          ],
+          "medianPairedGainPercent": 1.060144511979094,
+          "positivePairs": 2
+        }
+      },
+      "warmup": {
+        "A": {
+          "compareWallMs": 5852.012768999998,
+          "compareCpuMs": 6448.4220000000005,
+          "compareReportedMs": 5772.035141999993,
+          "candidateEncodeMs": 3054.3300260000306,
+          "candidateVerifyMs": 2489.53720099999,
+          "userCpuMs": 5301.83,
+          "systemCpuMs": 1146.592,
+          "hostObservedVmHwmKiB": 21656,
+          "nativeChildObservedVmHwmKiB": 2804
+        },
+        "B": {
+          "compareWallMs": 5761.295293000017,
+          "compareCpuMs": 6340.652000000001,
+          "compareReportedMs": 5700.526274000026,
+          "candidateEncodeMs": 3075.2612660000123,
+          "candidateVerifyMs": 2457.6830940000036,
+          "userCpuMs": 5366.119000000001,
+          "systemCpuMs": 974.5330000000001,
+          "hostObservedVmHwmKiB": 21636,
+          "nativeChildObservedVmHwmKiB": 2804
+        }
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "order": [
+            "A",
+            "B"
+          ],
+          "trials": {
+            "A": {
+              "compareWallMs": 5662.799218999993,
+              "compareCpuMs": 6237.827,
+              "compareReportedMs": 5610.559066000007,
+              "candidateEncodeMs": 2946.1663479999916,
+              "candidateVerifyMs": 2502.665644000018,
+              "userCpuMs": 5248.8460000000005,
+              "systemCpuMs": 988.9809999999999,
+              "hostObservedVmHwmKiB": 21748,
+              "nativeChildObservedVmHwmKiB": 2792
+            },
+            "B": {
+              "compareWallMs": 5557.885642999991,
+              "compareCpuMs": 6149.375999999998,
+              "compareReportedMs": 5499.117948999981,
+              "candidateEncodeMs": 2875.933310999983,
+              "candidateVerifyMs": 2465.110179000021,
+              "userCpuMs": 5202.5549999999985,
+              "systemCpuMs": 946.8209999999999,
+              "hostObservedVmHwmKiB": 21644,
+              "nativeChildObservedVmHwmKiB": 2804
+            }
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "B",
+            "A"
+          ],
+          "trials": {
+            "B": {
+              "compareWallMs": 5818.023662000001,
+              "compareCpuMs": 6408.379000000003,
+              "compareReportedMs": 5758.808539000001,
+              "candidateEncodeMs": 3091.2195630000097,
+              "candidateVerifyMs": 2487.785884999994,
+              "userCpuMs": 5451.527000000002,
+              "systemCpuMs": 956.8520000000004,
+              "hostObservedVmHwmKiB": 21664,
+              "nativeChildObservedVmHwmKiB": 2804
+            },
+            "A": {
+              "compareWallMs": 5853.673582999989,
+              "compareCpuMs": 6448.262000000001,
+              "compareReportedMs": 5802.252749000018,
+              "candidateEncodeMs": 3126.7970109999796,
+              "candidateVerifyMs": 2503.298084000022,
+              "userCpuMs": 5473.9940000000015,
+              "systemCpuMs": 974.2679999999995,
+              "hostObservedVmHwmKiB": 21708,
+              "nativeChildObservedVmHwmKiB": 2796
+            }
+          }
+        }
+      ],
+      "independentRestoreOutsideTiming": {
+        "status": "not_run",
+        "reason": "no independent older restore script supplied"
+      }
+    },
+    "rejectedInterleavedSlotRows": {
+      "environment": {
+        "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "vmHwm": "10 ms Linux /proc sampling; CPU excludes the measurement driver"
+      },
+      "design": {
+        "quotaBytes": 167772160,
+        "samplesPerCandidate": 33558528,
+        "pairCount": 2,
+        "screening": true,
+        "warmupPerVariant": 1,
+        "fixtureAndOutputChecksOutsideTiming": true
+      },
+      "variants": {
+        "A": {
+          "sourceId": "2943ce9d62b66fae104a26db9aeb4585edc168a3",
+          "host": {
+            "exchange.py": {
+              "bytes": 24527,
+              "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+            },
+            "multiplane.py": {
+              "bytes": 39633,
+              "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+            },
+            "crash_journal.py": {
+              "bytes": 12088,
+              "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+            }
+          },
+          "executables": {
+            "cli": {
+              "bytes": 2265000,
+              "sha256": "3c3aff3966f6c5f005e67c54dd526b04c9591f861c2a6726ecc78aacb1481778"
+            },
+            "consumer": {
+              "bytes": 1177968,
+              "sha256": "dbda87a850cb223cda7f64e4b4808af1d2ab2c471917349106ee2bfa55549754"
+            }
+          }
+        },
+        "B": {
+          "sourceId": "33064c6506c104cd519b65b64fe8f2b9a97f993f",
+          "host": {
+            "exchange.py": {
+              "bytes": 24527,
+              "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+            },
+            "multiplane.py": {
+              "bytes": 39633,
+              "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+            },
+            "crash_journal.py": {
+              "bytes": 12088,
+              "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+            }
+          },
+          "executables": {
+            "cli": {
+              "bytes": 2265072,
+              "sha256": "84d7c6e6ddd9240d6083a96cd76438c6f0980be15d460aa932927b55539ca804"
+            },
+            "consumer": {
+              "bytes": 1178040,
+              "sha256": "5499b7ac8f153b239f41ef839eca7506ea97d6f020019cb98c70cd26c46bd8e5"
+            }
+          }
+        }
+      },
+      "stats": {
+        "compareWallMs": {
+          "scope": "complete comparison subprocess through publication and exit",
+          "mediansMs": {
+            "A": 5853.327266500002,
+            "B": 5853.368729499998
+          },
+          "pairedGainPercent": [
+            0.01588241746044235,
+            -0.017174805611712748
+          ],
+          "medianPairedGainPercent": -0.0006461940756351987,
+          "positivePairs": 1
+        },
+        "compareCpuMs": {
+          "scope": "user and system CPU of the waited Python and Native subprocess tree",
+          "mediansMs": {
+            "A": 6461.471,
+            "B": 6483.541499999999
+          },
+          "pairedGainPercent": [
+            -0.5207786627702813,
+            -0.16406928800672643
+          ],
+          "medianPairedGainPercent": -0.3424239753885039,
+          "positivePairs": 0
+        },
+        "compareReportedMs": {
+          "scope": "product comparison through private completion before public exit",
+          "mediansMs": {
+            "A": 5795.836129000001,
+            "B": 5792.446002500001
+          },
+          "pairedGainPercent": [
+            -0.00592925916378169,
+            0.12237832191060159
+          ],
+          "medianPairedGainPercent": 0.05822453137340995,
+          "positivePairs": 1
+        },
+        "candidateEncodeMs": {
+          "scope": "sum of the three internal candidate encoding intervals",
+          "mediansMs": {
+            "A": 3052.4531105000037,
+            "B": 3042.46424450001
+          },
+          "pairedGainPercent": [
+            0.8526871330130238,
+            -0.1905878756247943
+          ],
+          "medianPairedGainPercent": 0.33104962869411475,
+          "positivePairs": 1
+        },
+        "candidateVerifyMs": {
+          "scope": "sum of the three internal candidate verification intervals",
+          "mediansMs": {
+            "A": 2570.385868999999,
+            "B": 2567.1577024999833
+          },
+          "pairedGainPercent": [
+            -0.5542053763982706,
+            0.8052568014879511
+          ],
+          "medianPairedGainPercent": 0.12552571254484024,
+          "positivePairs": 1
+        }
+      },
+      "warmup": {
+        "A": {
+          "compareWallMs": 5954.480590000003,
+          "compareCpuMs": 6559.727,
+          "compareReportedMs": 5882.9419159999925,
+          "candidateEncodeMs": 3118.423723000021,
+          "candidateVerifyMs": 2514.4917779999932,
+          "userCpuMs": 5450.182,
+          "systemCpuMs": 1109.545,
+          "hostObservedVmHwmKiB": 21680,
+          "nativeChildObservedVmHwmKiB": 2796
+        },
+        "B": {
+          "compareWallMs": 6037.273245999998,
+          "compareCpuMs": 6159.1359999999995,
+          "compareReportedMs": 5979.810729000008,
+          "candidateEncodeMs": 3177.8807219999976,
+          "candidateVerifyMs": 2387.79021900001,
+          "userCpuMs": 5227.451999999999,
+          "systemCpuMs": 931.684,
+          "hostObservedVmHwmKiB": 21632,
+          "nativeChildObservedVmHwmKiB": 2792
+        }
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "order": [
+            "A",
+            "B"
+          ],
+          "trials": {
+            "A": {
+              "compareWallMs": 5831.310015,
+              "compareCpuMs": 6430.563,
+              "compareReportedMs": 5771.631675000009,
+              "candidateEncodeMs": 3030.163937000012,
+              "candidateVerifyMs": 2570.1399889999834,
+              "userCpuMs": 5313.347000000001,
+              "systemCpuMs": 1117.216,
+              "hostObservedVmHwmKiB": 21684,
+              "nativeChildObservedVmHwmKiB": 2868
+            },
+            "B": {
+              "compareWallMs": 5830.383862000005,
+              "compareCpuMs": 6464.052000000001,
+              "compareReportedMs": 5771.973889999998,
+              "candidateEncodeMs": 3004.326119000012,
+              "candidateVerifyMs": 2584.3838429999832,
+              "userCpuMs": 5380.058,
+              "systemCpuMs": 1083.9940000000006,
+              "hostObservedVmHwmKiB": 21740,
+              "nativeChildObservedVmHwmKiB": 2876
+            }
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "B",
+            "A"
+          ],
+          "trials": {
+            "B": {
+              "compareWallMs": 5876.35359699999,
+              "compareCpuMs": 6503.030999999998,
+              "compareReportedMs": 5812.918115000002,
+              "candidateEncodeMs": 3080.6023700000082,
+              "candidateVerifyMs": 2549.9315619999834,
+              "userCpuMs": 5401.1579999999985,
+              "systemCpuMs": 1101.8729999999994,
+              "hostObservedVmHwmKiB": 21624,
+              "nativeChildObservedVmHwmKiB": 2800
+            },
+            "A": {
+              "compareWallMs": 5875.344518000005,
+              "compareCpuMs": 6492.379,
+              "compareReportedMs": 5820.040582999994,
+              "candidateEncodeMs": 3074.7422839999954,
+              "candidateVerifyMs": 2570.6317490000147,
+              "userCpuMs": 5565.314,
+              "systemCpuMs": 927.0649999999998,
+              "hostObservedVmHwmKiB": 21648,
+              "nativeChildObservedVmHwmKiB": 2796
+            }
+          }
+        }
+      ],
+      "independentRestoreOutsideTiming": {
+        "status": "not_run",
+        "reason": "no independent older restore script supplied"
+      }
+    }
+  },
+  "verifiedOutputs": {
+    "reference": {
+      "status": "not_run"
+    },
+    "winner": {
+      "id": "p-0-2-11_0-3-4_0-0-19",
+      "codestream": {
+        "bytes": 26115505,
+        "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+      },
+      "sidecar": {
+        "bytes": 4436,
+        "sha256": "8738dcdeebf3e05508b230aa26cd55f2b50023c69c65f5525afb79205b31dfa4"
+      }
+    },
+    "writeLedger": {
+      "inputSnapshotWrittenBytes": 67117056,
+      "candidateJlsWrittenBytes": 88375250,
+      "canonicalWrittenBytes": 0,
+      "metadataWrittenBytes": 7593,
+      "cumulativeWrittenBytes": 155499899
+    },
+    "candidates": [
+      {
+        "id": "p-0-2-11_0-3-4_0-0-19",
+        "strategy": "independent",
+        "status": "passed",
+        "stagingBytes": 26116507,
+        "digestMethod": "canonical_decoded_order",
+        "logicalCanonicalBytes": 67117056,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256",
+        "codestream": {
+          "bytes": 26115505,
+          "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+        },
+        "reconstruction": {
+          "bytes": 67117056,
+          "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+        },
+        "scans": [
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 24,
+              "t2": 77,
+              "t3": 290,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              19
+            ],
+            "interleave": 0,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "components": {
+          "11": {
+            "nearLimit": 2,
+            "actualNear": 2,
+            "physicalErrorBound": "0.5",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 2,
+              "maxPhysicalError": "0.5"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+            }
+          },
+          "4": {
+            "nearLimit": 3,
+            "actualNear": 3,
+            "physicalErrorBound": "1.5",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 3,
+              "maxPhysicalError": "1.5"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+            }
+          },
+          "19": {
+            "nearLimit": 0,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+            }
+          }
+        }
+      },
+      {
+        "id": "p-1-0-11-4-19",
+        "strategy": "line",
+        "status": "passed",
+        "stagingBytes": 31131517,
+        "digestMethod": "frozen_input_lossless_proof",
+        "logicalCanonicalBytes": 67117056,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256",
+        "codestream": {
+          "bytes": 31130839,
+          "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+        },
+        "reconstruction": {
+          "bytes": 67117056,
+          "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+        },
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4,
+              19
+            ],
+            "interleave": 1,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "components": {
+          "11": {
+            "nearLimit": 2,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+            }
+          },
+          "4": {
+            "nearLimit": 3,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+            }
+          },
+          "19": {
+            "nearLimit": 0,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+            }
+          }
+        }
+      },
+      {
+        "id": "p-2-0-11-4-19",
+        "strategy": "sample",
+        "status": "passed",
+        "stagingBytes": 31129584,
+        "digestMethod": "frozen_input_lossless_proof",
+        "logicalCanonicalBytes": 67117056,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256",
+        "codestream": {
+          "bytes": 31128906,
+          "sha256": "e3691ef764588491604c3de7d70bcd603bacf1dc25651225f17723e76231a3ac"
+        },
+        "reconstruction": {
+          "bytes": 67117056,
+          "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+        },
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4,
+              19
+            ],
+            "interleave": 2,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "components": {
+          "11": {
+            "nearLimit": 2,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+            }
+          },
+          "4": {
+            "nearLimit": 3,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+            }
+          },
+          "19": {
+            "nearLimit": 0,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "directedNativeTests": 73
+}

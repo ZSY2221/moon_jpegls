@@ -1,5 +1,10 @@
 # MoonJLS 续跑记录
 
+## 2026-12-03 Native 邻域和 Golomb 读写
+
+- 从公开 0.12.3 `a2eb2a8bfd64ff334ac462a1e748bcba7e35cd10` 接续。核心 `2943ce9` 通过 Native 核心 73 项及完整四对对照。固定大图墙钟中位数 7,351 → 6,439 ms，CPU 8,089 → 7,122 ms。旧版独立消费者重新核对全部样本，累计写入 155,499,899 B。[试验和产物收据](../reports/native-entropy-20261203/README.md)
+- 候选 ILV2 槽位读取在实测中没有收益，已回退。原始样本、失败候选和活动门禁见本机 `.evidence/moonjls-native-entropy-20261203/progress.txt`。恢复先查该文件、活动进程以及[交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%3Fmoonjls-native-entropy-20261203)上的归档与 CI 状态。
+
 ## 2026-12-03 正 NEAR 归约和 ILV2 上下文
 
 - 从公开 0.12.2 `3c95067b52b88a140dc7d13c7049d6b779fb4cd8` 接续。宿主 `f3c1b3c` 与核心 `b901c1f` 分开筛查，随后与公开基线跑四对。固定大图完整墙钟中位数 7,255 → 6,129 ms，CPU 7,977 → 6,710 ms，旧版独立消费者重新核对全部 33,558,528 个样本。[结果与原始观测](../reports/positive-near-ilv2-20261203/README.md)

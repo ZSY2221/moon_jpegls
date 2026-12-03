@@ -444,7 +444,7 @@ pub fn Decoder::cancel(self : Decoder) -> Unit {
 
 ///|
 fn Decoder::start_sample(self : Decoder, scan : Scan) -> Unit {
-  let (a, b, c, d) = scan.neighbors()
+  let { a, b, c, d } = scan.neighbors()
   let id = scan.context_id(a, b, c, d)
   let run = id == 0 && (scan.ilv != 2 || scan.other_components_in_run_context())
   if run {
@@ -541,7 +541,7 @@ fn Decoder::advance_scan(self : Decoder, scan : Scan) -> Int32 {
       scan.update_regular(self.phase_index, error)
       scan.store(p.reconstruct(self.phase_pred, self.phase_sign * error))
       if scan.active_comp != 0 && scan.ilv == 2 {
-        let (a, b, c, d) = scan.neighbors()
+        let { a, b, c, d } = scan.neighbors()
         self.start_regular(scan, a, b, c, scan.context_id(a, b, c, d))
       } else {
         self.phase = Sample

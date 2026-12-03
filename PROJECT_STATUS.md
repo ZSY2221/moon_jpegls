@@ -1,5 +1,7 @@
 # MoonJLS 工程状态
 
+0.12.4 优化预测邻域传递和 Golomb 读写。相对 0.12.3，固定大图完整比较墙钟和包含 Native 子进程的 CPU 配对降幅中位数为 8.9% 和 8.1%。三个候选码流、配额记账和旧消费者恢复结果一致。[验收收据](reports/native-entropy-20261203/README.md)
+
 0.12.3 优化正 NEAR 校验和 ILV2 向量上下文。固定任务较 0.12.2 的四对实测中，完整墙钟与包含 Native 子进程的 CPU 分别下降 15.6% 与 15.9%（配对降幅中位数）。[验收收据](reports/positive-near-ilv2-20261203/README.md)
 
 0.12.2 的 Native 扫描输出有界批处理和宿主校验优化，使固定 67,117,056 B 任务的完整比较墙钟与全任务 CPU 在四对配对实测中均下降。三个候选、160 MiB、赢家和独立恢复均已核对。[性能收据](reports/native-compare-performance-20261203/README.md)

@@ -32,7 +32,7 @@ Native ILV=1/2 reads regular planar files through bounded positioned windows. Fo
 
 Native can plan from a v2 request with `plan-raster-scans` and use `compare` to test actual output sizes under a cumulative disk budget. The fixed 67,117,056-byte input completes all three plans at 160 MiB. [Write ledger, verification and recovery](reports/native-resource-proof-20261202/README.md)
 
-On the fixed input, the positive-NEAR row verification and ILV2 context changes reduced the median paired comparison wall time by 15.6% against 0.12.2. [Paired runs and scope](reports/positive-near-ilv2-20261203/README.md)
+On the fixed input, 0.12.4 reduced the median paired comparison wall time by 8.9% and the CPU time, including Native subprocesses, by 8.1% against 0.12.3. [Paired runs and scope](reports/native-entropy-20261203/README.md)
 
 ## Verified scope
 

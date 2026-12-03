@@ -56,14 +56,25 @@ fn BitWriter::symbol(
 ) -> Unit {
   let unary = mapped >> k
   let escape = limit - qbpp - 1
-  if unary < escape {
-    self.bits(0, unary)
-    self.bits(1, 1)
-    self.bits(mapped, k)
+  let escaped = unary >= escape
+  let zeros = if escaped { escape } else { unary }
+  let payload_width = if escaped { qbpp } else { k }
+  let payload = if escaped { mapped - 1 } else { mapped }
+  if zeros >= 0 && payload_width.reinterpret_as_uint() < 31U {
+    let marker = 1 << payload_width
+    let suffix = marker | (payload & (marker - 1))
+    let suffix_width = payload_width + 1
+    // Include the leading zeros only when every shift fits in a signed word.
+    if zeros <= 31 - suffix_width {
+      self.bits(suffix, zeros + suffix_width)
+    } else {
+      self.bits(0, zeros)
+      self.bits(suffix, suffix_width)
+    }
   } else {
-    self.bits(0, escape)
+    self.bits(0, zeros)
     self.bits(1, 1)
-    self.bits(mapped - 1, qbpp)
+    self.bits(payload, payload_width)
   }
 }
 
@@ -314,19 +325,29 @@ fn GolombReader::read(
   self : GolombReader,
   bits : BitReader,
 ) -> Int32 {
-  while self.unary {
-    if bits.left == 0 {
+  if self.unary {
+    let available = bits.left
+    if available == 0 {
       return -1
     }
-    if bits.take(1) == 1 {
-      self.unary = false
-      self.left = if self.zeros == self.escape { self.qbpp } else { self.k }
-    } else {
-      self.zeros += 1
-      if self.zeros > self.escape {
-        return -2
-      }
+    // Align only the available low bits, discarding any already read bits.
+    let pending = bits.word.reinterpret_as_uint() << (32 - available)
+    let zeros = min(available, pending.clz())
+    let allowed = max(0, self.escape - self.zeros)
+    if zeros > allowed {
+      // Consume precisely through the first zero beyond the unary limit.
+      bits.left -= allowed + 1
+      self.zeros += allowed + 1
+      return -2
     }
+    self.zeros += zeros
+    if zeros == available {
+      bits.left = 0
+      return -1
+    }
+    bits.left -= zeros + 1
+    self.unary = false
+    self.left = if self.zeros == self.escape { self.qbpp } else { self.k }
   }
   let count = min(self.left, bits.left)
   self.value = (self.value << count) | bits.take(count)
