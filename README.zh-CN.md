@@ -32,7 +32,7 @@ Native ILV=1/2 用有界定位窗口读取常规 planar 文件，逐行编码并
 
 Native 的 `plan-raster-scans` 从 v2 请求生成候选。独立工具的 `compare` 子命令按累计暂存配额实际试编。固定的 67,117,056 B 输入在 160 MiB 下完成原来的三个候选并发布赢家。[写量、验证与独立恢复](reports/native-resource-proof-20261202/README.md)
 
-在固定用例上，0.12.4 相对 0.12.3 的完整比较墙钟配对降幅中位数为 8.9%，包含 Native 子进程的 CPU 为 8.1%。[四对原始观测与适用范围](reports/native-entropy-20261203/README.md)
+在固定用例上，0.12.5 相对 0.12.4 的独立与行交错合计编码 CPU 配对降幅中位数为 6.2%，完整比较墙钟为 6.4%。[分布局和完整任务观测](reports/native-scalar-20261203/README.md)
 
 ## 已验收范围
 

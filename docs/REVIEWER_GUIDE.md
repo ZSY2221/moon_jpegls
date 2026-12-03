@@ -2,7 +2,7 @@
 
 MoonJLS 面向科研栅格、高程数据等整数图像的 JPEG-LS 无损和有界近无损交换。一个 MoonBit 内核驱动 Native CLI、JS 与 Wasm GC SDK。流式解码允许下游在收到完整帧之前逐行接收重建。[源码地图](MOONBIT_IMPLEMENTATION_MAP.md)
 
-0.12.4 的当前交付记录包含固定大图的墙钟与 CPU 实测、三候选产物摘要和旧版独立恢复。[本版验收](../reports/native-entropy-20261203/README.md) · [发布记录](MOONCAKES_RELEASE.md)
+0.12.5 的当前交付记录包含固定大图的独立与行交错计时、三候选产物摘要和旧版独立恢复。[本版验收](../reports/native-scalar-20261203/README.md) · [发布记录](MOONCAKES_RELEASE.md)
 
 0.12.1 的评审入口包含固定三候选的大图写量、配额和逐样本恢复证据，以及 Linux/WSL x86-64 的 Lily 独立恢复包入口。[资源验收和冷启动说明](../reports/native-resource-proof-20261202/README.md)
 
