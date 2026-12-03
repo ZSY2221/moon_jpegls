@@ -54,3 +54,39 @@ test "Golomb prefix accepts a full 32-bit reservoir" {
   assert_eq(reader.read(bits), 125)
   assert_eq(bits.left, 13)
 }
+
+///|
+test "Grouped Golomb emission matches separate bits at stuffing and width boundaries" {
+  let grouped = BitWriter::with_capacity(128)
+  let separate = BitWriter::with_capacity(128)
+  grouped.bits(255, 8)
+  separate.bits(255, 8)
+  for sample in [
+    (0, 0, 32, 8),
+    (13, 2, 32, 8),
+    (223, 3, 64, 16),
+    (229, 3, 64, 16),
+    (23, 0, 32, 8),
+    (65535, 0, 64, 16),
+  ] {
+    let (mapped, k, limit, qbpp) = sample
+    grouped.symbol(mapped, k, limit, qbpp)
+    let unary = mapped >> k
+    let escape = limit - qbpp - 1
+    if unary < escape {
+      separate.bits(0, unary)
+      separate.bits(1, 1)
+      separate.bits(mapped, k)
+    } else {
+      separate.bits(0, escape)
+      separate.bits(1, 1)
+      separate.bits(mapped - 1, qbpp)
+    }
+    assert_eq(grouped.word, separate.word)
+    assert_eq(grouped.free, separate.free)
+    assert_eq(grouped.end, separate.end)
+    for index in 0..<separate.end {
+      assert_eq(grouped.pending[index], separate.pending[index])
+    }
+  }
+}

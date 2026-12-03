@@ -56,14 +56,25 @@ fn BitWriter::symbol(
 ) -> Unit {
   let unary = mapped >> k
   let escape = limit - qbpp - 1
-  if unary < escape {
-    self.bits(0, unary)
-    self.bits(1, 1)
-    self.bits(mapped, k)
+  let escaped = unary >= escape
+  let zeros = if escaped { escape } else { unary }
+  let payload_width = if escaped { qbpp } else { k }
+  let payload = if escaped { mapped - 1 } else { mapped }
+  if zeros >= 0 && payload_width.reinterpret_as_uint() < 31U {
+    let marker = 1 << payload_width
+    let suffix = marker | (payload & (marker - 1))
+    let suffix_width = payload_width + 1
+    // Include the leading zeros only when every shift fits in a signed word.
+    if zeros <= 31 - suffix_width {
+      self.bits(suffix, zeros + suffix_width)
+    } else {
+      self.bits(0, zeros)
+      self.bits(suffix, suffix_width)
+    }
   } else {
-    self.bits(0, escape)
+    self.bits(0, zeros)
     self.bits(1, 1)
-    self.bits(mapped - 1, qbpp)
+    self.bits(payload, payload_width)
   }
 }
 
