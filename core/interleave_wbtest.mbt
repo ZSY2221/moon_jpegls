@@ -793,3 +793,83 @@ test "sampled ILV=0 and equal-sized ILV=2 subsets use their own scan height" {
     }
   }
 }
+
+///|
+test "ILV=2 invalid regular residual preserves the incremental failure position" {
+  // In this 19x4 three-component scan, flipping bit zero at byte 52 makes
+  // component 19's decoded residual exceed the active RANGE for MAXVAL=13.
+  let wire = b"\xff\xd8\xff\xf7\x00\x11\x04\x00\x04\x00\x13\x03\x0b\x11\x00\x04" +
+    b"\x11\x00\x13\x11\x00\xff\xf8\x00\x0d\x01\x00\x0d\x00\x02\x00\x03" +
+    b"\x00\x04\x00\x40\xff\xda\x00\x0c\x03\x0b\x00\x04\x00\x13\x00\x00" +
+    b"\x02\x00\x01\xca\x41\x08\x8d\x2b\x73\x57\x23\x9c\x91\x59\x8a\x68" +
+    b"\x0f\x08\x29\x0e\x2b\xd1\x04\x42\x18\x4b\x9c\x42\x74\x14\xc8\xc9" +
+    b"\x48\xa5\xa1\x01\x81\xe6\x45\x49\x81\xc1\x82\x02\x06\x74\xdc\x18" +
+    b"\x66\xd3\x02\x5c\x12\x05\x48\x1a\xf0\x40\x7c\x38\x1b\x90\x60\x60" +
+    b"\x44\x6c\x22\x3c\xb2\x19\x18\x8c\xdc\x0e\xe0\x87\x9c\x27\x70\x32" +
+    b"\x06\x20\x60\x5c\x18\xd8\x80\xf8\xce\xcb\xc8\xc1\x66\x4d\x83\x80" +
+    b"\xb0\x43\x50\x47\xcb\x50\x60\x80\x84\x32\xe0\xc0\xc8\x0d\x73\x6a" +
+    b"\x80\xc1\x01\x04\xc2\x8b\xcf\x4c\x63\x30\x00\x90\x54\xdf\x60\x34" +
+    b"\x6b\x90\x96\x01\x02\x31\x54\x06\x70\xff\xd9"
+  for (span, consumed_on_error) in [(1, 1), (7, 2), (4096, 65)] {
+    let decoder = Decoder::new(Limits::default())
+    let mut at = 0
+    while true {
+      let n = min(span, wire.length() - at)
+      let step = decoder.step(wire, at, n, at + n == wire.length())
+      at += step.consumed
+      match step.status {
+        NeedInput => {
+          assert_true(n > 0)
+          assert_eq(step.consumed, n)
+        }
+        Failed(_) => {
+          assert_eq(step.status, Failed(InvalidData("prediction residual outside RANGE")))
+          assert_eq(step.consumed, consumed_on_error)
+          assert_eq(at, 65)
+          assert_eq(decoder.bytes_read, 65L)
+          assert_eq(decoder.pending_bits(), 1)
+          let loc = decoder.error_location().unwrap()
+          assert_eq(loc.scan_index, 0)
+          assert_eq(loc.component_id, 19)
+          assert_eq(loc.marker, 0)
+          assert_eq(loc.offset, 65L)
+          let retry = decoder.step(wire, at, wire.length() - at, true)
+          assert_eq(retry.status, step.status)
+          assert_eq(retry.consumed, 0)
+          break
+        }
+        _ => fail("corrupted residual should fail before the first row")
+      }
+    }
+  }
+}
+
+///|
+test "ILV=2 keeps zero-context slots regular when another slot leaves run context" {
+  let ids = [11, 4, 19]
+  let frame : FrameInfo = {
+    width: 11, height: 3, bits: 10,
+    components: ids.map(id => { id, h_sampling: 1, v_sampling: 1 }),
+  }
+  let spec : MultiScanSpec = {
+    component_ids: ids, interleave: 2, near: 0, point_transform: 0,
+    preset: { ..Preset::defaults(), maxval: 1000 },
+  }
+  // Slot zero is always flat. The middle slot changes while the last is flat.
+  // 512 | 511 exceeds MAXVAL even though both input samples are legal.
+  let input = FixedArray::makei(frame.width * frame.height * 3, i => {
+    match i % 3 {
+      0 => 0
+      1 => if (i / 3) % 3 == 0 { 300 } else { 512 }
+      _ => 511
+    }
+  })
+  let incremental = encode_scans_chunks(frame, [spec], input, 1, 1)
+  assert_eq(encode_scans_chunks(frame, [spec], input, 4096, 4096), incremental)
+  let plane = frame.width * frame.height
+  let planar = FixedArray::makei(input.length(), i => input[(i % plane) * 3 + i / plane])
+  for chunk in [1, 7, 4096] {
+    let (_, _, samples, _) = decode_chunked(incremental, chunk)
+    assert_eq(samples, planar)
+  }
+}

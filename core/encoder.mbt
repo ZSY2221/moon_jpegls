@@ -460,6 +460,13 @@ fn Encoder::regular(
   id : Int32,
 ) -> Unit {
   let scan = self.scan
+  scan.store(scan.encode_regular(self.bits, sample, a, b, c, id))
+}
+
+///|
+fn Scan::encode_regular(
+  scan : Scan, bits : BitWriter, sample : Int, a : Int, b : Int, c : Int, id : Int,
+) -> Int {
   let p = scan.params
   let index = abs_i32(id)
   let sign = sign_of(id)
@@ -467,10 +474,9 @@ fn Encoder::regular(
   let error = p.reduce(sign * (sample - predicted))
   let k = golomb_order(scan.ctx_a[index], scan.ctx_n[index])
   let mapped = map_regular(error) ^ scan.regular_invert(index, k)
-  self.bits.symbol(mapped, k, p.limit, p.qbpp)
+  bits.symbol(mapped, k, p.limit, p.qbpp)
   scan.update_regular(index, error)
-  let recon = if p.near == 0 { sample } else { p.reconstruct(predicted, sign * error) }
-  scan.store(recon)
+  if p.near == 0 { sample } else { p.reconstruct(predicted, sign * error) }
 }
 
 ///|
@@ -542,7 +548,7 @@ fn Encoder::sample_vector(self : Encoder, value : Int32) -> Unit {
   if self.run < 0 {
     let { a, b, c, d } = scan.neighbors()
     let first_id = scan.context_id(a, b, c, d)
-    if first_id == 0 && scan.other_components_in_run_context() {
+    if first_id == 0 && scan.other_components_in_run_context(scan.x) {
       self.run = 0
     } else {
       self.regular(self.vector[0], a, b, c, first_id)
@@ -1300,6 +1306,73 @@ pub fn Encoder::step(
           raise InvalidArgument("sample is outside MAXVAL")
         }
         continue
+      }
+      if pt == 0 && self.scan.ilv == 2 && self.vector_size == 0 && self.run < 0 &&
+        length - consumed >= self.scan.comp_indices.length() &&
+        output.length() - produced >= self.bits.pending.length() {
+        let scan = self.scan
+        let count = scan.comp_indices.length()
+        let width = scan.active_width
+        let maxval = scan.params.maxval.reinterpret_as_uint()
+        let start = offset + consumed
+        let end = offset + length
+        let safe_end = output.length() - self.bits.pending.length()
+        let mut x = scan.x
+        let mut first = scan.neighbors()
+        let mut first_id = scan.context_id(first.a, first.b, first.c, first.d)
+        if first_id != 0 || !scan.other_components_in_run_context(x) {
+          // Only a certified regular vector needs a temporary writer. Its
+          // output is borrowed, and one vector fits the existing pending bound.
+          let direct : BitWriter = {
+            pending: output, start: produced, end: produced,
+            word: self.bits.word, free: self.bits.free,
+          }
+          let mut pos = start
+          while true {
+            // The OR bounds each unsigned sample. With a non-mask MAXVAL it
+            // may exceed MAXVAL even when every individual sample is valid.
+            let mut sample_bits = 0
+            for i in pos..<(pos + count) { sample_bits = sample_bits | input[i] }
+            if sample_bits.reinterpret_as_uint() > maxval {
+              let mut invalid = false
+              for i in pos..<(pos + count) {
+                if input[i].reinterpret_as_uint() > maxval {
+                  invalid = true
+                  break
+                }
+              }
+              // Let the ordinary input path report the precise valid prefix.
+              if invalid { break }
+            }
+            scan.current[x] = scan.encode_regular(
+              direct, input[pos], first.a, first.b, first.c, first_id,
+            )
+            let next_x = min(x + 1, width - 1)
+            for slot in 1..<count {
+              let current = scan.comp_curr[slot]
+              let { a, b, c, d } = row_neighbors(
+                scan.comp_prev[slot], current, scan.comp_prev_left[slot], x, next_x,
+              )
+              let id = scan.context_id(a, b, c, d)
+              current[x] = scan.encode_regular(direct, input[pos + slot], a, b, c, id)
+            }
+            pos += count
+            x += 1
+            if x == width || end - pos < count || direct.end > safe_end { break }
+            first = row_neighbors(scan.previous, scan.current, scan.previous_left, x,
+              min(x + 1, width - 1))
+            first_id = scan.context_id(first.a, first.b, first.c, first.d)
+            if first_id == 0 && scan.other_components_in_run_context(x) { break }
+          }
+          if pos != start {
+            self.bits.word = direct.word
+            self.bits.free = direct.free
+            produced = direct.end
+            consumed = pos - offset
+            scan.x = x
+            continue
+          }
+        }
       }
       let original = input[offset + consumed]
       if pt != 0 {

@@ -446,7 +446,7 @@ pub fn Decoder::cancel(self : Decoder) -> Unit {
 fn Decoder::start_sample(self : Decoder, scan : Scan) -> Unit {
   let { a, b, c, d } = scan.neighbors()
   let id = scan.context_id(a, b, c, d)
-  let run = id == 0 && (scan.ilv != 2 || scan.other_components_in_run_context())
+  let run = id == 0 && (scan.ilv != 2 || scan.other_components_in_run_context(scan.x))
   if run {
     self.phase = RunBits
     self.phase_pred = a
@@ -878,6 +878,75 @@ pub fn Decoder::step(
 }
 
 ///|
+// Decode common ILV2 regular symbols in wire order. A 0xff, a long code
+// or a possible joint run resumes the incremental reader at the exact bit.
+fn Decoder::read_vector_regular(
+  self : Decoder, scan : Scan, input : Bytes, start : Int, end : Int,
+) -> Int {
+  let p = scan.params
+  let count = scan.comp_indices.length()
+  let width = scan.active_width
+  let mut x = scan.x
+  let mut slot = 0
+  let mut pos = start
+  let mut left = self.bits.left
+  let mut window = if left == 0 { 0U } else {
+    self.bits.word.reinterpret_as_uint() << (32 - left)
+  }
+  while x < width {
+    let curr = scan.comp_curr[slot]
+    let { a, b, c, d } = row_neighbors(
+      scan.comp_prev[slot], curr, scan.comp_prev_left[slot], x, min(x + 1, width - 1),
+    )
+    let id = scan.context_id(a, b, c, d)
+    // Once any component is regular, every slot of this vector is regular,
+    // including slot zero and any later slots whose own context is zero.
+    if slot == 0 && id == 0 && scan.other_components_in_run_context(x) { break }
+    while left <= 24 && pos < end {
+      let byte = input[pos].to_int()
+      if byte == 255 { break }
+      window = window | (byte.reinterpret_as_uint() << (24 - left))
+      pos += 1
+      left += 8
+    }
+    if left == 0 { break }
+    let index = abs_i32(id)
+    let sign = sign_of(id)
+    let k = golomb_order(scan.ctx_a[index], scan.ctx_n[index])
+    let zeros = window.clz()
+    let size = zeros + 1 + k
+    if zeros >= p.escape_limit || size > left || size >= 32 { break }
+    let suffix = (window >> (32 - size)).reinterpret_as_int() & ((1 << k) - 1)
+    let mapped = (zeros << k) | suffix
+    let error = unmap_regular(mapped ^ scan.regular_invert(index, k))
+    if !p.is_valid_error(error) { break }
+    let predicted = scan.prediction_at(a, b, c, index, sign)
+    scan.update_regular(index, error)
+    curr[x] = p.reconstruct(predicted, sign * error)
+    window = window << size
+    left -= size
+    slot += 1
+    if slot == count {
+      slot = 0
+      x += 1
+    }
+  }
+  if x == scan.x && slot == 0 { return 0 }
+  // Entry has at most one partial byte. All lookahead bytes are ordinary
+  // eight-bit bytes; return completely unused ones to the caller.
+  let used = pos - start - left / 8
+  self.bits.left = left % 8
+  if used > 0 { self.bits.word = input[start + used - 1].to_int() }
+  scan.x = x
+  if slot != 0 {
+    scan.select_component(slot)
+    let { a, b, c, d } = scan.neighbors()
+    self.start_regular(scan, a, b, c, scan.context_id(a, b, c, d))
+  }
+  used
+}
+
+///|
 fn Decoder::step_known(
   self : Decoder,
   input : Bytes,
@@ -947,6 +1016,13 @@ fn Decoder::step_known(
               break RowReady
             }
             continue
+          }
+          if scan.ilv == 2 && self.phase is Sample && !self.bits.stuffed &&
+            length - consumed >= 4 {
+            let used = self.read_vector_regular(scan, input, offset + consumed, offset + length)
+            consumed += used
+            self.bytes_read += used.to_int64()
+            if scan.x == scan.active_width { continue }
           }
           if scan.ilv != 2 && self.phase is Sample && consumed < length {
             let p = scan.params
