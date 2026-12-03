@@ -75,7 +75,15 @@ class OrderedHashTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "component 4 row 1 exceeds NEAR"):
             self.decode(ids, [near, lossless], initial + row(4, 1, 6), exact_ids={4})
 
-    def decode(self, ids, scans, data, *, bits=8, late_failure=False, exact_ids=frozenset()):
+    def test_packed_positive_near_rejects_a_late_excess_after_reaching_near(self):
+        ids = [11, 4]
+        near = {**scan([11]), "near": 2}
+        lossless = scan([4])
+        start = header(near) + row(11, 0, 13)
+        with self.assertRaisesRegex(ValueError, "component 11 row 1 exceeds NEAR"):
+            self.decode(ids, [near, lossless], start + row(11, 1, 15), packed=True, exact_ids={4})
+
+    def decode(self, ids, scans, data, *, bits=8, late_failure=False, exact_ids=frozenset(), packed=False):
         @contextmanager
         def output(*unused):
             yield BytesIO(data)
@@ -84,10 +92,12 @@ class OrderedHashTests(unittest.TestCase):
 
         args = SimpleNamespace(chunk_bytes=1, max_pixels=32, max_metadata_bytes=4096)
         profile = Profile(1, 2, bits, (1 << bits) - 1)
-        originals = {id: iter((row(id, 0, id)[4:], row(id, 1, id+1)[4:])) if id in exact_ids
+        originals = {id: iter((row(id, 0, id)[4:], row(id, 1, id+1)[4:])) if packed or id in exact_ids
                      else iter(([id], [id+1])) for id in ids}
+        reducer = multiplane.PackedRowError(1) if packed else None
         with patch.object(multiplane, "consumer_output", output):
-            return multiplane.decode(args, None, None, None, profile, ids, scans, originals, exact_ids=exact_ids)
+            return multiplane.decode(args, None, None, None, profile, ids, scans, originals,
+                                     exact_ids=exact_ids, row_error=reducer)
 
 
 if __name__ == "__main__":
