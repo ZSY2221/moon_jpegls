@@ -1,5 +1,10 @@
 # MoonJLS 续跑记录
 
+## 2026-12-03 Native 标量常规预测
+
+- 从公开 0.12.4 `f91be7f77daf4303f15426eec2ada0093e2f7463` 接续。受测核心 `1eed6a1` 保留一次上下文检查和编码梯度检查复用。分布局四对及完整任务四对均完成，固定大图完整墙钟与 CPU 配对降幅中位数为 6.36% 和 6.16%。旧消费者核对全部 33,558,528 个样本。[收据与适用范围](../reports/native-scalar-20261203/README.md)
+- 符号掩码与解码梯度读取候选已回退并保留原始观测。恢复先检查本机 `.evidence/moonjls-native-scalar-20261203/progress.txt`、活动进程和[交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%3Fmoonjls-native-scalar-20261203)。
+
 ## 2026-12-03 Native 邻域和 Golomb 读写
 
 - 从公开 0.12.3 `a2eb2a8bfd64ff334ac462a1e748bcba7e35cd10` 接续。核心 `2943ce9` 通过 Native 核心 73 项及完整四对对照。固定大图墙钟中位数 7,351 → 6,439 ms，CPU 8,089 → 7,122 ms。旧版独立消费者重新核对全部样本，累计写入 155,499,899 B。[试验和产物收据](../reports/native-entropy-20261203/README.md)

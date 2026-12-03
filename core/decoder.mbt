@@ -1066,6 +1066,7 @@ fn Decoder::step_known(
                 } else {
                   a + b - c
                 }
+                // Check the index once for all four fixed-length context arrays.
                 let cc = ctx_c[index]
                 let raw_pred = edge + cc * sign
                 let predicted = if raw_pred < 0 {
@@ -1075,9 +1076,9 @@ fn Decoder::step_known(
                 } else {
                   raw_pred
                 }
-                let ca = ctx_a[index]
-                let mut cn = ctx_n[index]
-                let mut cb = ctx_b[index]
+                let ca = ctx_a.unsafe_get(index)
+                let mut cn = ctx_n.unsafe_get(index)
+                let mut cb = ctx_b.unsafe_get(index)
                 let k = golomb_order(ca, cn)
                 let zeros = bbuf.clz()
                 if zeros < 31 && zeros < escape_limit && zeros + 1 + k <= bleft {
@@ -1134,10 +1135,10 @@ fn Decoder::step_known(
                       uc += 1
                     }
                   }
-                  ctx_a[index] = ua
-                  ctx_b[index] = cb
-                  ctx_c[index] = uc
-                  ctx_n[index] = cn
+                  ctx_a.unsafe_set(index, ua)
+                  ctx_b.unsafe_set(index, cb)
+                  ctx_c.unsafe_set(index, uc)
+                  ctx_n.unsafe_set(index, cn)
                   let recon = if near == 0 {
                     let corr = predicted + sign * error
                     if corr < 0 {

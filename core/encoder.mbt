@@ -787,6 +787,7 @@ pub fn Encoder::step(
         let escape_limit = p.escape_limit
         let t3 = p.t3
         let q_lut = p.q_lut
+        // The unsigned check at each lookup also rejects negative indices.
         let q_lut_len_u = q_lut.length().reinterpret_as_uint()
         let reset = p.reset
         let ctx_a = scan.ctx_a
@@ -807,7 +808,7 @@ pub fn Encoder::step(
         let g2_0 = b - c
         let idx2_0 = g2_0 + t3
         let mut q2 = if idx2_0.reinterpret_as_uint() < q_lut_len_u {
-          q_lut[idx2_0]
+          q_lut.unsafe_get(idx2_0)
         } else if g2_0 < 0 {
           -4
         } else {
@@ -1039,7 +1040,7 @@ pub fn Encoder::step(
                 let g2_r = b - c
                 let idx2_r = g2_r + t3
                 q2 = if idx2_r.reinterpret_as_uint() < q_lut_len_u {
-                  q_lut[idx2_r]
+                  q_lut.unsafe_get(idx2_r)
                 } else if g2_r < 0 {
                   -4
                 } else {
@@ -1057,7 +1058,7 @@ pub fn Encoder::step(
             let g1 = d - b
             let idx1 = g1 + t3
             let q1 = if idx1.reinterpret_as_uint() < q_lut_len_u {
-              q_lut[idx1]
+              q_lut.unsafe_get(idx1)
             } else if g1 < 0 {
               -4
             } else {
@@ -1066,7 +1067,7 @@ pub fn Encoder::step(
             let g3 = c - a
             let idx3 = g3 + t3
             let q3 = if idx3.reinterpret_as_uint() < q_lut_len_u {
-              q_lut[idx3]
+              q_lut.unsafe_get(idx3)
             } else if g3 < 0 {
               -4
             } else {
@@ -1086,6 +1087,7 @@ pub fn Encoder::step(
             } else {
               a + b - c
             }
+            // Check the index once for all four fixed-length context arrays.
             let cc = ctx_c[index]
             let raw_pred = edge + cc * sign
             let predicted = if raw_pred < 0 {
@@ -1096,9 +1098,9 @@ pub fn Encoder::step(
               raw_pred
             }
             let delta = sign * (sample - predicted)
-            let ca = ctx_a[index]
-            let mut cn = ctx_n[index]
-            let mut cb = ctx_b[index]
+            let ca = ctx_a.unsafe_get(index)
+            let mut cn = ctx_n.unsafe_get(index)
+            let mut cb = ctx_b.unsafe_get(index)
             let k = golomb_order(ca, cn)
             let quantized = if near == 0 {
               delta
@@ -1269,10 +1271,10 @@ pub fn Encoder::step(
                 uc += 1
               }
             }
-            ctx_a[index] = ua
-            ctx_b[index] = cb
-            ctx_c[index] = uc
-            ctx_n[index] = cn
+            ctx_a.unsafe_set(index, ua)
+            ctx_b.unsafe_set(index, cb)
+            ctx_c.unsafe_set(index, uc)
+            ctx_n.unsafe_set(index, cn)
             let recon = if near == 0 {
               sample
             } else {

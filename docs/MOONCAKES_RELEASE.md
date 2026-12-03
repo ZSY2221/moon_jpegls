@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.12.5 · 2026-12-03
+
+独立扫描和行交错的常规模式复用上下文索引检查，编码复用梯度查表的既有范围检查。四对标量和四对完整任务分别验收，保持码流、预算和独立恢复身份。[性能与正确性](../reports/native-scalar-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%3Fmoonjls-native-scalar-20261203)
+
 ## 0.12.4 · 2026-12-03
 
 核心以值传递预测邻域，按可用位批量读取 Golomb 前缀，并合并可安全打包的短码写入。固定三候选四对对照核对所有产物和累计写入，旧消费者重新比对全部样本。包身份、CI 与线上构建见交付 PR。[性能与正确性](../reports/native-entropy-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%3Fmoonjls-native-entropy-20261203)

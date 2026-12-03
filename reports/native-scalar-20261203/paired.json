@@ -1,0 +1,3144 @@
+{
+  "schema": "moonjls.native-scalar-evidence/1",
+  "status": "passed",
+  "baseline": {
+    "version": "0.12.4",
+    "packageSource": "abeaaf1befabc193e84c97e9e86ffd3f54470d96",
+    "delivery": "f91be7f77daf4303f15426eec2ada0093e2f7463",
+    "registryArchive": {
+      "bytes": 1010992,
+      "sha256": "a164cfa8607bd120d9874a1cf2454adce9312baa46f7a925b350a0fb94c24c7e"
+    }
+  },
+  "input": {
+    "request": {
+      "bytes": 799,
+      "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+    },
+    "originals": {
+      "11": {
+        "bytes": 22372352,
+        "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+      },
+      "4": {
+        "bytes": 22372352,
+        "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+      },
+      "19": {
+        "bytes": 22372352,
+        "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+      }
+    },
+    "frozenReport": {
+      "bytes": 18852,
+      "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+    }
+  },
+  "confirmedScalar": {
+    "schema": "moonjls.native-scalar-paired/1",
+    "status": "passed",
+    "design": {
+      "phase": "both",
+      "pairs": 4,
+      "warmupsPerVariant": 2,
+      "order": "serial AB/BA with alternating layout and phase order",
+      "cpu": "waited native process user and system CPU, no profiling",
+      "combined": "sum layout times within each pair, then take the median paired percentage",
+      "outputChecksOutsideTiming": true
+    },
+    "decodeProtocols": {
+      "independent": {
+        "protocol": {
+          "bytes": 67150211,
+          "sha256": "1a6da5ba03b019d278ad74ae90000b820332d94e2d0c0d6b68f0cbae649acba7"
+        },
+        "planes": {
+          "11": {
+            "bytes": 22372352,
+            "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+          },
+          "4": {
+            "bytes": 22372352,
+            "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+          },
+          "19": {
+            "bytes": 22372352,
+            "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+          }
+        }
+      },
+      "line": {
+        "protocol": {
+          "bytes": 67149961,
+          "sha256": "5747a17c948537102c8a9bb556602d101b453b4d5b14a5d141d627f70c94080d"
+        },
+        "planes": {
+          "11": {
+            "bytes": 22372352,
+            "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+          },
+          "4": {
+            "bytes": 22372352,
+            "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+          },
+          "19": {
+            "bytes": 22372352,
+            "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+          }
+        }
+      }
+    },
+    "warmup": [
+      {
+        "order": [
+          "A",
+          "B"
+        ],
+        "layouts": {
+          "independent": {
+            "encode": {
+              "A": {
+                "wallMs": 1142.14989,
+                "cpuMs": 1081.649
+              },
+              "B": {
+                "wallMs": 1086.951851,
+                "cpuMs": 1061.645
+              }
+            },
+            "decode": {
+              "A": {
+                "wallMs": 772.305129,
+                "cpuMs": 739.4120000000003
+              },
+              "B": {
+                "wallMs": 978.32462,
+                "cpuMs": 959.5399999999998
+              }
+            }
+          },
+          "line": {
+            "encode": {
+              "A": {
+                "wallMs": 1008.540431,
+                "cpuMs": 981.4399999999997
+              },
+              "B": {
+                "wallMs": 1141.817614,
+                "cpuMs": 936.2310000000003
+              }
+            },
+            "decode": {
+              "A": {
+                "wallMs": 1048.172936,
+                "cpuMs": 1022.7879999999998
+              },
+              "B": {
+                "wallMs": 839.617673,
+                "cpuMs": 825.0879999999996
+              }
+            }
+          }
+        },
+        "combined": {
+          "encode": {
+            "A": {
+              "wallMs": 2150.690321,
+              "cpuMs": 2063.0889999999995
+            },
+            "B": {
+              "wallMs": 2228.7694650000003,
+              "cpuMs": 1997.8760000000002
+            }
+          },
+          "decode": {
+            "A": {
+              "wallMs": 1820.4780649999998,
+              "cpuMs": 1762.2
+            },
+            "B": {
+              "wallMs": 1817.942293,
+              "cpuMs": 1784.6279999999995
+            }
+          }
+        }
+      },
+      {
+        "order": [
+          "B",
+          "A"
+        ],
+        "layouts": {
+          "line": {
+            "decode": {
+              "B": {
+                "wallMs": 859.154314,
+                "cpuMs": 739.5350000000005
+              },
+              "A": {
+                "wallMs": 1001.477712,
+                "cpuMs": 968.2229999999994
+              }
+            },
+            "encode": {
+              "B": {
+                "wallMs": 1004.285755,
+                "cpuMs": 973.9870000000009
+              },
+              "A": {
+                "wallMs": 1066.894742,
+                "cpuMs": 1035.0880000000004
+              }
+            }
+          },
+          "independent": {
+            "decode": {
+              "B": {
+                "wallMs": 790.575841,
+                "cpuMs": 773.4499999999999
+              },
+              "A": {
+                "wallMs": 856.303915,
+                "cpuMs": 827.2389999999987
+              }
+            },
+            "encode": {
+              "B": {
+                "wallMs": 1199.329968,
+                "cpuMs": 1165.1180000000015
+              },
+              "A": {
+                "wallMs": 1120.956844,
+                "cpuMs": 1094.986
+              }
+            }
+          }
+        },
+        "combined": {
+          "encode": {
+            "B": {
+              "wallMs": 2203.615723,
+              "cpuMs": 2139.1050000000023
+            },
+            "A": {
+              "wallMs": 2187.8515859999998,
+              "cpuMs": 2130.0740000000005
+            }
+          },
+          "decode": {
+            "B": {
+              "wallMs": 1649.730155,
+              "cpuMs": 1512.9850000000006
+            },
+            "A": {
+              "wallMs": 1857.7816269999998,
+              "cpuMs": 1795.4619999999982
+            }
+          }
+        }
+      }
+    ],
+    "pairs": [
+      {
+        "order": [
+          "A",
+          "B"
+        ],
+        "layouts": {
+          "independent": {
+            "encode": {
+              "A": {
+                "wallMs": 1111.733743,
+                "cpuMs": 1084.880999999999
+              },
+              "B": {
+                "wallMs": 1131.439532,
+                "cpuMs": 1102.5249999999992
+              }
+            },
+            "decode": {
+              "A": {
+                "wallMs": 862.161621,
+                "cpuMs": 836.2250000000012
+              },
+              "B": {
+                "wallMs": 830.305233,
+                "cpuMs": 803.3670000000002
+              }
+            }
+          },
+          "line": {
+            "encode": {
+              "A": {
+                "wallMs": 1355.50556,
+                "cpuMs": 1320.8829999999984
+              },
+              "B": {
+                "wallMs": 1165.738772,
+                "cpuMs": 1120.3450000000012
+              }
+            },
+            "decode": {
+              "A": {
+                "wallMs": 889.001718,
+                "cpuMs": 868.7850000000008
+              },
+              "B": {
+                "wallMs": 895.168823,
+                "cpuMs": 866.1390000000005
+              }
+            }
+          }
+        },
+        "combined": {
+          "encode": {
+            "A": {
+              "wallMs": 2467.2393030000003,
+              "cpuMs": 2405.7639999999974
+            },
+            "B": {
+              "wallMs": 2297.178304,
+              "cpuMs": 2222.8700000000003
+            }
+          },
+          "decode": {
+            "A": {
+              "wallMs": 1751.163339,
+              "cpuMs": 1705.010000000002
+            },
+            "B": {
+              "wallMs": 1725.474056,
+              "cpuMs": 1669.5060000000008
+            }
+          }
+        }
+      },
+      {
+        "order": [
+          "B",
+          "A"
+        ],
+        "layouts": {
+          "line": {
+            "decode": {
+              "B": {
+                "wallMs": 848.832859,
+                "cpuMs": 829.3879999999989
+              },
+              "A": {
+                "wallMs": 814.195811,
+                "cpuMs": 797.1630000000011
+              }
+            },
+            "encode": {
+              "B": {
+                "wallMs": 1105.79469,
+                "cpuMs": 1075.4660000000006
+              },
+              "A": {
+                "wallMs": 1138.2366,
+                "cpuMs": 1107.6549999999968
+              }
+            }
+          },
+          "independent": {
+            "decode": {
+              "B": {
+                "wallMs": 788.08133,
+                "cpuMs": 771.4960000000026
+              },
+              "A": {
+                "wallMs": 884.370903,
+                "cpuMs": 862.3689999999992
+              }
+            },
+            "encode": {
+              "B": {
+                "wallMs": 1135.741488,
+                "cpuMs": 1106.071
+              },
+              "A": {
+                "wallMs": 1167.875778,
+                "cpuMs": 1137.1170000000009
+              }
+            }
+          }
+        },
+        "combined": {
+          "encode": {
+            "B": {
+              "wallMs": 2241.536178,
+              "cpuMs": 2181.5370000000003
+            },
+            "A": {
+              "wallMs": 2306.112378,
+              "cpuMs": 2244.7719999999977
+            }
+          },
+          "decode": {
+            "B": {
+              "wallMs": 1636.914189,
+              "cpuMs": 1600.8840000000014
+            },
+            "A": {
+              "wallMs": 1698.566714,
+              "cpuMs": 1659.5320000000004
+            }
+          }
+        }
+      },
+      {
+        "order": [
+          "A",
+          "B"
+        ],
+        "layouts": {
+          "independent": {
+            "encode": {
+              "A": {
+                "wallMs": 1214.220709,
+                "cpuMs": 1183.7859999999969
+              },
+              "B": {
+                "wallMs": 1129.738273,
+                "cpuMs": 1100.2990000000016
+              }
+            },
+            "decode": {
+              "A": {
+                "wallMs": 943.71952,
+                "cpuMs": 919.3789999999992
+              },
+              "B": {
+                "wallMs": 834.777753,
+                "cpuMs": 811.0710000000018
+              }
+            }
+          },
+          "line": {
+            "encode": {
+              "A": {
+                "wallMs": 1232.657738,
+                "cpuMs": 1198.0950000000003
+              },
+              "B": {
+                "wallMs": 1072.107649,
+                "cpuMs": 1041.6760000000006
+              }
+            },
+            "decode": {
+              "A": {
+                "wallMs": 904.127839,
+                "cpuMs": 880.0889999999981
+              },
+              "B": {
+                "wallMs": 899.836315,
+                "cpuMs": 878.5859999999985
+              }
+            }
+          }
+        },
+        "combined": {
+          "encode": {
+            "A": {
+              "wallMs": 2446.878447,
+              "cpuMs": 2381.880999999997
+            },
+            "B": {
+              "wallMs": 2201.845922,
+              "cpuMs": 2141.975000000002
+            }
+          },
+          "decode": {
+            "A": {
+              "wallMs": 1847.8473589999999,
+              "cpuMs": 1799.4679999999973
+            },
+            "B": {
+              "wallMs": 1734.6140679999999,
+              "cpuMs": 1689.6570000000004
+            }
+          }
+        }
+      },
+      {
+        "order": [
+          "B",
+          "A"
+        ],
+        "layouts": {
+          "line": {
+            "decode": {
+              "B": {
+                "wallMs": 868.840523,
+                "cpuMs": 846.6030000000018
+              },
+              "A": {
+                "wallMs": 791.624643,
+                "cpuMs": 771.0269999999983
+              }
+            },
+            "encode": {
+              "B": {
+                "wallMs": 972.199487,
+                "cpuMs": 945.6230000000012
+              },
+              "A": {
+                "wallMs": 1010.615582,
+                "cpuMs": 983.9110000000027
+              }
+            }
+          },
+          "independent": {
+            "decode": {
+              "B": {
+                "wallMs": 789.564879,
+                "cpuMs": 768.8960000000015
+              },
+              "A": {
+                "wallMs": 792.853175,
+                "cpuMs": 776.7559999999971
+              }
+            },
+            "encode": {
+              "B": {
+                "wallMs": 1108.365009,
+                "cpuMs": 1077.3769999999968
+              },
+              "A": {
+                "wallMs": 1170.974856,
+                "cpuMs": 1140.4759999999997
+              }
+            }
+          }
+        },
+        "combined": {
+          "encode": {
+            "B": {
+              "wallMs": 2080.564496,
+              "cpuMs": 2022.999999999998
+            },
+            "A": {
+              "wallMs": 2181.590438,
+              "cpuMs": 2124.3870000000024
+            }
+          },
+          "decode": {
+            "B": {
+              "wallMs": 1658.4054019999999,
+              "cpuMs": 1615.4990000000034
+            },
+            "A": {
+              "wallMs": 1584.4778179999998,
+              "cpuMs": 1547.7829999999954
+            }
+          }
+        }
+      }
+    ],
+    "inputIdentities": {
+      "frozenReport": {
+        "bytes": 18852,
+        "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+      },
+      "request": {
+        "bytes": 799,
+        "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+      },
+      "independentConfig": {
+        "bytes": 784,
+        "sha256": "195f8273d3d73a9742efd2ce77ee82452174797a1f708bcf5fe3072921161562"
+      },
+      "independentJls": {
+        "bytes": 26115505,
+        "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+      },
+      "lineConfig": {
+        "bytes": 500,
+        "sha256": "045e11cd56c13c0a99460093b63eeb9fbd62e0f7d3cf68ccd5fdaa3cd9a6001e"
+      },
+      "lineJls": {
+        "bytes": 31130839,
+        "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+      },
+      "source11": {
+        "bytes": 22372352,
+        "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+      },
+      "source4": {
+        "bytes": 22372352,
+        "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+      },
+      "source19": {
+        "bytes": 22372352,
+        "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+      },
+      "A/encode": {
+        "bytes": 2264992,
+        "sha256": "333a26866f00d0239a74d2c5bdc9eeaca0b0752c0e0bf5e2f261581fa29e4c3a"
+      },
+      "A/decode": {
+        "bytes": 1177968,
+        "sha256": "69b602cd2192eacad44b26e235e6a2f3cb36fce4e9f6264bda063ac77a60430e"
+      },
+      "B/encode": {
+        "bytes": 2265000,
+        "sha256": "4bae5c3d6f21664d33ab1f00c68d5569daed6d0f9603c566472f8e968f0c9c78"
+      },
+      "B/decode": {
+        "bytes": 1177968,
+        "sha256": "4b749cf9b8d8035c08b6032349d0b76007ce5d990230f910b99ec1e51d6df436"
+      }
+    },
+    "outputDevice": 2096,
+    "stats": {
+      "encode": {
+        "layouts": {
+          "independent": {
+            "wallMs": {
+              "mediansMs": {
+                "A": 1169.4253170000002,
+                "B": 1130.5889025000001
+              },
+              "pairedGainPercent": [
+                -1.7725277409341074,
+                2.751516094890718,
+                6.957749556880604,
+                5.346813954133268
+              ],
+              "medianPairedGainPercent": 4.049165024511993,
+              "positivePairs": 3
+            },
+            "cpuMs": {
+              "mediansMs": {
+                "A": 1138.7965000000004,
+                "B": 1101.4120000000003
+              },
+              "pairedGainPercent": [
+                -1.6263534894610792,
+                2.730237961441165,
+                7.052541591131804,
+                5.5326898593221525
+              ],
+              "medianPairedGainPercent": 4.131463910381659,
+              "positivePairs": 3
+            }
+          },
+          "line": {
+            "wallMs": {
+              "mediansMs": {
+                "A": 1185.447169,
+                "B": 1088.9511695
+              },
+              "pairedGainPercent": [
+                13.999705615372033,
+                2.8501903734249985,
+                13.024709459131312,
+                3.801256945195215
+              ],
+              "medianPairedGainPercent": 8.412983202163264,
+              "positivePairs": 4
+            },
+            "cpuMs": {
+              "mediansMs": {
+                "A": 1152.8749999999986,
+                "B": 1058.5710000000006
+              },
+              "pairedGainPercent": [
+                15.182116811254101,
+                2.9060492662423143,
+                13.05564249913401,
+                3.8914088774290954
+              ],
+              "medianPairedGainPercent": 8.473525688281553,
+              "positivePairs": 4
+            }
+          }
+        },
+        "combined": {
+          "wallMs": {
+            "mediansMs": {
+              "A": 2376.4954125,
+              "B": 2221.69105
+            },
+            "pairedGainPercent": [
+              6.892764669937663,
+              2.800219131385278,
+              10.014086531369088,
+              4.630839053943461
+            ],
+            "medianPairedGainPercent": 5.761801861940562,
+            "positivePairs": 4
+          },
+          "cpuMs": {
+            "mediansMs": {
+              "A": 2313.3264999999974,
+              "B": 2161.756000000001
+            },
+            "pairedGainPercent": [
+              7.60232508259319,
+              2.8169898769227997,
+              10.072123670325901,
+              4.772529675619572
+            ],
+            "medianPairedGainPercent": 6.187427379106381,
+            "positivePairs": 4
+          }
+        }
+      },
+      "decode": {
+        "layouts": {
+          "independent": {
+            "wallMs": {
+              "mediansMs": {
+                "A": 873.266262,
+                "B": 809.935056
+              },
+              "pairedGainPercent": [
+                3.694943874102223,
+                10.887917351573021,
+                11.54387131888509,
+                0.414742111614795
+              ],
+              "medianPairedGainPercent": 7.2914306128376225,
+              "positivePairs": 4
+            },
+            "cpuMs": {
+              "mediansMs": {
+                "A": 849.2970000000003,
+                "B": 787.4315000000014
+              },
+              "pairedGainPercent": [
+                3.92932524141241,
+                10.537600493523854,
+                11.780560574039376,
+                1.011900777077436
+              ],
+              "medianPairedGainPercent": 7.233462867468132,
+              "positivePairs": 4
+            }
+          },
+          "line": {
+            "wallMs": {
+              "mediansMs": {
+                "A": 851.5987645,
+                "B": 882.0046729999999
+              },
+              "pairedGainPercent": [
+                -0.6937112578223378,
+                -4.2541422508006415,
+                0.4746589823787056,
+                -9.75410261451398
+              ],
+              "medianPairedGainPercent": -2.47392675431149,
+              "positivePairs": 1
+            },
+            "cpuMs": {
+              "mediansMs": {
+                "A": 832.974000000001,
+                "B": 856.3710000000011
+              },
+              "pairedGainPercent": [
+                0.3045632693934975,
+                -4.042460575816703,
+                0.17077818266102532,
+                -9.801991369952491
+              ],
+              "medianPairedGainPercent": -1.9358411965778388,
+              "positivePairs": 2
+            }
+          }
+        },
+        "combined": {
+          "wallMs": {
+            "mediansMs": {
+              "A": 1724.8650265,
+              "B": 1691.939729
+            },
+            "pairedGainPercent": [
+              1.4669838288568655,
+              3.6296793344556244,
+              6.127848734284985,
+              -4.665738021710824
+            ],
+            "medianPairedGainPercent": 2.548331581656245,
+            "positivePairs": 3
+          },
+          "cpuMs": {
+            "mediansMs": {
+              "A": 1682.271000000001,
+              "B": 1642.502500000002
+            },
+            "pairedGainPercent": [
+              2.08233382795416,
+              3.5340083830862548,
+              6.102414713681884,
+              -4.375031900467203
+            ],
+            "medianPairedGainPercent": 2.8081711055202074,
+            "positivePairs": 3
+          }
+        }
+      }
+    }
+  },
+  "screening": {
+    "sharedContextIndex": {
+      "decision": "retained",
+      "measurement": {
+        "schema": "moonjls.native-scalar-paired/1",
+        "status": "passed",
+        "design": {
+          "phase": "both",
+          "pairs": 2,
+          "warmupsPerVariant": 2,
+          "order": "serial AB/BA with alternating layout and phase order",
+          "cpu": "waited native process user and system CPU, no profiling",
+          "combined": "sum layout times within each pair, then take the median paired percentage",
+          "outputChecksOutsideTiming": true
+        },
+        "decodeProtocols": {
+          "independent": {
+            "protocol": {
+              "bytes": 67150211,
+              "sha256": "1a6da5ba03b019d278ad74ae90000b820332d94e2d0c0d6b68f0cbae649acba7"
+            },
+            "planes": {
+              "11": {
+                "bytes": 22372352,
+                "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+              },
+              "4": {
+                "bytes": 22372352,
+                "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+              },
+              "19": {
+                "bytes": 22372352,
+                "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+              }
+            }
+          },
+          "line": {
+            "protocol": {
+              "bytes": 67149961,
+              "sha256": "5747a17c948537102c8a9bb556602d101b453b4d5b14a5d141d627f70c94080d"
+            },
+            "planes": {
+              "11": {
+                "bytes": 22372352,
+                "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+              },
+              "4": {
+                "bytes": 22372352,
+                "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+              },
+              "19": {
+                "bytes": 22372352,
+                "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+              }
+            }
+          }
+        },
+        "warmup": [
+          {
+            "order": [
+              "A",
+              "B"
+            ],
+            "layouts": {
+              "independent": {
+                "encode": {
+                  "A": {
+                    "wallMs": 1013.474142,
+                    "cpuMs": 992.725
+                  },
+                  "B": {
+                    "wallMs": 868.952381,
+                    "cpuMs": 850.4380000000001
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 674.520867,
+                    "cpuMs": 659.297
+                  },
+                  "B": {
+                    "wallMs": 648.206117,
+                    "cpuMs": 632.0219999999998
+                  }
+                }
+              },
+              "line": {
+                "encode": {
+                  "A": {
+                    "wallMs": 860.671784,
+                    "cpuMs": 839.6979999999999
+                  },
+                  "B": {
+                    "wallMs": 820.103171,
+                    "cpuMs": 804.8949999999999
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 662.725802,
+                    "cpuMs": 650.9870000000003
+                  },
+                  "B": {
+                    "wallMs": 622.393037,
+                    "cpuMs": 610.2079999999996
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "A": {
+                  "wallMs": 1874.1459260000001,
+                  "cpuMs": 1832.4229999999998
+                },
+                "B": {
+                  "wallMs": 1689.0555519999998,
+                  "cpuMs": 1655.333
+                }
+              },
+              "decode": {
+                "A": {
+                  "wallMs": 1337.246669,
+                  "cpuMs": 1310.2840000000003
+                },
+                "B": {
+                  "wallMs": 1270.599154,
+                  "cpuMs": 1242.2299999999996
+                }
+              }
+            }
+          },
+          {
+            "order": [
+              "B",
+              "A"
+            ],
+            "layouts": {
+              "line": {
+                "decode": {
+                  "B": {
+                    "wallMs": 631.499021,
+                    "cpuMs": 619.1060000000008
+                  },
+                  "A": {
+                    "wallMs": 674.168742,
+                    "cpuMs": 661.7699999999993
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 814.270836,
+                    "cpuMs": 798.209
+                  },
+                  "A": {
+                    "wallMs": 848.526814,
+                    "cpuMs": 827.5880000000004
+                  }
+                }
+              },
+              "independent": {
+                "decode": {
+                  "B": {
+                    "wallMs": 645.31889,
+                    "cpuMs": 629.9560000000001
+                  },
+                  "A": {
+                    "wallMs": 620.116419,
+                    "cpuMs": 608.0779999999996
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 861.713402,
+                    "cpuMs": 843.4690000000007
+                  },
+                  "A": {
+                    "wallMs": 890.349476,
+                    "cpuMs": 867.9979999999991
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "B": {
+                  "wallMs": 1675.984238,
+                  "cpuMs": 1641.6780000000008
+                },
+                "A": {
+                  "wallMs": 1738.87629,
+                  "cpuMs": 1695.5859999999996
+                }
+              },
+              "decode": {
+                "B": {
+                  "wallMs": 1276.817911,
+                  "cpuMs": 1249.0620000000008
+                },
+                "A": {
+                  "wallMs": 1294.2851609999998,
+                  "cpuMs": 1269.847999999999
+                }
+              }
+            }
+          }
+        ],
+        "pairs": [
+          {
+            "order": [
+              "A",
+              "B"
+            ],
+            "layouts": {
+              "independent": {
+                "encode": {
+                  "A": {
+                    "wallMs": 837.859273,
+                    "cpuMs": 818.9660000000006
+                  },
+                  "B": {
+                    "wallMs": 799.188255,
+                    "cpuMs": 779.649
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 639.887975,
+                    "cpuMs": 629.4280000000003
+                  },
+                  "B": {
+                    "wallMs": 609.105802,
+                    "cpuMs": 597.2009999999997
+                  }
+                }
+              },
+              "line": {
+                "encode": {
+                  "A": {
+                    "wallMs": 835.480299,
+                    "cpuMs": 811.7619999999998
+                  },
+                  "B": {
+                    "wallMs": 790.781752,
+                    "cpuMs": 773.7730000000003
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 620.078405,
+                    "cpuMs": 609.8489999999996
+                  },
+                  "B": {
+                    "wallMs": 586.047254,
+                    "cpuMs": 574.7969999999998
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "A": {
+                  "wallMs": 1673.3395719999999,
+                  "cpuMs": 1630.7280000000005
+                },
+                "B": {
+                  "wallMs": 1589.970007,
+                  "cpuMs": 1553.4220000000003
+                }
+              },
+              "decode": {
+                "A": {
+                  "wallMs": 1259.9663799999998,
+                  "cpuMs": 1239.277
+                },
+                "B": {
+                  "wallMs": 1195.153056,
+                  "cpuMs": 1171.9979999999996
+                }
+              }
+            }
+          },
+          {
+            "order": [
+              "B",
+              "A"
+            ],
+            "layouts": {
+              "line": {
+                "decode": {
+                  "B": {
+                    "wallMs": 585.307165,
+                    "cpuMs": 574.3269999999998
+                  },
+                  "A": {
+                    "wallMs": 608.090704,
+                    "cpuMs": 597.0690000000012
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 759.668245,
+                    "cpuMs": 742.0789999999995
+                  },
+                  "A": {
+                    "wallMs": 818.910038,
+                    "cpuMs": 799.4649999999983
+                  }
+                }
+              },
+              "independent": {
+                "decode": {
+                  "B": {
+                    "wallMs": 591.133849,
+                    "cpuMs": 579.7640000000017
+                  },
+                  "A": {
+                    "wallMs": 598.040153,
+                    "cpuMs": 586.5130000000005
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 830.480671,
+                    "cpuMs": 813.4490000000003
+                  },
+                  "A": {
+                    "wallMs": 895.052591,
+                    "cpuMs": 875.8129999999982
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "B": {
+                  "wallMs": 1590.148916,
+                  "cpuMs": 1555.5279999999998
+                },
+                "A": {
+                  "wallMs": 1713.962629,
+                  "cpuMs": 1675.2779999999966
+                }
+              },
+              "decode": {
+                "B": {
+                  "wallMs": 1176.441014,
+                  "cpuMs": 1154.0910000000015
+                },
+                "A": {
+                  "wallMs": 1206.130857,
+                  "cpuMs": 1183.5820000000017
+                }
+              }
+            }
+          }
+        ],
+        "inputIdentities": {
+          "frozenReport": {
+            "bytes": 18852,
+            "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+          },
+          "request": {
+            "bytes": 799,
+            "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+          },
+          "independentConfig": {
+            "bytes": 784,
+            "sha256": "195f8273d3d73a9742efd2ce77ee82452174797a1f708bcf5fe3072921161562"
+          },
+          "independentJls": {
+            "bytes": 26115505,
+            "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+          },
+          "lineConfig": {
+            "bytes": 500,
+            "sha256": "045e11cd56c13c0a99460093b63eeb9fbd62e0f7d3cf68ccd5fdaa3cd9a6001e"
+          },
+          "lineJls": {
+            "bytes": 31130839,
+            "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+          },
+          "source11": {
+            "bytes": 22372352,
+            "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+          },
+          "source4": {
+            "bytes": 22372352,
+            "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+          },
+          "source19": {
+            "bytes": 22372352,
+            "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+          },
+          "A/encode": {
+            "bytes": 2264992,
+            "sha256": "333a26866f00d0239a74d2c5bdc9eeaca0b0752c0e0bf5e2f261581fa29e4c3a"
+          },
+          "A/decode": {
+            "bytes": 1177968,
+            "sha256": "69b602cd2192eacad44b26e235e6a2f3cb36fce4e9f6264bda063ac77a60430e"
+          },
+          "B/encode": {
+            "bytes": 2265000,
+            "sha256": "4e7a30ac8d4a5592562309a0d5d729a23b1c18b7f9c5e5ee98884433b63ed726"
+          },
+          "B/decode": {
+            "bytes": 1177968,
+            "sha256": "af351f3b4b5e328d17dbadf64d66c1c17e620d6c43ea1448b8a8d70a35f658db"
+          }
+        },
+        "outputDevice": 2096,
+        "stats": {
+          "encode": {
+            "layouts": {
+              "independent": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 866.4559320000001,
+                    "B": 814.834463
+                  },
+                  "pairedGainPercent": [
+                    4.6154550347740795,
+                    7.21431574516273
+                  ],
+                  "medianPairedGainPercent": 5.914885389968404,
+                  "positivePairs": 2
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 847.3894999999993,
+                    "B": 796.5490000000002
+                  },
+                  "pairedGainPercent": [
+                    4.800809801627973,
+                    7.120698139899499
+                  ],
+                  "medianPairedGainPercent": 5.9607539707637365,
+                  "positivePairs": 2
+                }
+              },
+              "line": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 827.1951684999999,
+                    "B": 775.2249985
+                  },
+                  "pairedGainPercent": [
+                    5.350042012181542,
+                    7.23422479283372
+                  ],
+                  "medianPairedGainPercent": 6.2921334025076305,
+                  "positivePairs": 2
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 805.613499999999,
+                    "B": 757.9259999999999
+                  },
+                  "pairedGainPercent": [
+                    4.67981994722586,
+                    7.178050321152139
+                  ],
+                  "medianPairedGainPercent": 5.9289351341889995,
+                  "positivePairs": 2
+                }
+              }
+            },
+            "combined": {
+              "wallMs": {
+                "mediansMs": {
+                  "A": 1693.6511005,
+                  "B": 1590.0594615
+                },
+                "pairedGainPercent": [
+                  4.982226345149744,
+                  7.223828040652105
+                ],
+                "medianPairedGainPercent": 6.1030271929009245,
+                "positivePairs": 2
+              },
+              "cpuMs": {
+                "mediansMs": {
+                  "A": 1653.0029999999986,
+                  "B": 1554.475
+                },
+                "pairedGainPercent": [
+                  4.740582120378153,
+                  7.148067365535574
+                ],
+                "medianPairedGainPercent": 5.944324742956864,
+                "positivePairs": 2
+              }
+            }
+          },
+          "decode": {
+            "layouts": {
+              "independent": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 618.964064,
+                    "B": 600.1198255
+                  },
+                  "pairedGainPercent": [
+                    4.810556566561505,
+                    1.1548227933116686
+                  ],
+                  "medianPairedGainPercent": 2.9826896799365867,
+                  "positivePairs": 2
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 607.9705000000004,
+                    "B": 588.4825000000008
+                  },
+                  "pairedGainPercent": [
+                    5.120045501630153,
+                    1.150699131988339
+                  ],
+                  "medianPairedGainPercent": 3.1353723168092458,
+                  "positivePairs": 2
+                }
+              },
+              "line": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 614.0845545,
+                    "B": 585.6772095
+                  },
+                  "pairedGainPercent": [
+                    5.4882012864163565,
+                    3.746733645183286
+                  ],
+                  "medianPairedGainPercent": 4.617467465799821,
+                  "positivePairs": 2
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 603.4590000000004,
+                    "B": 574.5619999999998
+                  },
+                  "pairedGainPercent": [
+                    5.7476522876974165,
+                    3.8089400052592572
+                  ],
+                  "medianPairedGainPercent": 4.778296146478337,
+                  "positivePairs": 2
+                }
+              }
+            },
+            "combined": {
+              "wallMs": {
+                "mediansMs": {
+                  "A": 1233.0486185,
+                  "B": 1185.797035
+                },
+                "pairedGainPercent": [
+                  5.144051859542454,
+                  2.461577268145467
+                ],
+                "medianPairedGainPercent": 3.8028145638439605,
+                "positivePairs": 2
+              },
+              "cpuMs": {
+                "mediansMs": {
+                  "A": 1211.4295000000009,
+                  "B": 1163.0445000000004
+                },
+                "pairedGainPercent": [
+                  5.428891200272453,
+                  2.4916735807067165
+                ],
+                "medianPairedGainPercent": 3.960282390489585,
+                "positivePairs": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "signMask": {
+      "decision": "reverted",
+      "measurement": {
+        "schema": "moonjls.native-scalar-paired/1",
+        "status": "passed",
+        "design": {
+          "phase": "both",
+          "pairs": 2,
+          "warmupsPerVariant": 2,
+          "order": "serial AB/BA with alternating layout and phase order",
+          "cpu": "waited native process user and system CPU, no profiling",
+          "combined": "sum layout times within each pair, then take the median paired percentage",
+          "outputChecksOutsideTiming": true
+        },
+        "decodeProtocols": {
+          "independent": {
+            "protocol": {
+              "bytes": 67150211,
+              "sha256": "1a6da5ba03b019d278ad74ae90000b820332d94e2d0c0d6b68f0cbae649acba7"
+            },
+            "planes": {
+              "11": {
+                "bytes": 22372352,
+                "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+              },
+              "4": {
+                "bytes": 22372352,
+                "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+              },
+              "19": {
+                "bytes": 22372352,
+                "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+              }
+            }
+          },
+          "line": {
+            "protocol": {
+              "bytes": 67149961,
+              "sha256": "5747a17c948537102c8a9bb556602d101b453b4d5b14a5d141d627f70c94080d"
+            },
+            "planes": {
+              "11": {
+                "bytes": 22372352,
+                "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+              },
+              "4": {
+                "bytes": 22372352,
+                "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+              },
+              "19": {
+                "bytes": 22372352,
+                "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+              }
+            }
+          }
+        },
+        "warmup": [
+          {
+            "order": [
+              "A",
+              "B"
+            ],
+            "layouts": {
+              "independent": {
+                "encode": {
+                  "A": {
+                    "wallMs": 1040.287471,
+                    "cpuMs": 1022.454
+                  },
+                  "B": {
+                    "wallMs": 1102.586673,
+                    "cpuMs": 1074.227
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 730.951773,
+                    "cpuMs": 716.128
+                  },
+                  "B": {
+                    "wallMs": 776.049724,
+                    "cpuMs": 758.8899999999999
+                  }
+                }
+              },
+              "line": {
+                "encode": {
+                  "A": {
+                    "wallMs": 966.075529,
+                    "cpuMs": 943.4459999999999
+                  },
+                  "B": {
+                    "wallMs": 1015.701931,
+                    "cpuMs": 985.7040000000003
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 694.189046,
+                    "cpuMs": 682.0759999999997
+                  },
+                  "B": {
+                    "wallMs": 711.667814,
+                    "cpuMs": 697.4279999999999
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "A": {
+                  "wallMs": 2006.363,
+                  "cpuMs": 1965.8999999999999
+                },
+                "B": {
+                  "wallMs": 2118.288604,
+                  "cpuMs": 2059.9310000000005
+                }
+              },
+              "decode": {
+                "A": {
+                  "wallMs": 1425.140819,
+                  "cpuMs": 1398.2039999999997
+                },
+                "B": {
+                  "wallMs": 1487.7175379999999,
+                  "cpuMs": 1456.3179999999998
+                }
+              }
+            }
+          },
+          {
+            "order": [
+              "B",
+              "A"
+            ],
+            "layouts": {
+              "line": {
+                "decode": {
+                  "B": {
+                    "wallMs": 695.805853,
+                    "cpuMs": 682.706
+                  },
+                  "A": {
+                    "wallMs": 694.591812,
+                    "cpuMs": 676.8700000000001
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 886.662858,
+                    "cpuMs": 870.4050000000001
+                  },
+                  "A": {
+                    "wallMs": 867.793157,
+                    "cpuMs": 850.7879999999992
+                  }
+                }
+              },
+              "independent": {
+                "decode": {
+                  "B": {
+                    "wallMs": 731.412071,
+                    "cpuMs": 713.07
+                  },
+                  "A": {
+                    "wallMs": 665.365893,
+                    "cpuMs": 651.8770000000007
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 959.16532,
+                    "cpuMs": 942.7919999999995
+                  },
+                  "A": {
+                    "wallMs": 1006.715206,
+                    "cpuMs": 986.8930000000012
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "B": {
+                  "wallMs": 1845.828178,
+                  "cpuMs": 1813.1969999999997
+                },
+                "A": {
+                  "wallMs": 1874.508363,
+                  "cpuMs": 1837.6810000000005
+                }
+              },
+              "decode": {
+                "B": {
+                  "wallMs": 1427.217924,
+                  "cpuMs": 1395.776
+                },
+                "A": {
+                  "wallMs": 1359.957705,
+                  "cpuMs": 1328.7470000000008
+                }
+              }
+            }
+          }
+        ],
+        "pairs": [
+          {
+            "order": [
+              "A",
+              "B"
+            ],
+            "layouts": {
+              "independent": {
+                "encode": {
+                  "A": {
+                    "wallMs": 962.031931,
+                    "cpuMs": 942.8779999999999
+                  },
+                  "B": {
+                    "wallMs": 1022.505011,
+                    "cpuMs": 996.5049999999986
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 759.468507,
+                    "cpuMs": 740.0030000000015
+                  },
+                  "B": {
+                    "wallMs": 786.65297,
+                    "cpuMs": 769.2010000000002
+                  }
+                }
+              },
+              "line": {
+                "encode": {
+                  "A": {
+                    "wallMs": 854.41659,
+                    "cpuMs": 836.3190000000001
+                  },
+                  "B": {
+                    "wallMs": 893.690856,
+                    "cpuMs": 875.9559999999999
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 734.629369,
+                    "cpuMs": 709.8979999999995
+                  },
+                  "B": {
+                    "wallMs": 671.378324,
+                    "cpuMs": 655.5949999999985
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "A": {
+                  "wallMs": 1816.448521,
+                  "cpuMs": 1779.1970000000001
+                },
+                "B": {
+                  "wallMs": 1916.195867,
+                  "cpuMs": 1872.4609999999984
+                }
+              },
+              "decode": {
+                "A": {
+                  "wallMs": 1494.097876,
+                  "cpuMs": 1449.901000000001
+                },
+                "B": {
+                  "wallMs": 1458.031294,
+                  "cpuMs": 1424.795999999999
+                }
+              }
+            }
+          },
+          {
+            "order": [
+              "B",
+              "A"
+            ],
+            "layouts": {
+              "line": {
+                "decode": {
+                  "B": {
+                    "wallMs": 669.3498,
+                    "cpuMs": 653.5530000000005
+                  },
+                  "A": {
+                    "wallMs": 642.950093,
+                    "cpuMs": 632.7730000000012
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 851.08046,
+                    "cpuMs": 835.2479999999978
+                  },
+                  "A": {
+                    "wallMs": 839.637518,
+                    "cpuMs": 819.8390000000027
+                  }
+                }
+              },
+              "independent": {
+                "decode": {
+                  "B": {
+                    "wallMs": 669.175257,
+                    "cpuMs": 652.3119999999984
+                  },
+                  "A": {
+                    "wallMs": 645.965084,
+                    "cpuMs": 629.6840000000001
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 913.616419,
+                    "cpuMs": 893.1939999999994
+                  },
+                  "A": {
+                    "wallMs": 925.207481,
+                    "cpuMs": 905.4609999999999
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "B": {
+                  "wallMs": 1764.696879,
+                  "cpuMs": 1728.4419999999973
+                },
+                "A": {
+                  "wallMs": 1764.844999,
+                  "cpuMs": 1725.3000000000025
+                }
+              },
+              "decode": {
+                "B": {
+                  "wallMs": 1338.5250569999998,
+                  "cpuMs": 1305.8649999999989
+                },
+                "A": {
+                  "wallMs": 1288.915177,
+                  "cpuMs": 1262.4570000000012
+                }
+              }
+            }
+          }
+        ],
+        "inputIdentities": {
+          "frozenReport": {
+            "bytes": 18852,
+            "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+          },
+          "request": {
+            "bytes": 799,
+            "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+          },
+          "independentConfig": {
+            "bytes": 784,
+            "sha256": "195f8273d3d73a9742efd2ce77ee82452174797a1f708bcf5fe3072921161562"
+          },
+          "independentJls": {
+            "bytes": 26115505,
+            "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+          },
+          "lineConfig": {
+            "bytes": 500,
+            "sha256": "045e11cd56c13c0a99460093b63eeb9fbd62e0f7d3cf68ccd5fdaa3cd9a6001e"
+          },
+          "lineJls": {
+            "bytes": 31130839,
+            "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+          },
+          "source11": {
+            "bytes": 22372352,
+            "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+          },
+          "source4": {
+            "bytes": 22372352,
+            "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+          },
+          "source19": {
+            "bytes": 22372352,
+            "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+          },
+          "A/encode": {
+            "bytes": 2265000,
+            "sha256": "4e7a30ac8d4a5592562309a0d5d729a23b1c18b7f9c5e5ee98884433b63ed726"
+          },
+          "A/decode": {
+            "bytes": 1177968,
+            "sha256": "af351f3b4b5e328d17dbadf64d66c1c17e620d6c43ea1448b8a8d70a35f658db"
+          },
+          "B/encode": {
+            "bytes": 2265000,
+            "sha256": "c8b295b1fcc52ebfe3accfe8d3745d8acf4aee14e4b3a99e0e3b4422334a900a"
+          },
+          "B/decode": {
+            "bytes": 1177968,
+            "sha256": "2fd82cf17b12632b36179ec1c29384e934fc21a46cd4ae95c28f350efe127cfd"
+          }
+        },
+        "outputDevice": 2096,
+        "stats": {
+          "encode": {
+            "layouts": {
+              "independent": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 943.619706,
+                    "B": 968.060715
+                  },
+                  "pairedGainPercent": [
+                    -6.285974306189633,
+                    1.2528067744839255
+                  ],
+                  "medianPairedGainPercent": -2.516583765852854,
+                  "positivePairs": 1
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 924.1695,
+                    "B": 944.849499999999
+                  },
+                  "pairedGainPercent": [
+                    -5.687586304908875,
+                    1.35477949906186
+                  ],
+                  "medianPairedGainPercent": -2.1664034029235073,
+                  "positivePairs": 1
+                }
+              },
+              "line": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 847.027054,
+                    "B": 872.385658
+                  },
+                  "pairedGainPercent": [
+                    -4.596617909771627,
+                    -1.3628431024922372
+                  ],
+                  "medianPairedGainPercent": -2.979730506131932,
+                  "positivePairs": 0
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 828.0790000000013,
+                    "B": 855.6019999999988
+                  },
+                  "pairedGainPercent": [
+                    -4.7394594646301025,
+                    -1.879515368260726
+                  ],
+                  "medianPairedGainPercent": -3.309487416445414,
+                  "positivePairs": 0
+                }
+              }
+            },
+            "combined": {
+              "wallMs": {
+                "mediansMs": {
+                  "A": 1790.64676,
+                  "B": 1840.446373
+                },
+                "pairedGainPercent": [
+                  -5.491338997324653,
+                  0.008392805038616044
+                ],
+                "medianPairedGainPercent": -2.7414730961430185,
+                "positivePairs": 1
+              },
+              "cpuMs": {
+                "mediansMs": {
+                  "A": 1752.2485000000013,
+                  "B": 1800.4514999999978
+                },
+                "pairedGainPercent": [
+                  -5.24191531348121,
+                  -0.18211325566538103
+                ],
+                "medianPairedGainPercent": -2.7120142845732955,
+                "positivePairs": 0
+              }
+            }
+          },
+          "decode": {
+            "layouts": {
+              "independent": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 702.7167955,
+                    "B": 727.9141135
+                  },
+                  "pairedGainPercent": [
+                    -3.5794062228310324,
+                    -3.5931002425511807
+                  ],
+                  "medianPairedGainPercent": -3.5862532326911065,
+                  "positivePairs": 0
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 684.8435000000009,
+                    "B": 710.7564999999993
+                  },
+                  "pairedGainPercent": [
+                    -3.945659679757875,
+                    -3.5935485100460443
+                  ],
+                  "medianPairedGainPercent": -3.7696040949019594,
+                  "positivePairs": 0
+                }
+              },
+              "line": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 688.7897310000001,
+                    "B": 670.364062
+                  },
+                  "pairedGainPercent": [
+                    8.609925993851734,
+                    -4.106027402036618
+                  ],
+                  "medianPairedGainPercent": 2.2519492959075578,
+                  "positivePairs": 1
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 671.3355000000004,
+                    "B": 654.5739999999995
+                  },
+                  "pairedGainPercent": [
+                    7.649408788304932,
+                    -3.2839580702715274
+                  ],
+                  "medianPairedGainPercent": 2.182725359016702,
+                  "positivePairs": 1
+                }
+              }
+            },
+            "combined": {
+              "wallMs": {
+                "mediansMs": {
+                  "A": 1391.5065265,
+                  "B": 1398.2781754999999
+                },
+                "pairedGainPercent": [
+                  2.4139370371476354,
+                  -3.848963910524249
+                ],
+                "medianPairedGainPercent": -0.7175134366883067,
+                "positivePairs": 1
+              },
+              "cpuMs": {
+                "mediansMs": {
+                  "A": 1356.179000000001,
+                  "B": 1365.330499999999
+                },
+                "pairedGainPercent": [
+                  1.7314975298314883,
+                  -3.4383745347364374
+                ],
+                "medianPairedGainPercent": -0.8534385024524745,
+                "positivePairs": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "guardedGradientTable": {
+      "decision": "encoder_only",
+      "measurement": {
+        "schema": "moonjls.native-scalar-paired/1",
+        "status": "passed",
+        "design": {
+          "phase": "both",
+          "pairs": 2,
+          "warmupsPerVariant": 2,
+          "order": "serial AB/BA with alternating layout and phase order",
+          "cpu": "waited native process user and system CPU, no profiling",
+          "combined": "sum layout times within each pair, then take the median paired percentage",
+          "outputChecksOutsideTiming": true
+        },
+        "decodeProtocols": {
+          "independent": {
+            "protocol": {
+              "bytes": 67150211,
+              "sha256": "1a6da5ba03b019d278ad74ae90000b820332d94e2d0c0d6b68f0cbae649acba7"
+            },
+            "planes": {
+              "11": {
+                "bytes": 22372352,
+                "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+              },
+              "4": {
+                "bytes": 22372352,
+                "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+              },
+              "19": {
+                "bytes": 22372352,
+                "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+              }
+            }
+          },
+          "line": {
+            "protocol": {
+              "bytes": 67149961,
+              "sha256": "5747a17c948537102c8a9bb556602d101b453b4d5b14a5d141d627f70c94080d"
+            },
+            "planes": {
+              "11": {
+                "bytes": 22372352,
+                "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+              },
+              "4": {
+                "bytes": 22372352,
+                "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+              },
+              "19": {
+                "bytes": 22372352,
+                "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+              }
+            }
+          }
+        },
+        "warmup": [
+          {
+            "order": [
+              "A",
+              "B"
+            ],
+            "layouts": {
+              "independent": {
+                "encode": {
+                  "A": {
+                    "wallMs": 963.751879,
+                    "cpuMs": 942.153
+                  },
+                  "B": {
+                    "wallMs": 873.022919,
+                    "cpuMs": 855.7629999999999
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 675.228092,
+                    "cpuMs": 660.7710000000001
+                  },
+                  "B": {
+                    "wallMs": 674.402267,
+                    "cpuMs": 658.0029999999999
+                  }
+                }
+              },
+              "line": {
+                "encode": {
+                  "A": {
+                    "wallMs": 864.496882,
+                    "cpuMs": 843.0350000000001
+                  },
+                  "B": {
+                    "wallMs": 768.448222,
+                    "cpuMs": 752.228
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 630.912197,
+                    "cpuMs": 616.601
+                  },
+                  "B": {
+                    "wallMs": 649.46395,
+                    "cpuMs": 634.6859999999995
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "A": {
+                  "wallMs": 1828.248761,
+                  "cpuMs": 1785.188
+                },
+                "B": {
+                  "wallMs": 1641.471141,
+                  "cpuMs": 1607.991
+                }
+              },
+              "decode": {
+                "A": {
+                  "wallMs": 1306.140289,
+                  "cpuMs": 1277.372
+                },
+                "B": {
+                  "wallMs": 1323.866217,
+                  "cpuMs": 1292.6889999999994
+                }
+              }
+            }
+          },
+          {
+            "order": [
+              "B",
+              "A"
+            ],
+            "layouts": {
+              "line": {
+                "decode": {
+                  "B": {
+                    "wallMs": 679.088849,
+                    "cpuMs": 664.6390000000007
+                  },
+                  "A": {
+                    "wallMs": 602.645188,
+                    "cpuMs": 590.9720000000003
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 800.962029,
+                    "cpuMs": 784.1349999999998
+                  },
+                  "A": {
+                    "wallMs": 851.833377,
+                    "cpuMs": 832.3500000000001
+                  }
+                }
+              },
+              "independent": {
+                "decode": {
+                  "B": {
+                    "wallMs": 687.415383,
+                    "cpuMs": 675.2319999999994
+                  },
+                  "A": {
+                    "wallMs": 621.99339,
+                    "cpuMs": 609.1110000000009
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 888.424993,
+                    "cpuMs": 870.7919999999993
+                  },
+                  "A": {
+                    "wallMs": 883.012155,
+                    "cpuMs": 867.5080000000008
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "B": {
+                  "wallMs": 1689.387022,
+                  "cpuMs": 1654.9269999999992
+                },
+                "A": {
+                  "wallMs": 1734.845532,
+                  "cpuMs": 1699.858000000001
+                }
+              },
+              "decode": {
+                "B": {
+                  "wallMs": 1366.504232,
+                  "cpuMs": 1339.871
+                },
+                "A": {
+                  "wallMs": 1224.638578,
+                  "cpuMs": 1200.0830000000012
+                }
+              }
+            }
+          }
+        ],
+        "pairs": [
+          {
+            "order": [
+              "A",
+              "B"
+            ],
+            "layouts": {
+              "independent": {
+                "encode": {
+                  "A": {
+                    "wallMs": 886.262976,
+                    "cpuMs": 870.1019999999988
+                  },
+                  "B": {
+                    "wallMs": 849.108,
+                    "cpuMs": 834.4770000000005
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 646.237629,
+                    "cpuMs": 633.7600000000006
+                  },
+                  "B": {
+                    "wallMs": 671.315028,
+                    "cpuMs": 656.8409999999991
+                  }
+                }
+              },
+              "line": {
+                "encode": {
+                  "A": {
+                    "wallMs": 883.687719,
+                    "cpuMs": 860.2830000000004
+                  },
+                  "B": {
+                    "wallMs": 881.633124,
+                    "cpuMs": 848.6449999999994
+                  }
+                },
+                "decode": {
+                  "A": {
+                    "wallMs": 613.68679,
+                    "cpuMs": 601.652
+                  },
+                  "B": {
+                    "wallMs": 804.493073,
+                    "cpuMs": 751.4280000000007
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "A": {
+                  "wallMs": 1769.950695,
+                  "cpuMs": 1730.3849999999993
+                },
+                "B": {
+                  "wallMs": 1730.741124,
+                  "cpuMs": 1683.1219999999998
+                }
+              },
+              "decode": {
+                "A": {
+                  "wallMs": 1259.924419,
+                  "cpuMs": 1235.4120000000007
+                },
+                "B": {
+                  "wallMs": 1475.808101,
+                  "cpuMs": 1408.2689999999998
+                }
+              }
+            }
+          },
+          {
+            "order": [
+              "B",
+              "A"
+            ],
+            "layouts": {
+              "line": {
+                "decode": {
+                  "B": {
+                    "wallMs": 721.198127,
+                    "cpuMs": 706.9009999999997
+                  },
+                  "A": {
+                    "wallMs": 627.84647,
+                    "cpuMs": 612.2920000000005
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 825.464253,
+                    "cpuMs": 806.9219999999992
+                  },
+                  "A": {
+                    "wallMs": 888.818704,
+                    "cpuMs": 864.879000000002
+                  }
+                }
+              },
+              "independent": {
+                "decode": {
+                  "B": {
+                    "wallMs": 662.188022,
+                    "cpuMs": 643.9709999999997
+                  },
+                  "A": {
+                    "wallMs": 691.440666,
+                    "cpuMs": 675.1999999999975
+                  }
+                },
+                "encode": {
+                  "B": {
+                    "wallMs": 925.802879,
+                    "cpuMs": 904.1870000000011
+                  },
+                  "A": {
+                    "wallMs": 944.580804,
+                    "cpuMs": 920.3289999999997
+                  }
+                }
+              }
+            },
+            "combined": {
+              "encode": {
+                "B": {
+                  "wallMs": 1751.267132,
+                  "cpuMs": 1711.1090000000004
+                },
+                "A": {
+                  "wallMs": 1833.399508,
+                  "cpuMs": 1785.2080000000017
+                }
+              },
+              "decode": {
+                "B": {
+                  "wallMs": 1383.386149,
+                  "cpuMs": 1350.8719999999994
+                },
+                "A": {
+                  "wallMs": 1319.287136,
+                  "cpuMs": 1287.491999999998
+                }
+              }
+            }
+          }
+        ],
+        "inputIdentities": {
+          "frozenReport": {
+            "bytes": 18852,
+            "sha256": "eb09ad18de1ab5fce21a485d022ee33b3106f96fde8a1fe0ede92e42ec1ec258"
+          },
+          "request": {
+            "bytes": 799,
+            "sha256": "b29799361e7c3cec5d0e8494567cc3970173ae7603c00e765b9d4dd53a226ec4"
+          },
+          "independentConfig": {
+            "bytes": 784,
+            "sha256": "195f8273d3d73a9742efd2ce77ee82452174797a1f708bcf5fe3072921161562"
+          },
+          "independentJls": {
+            "bytes": 26115505,
+            "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+          },
+          "lineConfig": {
+            "bytes": 500,
+            "sha256": "045e11cd56c13c0a99460093b63eeb9fbd62e0f7d3cf68ccd5fdaa3cd9a6001e"
+          },
+          "lineJls": {
+            "bytes": 31130839,
+            "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+          },
+          "source11": {
+            "bytes": 22372352,
+            "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+          },
+          "source4": {
+            "bytes": 22372352,
+            "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+          },
+          "source19": {
+            "bytes": 22372352,
+            "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+          },
+          "A/encode": {
+            "bytes": 2265000,
+            "sha256": "4e7a30ac8d4a5592562309a0d5d729a23b1c18b7f9c5e5ee98884433b63ed726"
+          },
+          "A/decode": {
+            "bytes": 1177968,
+            "sha256": "af351f3b4b5e328d17dbadf64d66c1c17e620d6c43ea1448b8a8d70a35f658db"
+          },
+          "B/encode": {
+            "bytes": 2265000,
+            "sha256": "97088a852b82d2edd007572241c88d58bc94d12dd5f1bc498f2a497728238a22"
+          },
+          "B/decode": {
+            "bytes": 1177968,
+            "sha256": "2ecbc5677899a1b8a30e4340318ec8cc3698fcc05d8781f4be3e7650cfb7e862"
+          }
+        },
+        "outputDevice": 2096,
+        "stats": {
+          "encode": {
+            "layouts": {
+              "independent": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 915.42189,
+                    "B": 887.4554395
+                  },
+                  "pairedGainPercent": [
+                    4.192319549180856,
+                    1.9879638587277477
+                  ],
+                  "medianPairedGainPercent": 3.090141703954302,
+                  "positivePairs": 2
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 895.2154999999993,
+                    "B": 869.3320000000008
+                  },
+                  "pairedGainPercent": [
+                    4.094347559251483,
+                    1.753937993912892
+                  ],
+                  "medianPairedGainPercent": 2.9241427765821877,
+                  "positivePairs": 2
+                }
+              },
+              "line": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 886.2532115,
+                    "B": 853.5486885
+                  },
+                  "pairedGainPercent": [
+                    0.2325023824394761,
+                    7.127938545271663
+                  ],
+                  "medianPairedGainPercent": 3.6802204638555693,
+                  "positivePairs": 2
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 862.5810000000012,
+                    "B": 827.7834999999993
+                  },
+                  "pairedGainPercent": [
+                    1.3528106448692974,
+                    6.701168602775947
+                  ],
+                  "medianPairedGainPercent": 4.026989623822622,
+                  "positivePairs": 2
+                }
+              }
+            },
+            "combined": {
+              "wallMs": {
+                "mediansMs": {
+                  "A": 1801.6751015,
+                  "B": 1741.004128
+                },
+                "pairedGainPercent": [
+                  2.2152917090156623,
+                  4.479786082717768
+                ],
+                "medianPairedGainPercent": 3.347538895866715,
+                "positivePairs": 2
+              },
+              "cpuMs": {
+                "mediansMs": {
+                  "A": 1757.7965000000004,
+                  "B": 1697.1155
+                },
+                "pairedGainPercent": [
+                  2.73135747246997,
+                  4.15072081236479
+                ],
+                "medianPairedGainPercent": 3.44103914241738,
+                "positivePairs": 2
+              }
+            }
+          },
+          "decode": {
+            "layouts": {
+              "independent": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 668.8391475,
+                    "B": 666.751525
+                  },
+                  "pairedGainPercent": [
+                    -3.8805228718738096,
+                    4.230680293831592
+                  ],
+                  "medianPairedGainPercent": 0.17507871097889138,
+                  "positivePairs": 1
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 654.4799999999991,
+                    "B": 650.4059999999994
+                  },
+                  "pairedGainPercent": [
+                    -3.641914920474394,
+                    4.625148104265106
+                  ],
+                  "medianPairedGainPercent": 0.4916165918953561,
+                  "positivePairs": 1
+                }
+              },
+              "line": {
+                "wallMs": {
+                  "mediansMs": {
+                    "A": 620.76663,
+                    "B": 762.8456
+                  },
+                  "pairedGainPercent": [
+                    -31.091802220477977,
+                    -14.868548516327575
+                  ],
+                  "medianPairedGainPercent": -22.980175368402776,
+                  "positivePairs": 0
+                },
+                "cpuMs": {
+                  "mediansMs": {
+                    "A": 606.9720000000002,
+                    "B": 729.1645000000002
+                  },
+                  "pairedGainPercent": [
+                    -24.894124842932563,
+                    -15.451614589117476
+                  ],
+                  "medianPairedGainPercent": -20.17286971602502,
+                  "positivePairs": 0
+                }
+              }
+            },
+            "combined": {
+              "wallMs": {
+                "mediansMs": {
+                  "A": 1289.6057775,
+                  "B": 1429.597125
+                },
+                "pairedGainPercent": [
+                  -17.134653376378456,
+                  -4.858609718150092
+                ],
+                "medianPairedGainPercent": -10.996631547264274,
+                "positivePairs": 0
+              },
+              "cpuMs": {
+                "mediansMs": {
+                  "A": 1261.4519999999993,
+                  "B": 1379.5704999999996
+                },
+                "pairedGainPercent": [
+                  -13.991850491981538,
+                  -4.9227490345572305
+                ],
+                "medianPairedGainPercent": -9.457299763269384,
+                "positivePairs": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fullTask": {
+    "environment": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "vmHwm": "10 ms Linux /proc sampling; CPU excludes the measurement driver"
+    },
+    "design": {
+      "quotaBytes": 167772160,
+      "samplesPerCandidate": 33558528,
+      "pairCount": 4,
+      "screening": false,
+      "warmupPerVariant": 1,
+      "fixtureAndOutputChecksOutsideTiming": true
+    },
+    "variants": {
+      "A": {
+        "sourceId": "f91be7f77daf4303f15426eec2ada0093e2f7463",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 39633,
+            "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2264992,
+            "sha256": "333a26866f00d0239a74d2c5bdc9eeaca0b0752c0e0bf5e2f261581fa29e4c3a"
+          },
+          "consumer": {
+            "bytes": 1177968,
+            "sha256": "69b602cd2192eacad44b26e235e6a2f3cb36fce4e9f6264bda063ac77a60430e"
+          }
+        }
+      },
+      "B": {
+        "sourceId": "1eed6a18a684105b1de4bc61955a62587fd56c0d",
+        "host": {
+          "exchange.py": {
+            "bytes": 24527,
+            "sha256": "769ac19e69b50fde3d92453f43b6ffabfb2cae3edd65e08e5cba928872861391"
+          },
+          "multiplane.py": {
+            "bytes": 39633,
+            "sha256": "801bbeaef0072affaab7686ac9009699bd095c79a97320b4cf81b9b02e77f281"
+          },
+          "crash_journal.py": {
+            "bytes": 12088,
+            "sha256": "fffc37de92f8dc61c71f15afcadc83d62728e471f144a9eecfe62ba39d0799d6"
+          }
+        },
+        "executables": {
+          "cli": {
+            "bytes": 2265000,
+            "sha256": "4bae5c3d6f21664d33ab1f00c68d5569daed6d0f9603c566472f8e968f0c9c78"
+          },
+          "consumer": {
+            "bytes": 1177968,
+            "sha256": "4b749cf9b8d8035c08b6032349d0b76007ce5d990230f910b99ec1e51d6df436"
+          }
+        }
+      }
+    },
+    "stats": {
+      "compareWallMs": {
+        "scope": "complete comparison subprocess through publication and exit",
+        "mediansMs": {
+          "A": 8341.069592999986,
+          "B": 7922.339137500017
+        },
+        "pairedGainPercent": [
+          0.8332497916553467,
+          8.250816106991435,
+          9.530021510582664,
+          4.462484394514448
+        ],
+        "medianPairedGainPercent": 6.356650250752941,
+        "positivePairs": 4
+      },
+      "compareCpuMs": {
+        "scope": "user and system CPU of the waited Python and Native subprocess tree",
+        "mediansMs": {
+          "A": 9249.889500000001,
+          "B": 8790.217499999999
+        },
+        "pairedGainPercent": [
+          0.7070404490026451,
+          7.776780093094322,
+          10.0718619754989,
+          4.545908704618596
+        ],
+        "medianPairedGainPercent": 6.161344398856459,
+        "positivePairs": 4
+      },
+      "compareReportedMs": {
+        "scope": "product comparison through private completion before public exit",
+        "mediansMs": {
+          "A": 8252.497780999987,
+          "B": 7841.791015500007
+        },
+        "pairedGainPercent": [
+          0.8131722697061761,
+          8.207354405097107,
+          9.460407158671282,
+          4.682393798648113
+        ],
+        "medianPairedGainPercent": 6.44487410187261,
+        "positivePairs": 4
+      },
+      "candidateEncodeMs": {
+        "scope": "sum of the three internal candidate encoding intervals",
+        "mediansMs": {
+          "A": 4471.618156000005,
+          "B": 4144.17415699998
+        },
+        "pairedGainPercent": [
+          2.356696645482393,
+          9.023782239212926,
+          11.561931101895283,
+          11.265824242210039
+        ],
+        "medianPairedGainPercent": 10.144803240711482,
+        "positivePairs": 4
+      },
+      "candidateVerifyMs": {
+        "scope": "sum of the three internal candidate verification intervals",
+        "mediansMs": {
+          "A": 3593.422079000021,
+          "B": 3458.929747500008
+        },
+        "pairedGainPercent": [
+          0.020754855615400556,
+          8.266127342046756,
+          7.437686629480445,
+          -3.7264851081360355
+        ],
+        "medianPairedGainPercent": 3.729220742547923,
+        "positivePairs": 3
+      }
+    },
+    "restoreOutsideTiming": {
+      "status": "passed",
+      "withOriginals": true,
+      "reconstruction": {
+        "bytes": 67117056,
+        "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+      },
+      "script": {
+        "bytes": 19146,
+        "sha256": "c9bd15cda3f7268023ef054c5439af146030fe948e082edc14dc00abaceb6f3b"
+      },
+      "consumer": {
+        "bytes": 1159944,
+        "sha256": "1a2ed6327d00d36099abee21d56dd6970c35c6d005c656975c35c4efc9cc535c"
+      },
+      "samples": 33558528
+    },
+    "warmup": {
+      "A": {
+        "compareWallMs": 7647.125071999994,
+        "compareCpuMs": 8487.455,
+        "compareReportedMs": 7562.524456999995,
+        "candidateEncodeMs": 3967.339578000008,
+        "candidateVerifyMs": 3298.9586339999732,
+        "userCpuMs": 6957.380999999999,
+        "systemCpuMs": 1530.0739999999998,
+        "hostObservedVmHwmKiB": 21708,
+        "nativeChildObservedVmHwmKiB": 2856
+      },
+      "B": {
+        "compareWallMs": 7522.204874999999,
+        "compareCpuMs": 8318.089,
+        "compareReportedMs": 7448.239330000035,
+        "candidateEncodeMs": 3900.309108999977,
+        "candidateVerifyMs": 3317.619870000044,
+        "userCpuMs": 6851.412,
+        "systemCpuMs": 1466.6769999999997,
+        "hostObservedVmHwmKiB": 21692,
+        "nativeChildObservedVmHwmKiB": 2800
+      }
+    },
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "A",
+          "B"
+        ],
+        "trials": {
+          "A": {
+            "compareWallMs": 7937.395444000003,
+            "compareCpuMs": 8796.385,
+            "compareReportedMs": 7858.969419000005,
+            "candidateEncodeMs": 4180.579421999993,
+            "candidateVerifyMs": 3447.33306400002,
+            "userCpuMs": 6998.659,
+            "systemCpuMs": 1797.7259999999999,
+            "hostObservedVmHwmKiB": 21636,
+            "nativeChildObservedVmHwmKiB": 2792
+          },
+          "B": {
+            "compareWallMs": 7871.257113000012,
+            "compareCpuMs": 8734.190999999999,
+            "compareReportedMs": 7795.062459000008,
+            "candidateEncodeMs": 4082.0558469999924,
+            "candidateVerifyMs": 3446.6175750000048,
+            "userCpuMs": 7014.586999999999,
+            "systemCpuMs": 1719.6040000000003,
+            "hostObservedVmHwmKiB": 21684,
+            "nativeChildObservedVmHwmKiB": 2852
+          }
+        }
+      },
+      {
+        "pair": 2,
+        "order": [
+          "B",
+          "A"
+        ],
+        "trials": {
+          "B": {
+            "compareWallMs": 7973.421162000022,
+            "compareCpuMs": 8846.243999999999,
+            "compareReportedMs": 7888.5195720000065,
+            "candidateEncodeMs": 4206.292466999968,
+            "candidateVerifyMs": 3430.3983450000146,
+            "userCpuMs": 7275.874999999999,
+            "systemCpuMs": 1570.3690000000004,
+            "hostObservedVmHwmKiB": 21620,
+            "nativeChildObservedVmHwmKiB": 2804
+          },
+          "A": {
+            "compareWallMs": 8690.454589000012,
+            "compareCpuMs": 9592.209,
+            "compareReportedMs": 8593.847057000004,
+            "candidateEncodeMs": 4623.507737000011,
+            "candidateVerifyMs": 3739.5110940000222,
+            "userCpuMs": 7796.379000000002,
+            "systemCpuMs": 1795.8299999999988,
+            "hostObservedVmHwmKiB": 21784,
+            "nativeChildObservedVmHwmKiB": 2884
+          }
+        }
+      },
+      {
+        "pair": 3,
+        "order": [
+          "A",
+          "B"
+        ],
+        "trials": {
+          "A": {
+            "compareWallMs": 8982.16198199998,
+            "compareCpuMs": 9986.227,
+            "compareReportedMs": 8862.905887000012,
+            "candidateEncodeMs": 4795.553953000024,
+            "candidateVerifyMs": 3756.140825999978,
+            "userCpuMs": 8115.454,
+            "systemCpuMs": 1870.7730000000015,
+            "hostObservedVmHwmKiB": 21636,
+            "nativeChildObservedVmHwmKiB": 2792
+          },
+          "B": {
+            "compareWallMs": 8126.160013000003,
+            "compareCpuMs": 8980.427999999996,
+            "compareReportedMs": 8024.438903999964,
+            "candidateEncodeMs": 4241.095308999946,
+            "candidateVerifyMs": 3476.7708420001213,
+            "userCpuMs": 7336.475999999998,
+            "systemCpuMs": 1643.9519999999989,
+            "hostObservedVmHwmKiB": 21740,
+            "nativeChildObservedVmHwmKiB": 2980
+          }
+        }
+      },
+      {
+        "pair": 4,
+        "order": [
+          "B",
+          "A"
+        ],
+        "trials": {
+          "B": {
+            "compareWallMs": 7635.0569190000215,
+            "compareCpuMs": 8502.640000000009,
+            "compareReportedMs": 7540.71737800001,
+            "candidateEncodeMs": 3833.075545999975,
+            "candidateVerifyMs": 3471.2419200000113,
+            "userCpuMs": 6984.341000000008,
+            "systemCpuMs": 1518.2990000000007,
+            "hostObservedVmHwmKiB": 21684,
+            "nativeChildObservedVmHwmKiB": 2792
+          },
+          "A": {
+            "compareWallMs": 7991.6845969999595,
+            "compareCpuMs": 8907.570000000003,
+            "compareReportedMs": 7911.148504999972,
+            "candidateEncodeMs": 4319.728574999999,
+            "candidateVerifyMs": 3346.5338350000025,
+            "userCpuMs": 7213.312000000002,
+            "systemCpuMs": 1694.2580000000014,
+            "hostObservedVmHwmKiB": 21612,
+            "nativeChildObservedVmHwmKiB": 2872
+          }
+        }
+      }
+    ]
+  },
+  "verifiedOutputs": {
+    "reference": {
+      "status": "not_run"
+    },
+    "winner": {
+      "id": "p-0-2-11_0-3-4_0-0-19",
+      "codestream": {
+        "bytes": 26115505,
+        "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+      },
+      "sidecar": {
+        "bytes": 4436,
+        "sha256": "8738dcdeebf3e05508b230aa26cd55f2b50023c69c65f5525afb79205b31dfa4"
+      }
+    },
+    "writeLedger": {
+      "inputSnapshotWrittenBytes": 67117056,
+      "candidateJlsWrittenBytes": 88375250,
+      "canonicalWrittenBytes": 0,
+      "metadataWrittenBytes": 7593,
+      "cumulativeWrittenBytes": 155499899
+    },
+    "candidates": [
+      {
+        "id": "p-0-2-11_0-3-4_0-0-19",
+        "strategy": "independent",
+        "status": "passed",
+        "stagingBytes": 26116507,
+        "digestMethod": "canonical_decoded_order",
+        "logicalCanonicalBytes": 67117056,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256",
+        "codestream": {
+          "bytes": 26115505,
+          "sha256": "6e1e9921ec26c5444d9aeed0a7f50d74a22411d1175b381a6eda68ce8d870d89"
+        },
+        "reconstruction": {
+          "bytes": 67117056,
+          "sha256": "eac7a4126d855a3d401cb8b06f6b6fd20b052b190be91dc04e8a43634ebe1cf1"
+        },
+        "scans": [
+          {
+            "componentIds": [
+              11
+            ],
+            "interleave": 0,
+            "near": 2,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 24,
+              "t2": 77,
+              "t3": 290,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              4
+            ],
+            "interleave": 0,
+            "near": 3,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 27,
+              "t2": 82,
+              "t3": 297,
+              "reset": 64
+            }
+          },
+          {
+            "componentIds": [
+              19
+            ],
+            "interleave": 0,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "components": {
+          "11": {
+            "nearLimit": 2,
+            "actualNear": 2,
+            "physicalErrorBound": "0.5",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 2,
+              "maxPhysicalError": "0.5"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "3833e8f3632ff8c6ef7055501dec1dd03bd727e6febb333e920d2411ea9cec0e"
+            }
+          },
+          "4": {
+            "nearLimit": 3,
+            "actualNear": 3,
+            "physicalErrorBound": "1.5",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 3,
+              "maxPhysicalError": "1.5"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "014631b51da061ef4502f6e59f3e115c2fa28f746e9577367ab94253c2082850"
+            }
+          },
+          "19": {
+            "nearLimit": 0,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+            }
+          }
+        }
+      },
+      {
+        "id": "p-1-0-11-4-19",
+        "strategy": "line",
+        "status": "passed",
+        "stagingBytes": 31131517,
+        "digestMethod": "frozen_input_lossless_proof",
+        "logicalCanonicalBytes": 67117056,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256",
+        "codestream": {
+          "bytes": 31130839,
+          "sha256": "f19f31e5eccd85223f8055723164f4529a8b1611df776a5c1721376e971d8dbe"
+        },
+        "reconstruction": {
+          "bytes": 67117056,
+          "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+        },
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4,
+              19
+            ],
+            "interleave": 1,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "components": {
+          "11": {
+            "nearLimit": 2,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+            }
+          },
+          "4": {
+            "nearLimit": 3,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+            }
+          },
+          "19": {
+            "nearLimit": 0,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+            }
+          }
+        }
+      },
+      {
+        "id": "p-2-0-11-4-19",
+        "strategy": "sample",
+        "status": "passed",
+        "stagingBytes": 31129584,
+        "digestMethod": "frozen_input_lossless_proof",
+        "logicalCanonicalBytes": 67117056,
+        "canonicalWrittenBytes": 0,
+        "perPlaneDigestMethod": "decoded_bytes_sha256",
+        "codestream": {
+          "bytes": 31128906,
+          "sha256": "e3691ef764588491604c3de7d70bcd603bacf1dc25651225f17723e76231a3ac"
+        },
+        "reconstruction": {
+          "bytes": 67117056,
+          "sha256": "a41cd7af30c7087a12b1d1271b11672272a37c6cbf64e34870376541a55f3d6e"
+        },
+        "scans": [
+          {
+            "componentIds": [
+              11,
+              4,
+              19
+            ],
+            "interleave": 2,
+            "near": 0,
+            "pointTransform": 0,
+            "preset": {
+              "maxval": 65535,
+              "t1": 18,
+              "t2": 67,
+              "t3": 276,
+              "reset": 64
+            }
+          }
+        ],
+        "components": {
+          "11": {
+            "nearLimit": 2,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "1ae5114dd6cf82bee38411311faf6b9703e8b35d175d72586ec5e05ebe7d92d2"
+            }
+          },
+          "4": {
+            "nearLimit": 3,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "e621c2995e6829f8f94063fa79819b4460247bb9c55e3902d718e32f71f09658"
+            }
+          },
+          "19": {
+            "nearLimit": 0,
+            "actualNear": 0,
+            "physicalErrorBound": "0",
+            "originalComparison": {
+              "status": "passed",
+              "verifiedSamples": 11186176,
+              "maxSampleError": 0,
+              "maxPhysicalError": "0"
+            },
+            "reconstruction": {
+              "bytes": 22372352,
+              "sha256": "457e01c5a3b136a26fd5c531457baf532e7bceb423d264ff50e9d3a8ce186e98"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
