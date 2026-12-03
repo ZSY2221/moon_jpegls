@@ -1,5 +1,10 @@
 # MoonJLS 续跑记录
 
+## 2026-12-03 Native 多候选比较性能
+
+- 分支 `codex/moonjls-native-compare-performance-20261202` 从公开 `d4a0ba28f7ee10b63895863da4cb9f20de1558f7` 接续。宿主 `112a887`、Native 编码写出 `2b2b550`、私有验证写出 `3cede56` 通过最终四对固定大图对照。完整比较墙钟中位数 14,167 → 10,848 ms，CPU 16,173 → 12,020 ms。实际重跑全部三个候选与独立恢复。[性能数据](../reports/native-compare-performance-20261203/README.md)
+- 复跑与原始日志在 `.evidence/moonjls-native-compare-performance-20261202/`，`progress.txt` 记录本机活动任务。公开源码与归档状态以[交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-native-compare-performance-20261202)为准。恢复后先查活动进程与已写入收据。
+
 ## 2026-12-02 Native 比较资源验证
 
 - 当前分支 `codex/moonjls-resource-proof-20261202`，专用工作树 `moonjls-audit-20261201/moon_jpegls`，公开基线 `7d23e8e544c9fbe75c17014f3bcbc8c78729a460`（0.12.0）。上个本机检查点仍保留在 `codex/moonjls-native-plan-closeout-20261202`。

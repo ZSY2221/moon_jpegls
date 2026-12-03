@@ -60,10 +60,10 @@ moon run --target native cmd/moonjls -- decode sample.jls sample-rebuilt.pgm pgm
 
 ## 获取与集成
 
-本说明书对应 `ZSY2221/moon_jpegls@0.12.1`。多分量浏览器路径按同一输入快照串行核验至多五个默认候选和一个手动候选。合计源文件、规范 U16 输入、规范重建和每次 JLS 各受 4 MiB 上限约束，期间只保留当前和一个先前结果。Native 实测的 160 MiB 是固定大图完整比较的累计暂存写入配额，恢复仍实际写出 RAW。[Native 本版验收](../reports/native-resource-proof-20261202/README.md) · [工作台](../reports/user-planes-20261202/README.md) · [Mooncakes 版本记录](MOONCAKES_RELEASE.md)
+本说明书对应 `ZSY2221/moon_jpegls@0.12.2`。多分量浏览器路径按同一输入快照串行核验至多五个默认候选和一个手动候选。合计源文件、规范 U16 输入、规范重建和每次 JLS 各受 4 MiB 上限约束，期间只保留当前和一个先前结果。Native 实测的 160 MiB 是固定大图完整比较的累计暂存写入配额，恢复仍实际写出 RAW。[Native 性能](../reports/native-compare-performance-20261203/README.md) · [配额验收](../reports/native-resource-proof-20261202/README.md) · [工作台](../reports/user-planes-20261202/README.md) · [Mooncakes 版本记录](MOONCAKES_RELEASE.md)
 
 ```sh
-moon add ZSY2221/moon_jpegls@0.12.1
+moon add ZSY2221/moon_jpegls@0.12.2
 ```
 
 有界 stdin/FIFO 暂存需要足够的显式磁盘预算。带特殊 NoData、浮点、有符号数、任意采样和其他文件容器属于各自的接口与验收范围。[工程路线](ROADMAP.md) · [要求矩阵](PROJECT_REQUIREMENTS.zh-CN.md)

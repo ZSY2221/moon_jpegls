@@ -32,6 +32,8 @@ Native ILV=1/2 reads regular planar files through bounded positioned windows. Fo
 
 Native can plan from a v2 request with `plan-raster-scans` and use `compare` to test actual output sizes under a cumulative disk budget. The fixed 67,117,056-byte input completes all three plans at 160 MiB. [Write ledger, verification and recovery](reports/native-resource-proof-20261202/README.md)
 
+Native scan write batching, private verification output batching and faster host validation lowered the median complete comparison from 14.17 s to 10.85 s for that fixed input. [Four paired runs and scope](reports/native-compare-performance-20261203/README.md)
+
 ## Verified scope
 
 | Stage | Delivered capability | Evidence |
