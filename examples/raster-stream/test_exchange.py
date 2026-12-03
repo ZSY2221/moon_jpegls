@@ -58,6 +58,17 @@ class ExchangeHostTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sample exceeds MAXVAL"):
             self.read_rows(b"\x14\x00\xff\xff", "raw-u16le", profile)
 
+    def test_native_raw_storage_width_controls_range_check(self):
+        full = exchange.Profile(2, 1, 16, 65535)
+        for fmt in ("raw-u16le", "raw-u16be"):
+            with self.subTest(fmt=fmt):
+                self.assertEqual(self.read_rows(b"\0\0\xff\xff", fmt, full), [[0, 65535]])
+                narrowed = exchange.Profile(2, 1, 8, 255)
+                with self.assertRaisesRegex(ValueError, "sample exceeds MAXVAL"):
+                    self.read_rows(b"\0\0\xff\xff", fmt, narrowed)
+        with self.assertRaisesRegex(ValueError, "sample exceeds MAXVAL"):
+            self.read_rows(b"P5\n2 1\n254\n\0\xff", "pgm", None)
+
     def test_staging_quota_is_checked_before_a_write(self):
         self.limits.max_staging_bytes = 4
         disk = exchange.StageBudget(self.limits)

@@ -161,12 +161,14 @@ class RasterReader:
 
     def rows(self):
         length = self.profile.width * self.stride
+        has_restricted_range = self.profile.maxval < (1 << (8 * self.stride)) - 1
         for _ in range(self.profile.height):
             data = self.file.read(length)
             require(len(data) == length, "truncated original raster row")
             self.checksum.update(data)
             row = values(data, self.stride, self.endian)
-            require(max(row) <= self.profile.maxval, "original sample exceeds MAXVAL")
+            if has_restricted_range:
+                require(max(row) <= self.profile.maxval, "original sample exceeds MAXVAL")
             yield row
         require(not self.file.read(1), "trailing bytes after original raster")
 

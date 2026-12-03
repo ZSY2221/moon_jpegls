@@ -64,7 +64,18 @@ class OrderedHashTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "child rejected trailing input"):
             self.decode(ids, scans, good, late_failure=True)
 
-    def decode(self, ids, scans, data, *, bits=8, late_failure=False):
+    def test_exact_ordered_plane_checks_the_last_sample(self):
+        ids = [11, 4]
+        near = {**scan([11]), "near": 2}
+        lossless = scan([4])
+        initial = header(near) + row(11, 0, 13) + row(11, 1, 11) + header(lossless) + row(4, 0, 4)
+        good = initial + row(4, 1, 5)
+        _, _, _, errors = self.decode(ids, [near, lossless], good, exact_ids={4})
+        self.assertEqual(errors, {11: 2, 4: 0})
+        with self.assertRaisesRegex(ValueError, "component 4 row 1 exceeds NEAR"):
+            self.decode(ids, [near, lossless], initial + row(4, 1, 6), exact_ids={4})
+
+    def decode(self, ids, scans, data, *, bits=8, late_failure=False, exact_ids=frozenset()):
         @contextmanager
         def output(*unused):
             yield BytesIO(data)
@@ -73,9 +84,10 @@ class OrderedHashTests(unittest.TestCase):
 
         args = SimpleNamespace(chunk_bytes=1, max_pixels=32, max_metadata_bytes=4096)
         profile = Profile(1, 2, bits, (1 << bits) - 1)
-        originals = {id: iter(([id], [id+1])) for id in ids}
+        originals = {id: iter((row(id, 0, id)[4:], row(id, 1, id+1)[4:])) if id in exact_ids
+                     else iter(([id], [id+1])) for id in ids}
         with patch.object(multiplane, "consumer_output", output):
-            return multiplane.decode(args, None, None, None, profile, ids, scans, originals)
+            return multiplane.decode(args, None, None, None, profile, ids, scans, originals, exact_ids=exact_ids)
 
 
 if __name__ == "__main__":
