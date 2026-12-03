@@ -444,7 +444,11 @@ pub fn Decoder::cancel(self : Decoder) -> Unit {
 
 ///|
 fn Decoder::start_sample(self : Decoder, scan : Scan) -> Unit {
-  let { a, b, c, d } = scan.neighbors()
+  let { a, b, c, d } = if scan.ilv == 2 {
+    scan.vector_neighbors(scan.active_comp)
+  } else {
+    scan.neighbors()
+  }
   let id = scan.context_id(a, b, c, d)
   let run = id == 0 && (scan.ilv != 2 || scan.other_components_in_run_context())
   if run {
@@ -478,7 +482,11 @@ fn Decoder::start_regular(
 
 ///|
 fn Decoder::start_interruption(self : Decoder, scan : Scan, a : Int32) -> Unit {
-  let b = scan.previous[scan.x]
+  let b = if scan.ilv == 2 {
+    scan.comp_prev[scan.active_comp][scan.x]
+  } else {
+    scan.previous[scan.x]
+  }
   let (kind, predicted, sign) = if scan.ilv != 2 &&
     abs_i32(a - b) <= scan.params.near {
     (1, a, 1)
@@ -500,13 +508,12 @@ fn fill_run(scan : Scan, value : Int32, count : Int32) -> Unit {
   let start = scan.x
   if scan.ilv == 2 {
     for slot in 0..<scan.comp_indices.length() {
-      scan.select_component(slot)
-      let a = scan.left()
+      let a = scan.vector_left(slot)
+      let current = scan.comp_curr[slot]
       for i in 0..<count {
-        scan.current[start + i] = a
+        current[start + i] = a
       }
     }
-    scan.select_component(0)
   } else {
     for i in 0..<count {
       scan.current[start + i] = value
@@ -541,7 +548,7 @@ fn Decoder::advance_scan(self : Decoder, scan : Scan) -> Int32 {
       scan.update_regular(self.phase_index, error)
       scan.store(p.reconstruct(self.phase_pred, self.phase_sign * error))
       if scan.active_comp != 0 && scan.ilv == 2 {
-        let { a, b, c, d } = scan.neighbors()
+        let { a, b, c, d } = scan.vector_neighbors(scan.active_comp)
         self.start_regular(scan, a, b, c, scan.context_id(a, b, c, d))
       } else {
         self.phase = Sample
@@ -607,7 +614,7 @@ fn Decoder::advance_scan(self : Decoder, scan : Scan) -> Int32 {
       scan.update_run(kind, error, mapped)
       scan.store(p.reconstruct(self.phase_pred, self.phase_sign * error))
       if scan.active_comp != 0 && scan.ilv == 2 {
-        self.start_interruption(scan, scan.left())
+        self.start_interruption(scan, scan.vector_left(scan.active_comp))
       } else {
         scan.run_index = max(0, scan.run_index - 1)
         self.phase = Sample

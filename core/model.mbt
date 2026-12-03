@@ -285,7 +285,8 @@ fn Scan::next_line_or_finish(self : Scan) -> Bool {
   if self.ilv != 2 || self.active_comp == 0 {
     self.x = 0
   }
-  if self.mcu_row < self.mcu_rows {
+  // Only line-interleaved scans refresh cached prediction rows by component.
+  if self.ilv != 2 && self.mcu_row < self.mcu_rows {
     self.select_component(self.active_comp)
     if self.ilv == 1 {
       self.run_index = self.comp_run_index[self.active_comp]
@@ -323,19 +324,27 @@ fn Scan::neighbors(self : Scan) -> ScanNeighbors {
 }
 
 ///|
+fn Scan::vector_neighbors(self : Scan, slot : Int32) -> ScanNeighbors {
+  // ILV=2 requires equal widths. Keep line references in their component slots.
+  let x = self.x
+  let previous = self.comp_prev[slot]
+  let b = previous[x]
+  let a = if x == 0 { b } else { self.comp_curr[slot][x - 1] }
+  let c = if x == 0 { self.comp_prev_left[slot] } else { previous[x - 1] }
+  let d = previous[min(x + 1, self.active_width - 1)]
+  { a, b, c, d }
+}
+
+///|
 fn Scan::other_components_in_run_context(self : Scan) -> Bool {
   // At a vector boundary, the caller has already checked the context of slot 0.
-  let mut joint = true
   for slot in 1..<self.comp_indices.length() {
-    self.select_component(slot)
-    let { a, b, c, d } = self.neighbors()
+    let { a, b, c, d } = self.vector_neighbors(slot)
     if self.context_id(a, b, c, d) != 0 {
-      joint = false
-      break
+      return false
     }
   }
-  self.select_component(0)
-  joint
+  true
 }
 
 ///|
@@ -348,15 +357,26 @@ fn Scan::left(self : Scan) -> Int32 {
 }
 
 ///|
+fn Scan::vector_left(self : Scan, slot : Int32) -> Int32 {
+  if self.x == 0 {
+    self.comp_prev[slot][0]
+  } else {
+    self.comp_curr[slot][self.x - 1]
+  }
+}
+
+///|
 fn Scan::store(self : Scan, value : Int32) -> Unit {
-  self.current[self.x] = value
   if self.ilv == 2 {
+    self.comp_curr[self.active_comp][self.x] = value
     let next = self.active_comp + 1
     if next < self.comp_indices.length() {
-      self.select_component(next)
+      self.active_comp = next
       return
     }
-    self.select_component(0)
+    self.active_comp = 0
+  } else {
+    self.current[self.x] = value
   }
   self.x += 1
 }

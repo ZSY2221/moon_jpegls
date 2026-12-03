@@ -540,14 +540,14 @@ fn Encoder::sample_vector(self : Encoder, value : Int32) -> Unit {
   }
   self.vector_size = 0
   if self.run < 0 {
-    let { a, b, c, d } = scan.neighbors()
+    let { a, b, c, d } = scan.vector_neighbors(0)
     let first_id = scan.context_id(a, b, c, d)
     if first_id == 0 && scan.other_components_in_run_context() {
       self.run = 0
     } else {
       self.regular(self.vector[0], a, b, c, first_id)
       for slot in 1..<count {
-        let { a, b, c, d } = scan.neighbors()
+        let { a, b, c, d } = scan.vector_neighbors(slot)
         self.regular(self.vector[slot], a, b, c, scan.context_id(a, b, c, d))
       }
       return
@@ -555,17 +555,15 @@ fn Encoder::sample_vector(self : Encoder, value : Int32) -> Unit {
   }
   let mut continues = true
   for slot in 0..<count {
-    scan.select_component(slot)
-    if abs_i32(self.vector[slot] - scan.left()) > scan.params.near {
+    if abs_i32(self.vector[slot] - scan.vector_left(slot)) > scan.params.near {
       continues = false
       break
     }
   }
-  scan.select_component(0)
   let exponent = run_exponents[scan.run_index]
   if continues {
-    for _ in 0..<count {
-      scan.store(scan.left())
+    for slot in 0..<count {
+      scan.store(scan.vector_left(slot))
     }
     self.run += 1
     if self.run == 1 << exponent {
@@ -580,12 +578,12 @@ fn Encoder::sample_vector(self : Encoder, value : Int32) -> Unit {
     self.bits.bits(0, 1)
     self.bits.bits(self.run, exponent)
     for slot in 0..<count {
-      let b = scan.previous[scan.x]
+      let b = scan.comp_prev[slot][scan.x]
       self.interruption(
         self.vector[slot],
         0,
         b,
-        sign_of(b - scan.left()),
+        sign_of(b - scan.vector_left(slot)),
         exponent,
       )
     }
