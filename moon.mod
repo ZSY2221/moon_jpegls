@@ -1,5 +1,5 @@
 name = "ZSY2221/moon_jpegls"
-version = "0.12.5"
+version = "0.12.6"
 license = "BSD-3-Clause"
 readme = "README.md"
 repository = "https://github.com/ZSY2221/moon_jpegls"

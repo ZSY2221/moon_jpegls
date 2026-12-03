@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from decimal import Decimal
 import errno
 from hashlib import sha256
-from io import BytesIO
+from io import BufferedReader, BytesIO
 import json
 import os
 from pathlib import Path
@@ -25,6 +25,21 @@ class ExchangeHostTests(unittest.TestCase):
         self.first = self.path / "image.jls"
         self.last = self.path / "image.raster.json"
         self.limits = Namespace(max_file_bytes=1024, max_staging_bytes=1024, max_pixels=10)
+
+    def test_canonical_row_bytes_preserve_source_identity_and_range(self):
+        profile = exchange.Profile(2, 1, 12, 4095)
+        canonical = bytes.fromhex("0100ff0f")
+        for fmt, data in (("raw-u16le", canonical),
+                          ("raw-u16be", bytes.fromhex("00010fff")),
+                          ("pgm", b"P5\n2 1\n4095\n" + bytes.fromhex("00010fff"))):
+            with self.subTest(fmt=fmt):
+                with BufferedReader(BytesIO(data)) as stream:
+                    reader = exchange.RasterReader(stream, len(data), fmt, profile, self.limits)
+                    self.assertEqual(list(reader.rows(u16le=True)), [canonical])
+                    self.assertEqual(reader.fingerprint()["sha256"], sha256(data).hexdigest())
+        reader = exchange.RasterReader(BytesIO(bytes.fromhex("01000010")), 4, "raw-u16le", profile, self.limits)
+        with self.assertRaisesRegex(ValueError, "exceeds MAXVAL"):
+            list(reader.rows(u16le=True))
 
     def read_rows(self, data, fmt, profile):
         original = self.path / fmt

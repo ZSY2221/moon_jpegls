@@ -1,5 +1,11 @@
 # MoonJLS 续跑记录
 
+## 2026-12-03 · 公开 0.12.5 的完整比较与独立恢复
+
+专用工作树 `moonjls-audit-20261201/moon_jpegls`，分支 `codex/moonjls-deep-0125-20261203`，起点为公开 main `9e983a22`。从同一公开包构建的 Native CLI 与独立消费者作为 A。恢复宿主 `4a72431` 的四对独立计时已完成，固定赢家恢复墙钟配对降幅中位数为 30.63%，CPU 为 38.05%。核心 `e1ccef9` 保留 ILV2 常规向量直接编码、精确消费的解码读窗及写位优化。四对完整三候选比较的墙钟与 CPU 降幅中位数分别为 14.39% 和 13.00%。两项 20% 攻关目标仍开放。
+
+原始结果见本机 `.evidence/moonjls-0125-deep/formal-01.json`、`formal-build-01/paired.json`、`restore-prototype/paired-01.json`。恢复时先检查该目录的 `progress.md`、运行进程和各阶段已有收据；正式计时及旧消费者恢复已退出。已封存阶段 ZIP `MoonJLS_Night_Interleaved-Stage_e1ccef9f_Review.zip`。桌面工具链与公网交付命令在同目录 `RELEASE-0.12.6.md`。下一阶段以逐线程 CPU 采样核对候选内剩余成本。
+
 ## 2026-12-03 Native 标量常规预测
 
 - 从公开 0.12.4 `f91be7f77daf4303f15426eec2ada0093e2f7463` 接续。受测核心 `1eed6a1` 保留一次上下文检查和编码梯度检查复用。分布局四对及完整任务四对均完成，固定大图完整墙钟与 CPU 配对降幅中位数为 6.36% 和 6.16%。旧消费者核对全部 33,558,528 个样本。[收据与适用范围](../reports/native-scalar-20261203/README.md)

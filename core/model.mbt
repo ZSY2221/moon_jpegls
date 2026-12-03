@@ -317,29 +317,37 @@ priv struct ScanNeighbors {
 }
 
 ///|
-fn Scan::neighbors(self : Scan) -> ScanNeighbors {
-  let x = self.x
-  let a = self.left()
-  let b = self.previous[x]
-  let c = if x == 0 { self.previous_left } else { self.previous[x - 1] }
-  let d = self.previous[min(x + 1, self.active_width - 1)]
-  { a, b, c, d }
+fn row_neighbors(
+  previous : FixedArray[Int32], current : FixedArray[Int32],
+  previous_left : Int32, x : Int32, next_x : Int32,
+) -> ScanNeighbors {
+  let b = previous[x]
+  let a = if x == 0 { b } else { current[x - 1] }
+  let c = if x == 0 { previous_left } else { previous[x - 1] }
+  { a, b, c, d: previous[next_x] }
 }
 
 ///|
-fn Scan::other_components_in_run_context(self : Scan) -> Bool {
-  // At a vector boundary, the caller has already checked the context of slot 0.
-  let mut joint = true
+fn Scan::neighbors(self : Scan) -> ScanNeighbors {
+  row_neighbors(self.previous, self.current, self.previous_left, self.x,
+    min(self.x + 1, self.active_width - 1))
+}
+
+///|
+fn Scan::other_components_in_run_context(self : Scan, x : Int32) -> Bool {
+  // The first slot is already in context zero. With NEAR < T1, each of the
+  // three quantized gradients is zero exactly when its magnitude is <= NEAR.
+  let next_x = min(x + 1, self.active_width - 1)
+  let near = self.params.near
   for slot in 1..<self.comp_indices.length() {
-    self.select_component(slot)
-    let { a, b, c, d } = self.neighbors()
-    if self.context_id(a, b, c, d) != 0 {
-      joint = false
-      break
+    let { a, b, c, d } = row_neighbors(
+      self.comp_prev[slot], self.comp_curr[slot], self.comp_prev_left[slot], x, next_x,
+    )
+    if abs_i32(d - b) > near || abs_i32(b - c) > near || abs_i32(c - a) > near {
+      return false
     }
   }
-  self.select_component(0)
-  joint
+  true
 }
 
 ///|

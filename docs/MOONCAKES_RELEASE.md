@@ -1,5 +1,9 @@
 # Mooncakes 与复审前交付
 
+## 0.12.6 · 2026-12-03
+
+样本交错的常规编解码批量处理向量并保留逐字节流式语义。多分量 v2 独立恢复复用精确整数误差检查。完整三候选和独立恢复各运行四对核验。冻结源码、包、CI 和 Pages 的身份见交付 PR。[计时与产物](../reports/native-interleaved-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%2Fmoonjls-deep-0125-20261203)
+
 ## 0.12.5 · 2026-12-03
 
 独立扫描和行交错的常规模式复用上下文索引检查，编码复用梯度查表的既有范围检查。四对标量和四对完整任务分别验收，保持码流、预算和独立恢复身份。[性能与正确性](../reports/native-scalar-20261203/README.md) · [交付 PR](https://github.com/ZSY2221/moon_jpegls/pulls?q=is%3Apr+head%3Acodex%3Fmoonjls-native-scalar-20261203)

@@ -32,17 +32,29 @@ fn BitWriter::word16(self : BitWriter, value : Int32) -> Unit {
 
 ///|
 fn BitWriter::bits(self : BitWriter, value : Int32, count : Int32) -> Unit {
-  let mut left = count
-  while left > 0 {
-    let take = min(left, self.free)
-    left -= take
-    self.free -= take
-    self.word = self.word | (((value >> left) & ((1 << take) - 1)) << self.free)
-    if self.free == 0 {
-      self.byte(self.word)
-      self.free = if self.word == 255 { 7 } else { 8 }
-      self.word = 0
+  let free = self.free
+  if count < free {
+    if count > 0 {
+      self.free = free - count
+      self.word = self.word | ((value & ((1 << count) - 1)) << self.free)
     }
+    return
+  }
+  let mut left = count - free
+  let mut byte = self.word | ((value >> left) & ((1 << free) - 1))
+  let mut end = self.end
+  while true {
+    self.pending[end] = byte.to_byte()
+    end += 1
+    let width = if byte == 255 { 7 } else { 8 }
+    if left < width {
+      self.end = end
+      self.free = width - left
+      self.word = (value & ((1 << left) - 1)) << self.free
+      break
+    }
+    left -= width
+    byte = (value >> left) & ((1 << width) - 1)
   }
 }
 
